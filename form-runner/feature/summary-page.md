@@ -119,7 +119,7 @@ See [Summary page buttons and processes](../advanced/buttons-and-processes/summa
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
-When you open a document from the Summary page, the active search criteria, sort order, form version, and drafts filter are passed to the Detail page so you can step directly to the previous or next matching document from the Detail page navigation bar. See [Search navigation](navbar.md#search-navigation) for details and configuration.
+When you open a document from the Summary page, the active search criteria, sort order, form version, and drafts filter are passed to the Detail page so you can step directly to the previous or next matching document from the Detail page navigation bar. Clicking the **Summary** button from the Detail page passes the search criteria and position back, restoring your filters, sort order, and page on the Summary page. See [Search navigation](navbar.md#search-navigation) for details and configuration.
 
 ## See also
 

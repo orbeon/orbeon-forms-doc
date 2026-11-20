@@ -68,7 +68,7 @@ The navigation bar then displays Previous / Next controls along with the current
 * Clicking **Previous** or **Next** re-runs the search to account for concurrent changes and navigates directly to the adjacent matching document.
 * If the current document no longer matches the search (for example, after editing a filtered field or changing its workflow stage), the last-known position is used so you can still step cleanly to the next or previous remaining matching document.
 * Per-document permissions and draft status are respected: in `edit` mode, a read-only neighbor opens in `view` mode; in `view` mode, navigation stays in `view` mode.
-* Switching between `edit` and `view` modes preserves the search context.
+* Switching between `edit` and `view` modes preserves the search context, and clicking the **Summary** button passes `fr-search` and `fr-search-pos` back to the Summary page so your search criteria, sort order, and page are restored.
 
 Search navigation in the navbar is enabled by default (except in Form Builder). You can disable it by app/form using the following property:
 
