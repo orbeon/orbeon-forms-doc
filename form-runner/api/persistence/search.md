@@ -443,6 +443,39 @@ Indexed controls are controls that are marked, in Form Builder, as:
 - "Show on Summary page"
 - "Allow bulk edit"
 
+## Finding neighbors around a document
+
+[\[SINCE Orbeon Forms 2026.1\]](../../../release-notes/orbeon-forms-2026.1.md)
+
+To support Previous/Next navigation on the Detail page without scanning every page of search results, the Search API accepts an optional `<around-document>` element inside `<search>`:
+
+```xml
+<search>
+    <query path="details/title" match="substring" sort="asc">The</query>
+    <around-document id="3fb8620e26ad68404706c7a4e73d4baf" draft="false" position="9"/>
+    <page-size>100</page-size>
+    <page-number>1</page-number>
+</search>
+```
+
+Attributes on `<around-document>`:
+
+- `id`: document identifier of the current document
+- `draft`: `"true"` if the current document is a draft, `"false"` otherwise (optional, defaults to `"false"`)
+- `position`: optional 1-based fallback position used if the current document is no longer present in the search results (for example, because a filtered field was modified)
+
+When supported by the persistence provider (all built-in relational providers support it), the response sets `around-document-supported="true"` and optional `current-position` on `<documents>`, and returns only the `previous`, `current`, and `next` matching `<document>` elements (without `<details>`), each annotated with `relation` (`"previous"`, `"current"`, or `"next"`) and its 1-based `position`:
+
+```xml
+<documents search-total="13" around-document-supported="true" current-position="9">
+    <document relation="previous" position="8"  name="..." draft="false" operations="create read update delete" .../>
+    <document relation="current"  position="9"  name="..." draft="false" operations="create read update delete" .../>
+    <document relation="next"     position="10" name="..." draft="false" operations="create read update delete" .../>
+</documents>
+```
+
+If a custom persistence provider ignores `<around-document>` and returns a normal paged `<documents>` response without `around-document-supported="true"`, Form Runner automatically falls back to scanning paged search results starting from the already-returned first page.
+
 ## See also
 
 - [CRUD](crud.md)

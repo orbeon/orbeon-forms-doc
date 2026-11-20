@@ -115,6 +115,12 @@ You specify which fields appear in the bulk edit area when editing the form defi
 
 See [Summary page buttons and processes](../advanced/buttons-and-processes/summary-page-buttons-and-processes.md).
 
+## Navigating between search results
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+When you open a document from the Summary page, the active search criteria, sort order, form version, and drafts filter are passed to the Detail page so you can step directly to the previous or next matching document from the Detail page navigation bar. See [Search navigation](navbar.md#search-navigation) for details and configuration.
+
 ## See also
 
 * [Published Forms page](published-forms-page.md)

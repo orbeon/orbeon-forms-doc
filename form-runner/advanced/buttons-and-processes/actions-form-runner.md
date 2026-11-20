@@ -422,6 +422,9 @@ This action changes the mode of the current page. For more information, see the 
 * `expand-invalid`: \[SINCE Orbeon Forms 2018.1] This action expands all the sections that contain an error. Out-of-the-box, this action is used by the `require-valid` process, in turn called when validating data, say before save, so users can see all the sections that contain an error.
 * `result-dialog`: Show the result dialog.
 * `review`, `edit`: Navigate to these Form Runner pages.
+* `search-prev`, `search-next`:
+  * [\[SINCE Orbeon Forms 2026.1\]](../../../release-notes/orbeon-forms-2026.1.md)
+  * Navigate to the previous or next document matching the Summary page search that led to the current Detail page. If no previous or next document exists, an informational message is shown instead. See [Search navigation](../../feature/navbar.md#search-navigation).
 * `show-relevant-errors`:
   * \[SINCE Orbeon Forms 2018.1]
   * This is the new name for the `visit-all` action.
