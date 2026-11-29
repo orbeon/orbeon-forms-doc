@@ -84,7 +84,7 @@ $allow-fruits/string() = 'true' or value != 'strawberry'
 
 ## Copying and Pasting Items
 
-[SINCE Orbeon Forms 2026.1.1]
+[\[SINCE Orbeon Forms 2025.1.3\]](../release-notes/orbeon-forms-2025.1.3.md)
 
 The "Copy to Clipboard" and "Paste from Clipboard" buttons allow you to easily copy/paste items from/to the itemset editor. The former takes all items (label/value/hint) and stores them into the clipboard, and the latter does the opposite (Hint being optional). You can, for example, paste/copy to/from Google Sheets and Excel, in order to manage or track items in a spreadsheet.
 
