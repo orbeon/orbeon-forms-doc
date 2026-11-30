@@ -666,7 +666,7 @@ Create a Dockerfile to customize the Orbeon Forms Docker image:
 
 ```bash
 cat > Dockerfile << EOF
-FROM orbeon/orbeon-forms:2024.1-pe-wildfly
+FROM orbeon/orbeon-forms:2025.1.3.2-pe-wildfly39
 # TODO: customize your image here
 EOF
 ```
@@ -674,19 +674,19 @@ EOF
 Build the Docker image:
 
 ```bash
-docker build --platform 'linux/amd64' -t 'orbeon-forms-custom:2024.1-pe-wildfly' .
+docker build --platform 'linux/amd64' -t 'orbeon-forms-custom:2025.1.3.2-pe-wildfly39' .
 ```
 
 Tag the Docker image with the full Azure Container Registry URL
 
 ```bash
-docker tag 'orbeon-forms-custom:2024.1-pe-wildfly' "$CONTAINER_REGISTRY.azurecr.io/orbeon-forms-custom:2024.1-pe-wildfly"
+docker tag 'orbeon-forms-custom:2025.1.3.2-pe-wildfly39' "$CONTAINER_REGISTRY.azurecr.io/orbeon-forms-custom:2025.1.3.2-pe-wildfly39"
 ```
 
 Push the Docker image to the Azure Container Registry:
 
 ```bash
-docker push "$CONTAINER_REGISTRY.azurecr.io/orbeon-forms-custom:2024.1-pe-wildfly"
+docker push "$CONTAINER_REGISTRY.azurecr.io/orbeon-forms-custom:2025.1.3.2-pe-wildfly39"
 ```
 
 ## Kubernetes
@@ -804,10 +804,10 @@ Depending on whether you use the default Orbeon Forms image or a custom one, you
 
 ```bash
 # Unmodified Orbeon Forms image
-K8S_IMAGE='orbeon/orbeon-forms:2024.1-pe-wildfly'
+K8S_IMAGE='orbeon/orbeon-forms:2025.1.3.2-pe-wildfly39'
 
 # Custom Orbeon Forms image
-K8S_IMAGE="$CONTAINER_REGISTRY.azurecr.io/orbeon-forms-custom:2024.1-pe-wildfly"
+K8S_IMAGE="$CONTAINER_REGISTRY.azurecr.io/orbeon-forms-custom:2025.1.3.2-pe-wildfly39"
 ```
 
 Generate the deployment configuration file:
