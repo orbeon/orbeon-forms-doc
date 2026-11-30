@@ -195,6 +195,9 @@ In the Control Settings dialog, formulas are used to specify the following aspec
 * **Calculated Value:**
   * String expression specifying a calculated value of the control which updates while the form user interacts with the form.
   * Default: the default value of the control, or the value entered by the form user.
+* **Clear Value When Hidden:** [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+  * Specifies whether this control's value is immediately cleared when hidden ("Use default", "Yes", or "No").
+  * See [Clearing values of hidden controls](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls) for details.
 
 ### Section/Grid Settings dialog
 
@@ -204,6 +207,7 @@ In the Section/Grid Settings dialog, formulas are used to specify the following 
 
 * **Visibility:** Specifies whether the section or grid is visible. This can be either "Yes" (default), "No", or an XPath formula, in which case the section or grid is visible only if the formula evaluates to `true()`.
 * **Read-Only:** Specifies whether the section or grid is read-only (not editable). This can be either "Yes", "No" (default), or an XPath formula, in which case the section or grid is editable only if the formula evaluates to `false()`.
+* **Clear Hidden Values:** [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Specifies whether values of controls inside this section or grid are immediately cleared when hidden ("Use default", "Yes", or "No"). See [Clearing values of hidden controls](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls) for details.
 
 \[SINCE Orbeon Forms 2020.1]
 

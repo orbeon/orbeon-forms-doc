@@ -267,6 +267,18 @@ See [Formulas](formulas.md) for details.
 
 The "Yes" and "No" options have their own radio button. Select "Formula" to enter a dynamic "Visibility" or "Read-Only" formula.
 
+#### Clear Value When Hidden
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+The "Clear Value When Hidden" setting controls whether this control's value is immediately cleared when the control (or an enclosing grid or section) becomes hidden:
+
+* **Use default:** inherit from the enclosing grid, section, [Form Settings](form-settings.md#formulas), or the [`oxf.fr.detail.nonrelevant` property](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls) (which defaults to keeping values).
+* **Yes:** immediately clear this control's value when hidden.
+* **No:** keep this control's value when hidden, even if an enclosing section, grid, form setting, or property enables clearing.
+
+![Clear Value When Hidden](images/control-settings-clear-hidden-value.webp)
+
 ### Explanatory Text
 
 \[SINCE Orbeon Forms 2019.1]

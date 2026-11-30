@@ -35,6 +35,7 @@ See [Control Settings](control-settings.md#custom-css-classes) for more about cu
 
 * **Visibility:** Specifies whether the section or grid is visible. This can be either "Yes" (default), "No", or an XPath formula, in which case the section or grid is visible only if the formula evaluates to `true()`.
 * **Read-Only:** Specifies whether the section or grid is read-only (not editable). This can be either "Yes", "No" (default), or an XPath formula, in which case the section or grid is editable only if the formula evaluates to `false()`.
+* **Clear Hidden Values:** [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Specifies whether values of controls in this section or grid are immediately cleared when hidden. This can be "Use default" (inherit from the enclosing section, [Form Settings](form-settings.md#formulas), or the [`oxf.fr.detail.nonrelevant` property](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls)), "Yes", or "No".
 
 For a section or grid to be visible or editable, all enclosing sections/grids must be visible or editable as well.
 

@@ -14,6 +14,8 @@ TODO
 
 - Navigation bar: Color scheme selector ([#7996](https://github.com/orbeon/orbeon-forms/issues/7996))
 - Detail page: Previous/Next navigation through Summary page search results ([#5407](https://github.com/orbeon/orbeon-forms/issues/5407)) ([doc](../form-runner/feature/navbar.md#search-navigation))
+- Option to immediately clear values of hidden (non-relevant) controls, configurable via the `oxf.fr.detail.nonrelevant.*.*` property, Form/Section/Grid/Control Settings in Form Builder, and the XForms `xxf:nonrelevant` MIP ([#2760](https://github.com/orbeon/orbeon-forms/issues/2760)) ([Form Runner doc](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls), [XForms doc](../xforms/binds.md#handling-of-non-relevant-values))
+- Form Metadata API: Batched filtering by application and form pairs ([#1795](https://github.com/orbeon/orbeon-forms/issues/1795)) ([doc](../form-runner/api/persistence/forms-metadata.md#filtering-by-application-and-form-pairs))
 - Wizard: option to hide the table of contents ([#7960](https://github.com/orbeon/orbeon-forms/issues/7960))
 - XPath: new `xxf:csv-to-xml()` and `xxf:xml-to-csv()` functions ([#6826](https://github.com/orbeon/orbeon-forms/issues/6826))
 - Security: Restrict allowed XPath functions in user forms ([#7266](https://github.com/orbeon/orbeon-forms/issues/7266))

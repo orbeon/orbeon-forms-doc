@@ -23,3 +23,9 @@ Say you want to show a textarea when users check a checkbox to indicate they wan
 
 1. Add a Single Checkbox control, open its Control Settings, name it `provide-additional-details`.
 2. Add a Plain Text Area control, open its Control Settings, open the Formulas tab, set the Visibility to Formula, and enter `$provide-additional-details/string() = 'true'`.
+
+### Clearing values when fields or sections become hidden
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+By default, if a user enters text in the textarea above and later unchecks the checkbox, the textarea is hidden while its value remains in memory. If you want the value to be cleared immediately whenever the control or section becomes hidden, set **Clear Value When Hidden** (in [Control Settings](control-settings.md#clear-value-when-hidden)) or **Clear Hidden Values** (in [Section and Grid Settings](container-settings.md#formulas) or [Form Settings](form-settings.md#formulas)) to **Yes**, or configure the [`oxf.fr.detail.nonrelevant` property](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls).

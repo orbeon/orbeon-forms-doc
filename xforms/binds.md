@@ -226,6 +226,64 @@ Example:
 
 The result of `xxf:default` and `calculate` follows the `xxf:whitespace` MIP. This means that at the time of revalidation and refresh, all values including calculated values have up to date whitespace.
 
+### Handling of non-relevant values
+
+#### The xxf:nonrelevant MIP
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+The `xxf:nonrelevant` MIP controls whether instance nodes bound to non-relevant binds have their values immediately cleared during XForms recalculate processing. When the MIP is absent, non-relevant values are kept.
+
+`xxf:nonrelevant` can take one of two values (aligned with the `nonrelevant` attribute on `<xf:submission>`):
+
+* `keep`: non-relevant node values are preserved (the default).
+* `empty`: non-relevant node values are immediately cleared to empty during recalculation.
+
+_NOTE: The value is static and cannot be the result of an XPath expression._
+
+Example:
+
+```markup
+<xf:bind
+    id="fr-form-binds"
+    ref="instance('fr-form-instance')"
+    xxf:nonrelevant="empty">
+    <xf:bind
+        id="section-1-bind"
+        ref="section-1"
+        relevant="$show-section = 'true'">
+        <xf:bind id="details-bind" ref="details"/>
+        <xf:bind id="preserved-bind" ref="preserved" xxf:nonrelevant="keep"/>
+    </xf:bind>
+</xf:bind>
+```
+
+In this example, when `section-1` becomes non-relevant, `details` inherits `xxf:nonrelevant="empty"` and is immediately cleared, while `preserved` overrides the inherited policy with `xxf:nonrelevant="keep"` and keeps its value.
+
+#### Inheritance and precedence
+
+Unlike boolean MIPs such as `relevant` or `readonly`, `xxf:nonrelevant` uses **closest-ancestor-wins** inheritance:
+
+* A node inherits the `xxf:nonrelevant` policy of its nearest ancestor that specifies one.
+* A descendant bind can override an ancestor's policy in either direction (`keep` overriding `empty`, or `empty` overriding `keep`).
+* If multiple binds specify `xxf:nonrelevant` directly on the same node, `empty` takes precedence over `keep`.
+* When no `xxf:nonrelevant` MIP is specified on a node or any of its ancestors, the effective policy is `keep`.
+
+#### Processing model
+
+`xxf:nonrelevant` clearing runs during XForms `recalculate` (including initial model construction):
+
+1. Model relevance is evaluated.
+2. Any bound node whose inherited relevance is `false` and whose inherited `xxf:nonrelevant` policy is `empty` is cleared:
+   * Leaf elements and bound attributes have their text value set to `""`.
+   * Composite elements (elements with attributes or unbound child elements) have their non-namespaced unbound attributes and unbound descendant leaf elements cleared, while namespaced annotation attributes (such as `xxf:*`) and child elements with their own binds are left untouched (each bound child follows its own inherited policy).
+3. `calculate` expressions are skipped for nodes that are currently non-relevant with policy `empty`. When such a node becomes relevant again, its `calculate` expression is automatically re-evaluated (following calculation dependencies when `xxf:analysis.calculate` is enabled). `xxf:default` expressions are not re-evaluated when a node becomes relevant again.
+4. If clearing a node changes instance data, recalculation iterates (up to a bounded limit to guard against cycles) so that downstream `relevant`, `calculate`, `readonly`, `required`, and `constraint` MIPs depending on the cleared node immediately reflect the empty value within the same recalculation cycle.
+
+Clearing applies only to model-level non-relevance (`relevant="false()"`). It does not apply to read-only nodes (`readonly="true()"`) or UI-level non-relevance such as inactive `<xf:switch>` / `<xf:case>` branches.
+
+See also [Clearing values of hidden controls](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls) for Form Runner and Form Builder configuration.
+
 ### Deferred rebuild, recalculate and revalidate
 
 XForms provides actions to force a given model's rebuild, recalculate, revalidate. As XForms specifies it, these actions have an immediate effect.

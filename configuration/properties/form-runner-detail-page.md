@@ -645,6 +645,44 @@ The following property allows disabling Calculated Value formulas in readonly mo
 
 See also [Form Settings](../../form-builder/form-settings.md#formulas).
 
+### Clearing values of hidden controls
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+By default, when a control, grid, or section becomes hidden (non-relevant) via a Visibility setting or formula, its value is kept in memory while the user interacts with the form. The following property lets you instead immediately clear values of hidden controls:
+
+```xml
+<property
+    as="xs:string"
+    name="oxf.fr.detail.nonrelevant.*.*"
+    value="empty"/>
+```
+
+Valid values are:
+
+* `keep` (default): values of hidden (non-relevant) controls are preserved.
+* `empty`: values of hidden (non-relevant) controls are immediately cleared to empty.
+
+This setting is hierarchical and can be configured at multiple levels, from lowest to highest precedence:
+
+1. Global, per-app, or per-form property `oxf.fr.detail.nonrelevant.*.*` (also configurable on the Form Runner Configuration page under **Formulas**).
+2. Form level in [Form Settings → Formulas](../../form-builder/form-settings.md#formulas) (**Clear Hidden Values**).
+3. Section and grid level in [Section and Grid Settings → Basic Settings and Formulas](../../form-builder/container-settings.md#formulas) (**Clear Hidden Values**).
+4. Control level in [Control Settings → Formulas](../../form-builder/control-settings.md#formulas) (**Clear Value When Hidden**).
+
+Any lower-level setting can override an enclosing level in either direction (for example, enabling clearing for the entire form while keeping values for a specific section or control, or vice versa).
+
+Behavior notes:
+
+* Clearing applies only to hidden (non-relevant) controls, grids, and sections — not to read-only controls.
+* Clearing runs during model recalculation, both on initial form load (`new` and `edit` modes) and dynamically as the user interacts with the form. Downstream formulas (such as Calculated Value, Visibility, Required, and Validation) immediately see the cleared value.
+* For controls with a **Calculated Value** formula, the calculation is skipped while the control is hidden and cleared, and is automatically recomputed if the control becomes visible again. Controls with an **Initial Value** formula are not re-initialized when shown again.
+* For composite controls (such as file and image attachments), associated metadata attributes and unbound child elements are cleared as well.
+* Clearing is automatically disabled in Form Builder design time and in read-only modes (such as `view` and `pdf`) when calculations are disabled (`oxf.fr.detail.readonly.disable-calculate.*.*` is `true`).
+* Unlike the submission-time [`nonrelevant` parameter](../../form-runner/advanced/buttons-and-processes/actions-form-runner-send.md#send_parameter_nonrelevant) on `send`, which only affects data when sending or submitting, `oxf.fr.detail.nonrelevant.*.*` clears values immediately in the form data model while the form is being edited.
+
+For low-level XForms details, see [The `xxf:nonrelevant` MIP](../../xforms/binds.md#the-xxfnonrelevant-mip).
+
 ### Grid tab order
 
 [\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md)

@@ -208,6 +208,12 @@ See also the [blog post](https://blog.orbeon.com/2019/11/new-layout-choices-for-
   * Enable: Calculated Value formulas run in readonly modes.
   * Disable: Calculated Value formulas do not run in readonly modes.
   * Sometimes calculations should not run in readonly modes, such as the View page. This can now be configured at the form level.
+* Clear Hidden Values
+  * [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+  * Use property: use the [`oxf.fr.detail.nonrelevant` property](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls) (which defaults to `keep`, meaning hidden control values are preserved).
+  * Yes: immediately clear values of hidden controls, grids, and sections in this form.
+  * No: keep values of hidden controls, grids, and sections in this form.
+  * This setting can be overridden per section or grid in [Section and Grid Settings](container-settings.md#formulas), or per control in [Control Settings](control-settings.md#formulas).
 * Read-Only
   * \[SINCE Orbeon Forms 2020.1]
   * Boolean expression specifying whether the entire form is read-only (not editable).
