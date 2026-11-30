@@ -25,7 +25,7 @@ docker create \
     --name orbeon-forms-with-sqlite \
     -p 8080:8080 \
     -v ~/.orbeon/license.xml:/usr/local/tomcat/webapps/orbeon/WEB-INF/resources/config/license.xml \
-    orbeon/orbeon-forms:2025.1.3-pe
+    orbeon/orbeon-forms:2025.1.3.2-pe
 ```
 
 Make sure to replace `~/.orbeon/license.xml` with the path to your license file and to use another port if `8080` is already in use on your machine.
@@ -59,7 +59,7 @@ The following `docker-compose.yml` file can be used to start Orbeon Forms with a
 ```yaml
 services:
   orbeon-forms:
-    image: orbeon/orbeon-forms:2025.1.3-pe
+    image: orbeon/orbeon-forms:2025.1.3.2-pe
     ports:
       - ${ORBEON_TOMCAT_PORT:-8080}:8080
     volumes:
@@ -74,7 +74,7 @@ services:
     networks:
       - orbeon-forms-and-postgres
   postgres:
-    image: orbeon/postgres:2025.1.3-pe
+    image: orbeon/postgres:2025.1.3.2-pe
     restart: always
     ports:
       - 127.0.0.1:${ORBEON_POSTGRES_PORT:-5432}:5432
@@ -82,9 +82,16 @@ services:
       - pgdata:/var/lib/postgresql/data
     environment:
       POSTGRES_DB: ${ORBEON_POSTGRES_DB:-orbeon}
-      POSTGRES_USER: ${ORBEON_POSTGRES_USER:-orbeon}
-      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      # Administration user, not used by Orbeon Forms
+      POSTGRES_USER: ${ORBEON_POSTGRES_ADMIN_USER:-postgres}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
+      # User Orbeon Forms connects with, see orbeon.xml
+      ORBEON_USER: ${ORBEON_POSTGRES_USER:-orbeon}
+      ORBEON_PASSWORD_FILE: /run/secrets/postgres_password
+      # Uncomment if flat views are enabled, so the user can create views
+#      ORBEON_FLAT_VIEWS: 'true'
     secrets:
+      - postgres_admin_password
       - postgres_password
     networks:
       - orbeon-forms-and-postgres
@@ -97,6 +104,8 @@ volumes:
 secrets:
   license:
     file: ${ORBEON_LICENSE_FILE:-~/.orbeon/license.xml}
+  postgres_admin_password:
+    file: ${ORBEON_POSTGRES_ADMIN_PASSWORD_FILE:-./postgres_admin_password.txt}
   postgres_password:
     file: ${ORBEON_POSTGRES_PASSWORD_FILE:-./postgres_password.txt}
 ```
@@ -105,20 +114,33 @@ This Docker Compose file is meant as an example and can be customized to fit you
 
 _WARNING: The current `orbeon/postgres` images use PostgreSQL 17, which stores its data in `/var/lib/postgresql/data`. Mount the volume at this exact path. If you mount it at `/var/lib/postgresql`, Docker stores the data in an anonymous volume instead, and the data is lost when the container is removed and created again, for example with `docker compose down` followed by `docker compose up`._
 
-Outside the `docker-compose.yml` file, you will also need at least four other files:
+Outside the `docker-compose.yml` file, you will also need at least five other files:
 
 - the license file (like in the single container case)
-- a file containing the PostgreSQL password
+- two files containing the passwords of the two [PostgreSQL users](#postgresql-users)
 - an Orbeon Forms properties file to specify that PostgreSQL must be used instead of SQLite
 - a Tomcat context configuration file to specify the PostgreSQL data source
 
-### PostgreSQL password file
+### PostgreSQL users
 
-The `postgres_password.txt` file contains the password of the PostgreSQL user, and nothing else. Choose a strong password, for example with `openssl rand -base64 32`. Don't use Windows line endings (CRLF): the carriage return would become part of the password.
+\[SINCE Orbeon Forms 2025.1.3.2, 2024.1.6.2, 2023.1.9.2]
 
-Make the file readable only by you (`chmod 600 postgres_password.txt`) and don't commit it to version control. With these permissions, the database server itself can't read the file.
+The example uses two PostgreSQL users:
 
-The password file is only read when the database is first initialized, that is when the data volume is empty. If you already have a volume, changing the file doesn't change the password of the existing database.
+- an administration user, `postgres` by default, which is a superuser and owns the tables;
+- the user Orbeon Forms connects with, `orbeon` by default, which can only read and write the data of the Orbeon Forms tables.
+
+The `orbeon/postgres` image creates the second user when the database is first initialized, from `ORBEON_USER` and `ORBEON_PASSWORD_FILE`. If [flat views](/form-runner/persistence/flat-view.md) are enabled, also set `ORBEON_FLAT_VIEWS` to `true`, so the user can create views.
+
+With an existing data volume, the image doesn't create this user: Orbeon Forms keeps connecting with the user you have. To use a separate user, create it yourself with the rights above.
+
+### PostgreSQL password files
+
+The `postgres_admin_password.txt` and `postgres_password.txt` files contain the passwords of the administration user and of the user Orbeon Forms connects with, and nothing else. Choose strong passwords, for example with `openssl rand -base64 32`. Don't use Windows line endings (CRLF): the carriage return would become part of the password.
+
+Make the files readable only by you (`chmod 600`) and don't commit them to version control.
+
+The password files are only read when the database is first initialized, that is when the data volume is empty. If you already have a volume, changing a file doesn't change the password of the existing database.
 
 ### Properties file
 
@@ -164,7 +186,7 @@ The `orbeon.xml` Tomcat context configuration file needs to contain at least the
 </Context>
 ```
 
-Set the `password` attribute to the password you put in the PostgreSQL password file. If you've changed the default PostgreSQL service name, database name, user, or port in the Docker Compose configuration, make sure to update the `url` and `username` attributes accordingly.
+Set the `password` attribute to the password you put in the `postgres_password.txt` file, which is the password of the user Orbeon Forms connects with. Don't use the administration user here. If you've changed the default PostgreSQL service name, database name, user, or port in the Docker Compose configuration, make sure to update the `url` and `username` attributes accordingly.
 
 In particular, note that the `postgres` hostname in the `url` attribute refers to the name of the PostgreSQL service in the Docker Compose configuration.
 
@@ -172,25 +194,27 @@ In particular, note that the `postgres` hostname in the `url` attribute refers t
 
 Using the example Docker Compose configuration above, you can customize the behavior of the containers by editing the configuration file directly or by using the following environment variables:
 
-| Environment variable            | Default value             | Description                                         |
-|---------------------------------|---------------------------|-----------------------------------------------------|
-| `ORBEON_LICENSE_FILE`           | `~/.orbeon/license.xml`   | Path to the Orbeon Forms license file               |
-| `ORBEON_PROPERTIES_FILE`        | `./properties-local.xml`  | Path to the Orbeon Forms properties file            |
-| `ORBEON_TOMCAT_CONTEXT_FILE`    | `./orbeon.xml`            | Path to the Tomcat context configuration file       |
-| `ORBEON_TOMCAT_PORT`            | 8080                      | Tomcat port                                         |
-| `ORBEON_POSTGRES_PORT`          | 5432                      | PostgreSQL port                                     |
-| `ORBEON_POSTGRES_DB`            | orbeon                    | PostgreSQL database                                 |
-| `ORBEON_POSTGRES_USER`          | orbeon                    | PostgreSQL user                                     |
-| `ORBEON_POSTGRES_PASSWORD_FILE` | `./postgres_password.txt` | Path to the file containing the PostgreSQL password |
-| `ORBEON_POSTGRES_VOLUME`        | orbeon_pgdata             | Docker volume used to store the PostgreSQL data     |
+| Environment variable                  | Default value                   | Description                                                         |
+|---------------------------------------|---------------------------------|---------------------------------------------------------------------|
+| `ORBEON_LICENSE_FILE`                 | `~/.orbeon/license.xml`         | Path to the Orbeon Forms license file                               |
+| `ORBEON_PROPERTIES_FILE`              | `./properties-local.xml`        | Path to the Orbeon Forms properties file                            |
+| `ORBEON_TOMCAT_CONTEXT_FILE`          | `./orbeon.xml`                  | Path to the Tomcat context configuration file                       |
+| `ORBEON_TOMCAT_PORT`                  | 8080                            | Tomcat port                                                         |
+| `ORBEON_POSTGRES_PORT`                | 5432                            | PostgreSQL port                                                     |
+| `ORBEON_POSTGRES_DB`                  | orbeon                          | PostgreSQL database                                                 |
+| `ORBEON_POSTGRES_USER`                | orbeon                          | PostgreSQL user Orbeon Forms connects with                          |
+| `ORBEON_POSTGRES_PASSWORD_FILE`       | `./postgres_password.txt`       | Path to the file containing the password of that user               |
+| `ORBEON_POSTGRES_ADMIN_USER`          | postgres                        | PostgreSQL administration user                                      |
+| `ORBEON_POSTGRES_ADMIN_PASSWORD_FILE` | `./postgres_admin_password.txt` | Path to the file containing the password of the administration user |
+| `ORBEON_POSTGRES_VOLUME`              | orbeon_pgdata                   | Docker volume used to store the PostgreSQL data                     |
 
 The values of those environment variables can be set in a `.env` file in the same directory as the `docker-compose.yml` file.
 
 The example only publishes the PostgreSQL port on the loopback interface of the host, so that the database isn't reachable from other machines. Orbeon Forms connects to PostgreSQL through the Docker network and doesn't use this port. If you don't need to access the database from the host, remove the `ports` section of the `postgres` service.
 
-The PostgreSQL password is passed as a Docker secret, not as an environment variable: an environment variable is shown by `docker inspect` and `docker compose config`, saved by Docker on the host, and passed to commands run with `docker exec`.
+The PostgreSQL passwords are passed as Docker secrets, not as environment variables: an environment variable is shown by `docker inspect` and `docker compose config`, saved by Docker on the host, and passed to commands run with `docker exec`.
 
-With Docker Compose, a secret isn't encrypted: it's the password file itself, mounted read-only into the container. The Tomcat context configuration file (`orbeon.xml`) contains the same password. Protect both files: restrict their permissions, keep them out of version control, and protect their backups.
+With Docker Compose, a secret isn't encrypted: it's the password file itself, mounted read-only into the container. The Tomcat context configuration file (`orbeon.xml`) contains the password of the user Orbeon Forms connects with. Protect these files: restrict their permissions, keep them out of version control, and protect their backups.
 
 This configuration is a starting point for a single host. In production, use the secrets of your orchestrator (Docker Swarm, Kubernetes), which are mounted on an in-memory file system, with a secret manager such as HashiCorp Vault, AWS Secrets Manager, or Azure Key Vault. With Kubernetes, enable encryption at rest for secrets, which is off by default.
 
@@ -211,7 +235,7 @@ The `orbeon/orbeon-forms` image contains the JDBC drivers for SQLite and Postgre
 This can be done by using the following Dockerfile, using MySQL as an example:
 
 ```dockerfile
-FROM orbeon/orbeon-forms:2025.1.3-pe
+FROM orbeon/orbeon-forms:2025.1.3.2-pe
 
 RUN mkdir -p /tmp/orbeon
 WORKDIR /tmp/orbeon
@@ -235,7 +259,7 @@ RUN rm -rf /tmp/orbeon
 The customized image above can then be built using the following command:
 
 ```bash
-docker build -f Dockerfile.mysql -t "orbeon/orbeon-forms-mysql:2025.1.3-pe" .
+docker build -f Dockerfile.mysql -t "orbeon/orbeon-forms-mysql:2025.1.3.2-pe" .
 ```
 
 For further information about configuring Orbeon Forms to use a different database, see [Using a relational database](/form-runner/persistence/relational-db.md).
@@ -254,7 +278,7 @@ See [Logging](/installation/logging.md) for more information.
 
 To use WildFly instead of Tomcat:
 
-- use the tags suffixed with `-wildfly` (for example `2025.1.3-pe-wildfly`)
+- use the tags suffixed with `-wildfly` (for example `2025.1.3.2-pe-wildfly`)
 - mount the files in `/opt/jboss/wildfly/standalone/deployments/orbeon.war/WEB-INF` instead of `/usr/local/tomcat/webapps/orbeon/WEB-INF`
 - configure data sources in WildFly's `standalone.xml` configuration file, which should be copied or mounted into the `/docker-entrypoint-wildfly.d/` directory 
 
@@ -263,7 +287,7 @@ docker create \
     --name orbeon-forms-with-sqlite \
     -p 8080:8080 \
     -v ~/.orbeon/license.xml:/opt/jboss/wildfly/standalone/deployments/orbeon.war/WEB-INF/resources/config/license.xml \
-    orbeon/orbeon-forms:2025.1.3-pe-wildfly
+    orbeon/orbeon-forms:2025.1.3.2-pe-wildfly
 ```
 
 ### WildFly version and custom `standalone.xml`
@@ -290,7 +314,7 @@ When the container starts with a `standalone.xml` file that needs one of these c
 
 ### Transitional WildFly 39 images
 
-If you can't update your `standalone.xml` file right away, use the tags suffixed with `-wildfly39` (for example `2025.1.3-pe-wildfly39`). These images use WildFly 39, and the PostgreSQL JDBC driver is deployed under its previous name, `postgresql-42.7.3.jar`. They work with your existing `standalone.xml` file, without any change.
+If you can't update your `standalone.xml` file right away, use the tags suffixed with `-wildfly39` (for example `2025.1.3.2-pe-wildfly39`). These images use WildFly 39, and the PostgreSQL JDBC driver is deployed under its previous name, `postgresql-42.7.3.jar`. They work with your existing `standalone.xml` file, without any change.
 
 The `-wildfly39` images are transitional. They don't include the security fixes of WildFly 42, and we will stop providing them in a future release. We recommend that you update your configuration and move to the `-wildfly` images.
 
