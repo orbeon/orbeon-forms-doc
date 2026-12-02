@@ -8,7 +8,7 @@
 
 The `fr:open-select1` component presents:
 
-* a list of radio buttons predefined by the form author
+* a list of choices predefined by the form author (as radio buttons by default, or as a dropdown menu with `appearance="minimal"`)
 * and a custom choice ("Other") which the user has the option to specify instead
 
 <figure><img src="images/xbl-open-select1.png" alt="Open selection component" width="375"></figure>
@@ -45,7 +45,20 @@ You use `fr:open-select1` like a regular `xf:select1` control:
 
 This is the control with the `minimal` appearance:
 
-<figure><img src="images/xbl-open-select1-minimal.png" alt="Open selection component with \`minimal\` appearance" width="365"></figure>
+<figure><img src="images/xbl-open-select1-minimal-please-select.png" alt="Open selection component with minimal appearance in its default Please select state" width="276"><figcaption><p>Default state with no selection</p></figcaption></figure>
+
+<figure><img src="images/xbl-open-select1-minimal.png" alt="Open selection component with minimal appearance and Other selected" width="276"><figcaption><p>With "Other" selected</p></figcaption></figure>
+
+\[SINCE Orbeon Forms 2026.1]
+
+With `appearance="minimal"` (Dropdown with "Other"):
+
+* When the bound value is empty, the dropdown defaults to "Please select:" (omitted if the itemset already includes an item with an empty value) at full width, with the text field hidden.
+* When the user selects "Other", the text field appears next to the dropdown and receives focus. If a predefined choice was previously selected, the bound value is cleared.
+* Clearing the text field, leaving the control while "Other" is selected with an empty value, or clearing the bound value externally returns the dropdown to "Please select:" at full width and hides the text field.
+* Minimal label appearance is supported (showing the label in the first dropdown item, like other dropdown controls).
+
+With `appearance="full"` (Radio Buttons with "Other"), the text field remains visible as before.
 
 ## Data format
 

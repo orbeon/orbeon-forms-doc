@@ -206,6 +206,7 @@ As of 2016-04-19 this page is still being updated.
     - Fields date
 - Selection controls [doc](form-builder/toolbox.md#selection-controls)
     - Dropdown menu
+    - Dropdown with "Other": [doc](form-runner/component/open-select1.md)
     - Radio buttons
     - Radio buttons with "Other": [doc](form-runner/component/open-select1.md)
     - Checkboxes

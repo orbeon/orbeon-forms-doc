@@ -187,8 +187,9 @@ The controls appear like this at design time:
 | Name                           | Selection | Description                                                  |
 | ------------------------------ | --------- | ------------------------------------------------------------ |
 | **Dropdown Menu**              | single    | dropdown menu                                                |
+| **Dropdown with "Other"**      | single    | dropdown menu with "Other" option to enter a custom option, see [Open selection component](../form-runner/component/open-select1.md) |
 | **Radio Buttons**              | single    | radio buttons                                                |
-| **Radio Buttons with "Other"** | single    | radio buttons with "Other" option to enter a custom option |
+| **Radio Buttons with "Other"** | single    | radio buttons with "Other" option to enter a custom option, see [Open selection component](../form-runner/component/open-select1.md) |
 | **Checkboxes**                 | multiple  | checkboxes                                                   |
 | **Scrollable Checkboxes**      | multiple  | scrollable checkboxes                                        |
 | **Yes/No Answer**              | single    | a simple "Yes" or "No" choice                                |
