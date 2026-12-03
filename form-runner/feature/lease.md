@@ -28,7 +28,7 @@ By default, the Lease feature is disabled. It is enabled when the following cond
 
 * You've set the property `oxf.fr.detail.lease.enabled.*.*` to `true`, as shown below (the default is `false`, so you do need to set this property).
 * The user is authenticated.
-* The implementation of the persistence API used by the current app/form supports the Lease feature. As of Orbeon Forms 2018.2, this is the case of all the built-in implementations of the persistence API for relational databases, but not of the implementation of the persistence API for eXist.
+* The implementation of the persistence API used by the current app/form supports the Lease feature. This is the case of all the built-in implementations of the persistence API for relational databases.
 
 If the Lease feature is enabled, when non-authenticated users try to edit the data, they receive a [403 Forbidden](https://en.wikipedia.org/wiki/HTTP_403).
 

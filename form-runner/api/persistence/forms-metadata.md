@@ -16,6 +16,8 @@ In particular, this API is used internally by:
 
 - the [Published Forms page](/form-runner/feature/published-forms-page.md)
 - the [Forms Admin page](/form-runner/feature/forms-admin-page.md)
+- the [Form Builder Summary page](/form-builder/summary-page.md), to display the published versions of listed form definitions
+- the [Form Discovery API](form-discovery.md)
 - the [Zip Export API](/form-runner/api/persistence/export-zip.md)
 - the [persistence proxy](custom-persistence-providers.md), to obtain a given form's permissions and versions
 
@@ -66,7 +68,7 @@ curl \
 To filter the results, you can add a `filter` element to your request:
 
 ```xml
-<element metadata="application-name" match="exact">acme</element>
+<filter metadata="application-name" match="exact">acme</filter>
 ```
 
 | Attribute    | Mandatory | Description                                                                                                 |
@@ -77,7 +79,7 @@ To filter the results, you can add a `filter` element to your request:
 | `url`        | No        | URL of the remote server or local server if no URL specified                                                |
 | `combinator` | No        | Combinator to use in case of multiple local and/or remote values                                            |
 
-One or multiple filters can be specified. If no filter is present, all results are returned.
+One or multiple filters can be specified; when multiple `filter` elements are present, all of them must match. If no filter is present, all results are returned.
 
 The following metadata are supported:
 
@@ -89,7 +91,7 @@ The following metadata are supported:
 | `created`          | Date/time          | No                | Creation date/time                                                                                                   |
 | `last-modified`    | Date/time          | No                | Last modification date/time                                                                                          |
 | `last-modified-by` | String             | No                | Username of the user who last modified the form definition                                                           |
-| `title`            | String             | Yes               | Form title                                                                                                           |
+| `title`            | String             | Yes               | Form title (falls back to the form's first title if no title is defined in the requested language)                   |
 | `available`        | Boolean            | No                | Whether the form definition is available                                                                             |
 | `operations`       | List of strings    | No                | Space-separated list of operations allowed on the form (`admin`, `create`, `read`, `update`, `delete` and/or `list`) |
 
@@ -115,6 +117,34 @@ The following combinators are supported:
 | `and`      | Boolean, list of strings | Booleans: `AND` operator<br/>Lists of strings: intersection of values |
 
 Date/time values are expected to be given in ISO format.
+
+#### Filtering by application and form pairs
+
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
+
+Because multiple `filter` elements are combined with `AND`, `application-name` and `form-name` filters cannot express a set of distinct `(app, form)` pairs across applications in a single call. To retrieve metadata for a batch of specific `(app, form)` pairs in one request, add one or more `app-form` elements under `search`:
+
+```xml
+<search>
+    <app-form app="acme" form="order"/>
+    <app-form app="hr" form="onboarding"/>
+</search>
+```
+
+| Attribute | Mandatory | Description                |
+|-----------|-----------|----------------------------|
+| `app`     | Yes       | Non-blank application name |
+| `form`    | Yes       | Non-blank form name        |
+
+Semantics:
+
+- Results are restricted to form definitions whose application and form names match **any** of the listed `app-form` elements (`OR` across `app-form` elements).
+- Missing or blank `app` or `form` attributes return `400 Bad Request`.
+- Duplicate `app-form` elements are ignored, and `(app, form)` pairs with no published form definitions are skipped (if none of the requested pairs match, `<forms search-total="0"/>` is returned).
+- `app-form` elements can be combined with `filter`, `sort`, `pagination`, `remote-server`, and attributes on `search` (`all-forms`, `ignore-admin-permissions`, `xml:lang`). When combined with `filter` elements, returned forms must match at least one `app-form` pair **and** satisfy all `filter` elements:
+    - Without a `form-version` filter, all published versions of each matching `(app, form)` pair are returned.
+    - Adding `<filter metadata="form-version" match="exact">latest</filter>` returns only the latest version of each matching `(app, form)` pair.
+- When `app-form` elements are present (without exact `application-name` or `form-name` `filter` elements), the persistence proxy queries only the persistence providers configured for those `(app, form)` pairs rather than all active providers, and built-in relational providers push the `(app, form)` filter down to SQL.
 
 #### Sorting
 
@@ -191,6 +221,26 @@ Retrieving forms that have the `admin` operation on the remote server:
 <search>
     <remote-server url="http://staging.example.org:8080/orbeon" username="orbeon-admin" password="changeme"/>
     <filter metadata="operations" match="token" url="http://staging.example.org:8080/orbeon">admin</filter>
+</search>
+```
+
+Retrieving all published versions (including unavailable and library forms) for a batch of `(app, form)` pairs:
+
+```xml
+<search all-forms="true">
+    <app-form app="acme" form="order"/>
+    <app-form app="acme" form="library"/>
+    <app-form app="hr" form="onboarding"/>
+</search>
+```
+
+Retrieving only the latest available version for each `(app, form)` pair in a batch:
+
+```xml
+<search>
+    <app-form app="acme" form="order"/>
+    <app-form app="hr" form="onboarding"/>
+    <filter metadata="form-version" match="exact">latest</filter>
 </search>
 ```
 
@@ -394,7 +444,7 @@ Each `<form>` element contains:
 - `<form-version>`
     - [SINCE Orbeon Forms 2016.1]
     - contains the version number of the given `<form>`
-    - *NOTE: This is only returned when using a relational database, as the implementation of the persistence API for eXist [doesn't support versioning yet](https://github.com/orbeon/orbeon-forms/issues/1524).*
+    - *NOTE: This is only returned when using a relational database.*
 - `<available>`
     - set to `false` when the form definition is marked as not available
 - `<permissions>`

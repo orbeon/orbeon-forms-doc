@@ -168,7 +168,7 @@ Also see [Field-level encryption](../../form-builder/field-level-encryption.md).
 
 ### Limitations to re-encryption
 
-Currently, re-encryption is only supported in the built-in implementation of the persistence API for relational databases. The built-in implementation of the persistence API for eXist doesn't support re-encryption, and custom implementations can't yet support re-encryption.
+Currently, re-encryption is only supported in the built-in implementation of the persistence API for relational databases. Custom implementations can't yet support re-encryption.
 
 ### Creating a database backup before re-encryption
 
