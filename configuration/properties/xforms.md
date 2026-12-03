@@ -421,6 +421,22 @@ Individual controls also support this property locally:
 <xf:input xxf:order="label help control hint alert">
 ```
 
+### Focus on control groups
+
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
+
+The following property controls whether `tabindex="0"` is added to control group containers: radio button groups (`role="radiogroup"`), checkbox groups (`role="group"`), and `<xf:group>` `div` containers with `role="group"` and external LHHA references (such as composite controls).
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.xforms.a11y.focus-on-groups"
+    value="false"/>
+```
+
+* [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md): Defaults to `false`. When tabbing through a form, focus moves directly to the first (or checked) radio button, first checkbox, or first focusable control inside the group, matching standard web UI and accessibility best practices.
+* \[UP TO Orbeon Forms 2025.1\]: Defaults to `true`, so tabbing first focuses the group wrapper before moving to the controls inside it.
+
 ### Two months view
 
 By default, YUI date picker shows as follows:

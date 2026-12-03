@@ -108,3 +108,18 @@ For more details, see [Date and time component](../form-runner/component/date-an
 ### U+FEFF characters in PDF
 
 U+FEFF characters (zero width no-break space, byte order mark) are now removed from the text of the PDF ([\#8055](https://github.com/orbeon/orbeon-forms/issues/8055)). See [Zero width no-break space characters](../form-runner/feature/pdf-automatic.md#zero-width-no-break-space-characters).
+
+### Focus on control groups
+
+The `oxf.xforms.a11y.focus-on-groups` property now defaults to `false` instead of `true` ([#8149](https://github.com/orbeon/orbeon-forms/issues/8149)). When tabbing through a form, focus now moves directly to the first (or checked) radio button, first checkbox, or first focusable control inside a group, rather than stopping on the group container first.
+
+To restore the previous behavior, set the property back to `true` in `properties-local.xml`:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.xforms.a11y.focus-on-groups"
+    value="true"/>
+```
+
+For more details, see [Focus on control groups](../configuration/properties/xforms.md#focus-on-control-groups).
