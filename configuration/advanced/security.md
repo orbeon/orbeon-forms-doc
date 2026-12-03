@@ -99,3 +99,4 @@ When the option of not encoding such values is chosen, the server still checks t
 
 - [Security checklist](security-checklist.md)
 - [Content-Security-Policy header](content-security-policy.md)
+- [FIPS 140-2 and 140-3 compliance](fips.md)
