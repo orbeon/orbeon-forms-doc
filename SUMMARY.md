@@ -391,6 +391,8 @@
   * [Implementing validation functions](contributors/extension-validation.md "Validation functions")
   * [Contributor License Agreement](contributors/cla.md)
 * [Release notes](release-notes/README.md)
+  * [Orbeon Forms 2025.1.1 CE](release-notes/orbeon-forms-2025.1.1-ce.md)
+  * [Orbeon Forms 2024.1.1 CE](release-notes/orbeon-forms-2024.1.1-ce.md)
   * [Orbeon Forms 2025.1.3](release-notes/orbeon-forms-2025.1.3.md)
   * [Orbeon Forms 2024.1.6](release-notes/orbeon-forms-2024.1.6.md)
   * [Orbeon Forms 2023.1.9](release-notes/orbeon-forms-2023.1.9.md)
