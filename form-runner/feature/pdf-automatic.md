@@ -140,7 +140,7 @@ With PDF/A enabled, the PDF differs from a regular PDF as follows:
 - __All levels:__ the document includes an sRGB color profile.
 - __All levels__, [SINCE Orbeon Forms 2026.1]: images which PDF/A doesn't allow as they are get converted to 8-bit sRGB. Their colors can change slightly.
 - __PDF/A-1a and 1b__, which don't allow transparency: images with transparency are drawn on a white background.
-- __PDF/A-2a and 3a__, which don't allow Unicode Private Use Area characters: the file type icon of attachments is hidden, the star of required fields uses a regular character, and the Star Rating control only shows its value as text, for example "4 / 5".
+- __PDF/A-2a and 3a__, which don't allow Unicode Private Use Area characters: icons are hidden or replaced by regular text. For example, the Star Rating control shows "4 / 5".
 
 ### PDF/A limitations
 
