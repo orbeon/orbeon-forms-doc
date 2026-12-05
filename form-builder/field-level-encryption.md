@@ -4,7 +4,7 @@
 
 * \[SINCE Orbeon Forms PE 2018.2.2]
 * \[SINCE Orbeon Forms PE 2019.1] Encryption of attachments is also supported
-* [\[SINCE Orbeon Forms PE 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Re-encryption of attachments and [FIPS 140-2 / 140-3 compliance](../configuration/advanced/fips.md) are supported
+* [\[SINCE Orbeon Forms PE 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Re-encryption of attachments and [FIPS 140-3 compliance](../configuration/advanced/fips.md) are supported
 
 ## Overview
 
@@ -59,7 +59,7 @@ The field encryption password must remain stable to ensure that existing encrypt
 
 [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) When `oxf.crypto.fips-mode` is set to `true`, `oxf.fr.field-encryption.password` (as well as `oxf.fr.field-encryption.password.read-fallback`, if configured) must be at least **15 UTF-8 bytes**. If your existing field-encryption password is shorter than 15 UTF-8 bytes, rotate to a password of at least 15 UTF-8 bytes using the procedure above *before* enabling `oxf.crypto.fips-mode`.
 
-For the complete configuration and step-by-step migration guide, see [FIPS 140-2 and 140-3 compliance](../configuration/advanced/fips.md#migrating-encrypted-data-from-a-non-fips-installation).
+For the complete configuration and step-by-step migration guide, see [FIPS 140-3 compliance](../configuration/advanced/fips.md#migrating-encrypted-data-from-a-non-fips-installation).
 
 ### Upgrading from Orbeon Forms 2022.1 or older
 
@@ -108,4 +108,4 @@ We expect these limitations to be lifted in future versions of Orbeon Forms.
 * [Basic Settings](control-settings.md)
 * [Re-encryption](../form-runner/feature/forms-admin-page.md#re-encryption)
 * [Encryption in the form data format](../form-runner/data-format/form-data.md#encryption)
-* [FIPS 140-2 and 140-3 compliance](../configuration/advanced/fips.md)
+* [FIPS 140-3 compliance](../configuration/advanced/fips.md)

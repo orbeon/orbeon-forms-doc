@@ -1,4 +1,4 @@
-# FIPS 140-2 and 140-3 compliance
+# FIPS 140-3 compliance
 
 ## Availability
 
@@ -6,7 +6,7 @@
 
 ## Overview
 
-Orbeon Forms supports running in strict FIPS 140-2 and FIPS 140-3 environments (such as JVMs configured with the Bouncy Castle FIPS provider `BCFIPS` in `approved_only` mode).
+Orbeon Forms supports running in strict FIPS 140-3 (as well as legacy FIPS 140-2) environments, such as JVMs configured with the Bouncy Castle FIPS provider (`BCFIPS`) in `approved_only` mode.
 
 When `oxf.crypto.fips-mode` is set to `true`:
 
@@ -53,7 +53,7 @@ Legacy `SHA1withDSA`-signed `license.xml` files are rejected by the FIPS provide
 Configure the following properties in `properties-local.xml`:
 
 ```xml
-<!-- Enable FIPS 140-2 / 140-3 mode -->
+<!-- Enable FIPS mode -->
 <property
     as="xs:boolean"
     name="oxf.crypto.fips-mode"
