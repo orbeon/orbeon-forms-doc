@@ -23,8 +23,11 @@ When `oxf.crypto.fips-mode` is set to `true`:
 
 Configure your JVM and servlet container with a FIPS-validated JCA provider such as Bouncy Castle FIPS:
 
-1. **Classpath**: Exclude standard non-FIPS Bouncy Castle JARs (`bcprov-jdk18on`, `bcpkix-jdk18on`, `bcutil-jdk18on`) from the classpath and provide their FIPS equivalents (`bc-fips`, `bcpkix-fips`, `bcutil-fips`, and `bctls-fips` if using `BCJSSE`) at the JVM or container level.
-2. **Security providers** (in `java.security` or a security properties override file):
+1. **Classpath**:
+   * Remove the standard non-FIPS Bouncy Castle JARs (`bcprov-jdk18on-*.jar`, `bcpkix-jdk18on-*.jar`, `bcutil-jdk18on-*.jar`) from Orbeon Forms' `WEB-INF/lib`.
+   * Download the FIPS equivalents (`bc-fips`, `bcpkix-fips`, `bcutil-fips`, and `bctls-fips` if using `BCJSSE`) from the [Bouncy Castle Java FIPS downloads](https://www.bouncycastle.org/download/bouncy-castle-java-fips/) page.
+   * Make the FIPS JARs available on the JVM's system classpath. On **Tomcat**, place the JARs in a dedicated directory such as `$CATALINA_BASE/fips-lib/` and add `CLASSPATH="$CLASSPATH:$CATALINA_BASE/fips-lib/*"` to `$CATALINA_BASE/bin/setenv.sh` (or do the equivalent in `setenv.bat` on Windows).
+2. **Security providers**: Register the FIPS providers in a security properties override file (rather than modifying the JDK's global `$JAVA_HOME/conf/security/java.security`) and pass `-Djava.security.properties==/path/to/java.security.fips` to the JVM (using `==` to replace the default provider list rather than append to it):
 
     ```properties
     security.provider.1=org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider
@@ -32,13 +35,42 @@ Configure your JVM and servlet container with a FIPS-validated JCA provider such
     security.provider.3=SUN
     ```
 
-3. **Approved-only JVM flag**:
+   On **Tomcat**, place the override file at `$CATALINA_BASE/conf/java.security.fips` and add it to `CATALINA_OPTS` in `$CATALINA_BASE/bin/setenv.sh` (or `setenv.bat` on Windows):
 
-    ```text
-    -Dorg.bouncycastle.fips.approved_only=true
+    ```bash
+    CATALINA_OPTS="$CATALINA_OPTS -Djava.security.properties==$CATALINA_BASE/conf/java.security.fips"
     ```
 
-4. **TLS keystores**: Use `PKCS12` or `BCFKS` keystores.
+3. **Approved-only JVM flag**: Pass `-Dorg.bouncycastle.fips.approved_only=true` to the JVM. On **Tomcat**, add it to `CATALINA_OPTS` in `$CATALINA_BASE/bin/setenv.sh` (or `setenv.bat` on Windows):
+
+    ```bash
+    CATALINA_OPTS="$CATALINA_OPTS -Dorg.bouncycastle.fips.approved_only=true"
+    ```
+
+4. **TLS keystores**: Use `BCFKS` (recommended) or `PKCS12` keystores instead of legacy `JKS` (which is rejected in `approved_only` mode):
+   * Convert an existing keystore or generate a new `BCFKS` keystore with `keytool`:
+
+     ```bash
+     keytool -importkeystore \
+       -srckeystore keystore.jks -srcstoretype JKS \
+       -destkeystore keystore.bcfks -deststoretype BCFKS \
+       -providerclass org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider \
+       -providerpath "$CATALINA_BASE/fips-lib/bc-fips-*.jar"
+     ```
+
+   * Configure your Tomcat HTTPS `<Connector>` in `$CATALINA_BASE/conf/server.xml` to use it:
+
+     ```xml
+     <SSLHostConfig>
+         <Certificate
+             certificateKeystoreFile="conf/keystore.bcfks"
+             certificateKeystorePassword="..."
+             certificateKeystoreType="BCFKS"
+             type="RSA"/>
+     </SSLHostConfig>
+     ```
+
+   * If Tomcat makes outbound HTTPS connections, also point the JVM truststore to a `BCFKS` (or `PKCS12`) truststore via `CATALINA_OPTS` in `setenv.sh` (e.g., `-Djavax.net.ssl.trustStore=... -Djavax.net.ssl.trustStoreType=BCFKS`).
 
 ### 2. Orbeon Forms PE license (`license.xml`)
 
@@ -58,18 +90,6 @@ Configure the following properties in `properties-local.xml`:
     as="xs:boolean"
     name="oxf.crypto.fips-mode"
     value="true"/>
-
-<!-- Optional: explicitly select BCFIPS (automatic when oxf.crypto.fips-mode is true) -->
-<property
-    as="xs:string"
-    name="oxf.crypto.preferred-provider"
-    value="BCFIPS"/>
-
-<!-- Optional: PBKDF2WithHmacSHA256 iteration count (default: 310000) -->
-<property
-    as="xs:integer"
-    name="oxf.crypto.kdf.iterations"
-    value="310000"/>
 
 <!-- All configured passwords must be at least 15 UTF-8 bytes in FIPS mode -->
 <property
@@ -106,9 +126,7 @@ Not all cryptographic password properties protect persistent data at rest:
 
 Choose **Case A** or **Case B** below depending on the UTF-8 byte length of your current `oxf.fr.field-encryption.password`.
 
-{% hint style="info" %}
-Check the actual UTF-8 byte length of your existing `oxf.fr.field-encryption.password` before switching to FIPS mode. Even with `oxf.crypto.check-password-strength` enabled, a complex 12–14 character password can pass the baseline strength check while still being shorter than 15 UTF-8 bytes.
-{% endhint %}
+Check the length of your existing `oxf.fr.field-encryption.password` before switching to FIPS mode. Even with `oxf.crypto.check-password-strength` enabled, a complex 12–14 character password can pass the baseline strength check while still being shorter than 15 UTF-8 bytes. Any password of **15 or more characters** is guaranteed to be at least 15 UTF-8 bytes (ASCII characters are 1 byte each; non-ASCII characters are 2–4 bytes).
 
 ### Case A: Existing `oxf.fr.field-encryption.password` is already at least 15 UTF-8 bytes
 
