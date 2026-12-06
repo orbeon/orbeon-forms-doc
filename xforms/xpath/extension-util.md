@@ -8,16 +8,14 @@
 
 ```xpath
 xxf:is-blank() as xs:boolean
-xxf:is-blank($value as xs:string?) as xs:boolean
+xxf:is-blank($items as item()*) as xs:boolean
 ```
 
-If no argument is passed, use the context item converted to a string.
-
-If an empty sequence is passed, return `true()`.
-
-Return `true()` if the argument or context item string is a blank string. Otherwise return `false()`.
-
-With one argument, this function returns the same as `not(xxf:non-blank(arg))`.
+- If no argument is passed, check the string value of the context item (or return `true()` if there is no context item).
+- If an empty sequence is passed, return `true()`.
+- Return `true()` if every item in `$items` (or the context item) has a blank string value. Otherwise, return `false()`.
+- With one argument, this function returns the same as `not(xxf:non-blank($items))`.
+- [SINCE Orbeon Forms 2026.1, Orbeon Forms 2025.1.4] The argument accepts `item()*` and inspects each item's string value directly without atomization, so typed nodes (such as `xf:integer` or `xf:date` controls, whether valid, invalid, or blank) and sequences of items can be passed directly. Prior to Orbeon Forms 2026.1 and 2025.1.4, the signature was `xxf:is-blank($value as xs:string?) as xs:boolean`.
 
 A string is considered blank if all leading and trailing Unicode whitespace, non-breakable space, zero-width space, and ISO control characters are removed, and the result is the empty string.
 
@@ -27,16 +25,14 @@ A string is considered blank if all leading and trailing Unicode whitespace, non
 
 ```xpath
 xxf:non-blank() as xs:boolean
-xxf:non-blank($value as xs:string?) as xs:boolean
+xxf:non-blank($items as item()*) as xs:boolean
 ```
 
-If no argument is passed, use the context item converted to a string.
-
-If an empty sequence is passed, return `false()`.
-
-Return `true()` if the argument or context item string is not a blank string. Otherwise, return `false()`.
-
-With one argument, this function returns the same as `not(xxf:is-blank(arg))`.
+- If no argument is passed, check the string value of the context item (or return `false()` if there is no context item).
+- If an empty sequence is passed, return `false()`.
+- Return `true()` if at least one item in `$items` (or the context item) has a non-blank string value. Otherwise, return `false()`.
+- With one argument, this function returns the same as `not(xxf:is-blank($items))`.
+- [SINCE Orbeon Forms 2026.1, Orbeon Forms 2025.1.4] The argument accepts `item()*` and inspects each item's string value directly without atomization, so typed nodes (such as `xf:integer` or `xf:date` controls, whether valid, invalid, or blank) and sequences of items can be passed directly. Prior to Orbeon Forms 2026.1 and 2025.1.4, the signature was `xxf:non-blank($value as xs:string?) as xs:boolean`.
 
 A string is considered blank if all leading and trailing Unicode whitespace, non-breakable space, zero-width space, and ISO control characters are removed, and the result is the empty string.
 

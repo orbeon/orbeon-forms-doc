@@ -108,14 +108,14 @@ xxf:min-length(2) and xxf:max-length(140)
 Scenario: check that a given number value is either blank or has exactly 5 digits.
 
 ```xpath
-matches(string(.), '\d{5}') or xxf:is-blank(string(.))
+matches(string(.), '\d{5}') or xxf:is-blank()
 ```
 
 Explanation:
 
 * the standard `matches()` function applies the regular expression passed as second argument to the first argument, and returns true if it does match
-* the built-in `xxf:is-blank()` function returns `true()` if the value passed is blank
-* since the data is a number, we use the `string(.)` function to convert the value to a string before passing it to functions
+* since the data is a number, we use the `string(.)` function to convert the value to a string before passing it to `matches()`
+* the built-in `xxf:is-blank()` function returns `true()` if the context item's string value is blank (\[SINCE Orbeon Forms 2026.1, Orbeon Forms 2025.1.4] `xxf:is-blank(.)` can also be used directly on typed values without `string(.)`)
 
 ## Make a control read-only based on the value of another control
 
