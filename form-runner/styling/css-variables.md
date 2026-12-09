@@ -2,115 +2,117 @@
 
 ## Overview
 
-The styles of Form Runner and Form Builder use CSS variables, such as `--orbeon-accent-color` or `--orbeon-base-font-size`. The theme in use sets their values. The `theme.less` file of each built-in theme lists them: [2026 theme](https://github.com/orbeon/orbeon-forms/blob/master/form-runner/jvm/src/main/assets/apps/fr/themes/2026/theme.less), [2025 theme](https://github.com/orbeon/orbeon-forms/blob/master/form-runner/jvm/src/main/assets/apps/fr/themes/2025/theme.less).
+The styles of Form Runner and Form Builder use CSS variables, such as `--orbeon-accent-color` or `--orbeon-base-font-size`. The [theme](themes.md) in use sets their values. The `theme.less` file of each built-in theme lists them: [2026 theme](https://github.com/orbeon/orbeon-forms/blob/master/form-runner/jvm/src/main/assets/apps/fr/themes/2026/theme.less), [2025 theme](https://github.com/orbeon/orbeon-forms/blob/master/form-runner/jvm/src/main/assets/apps/fr/themes/2025/theme.less).
 
 You can change the value of a variable:
 
-- with a property, without writing a CSS file, as described on this page;
-- in a custom CSS file, see [Overriding CSS variables](css.md#overriding-css-variables).
+- [\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md) with properties, by defining a theme of your own, without writing a CSS file: see [Themes](themes.md);
+- [\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md) with the [theme editor](theme-editor.md) of the Configuration page, which writes the same properties;
+- in a custom CSS file: see [Overriding CSS variables](css.md#overriding-css-variables).
 
-## Setting variables with properties
-
-### Basic usage
+## Main variables
 
 [\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
 
-The name of the property is `oxf.fr.style.variable.`, followed by the name of the variable without its `--orbeon-` prefix, and by the app and form names or wildcards. For example:
+The built-in themes derive most of their colors, corners, and fonts from 26 main variables, listed below. The theme editor shows them first, by domain. The other variables are those of the parts of Form Runner and Form Builder, such as `label-color` or `section-title-background-color`, and the built-in themes derive most of them from the main variables. When a theme sets a main variable, the parts which derive from it follow. You can still set the variable of a part, to change that part only.
 
-```xml
-<property
-    as="xs:string"
-    name="oxf.fr.style.variable.accent-color.*.*"
-    value="#b3003b"/>
+The tables give the names of the variables without their `--orbeon-` prefix, as the properties of a theme do.
 
-<property
-    as="xs:string"
-    name="oxf.fr.style.variable.base-font-size.acme.*"
-    value="15px"/>
-```
+In the names of the main variables, `strong` means more contrast with the page, and `muted` means less contrast with the page. This holds for text, with `base-strong-color` and `base-muted-color`, and for backgrounds, with `base-strong-background-color` and `base-muted-background-color`.
 
-With these properties, `--orbeon-accent-color` is `#b3003b` on all pages, Form Builder included, and `--orbeon-base-font-size` is `15px` for the forms of the `acme` app.
+A variable marked as stable keeps its name and meaning in future versions of Orbeon Forms. Other variables can be renamed or removed in a future version.
 
-Each variable is resolved on its own, and the most specific property wins, as with other Form Runner properties. A blank value cancels, for an app or a form, a property set at a more general level. For example, to keep the accent color of the theme in Form Builder:
+The "Followed by" columns describe the 2026 theme with the light color scheme. With the dark color scheme, a few parts have values of their own. The 2025 theme derives fewer variables from the main variables, so that it keeps its look: for example, its navigation bar stays dark, and its sections keep square corners.
 
-```xml
-<property
-    as="xs:string"
-    name="oxf.fr.style.variable.accent-color.orbeon.builder"
-    value=""/>
-```
+### Text
 
-The value is a CSS value, which can use CSS functions such as `var()`, `calc()`, or `color-mix()`. A value which could break the stylesheet, for example with a `;` or a `}`, is ignored, and a warning is logged.
+| Variable            | Use                     | Followed by                                                                                                                                                                                            | Stable |
+|---------------------|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
+| `base-color`        | Color of the text       | Labels, section titles, help, buttons, menus, navigation bar, alerts, code                                                                                                                             | Yes    |
+| `base-strong-color` | Text with more contrast | Values in fields, dialog and error summary titles, hovered tabs and table of contents entries                                                                                                          |        |
+| `base-muted-color`  | Text with less contrast | Hints, read-only labels, inactive tabs, subsections of the table of contents, footers of the Landing page cards, version number, Form Builder messages; mixed with the accent color, status labels and repetition numbers |        |
 
-### Dark color scheme
+### Backgrounds and surfaces
 
-To set a value for the [dark color scheme](/form-runner/feature/dark-mode.md), add `dark` after the name of the variable:
+| Variable                             | Use                                   | Followed by                                                                                                                                                              | Stable |
+|--------------------------------------|---------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
+| `page-background-color`              | Background of the page                | Alerts, form description                                                                                                                                                 | Yes    |
+| `form-background-color`              | Background of the form                | Sections, tables, tabs, table of contents, error summary                                                                                                                 | Yes    |
+| `control-background-color`           | Background of fields                  | Checkboxes and radio buttons, signature pad, outline buttons, search navigation of the navigation bar                                                                    |        |
+| `control-read-only-background-color` | Background of read-only fields        | Read-only signature pad, read-only search field                                                                                                                          |        |
+| `floating-background-color`          | Background of what floats on the page | Menus, help popovers, dialogs                                                                                                                                            |        |
+| `base-muted-background-color`        | Background with less contrast         | Stripes, repeat menus, image attachments, Form Builder form area; mixed with the accent color, navigation bar, and bands such as section, table, dialog, and help titles |        |
+| `base-strong-background-color`       | Background with more contrast         | Tab bars, keyboard keys, revision history entries, add-ons, default buttons, field pills; mixed with the accent color, progress bars, hovered rows and items             |        |
 
-```xml
-<property
-    as="xs:string"
-    name="oxf.fr.style.variable.accent-color.dark.*.*"
-    value="#ff7aa5"/>
-```
+Most bands and hovers mix 5% of the accent color with `base-muted-background-color` or `base-strong-background-color`.
 
-Without a `dark` property, a variable for which the theme has a dark value, as most colors, keeps the dark value of the theme.
+### Borders
 
-### PDF files and printing
+| Variable               | Use                  | Followed by                                                                                    | Stable |
+|------------------------|----------------------|------------------------------------------------------------------------------------------------|--------|
+| `base-border-color`    | Borders and dividers | Tables, tabs, sections, alerts, menus, Landing page cards, keyboard keys                        | Yes    |
+| `control-border-color` | Borders of fields    | Checkboxes and radio buttons, help popovers, hovered sections, table headers, typed signatures | Yes    |
 
-To set a value for [automatic PDF files](/form-runner/feature/pdf-automatic.md) and for printing from the browser, add `print` after the name of the variable:
+### Accent
 
-```xml
-<property
-    as="xs:string"
-    name="oxf.fr.style.variable.base-font-size.print.*.*"
-    value="14px"/>
-```
+| Variable                | Use                      | Followed by                                                                                     | Stable |
+|-------------------------|--------------------------|-------------------------------------------------------------------------------------------------|--------|
+| `accent-color`          | Brand color              | Primary buttons, focus, checked boxes, selected menu items, progress bars, links, hovered links | Yes    |
+| `accent-contrast-color` | Text on the accent color | Primary buttons, hovered and selected menu items, files dragged over an attachment              |        |
+| `link-color`            | Color of links           | Links of the Landing page cards                                                                 | Yes    |
 
-Without a `print` property, a variable which the theme sets for printed output, in the `@media print` block of its `theme.less`, keeps the value of the theme. This way, you can change the look of your forms on screen without changing their PDF files. `dark` values never apply to PDF files.
+### Feedback
 
-The PDF renderer supports fewer CSS functions than browsers: for PDF files, use plain values, such as a hexadecimal color or a length in `px`.
+| Variable        | Use         | Followed by                                                        | Stable |
+|-----------------|-------------|--------------------------------------------------------------------|--------|
+| `error-color`   | Errors      | Error messages, invalid fields, error summary, error status labels | Yes    |
+| `warning-color` | Warnings    | Warning messages, error summary                                    |        |
+| `info-color`    | Information | Information messages, error summary                                |        |
+| `success-color` | Success     | Success status labels                                              |        |
 
-### Stable variables
+### Typography
 
-You can set any variable of the theme. The following variables are stable: each built-in theme declares them, and future versions of Orbeon Forms will keep them with the same name. Other variables can be renamed or removed in a future version.
+| Variable           | Use                        | Followed by                                                  | Stable |
+|--------------------|----------------------------|--------------------------------------------------------------|--------|
+| `base-font-family` | Font family of the text    | Labels, hints, fields, buttons, help, alerts, section titles | Yes    |
+| `base-font-size`   | Font size of the text      | Most other font sizes, which are in `em`                     | Yes    |
+| `base-font-weight` | Weight of the regular text | Hints, fields, help, add buttons of repeats                  |        |
 
-| Variable                | Use                                |
-|-------------------------|------------------------------------|
-| `accent-color`          | Accent color                       |
-| `base-color`            | Color of the text                  |
-| `base-font-family`      | Font family of the text            |
-| `base-font-size`        | Font size of the text              |
-| `page-background-color` | Background color of the page       |
-| `form-background-color` | Background color of the form       |
-| `base-border-color`     | Color of borders                   |
-| `control-border-color`  | Color of the borders of fields     |
-| `control-border-radius` | Radius of the corners of fields    |
-| `button-border-radius`  | Radius of the corners of buttons   |
-| `error-color`           | Color of errors                    |
-| `link-color`            | Color of links                     |
+### Corners
 
-If a property sets a variable which the theme in use doesn't declare, for example because of a typo, Orbeon Forms logs a warning.
+| Variable                         | Use                    | Followed by                                                              | Stable |
+|----------------------------------|------------------------|--------------------------------------------------------------------------|--------|
+| `control-border-radius`          | Corners of fields      | Add-ons, field pills, tiles of the Landing page                          | Yes    |
+| `button-border-radius`           | Corners of buttons     |                                                                          | Yes    |
+| `body-decorations-border-radius` | Corners of boxes       | Sections, section titles, cards, alerts, status labels, badges, tooltips |        |
+| `floating-border-radius`         | Corners of what floats | Menus, help popovers, dialogs, images in the lightbox                    |        |
 
 ## Order of precedence
 
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
+
 For a given variable, from the lowest to the highest precedence:
 
-1. the value of the theme;
-2. the value of the property without `dark` or `print`;
-3. the dark and print values of the theme;
-4. the value of the property with `dark` or `print`;
+1. the value of the CSS file of the theme;
+2. the `default` value of the [theme](themes.md) or of its bases;
+3. the dark and print values of the CSS file of the theme;
+4. the `dark` or `print` value of the theme or of its bases;
 5. the value set by a custom CSS file.
 
-The built-in themes and the CSS produced for the properties implement this order with [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), declared in this order: `orbeon-theme`, `orbeon-properties`, `orbeon-theme-variants`, and `orbeon-properties-variants`. [Custom CSS files](css.md#adding-your-own-css-files) are not in a layer, so they take precedence over CSS in layers.
+Between the values of a theme and those of its bases, at the same step, the value of the theme wins.
 
-### Custom themes
+The built-in themes and the CSS produced for the properties of a theme implement this order with [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), declared in this order: `orbeon-theme`, `orbeon-properties`, `orbeon-theme-variants`, and `orbeon-properties-variants`. [Custom CSS files](css.md#adding-your-own-css-files) are not in a layer, so they take precedence over CSS in layers.
 
-If the theme in use doesn't put its values in the `orbeon-theme` layer, for example a theme of your own made from the `theme.less` of Orbeon Forms 2025.1, Orbeon Forms writes the values of the properties outside of any layer, so that they still apply. The order above is then not guaranteed.
+### CSS files without layers
 
-To get the order above, make your theme from the `theme.less` of a built-in theme of Orbeon Forms 2026.1, which uses the layers.
+If the CSS file of the theme doesn't put its values in the `orbeon-theme` layer, for example a CSS file of your own made from the `theme.less` of Orbeon Forms 2025.1, Orbeon Forms writes the values of the theme outside of any layer, so that they still apply. It does the same if it can't read the CSS file, for example because another site serves it. The order above is then not guaranteed.
+
+To get the order above, make your CSS file from the `theme.less` of a built-in theme of Orbeon Forms 2026.1, which uses the layers.
 
 ## See also
 
+- [Themes](themes.md)
+- [Theme editor](theme-editor.md)
 - [CSS](css.md)
 - [Automatic PDF styling and CSS](automatic-pdf.md)
 - [Dark mode](/form-runner/feature/dark-mode.md)

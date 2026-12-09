@@ -133,3 +133,15 @@ To restore the previous behavior, set the property back to `true` in `properties
 ```
 
 For more details, see [Focus on control groups](../configuration/properties/xforms.md#focus-on-control-groups).
+
+### CSS variables of the themes in the dark color scheme and in PDF files
+
+The built-in themes now derive most of their colors from a few [main variables](../form-runner/styling/css-variables.md#main-variables), and declare each color which they derive again for the dark color scheme ([\#7639](https://github.com/orbeon/orbeon-forms/issues/7639)). So they have a dark value for almost all colors.
+
+**Backward incompatibility:** With earlier versions, a custom CSS file which gave a value to a color that the theme derives from another variable, such as `--orbeon-label-color`, with the `.orbeon` selector, could change this color with both color schemes. Now, in the content of the form, this value applies to the light color scheme only: with the dark color scheme, the dark value of the theme applies. To change the color with the dark color scheme too, also set the variable with the `.orbeon .fr-color-scheme-dark` selector, and, if the color scheme can follow the system, with `.orbeon .fr-color-scheme-system` in a `@media (prefers-color-scheme: dark)` rule. Values which aren't colors, such as corners, fonts, and sizes, still apply to both color schemes.
+
+The same rule holds for the themes which you define with properties: for a color, a `default` value applies to the light color scheme only, and a `dark` value to the dark color scheme. See [Default, dark, and print values](../form-runner/styling/themes.md#default-dark-and-print-values).
+
+With the 2026 theme, PDF files also follow `accent-color` and the neutral colors, except where the theme sets a value of its own for PDF files, such as the black text and the white backgrounds. For example, another accent color also changes the color of the links in PDF files. To use other values in PDF files, set `print` values.
+
+For more details, see [Main variables](../form-runner/styling/css-variables.md#main-variables) and [PDF files](../form-runner/styling/themes.md#pdf-files).
