@@ -27,6 +27,8 @@ If that file doesn't exist yet in your installation of Orbeon Forms, you can cre
 
 If a property with the exact same name is defined multiple times (for example, if the same property is declared twice in `properties-local.xml`), the last definition in document order takes precedence.
 
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md) You can also view and manage configuration properties in the relational database through the **Configuration** web UI (`/fr/orbeon/configuration`), which overrides `properties-local.xml` at runtime and encrypts passwords and secrets at rest. See [Encrypted configuration secrets and KEK rotation](../advanced/secrets.md).
+
 ## Properties you must configure
 
 You must set the [`oxf.crypto.password`](/configuration/properties/general.md#oxf.crypto.password) property to something different from the default.
@@ -61,6 +63,9 @@ A property is made of:
 - a _name_, such as `oxf.resources.versioned`
 - a _value_, such as `true`
 - optionally, and rarely, a _processor name_, such as  `oxf:page-flow`, which refers to an XPL processor name
+- optionally [\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md):
+    - `profiles`, a space-separated list of [property profiles](property-profiles.md)
+    - foreign-namespaced extension attributes, such as `fr:secret-access` and `fr:secret-allowed-urls` (`xmlns:fr="http://orbeon.org/oxf/xml/form-runner"`) when [defining secrets in property files](../advanced/secrets.md#defining-secrets-in-property-files)
 
 This is typically put together like this in `properties-local.xml`:
 
@@ -185,7 +190,7 @@ In addition to the standard properties, you can define your own properties. You 
 * XPath expressions in XPL with `p:property()`, where the prefix `p` is mapped to the namespace `http://www.orbeon.com/oxf/pipeline`.
 * XPath expressions in XSLT with `pipeline:property()`, where the prefix pipeline is mapped to namespace `java:org.orbeon.oxf.processor.pipeline.PipelineFunctionLibrary`.
 
-In all cases, for security reasons, those functions won't return the value of properties that contain the string "password" in the name of the property.
+In all cases, for security reasons, those functions won't return the value of encrypted secrets or properties whose names match sensitive patterns (such as `password`, `secret`, `token`, `api-key`, or `credential`). Note also that [`xxf:property()`](form-runner-allowed-functions.md) is disallowed by default in user-authored Form Runner formulas since Orbeon Forms 2026.1 — to expose an API key or bearer token safely to Form Builder HTTP Services or server-side formulas, define a secret in **Encryption & Secrets** and retrieve it with [`fr:secret()`](../../xforms/xpath/extension-form-runner.md#frsecret) (see [Encrypted configuration secrets and KEK rotation](../advanced/secrets.md)).
 
 ## Different properties for dev vs. production
 

@@ -552,6 +552,64 @@ fr:component-param-value(
 ) as xs:anyAtomicType?
 ```
 
+### fr:secret()
+
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
+
+```xpath
+fr:secret(
+    $name as xs:string
+) as xs:string?
+```
+
+Resolves a user-defined configuration secret on the server for the current Form Runner application, form, and active [property profiles](/configuration/properties/property-profiles.md), enforcing the secret's configured access policy.
+
+* `$name`:
+    * Logical secret identifier (letters, digits, `-`, or `_`, starting with a letter or digit).
+    * Looked up under `oxf.fr.secret.<name>.<app>.<form>` using standard Form Runner wildcard precedence (`<app>.<form>`, `<app>.*`, `*.<form>`, `*.*`).
+
+Access control (`@fr:secret-access` on the underlying `<property>`, configured under **Encryption & Secrets** in `/fr/orbeon/configuration`):
+
+* **`service` (HTTP Services only)**: Returns the secret value **only** while evaluating HTTP authentication credentials (`xxf:username` / `xxf:password`) or `<xf:header>` values of a server-side outbound `http://` or `https://` service submission (including Form Runner [`send()`](/form-runner/advanced/buttons-and-processes/actions-form-runner-send.md) request headers). When `@fr:secret-allowed-urls` is configured, the outbound request's target URL must match one of the allowed `http://` or `https://` URL prefixes; otherwise, `fr:secret()` returns the empty sequence.
+* **`xpath` (Form XPath)**: Returns the secret value in any server-side XPath expression within a matching `(app, form, profile)` (including formulas, `<xf:setvalue>`, and Actions Editor dynamic header formulas).
+* **`none` (Server only, default)**: Always returns the empty sequence in XPath.
+
+`fr:secret()` is evaluated exclusively on the server; secrets are never sent to the browser (including offline forms) and are never returned by `xxf:property()`. If no matching secret exists or the current execution context is not permitted, `fr:secret()` returns the empty sequence.
+
+Examples:
+
+* **Form Runner `send()` process action with a `Bearer` token** (works with `fr:secret-access="service"`):
+
+    ```xml
+    <property as="xs:string" name="oxf.fr.detail.process.send.acme.order">
+        send(
+            uri     = "https://api.crm.acme.com/v1/orders",
+            method  = "POST",
+            content = "xml",
+            headers = "Authorization: Bearer {fr:secret('crm-token')}"
+        )
+    </property>
+    ```
+
+* **Form Builder HTTP Service Basic Authentication** (works with `fr:secret-access="service"`): in the HTTP Service Editor → **Advanced** tab → enable **HTTP Authentication** and set **Password** to:
+
+    ```text
+    {fr:secret('crm-password')}
+    ```
+
+* **XForms `<xf:submission>` header** (works with `fr:secret-access="service"`):
+
+    ```xml
+    <xf:header>
+        <xf:name>Authorization</xf:name>
+        <xf:value value="concat('Bearer ', fr:secret('crm-token'))"/>
+    </xf:header>
+    ```
+
+  *(Note: setting a service header dynamically from the Form Builder Action Editor via **Formula** evaluates the formula before the HTTP service request is sent and therefore currently requires **Form XPath** / `fr:secret-access="xpath"`.)*
+
+See [Encrypted configuration secrets and KEK rotation](/configuration/advanced/secrets.md) for full configuration details.
+
 ## Wizard functions
 
 ### fr:is-wizard-body-shown()

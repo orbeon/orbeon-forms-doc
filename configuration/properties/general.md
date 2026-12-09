@@ -120,7 +120,7 @@ This property is used to create a private key used for encryption. You must chan
 
 As of Orbeon Forms 2021.1, this property is used for:
 
-* [Field-level encryption](../../form-builder/field-level-encryption.md)
+* [Field-level encryption](../../form-builder/field-level-encryption.md) *(until Orbeon Forms 2022.1; since Orbeon Forms 2023.1, [`oxf.fr.field-encryption.password`](../../form-builder/field-level-encryption.md) is used instead)*
 * [Orbeon Forms version encryption](../advanced/javascript-css-assets.md#oxf.xforms.resources.encode-version) for cached assets URLs
   * if `oxf.xforms.resources.encode-version` is `true`, which is the default
 * [Upload events encryption](https://github.com/orbeon/orbeon-forms/issues/4624)
@@ -129,6 +129,8 @@ As of Orbeon Forms 2021.1, this property is used for:
 * Form data encryption for the ["Test PDF"](../../form-builder/pdf-test.md) feature
   * SINCE Orbeon Forms 2021.1
 * The [XForms `hmac()` function](https://www.w3.org/TR/xforms11/#fn-hmac)
+* Fallback Key Encryption Key (KEK) for [encrypted database configuration secrets](../advanced/secrets.md) when [`oxf.crypto.configuration.password`](#oxf.crypto.configuration.password) is not set
+  * [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 The following uses are considered legacy and not in use by default in Orbeon Forms anymore:
 
@@ -142,6 +144,31 @@ _NOTE: If the backwards compatibility property `oxf.xforms.password` is defined,
 Orbeon Forms will cause an error when starting if the default value for `oxf.crypto.password` is used. This is to prevent you from using the default value in production.
 
 In addition, a password strength checker will also cause an error if the password is too weak. Ideally, use a randomly-generated strong password.
+
+### oxf.crypto.configuration.password
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+This boot-only property sets the dedicated Key Encryption Key (KEK) used to encrypt and decrypt secrets stored in database-backed configuration (`/fr/orbeon/configuration`), using `PBKDF2WithHmacSHA256` and `AES-256-GCM`.
+
+```xml
+<property
+    as="xs:string"
+    name="oxf.crypto.configuration.password"
+    value="SET A STRONG RANDOM KEK"/>
+```
+
+Instead of storing the KEK in `properties-local.xml`, you can supply it via a mounted secret file or an environment variable (checked in order of precedence):
+
+1. `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_FILE` (path to a UTF-8 file; trailing `\r`/`\n` stripped)
+2. `ORBEON_CRYPTO_CONFIGURATION_PASSWORD`
+3. `oxf.crypto.configuration.password` in `properties-local.xml`
+
+If none of these is set, Orbeon Forms falls back to `ORBEON_CRYPTO_PASSWORD_FILE`, `ORBEON_CRYPTO_PASSWORD`, or [`oxf.crypto.password`](#oxf.crypto.password).
+
+For zero-downtime KEK rotation, set `oxf.crypto.configuration.password.read-fallback` (or `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_READ_FALLBACK_FILE` / `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_READ_FALLBACK`, or `oxf.crypto.password.read-fallback` / `ORBEON_CRYPTO_PASSWORD_READ_FALLBACK[_FILE]`) to the previous KEK while re-encrypting database secrets in `/fr/orbeon/configuration`.
+
+All `oxf.crypto.*` properties are boot-only and cannot be overridden in database-backed configuration. For full details, see [Encrypted configuration secrets and KEK rotation](../advanced/secrets.md).
 
 ### oxf.crypto.check-password-strength
 
@@ -161,8 +188,50 @@ When this is set to `true`, passwords are checked upon first use for strength. T
 The following passwords are checked:
 
 * [`oxf.crypto.password`](general.md#oxf.crypto.password)
+* [`oxf.crypto.configuration.password`](general.md#oxf.crypto.configuration.password) (and `.read-fallback` KEKs) [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 * [`oxf.fr.access-token.password`](../../form-runner/access-control/tokens.md)
 * [`oxf.fr.field-encryption.password`](../../form-builder/field-level-encryption.md)
+
+### oxf.crypto.fips-mode
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+Enables strict FIPS 140-3 (and legacy FIPS 140-2) cryptographic enforcement (`false` by default). When `true`, Orbeon Forms uses `PBKDF2WithHmacSHA256` and `AES-256-GCM` across runtime and persistent encryption, prefers `BCFIPS` when registered, and requires all configured cryptographic passwords and KEKs to be at least **15 UTF-8 bytes (120 bits)**.
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.crypto.fips-mode"
+    value="false"/>
+```
+
+See [FIPS 140-3 compliance](../advanced/fips.md) for full configuration and migration instructions.
+
+### oxf.crypto.preferred-provider
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+Optional JCA security provider name (for example, `BCFIPS`) preferred for cryptographic operations (`Cipher`, `SecretKeyFactory`, `MessageDigest`, `Mac`, `KeyFactory`, `Signature`, and `KeyPairGenerator`). When `oxf.crypto.fips-mode` is `true` and `BCFIPS` is registered in the JVM, `BCFIPS` is preferred automatically.
+
+```xml
+<property
+    as="xs:string"
+    name="oxf.crypto.preferred-provider"
+    value="BCFIPS"/>
+```
+
+### oxf.crypto.kdf.iterations
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+Specifies the `PBKDF2WithHmacSHA256` iteration count used when encrypting field-level data, tokens, and database-stored configuration secrets (`310000` by default). Existing encrypted values record the iteration count used when they were encrypted, so changing this property does not break decryption of previously stored values.
+
+```xml
+<property
+    as="xs:integer"
+    name="oxf.crypto.kdf.iterations"
+    value="310000"/>
+```
 
 ### oxf.crypto.key-length
 

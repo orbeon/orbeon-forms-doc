@@ -33,7 +33,8 @@ Apply the following measures to both Form Runner and Form Builder deployments:
 - [ ] **Set dedicated passwords for optional features:**
   - If using [Field-level encryption](../../form-builder/field-level-encryption.md), set a strong, separate password in `oxf.fr.field-encryption.password` and back it up securely.
   - If using [Token-based permissions](../../form-runner/access-control/tokens.md), set a strong, separate password in `oxf.fr.access-token.password`.
-- [ ] **Restrict configuration file permissions:** Restrict OS filesystem permissions on `properties-local.xml`, `web.xml`, `license.xml`, container datasource configurations (such as Tomcat's `server.xml` or `orbeon.xml`), and keystores so that only the OS account running the servlet container can read them.
+  - If managing operational passwords or form integration secrets in the database through `/fr/orbeon/configuration`, configure a dedicated Key Encryption Key (KEK) outside the database (`ORBEON_CRYPTO_CONFIGURATION_PASSWORD_FILE`, `ORBEON_CRYPTO_CONFIGURATION_PASSWORD`, or `oxf.crypto.configuration.password`). See [Encrypted configuration secrets and KEK rotation](secrets.md).
+- [ ] **Restrict configuration file permissions:** Restrict OS filesystem permissions on `properties-local.xml`, `web.xml`, `license.xml`, mounted KEK secret files, container datasource configurations (such as Tomcat's `server.xml` or `orbeon.xml`), and keystores so that only the OS account running the servlet container can read them.
 
 ### HTTPS, cookies, and HTTP headers
 
@@ -137,7 +138,7 @@ Form Builder includes advanced features in its toolbox that allow forms to inter
 ```
 
 - [ ] **Database services (`oxf.fb.menu.services.database`):** When enabled, form authors can write arbitrary SQL queries against any JNDI datasource configured in the servlet container. Set to `false` unless required and datasources are locked down (see below).
-- [ ] **HTTP services (`oxf.fb.menu.services.http`):** When enabled, form authors can configure server-side HTTP requests to arbitrary URLs, which can introduce Server-Side Request Forgery (SSRF) risks against internal network services or cloud metadata endpoints (such as `169.254.169.254`). Set to `false` if not needed, or restrict outbound HTTP connections from the Form Builder server using firewall rules or an outbound HTTP proxy (`oxf.http.proxy.*`).
+- [ ] **HTTP services (`oxf.fb.menu.services.http`):** When enabled, form authors can configure server-side HTTP requests to arbitrary URLs, which can introduce Server-Side Request Forgery (SSRF) risks against internal network services or cloud metadata endpoints (such as `169.254.169.254`). Set to `false` if not needed, or restrict outbound HTTP connections from the Form Builder server using firewall rules or an outbound HTTP proxy (`oxf.http.proxy.*`). When passing API credentials to external services, store them as [encrypted configuration secrets](secrets.md#form-access-policies-and-outbound-url-restrictions) with **HTTP Services only** access and explicit **Allowed URL Prefixes** rather than embedding tokens directly in form definitions.
 - [ ] **Edit Source (`oxf.fb.menu.edit-source`):** When enabled, form authors can directly edit the raw XHTML+XForms XML of a form definition. While Form Runner sanitizes HTML output and enforces the allowed XPath functions policy at runtime, set `oxf.fb.menu.edit-source` to `false` if form authors should only use the visual editor.
 - [ ] **XML Schema (`oxf.fb.menu.schema`) and Actions (`oxf.fb.menu.actions`):** Set to `false` if your form authors do not need to upload custom XML Schemas or define service actions.
 
@@ -193,6 +194,8 @@ Orbeon Forms ships with the following security settings enabled out of the box. 
 
 - [Security](security.md)
 - [Content-Security-Policy header](content-security-policy.md)
+- [FIPS 140-3 compliance](fips.md)
+- [Encrypted configuration secrets and KEK rotation](secrets.md)
 - [Creating a production WAR](production-war.md)
 - [Run modes](run-modes.md)
 - [Allowed XPath functions in formulas and expressions](../properties/form-runner-allowed-functions.md)

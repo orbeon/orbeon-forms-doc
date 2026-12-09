@@ -61,6 +61,7 @@ The following describes the Java interface you need to implement:
 
 ```java
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
 
@@ -70,11 +71,22 @@ public interface PropertyDefinitionsWithETag {
 }
 
 public interface PropertyDefinition {
-  String                 getName();
-  String                 getValue();      
-  String                 getType();       // `string | integer | boolean | nmtokens | anyURI`
-  ju.Map<String, String> getNamespaces(); // immutable
-  ju.Optional<String>    getCategory();   // EQName, for example "Q{http://www.orbeon.com/oxf/processors}page-flow"
+  String              getName();
+  String              getValue();
+  String              getType();       // `string | integer | boolean | nmtokens | anyURI`
+  Map<String, String> getNamespaces(); // immutable
+  Optional<String>    getCategory();   // EQName, for example "Q{http://www.orbeon.com/oxf/processors}page-flow"
+  Collection<String>  getProfiles();   // [SINCE Orbeon Forms 2026.1]
+
+  // [SINCE Orbeon Forms 2026.1]
+  default boolean isEncrypted() {
+    return false;
+  }
+
+  // [SINCE Orbeon Forms 2026.1] immutable; keys as EQName "Q{uri}local" (or Clark "{uri}local")
+  default Map<String, String> getExtensionAttributes() {
+    return Collections.emptyMap();
+  }
 }
 
 public interface PropertyProvider {
@@ -124,6 +136,11 @@ public interface PropertyProvider {
 ```
 
 Note that in many cases, only `getPropertiesIfNeeded()` needs to be implemented, as `getCacheKey()` has a default implementation which returns an empty `Optional`. Also, several of the parameters to `getPropertiesIfNeeded()` might not be needed. However, `eTag` is a major component of the caching mechanism, so it must be handled properly.
+
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md) When a custom `PropertyProvider` supplies secrets or credentials (for example, fetched from a vault or KMS):
+
+- Override `isEncrypted()` on `PropertyDefinition` to return `true` (while returning the unwrapped plaintext from `getValue()`). Orbeon Forms treats any property with `isEncrypted() == true` as sensitive—masking it in logs, excluding it from client/offline JavaScript property bundles, and blocking access from `xxf:property()`.
+- Optionally override `getExtensionAttributes()` to supply foreign extension attributes keyed by EQName `Q{namespaceURI}localName` (or Clark `{namespaceURI}localName`), such as `Q{http://orbeon.org/oxf/xml/form-runner}secret-access` (`"none"`, `"service"`, or `"xpath"`) and `Q{http://orbeon.org/oxf/xml/form-runner}secret-allowed-urls` for [`fr:secret()`](/xforms/xpath/extension-form-runner.md#frsecret). See [Encrypted configuration secrets and KEK rotation](/configuration/advanced/secrets.md).
 
 In addition, the following context interfaces are provided to give access to information about the current request:
 
@@ -222,6 +239,8 @@ Orbeon Forms includes a standard provider which has the lowest priority and is a
 
 ## See also
 
+- [Encrypted configuration secrets and KEK rotation](/configuration/advanced/secrets.md)
+- [Property profiles](/configuration/properties/property-profiles.md)
 - [Connection context API](connection-context-api.md)
 - [File scan API](file-scan-api.md)
 - [Form Runner APIs](../README.md)

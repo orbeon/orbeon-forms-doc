@@ -29,6 +29,8 @@ In Form Builder, to mark a field for encryption, open the "Control Settings" dia
 	value="SET THIS PASSWORD"/>
 ```
 
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Alternatively, instead of storing `oxf.fr.field-encryption.password` in `properties-local.xml`, you can configure and rotate it through the **Configuration** web UI (`/fr/orbeon/configuration` → **Encryption & Secrets**), where it is stored encrypted in the database under the configuration Key Encryption Key (KEK). See [Encrypted configuration secrets and KEK rotation](../configuration/advanced/secrets.md).
+
 {% hint style="warning" %}
 The field encryption password must remain stable to ensure that existing encrypted values can be read. If the password is changed or lost, the existing data will no longer be readable.
 {% endhint %}
@@ -109,3 +111,4 @@ We expect these limitations to be lifted in future versions of Orbeon Forms.
 * [Re-encryption](../form-runner/feature/forms-admin-page.md#re-encryption)
 * [Encryption in the form data format](../form-runner/data-format/form-data.md#encryption)
 * [FIPS 140-3 compliance](../configuration/advanced/fips.md)
+* [Encrypted configuration secrets and KEK rotation](../configuration/advanced/secrets.md)
