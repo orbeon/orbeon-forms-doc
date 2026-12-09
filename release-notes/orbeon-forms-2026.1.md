@@ -13,6 +13,7 @@ TODO
 ## Other new features and enhancements
 
 - Navigation bar: Color scheme selector ([#7996](https://github.com/orbeon/orbeon-forms/issues/7996))
+- Themes: define your own themes, starting from a built-in theme, with properties or with the new theme editor of the Configuration page ([#7640](https://github.com/orbeon/orbeon-forms/issues/7640)) ([themes doc](../form-runner/styling/themes.md), [theme editor doc](../form-runner/styling/theme-editor.md))
 - Detail page: Previous/Next navigation through Summary page search results ([#5407](https://github.com/orbeon/orbeon-forms/issues/5407)) ([doc](../form-runner/feature/navbar.md#search-navigation))
 - Option to immediately clear values of hidden (non-relevant) controls, configurable via the `oxf.fr.detail.nonrelevant.*.*` property, Form/Section/Grid/Control Settings in Form Builder, and the XForms `xxf:nonrelevant` MIP ([#2760](https://github.com/orbeon/orbeon-forms/issues/2760)) ([Form Runner doc](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls), [XForms doc](../xforms/binds.md#handling-of-non-relevant-values))
 - Form Metadata API: Batched filtering by application and form pairs ([#1795](https://github.com/orbeon/orbeon-forms/issues/1795)) ([doc](../form-runner/api/persistence/forms-metadata.md#filtering-by-application-and-form-pairs))

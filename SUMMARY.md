@@ -222,6 +222,7 @@
   * [Form Runner styling](form-runner/styling/README.md "Styling")
     * [Styling Form Runner with CSS](form-runner/styling/css.md "CSS")
     * [Form Runner themes](form-runner/styling/themes.md "Themes")
+      * [Form Runner theme editor](form-runner/styling/theme-editor.md "Theme editor")
     * [Form Runner CSS variables](form-runner/styling/css-variables.md "CSS variables")
     * [Form Runner grids CSS](form-runner/styling/grids.md "Grids CSS")
     * [Automatic PDF styling and CSS](form-runner/styling/automatic-pdf.md)
