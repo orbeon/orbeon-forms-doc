@@ -164,9 +164,9 @@ Instead of storing the KEK in `properties-local.xml`, you can supply it via a mo
 2. `ORBEON_CRYPTO_CONFIGURATION_PASSWORD`
 3. `oxf.crypto.configuration.password` in `properties-local.xml`
 
-If none of these is set, Orbeon Forms falls back to `ORBEON_CRYPTO_PASSWORD_FILE`, `ORBEON_CRYPTO_PASSWORD`, or [`oxf.crypto.password`](#oxf.crypto.password).
+If none of these is set, Orbeon Forms falls back to [`oxf.crypto.password`](#oxf.crypto.password) in `properties-local.xml`.
 
-For zero-downtime KEK rotation, set `oxf.crypto.configuration.password.read-fallback` (or `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_READ_FALLBACK_FILE` / `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_READ_FALLBACK`, or `oxf.crypto.password.read-fallback` / `ORBEON_CRYPTO_PASSWORD_READ_FALLBACK[_FILE]`) to the previous KEK while re-encrypting database secrets in `/fr/orbeon/configuration`.
+For zero-downtime KEK rotation, set `oxf.crypto.configuration.password.read-fallback` (or `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_READ_FALLBACK_FILE` / `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_READ_FALLBACK`) to the previous KEK while re-encrypting database secrets in `/fr/orbeon/configuration`.
 
 All `oxf.crypto.*` properties are boot-only and cannot be overridden in database-backed configuration. For full details, see [Encrypted configuration secrets and KEK rotation](../advanced/secrets.md).
 

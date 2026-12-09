@@ -23,7 +23,7 @@ Orbeon Forms separates the root **Key Encryption Key (KEK)** that protects confi
 | **Configuration KEK** | `oxf.crypto.configuration.password` *(or `ORBEON_CRYPTO_CONFIGURATION_PASSWORD[_FILE]`)* | Boot-only (mounted file, environment variable, or `properties-local.xml`; **never** in the database) | Re-encrypts configuration secrets in `/fr/orbeon/configuration` in one click (**no** form data or attachments need to be re-encrypted) |
 | **Field-level encryption password** | [`oxf.fr.field-encryption.password`](../../form-builder/field-level-encryption.md) | `properties-local.xml` or encrypted in `/fr/orbeon/configuration` | Requires configuring `.read-fallback` and running [bulk re-encryption](../../form-runner/feature/forms-admin-page.md#re-encryption) on `/fr/admin` across forms with encrypted fields or attachments |
 | **Access token password** | [`oxf.fr.access-token.password`](../../form-runner/access-control/tokens.md) | `properties-local.xml` or encrypted in `/fr/orbeon/configuration` | Immediately revokes unexpired `?fr-access-token=...` links; does not affect stored form data |
-| **General crypto password** | [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) | Boot-only (mounted file, environment variable, or `properties-local.xml`; **never** in the database) | Invalidates active in-flight browser sessions and transient runtime tokens; also acts as the fallback KEK when no dedicated configuration KEK is set |
+| **General crypto password** | [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) | Boot-only (`properties-local.xml`; **never** in the database) | Invalidates active in-flight browser sessions and transient runtime tokens; also acts as the fallback KEK when no dedicated configuration KEK is set |
 | **Integration & server secrets** | Managed in `/fr/orbeon/configuration` → **Encryption & Secrets** (or `properties-local.xml`) | Encrypted in `/fr/orbeon/configuration` (or plain text in `properties-local.xml`) | Takes effect immediately for subsequent service calls or server operations |
 
 ## Configuring the Key Encryption Key (KEK)
@@ -43,7 +43,7 @@ Orbeon Forms resolves the active KEK from boot sources in the following order of
         value="SET A STRONG RANDOM KEK"/>
     ```
 
-4. **Automatic fallback to the general crypto password**: If none of the three dedicated configuration KEK sources above is set, Orbeon Forms falls back to `ORBEON_CRYPTO_PASSWORD_FILE`, then `ORBEON_CRYPTO_PASSWORD`, and finally `oxf.crypto.password` in `properties-local.xml`.
+4. **Automatic fallback to the general crypto password**: If none of the three dedicated configuration KEK sources above is set, Orbeon Forms falls back to [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) in `properties-local.xml`.
 
 {% hint style="info" %}
 We recommend setting a dedicated `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_FILE` (or `oxf.crypto.configuration.password`) separate from `oxf.crypto.password` so you can rotate session/runtime keys and configuration KEKs on independent schedules. If you start with `oxf.crypto.password` and later configure a dedicated configuration KEK, Orbeon Forms automatically retains `oxf.crypto.password` as a fallback KEK so existing database secrets remain readable until you re-encrypt them.
