@@ -14,8 +14,9 @@ Form Runner automatically applies function restrictions to all user-defined form
 
 * **Calculated and validation formulas**
 * **Form controls and views**
-* **User actions and submissions**
+* **User actions, submissions, and form processes**
 * **Section templates**
+* **Form-scoped formulas, processes, and attribute value templates configured in the Configuration UI (database)**
 
 Form Runner automatically strips any author-injected `xxf:functions` or `xxf:allowed-functions` attributes in user forms to prevent bypassing these restrictions.
 
@@ -39,7 +40,7 @@ Form Runner defines an internal baseline configuration:
 | Category                            | Disallowed Functions                                                                                                                                                                                                                              | Recommended Alternative / Reason                                                                                                                          |
 |-------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **File and I/O access**             | `fn:doc`, `fn:doc-available`, `fn:collection`, `fn:unparsed-text`, `fn:unparsed-text-available`, `fn:unparsed-text-lines`, `fn:uri-collection`, `xxf:doc`, `xxf:doc-base64`, `xxf:doc-base64-available`                                           | Prevents unauthorized reading of server filesystem or arbitrary network resources. Use Form Runner HTTP Services or Datasets instead.                     |
-| **Environment variables**           | `fn:environment-variable`, `fn:available-environment-variables`                                                                                                                                                                                   | Prevents leaking system environment variables.                                                                                                            |
+| **Environment variables**           | `fn:environment-variable`, `fn:available-environment-variables`                                                                                                                                                                                   | Prevents leaking system environment variables. Use [`fr:secret()`](../../xforms/xpath/extension-form-runner.md#frsecret) for explicitly granted form or HTTP service secrets. Even if `fn:environment-variable` is re-allowed for a form, `ORBEON_CRYPTO_*` variables remain blocked. |
 | **Dynamic code execution**          | `fn:load-xquery-module`, `fn:transform`, `xxf:evaluate`, `xxf:evaluate-in-context`, `xxf:call-xpl`                                                                                                                                                | Prevents arbitrary code execution and pipeline invocation.                                                                                                |
 | **Direct instance access**          | `xxf:instance`                                                                                                                                                                                                                                    | Prevents unauthorized access to Form Runner internal models, instances, and credentials. Use `$control-name` or `fr:dataset('name')` to access form data. |
 | **Configuration properties**        | `xxf:property`, `xxf:properties-start-with`                                                                                                                                                                                                       | Prevents reading server configuration. Use [`fr:secret()`](../../xforms/xpath/extension-form-runner.md#frsecret) for explicitly granted form or HTTP service secrets. |
@@ -49,9 +50,12 @@ Form Runner defines an internal baseline configuration:
 
 ## Customizing allowed functions
 
-You can customize the allowed functions list using the `oxf.fr.detail.formula.allowed-functions.*.*` property in your `properties-local.xml`.
+You can customize the allowed functions list using the `oxf.fr.detail.formula.allowed-functions.*.*` property either in `properties-local.xml` or in the web-based Configuration UI (under **Formulas**).
 
 The property value uses the [allowed functions syntax](xforms.md#specification-syntax), with tokens applied **on top of** the baseline configuration.
+
+> [!IMPORTANT]
+> When `oxf.fr.detail.formula.allowed-functions.*.*` is configured in the web-based Configuration UI (stored in the database), you can allow XForms and Form Runner functions (such as `+xxf:instance`, `+xxf:get-session-attribute`, or `+fn:environment-variable`), while host-level functions — Java reflection (`java:*`), blanket allow-all (`*` / `-* *`), file and URI readers (`fn:doc*`, `fn:unparsed-text*`, `fn:collection`, `fn:uri-collection`, `xxf:doc*`), and pipeline or stylesheet execution (`xxf:call-xpl`, `fn:transform`, `fn:load-xquery-module`) — remain blocked and can only be enabled in `properties-local.xml`.
 
 ### Property name format
 
@@ -88,7 +92,7 @@ To forbid additional functions or entire namespaces across all forms:
 
 ### Allowing a specific Java method
 
-If your organization has custom Java or Scala utility functions, you can allow specific methods for trusted forms:
+If your organization has custom Java or Scala utility functions, you can allow specific methods for trusted forms in `properties-local.xml`:
 
 ```xml
 <property
@@ -99,7 +103,7 @@ If your organization has custom Java or Scala utility functions, you can allow s
 
 ### Allowing all functions (disabling restrictions)
 
-To completely disable restrictions for a specific legacy form or globally:
+To completely disable restrictions for a specific legacy form or globally in `properties-local.xml`:
 
 ```xml
 <property

@@ -62,11 +62,17 @@ For more information, see [Trigonometric and exponential functions](https://www.
 
 [SINCE Orbeon Forms 2020.1]
 
-This function returns the value of the specified environment variable. Before using this function, you'll want to set the [`oxf.xpath.environment-variable.enabled` property](/configuration/properties/general.md#oxf-xpath-environment-variable-enabled) to `true`. If that property isn't set to true, or the variable isn't defined, or the Java security doesn't allow access to environment variables, then the function returns an empty sequence. 
+This function returns the value of the specified environment variable, or an empty sequence if the variable is not defined, starts with `ORBEON_CRYPTO_`, or cannot be read due to Java security restrictions:
 
 ```xpath
 environment-variable('SERVICE_HOST')
 ```
+
+- **Starting with Orbeon Forms 2026.1:**
+  - In Form Runner user forms, `environment-variable()` is disallowed by default via [Allowed XPath functions](../../configuration/properties/form-runner-allowed-functions.md). For API keys and credentials, prefer defining an encrypted secret and retrieving it with [`fr:secret()`](extension-form-runner.md#frsecret) (see [Encrypted configuration secrets and KEK rotation](../../configuration/advanced/secrets.md)). To allow `environment-variable()` in a specific form, add `+fn:environment-variable` to [`oxf.fr.detail.formula.allowed-functions.<app>.<form>`](../../configuration/properties/form-runner-allowed-functions.md) — no global `oxf.xpath.environment-variable.enabled` property is required.
+  - In `properties-local.xml` attribute value templates (where supported), XPL pipelines, XSLT stylesheets, and unrestricted standalone XForms, `environment-variable()` is available by default.
+  - Environment variables starting with `ORBEON_CRYPTO_` are always blocked and return an empty sequence.
+- **Up to Orbeon Forms 2025.1:** `environment-variable()` required setting the (now deprecated) [`oxf.xpath.environment-variable.enabled`](../../configuration/properties/general.md#oxf.xpath.environment-variable.enabled) property to `true`.
 
 ## XForms functions
 

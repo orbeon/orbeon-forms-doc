@@ -407,9 +407,7 @@ In addition to static paths, you can also use an [AVT](/xforms/attribute-value-t
     value="{environment-variable('ATTACHMENTS_BASE_DIRECTORY')}"/>
 ```
 
-Note that, specifically in the context of the `oxf.fr.persistence.*.directory` property, it is not necessary to set `oxf.xpath.environment-variable.enabled` to true in order to use the `environment-variable()` function.
-
-For S3, the `oxf.fr.persistence.s3.base-path` property is also interpreted as an AVT.
+When configured in `properties-local.xml`, `oxf.fr.persistence.*.directory` and `oxf.fr.persistence.*.base-path` (for S3) can reference environment variables via `environment-variable()` (excluding `ORBEON_CRYPTO_*` variables). For properties configured in the web-based Configuration UI (stored in the database), `environment-variable()` is not allowed in AVTs.
 
 ## Filename of stored attachments
 

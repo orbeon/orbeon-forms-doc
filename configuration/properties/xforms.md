@@ -118,7 +118,7 @@ The restriction mechanism combines two parts:
 
 #### Document-level configuration
 
-You can configure the allowed functions list globally or locally via the `oxf.xforms.allowed-functions` property:
+You can configure the allowed functions list globally or locally in `properties-local.xml` via the `oxf.xforms.allowed-functions` property (this boot-level property cannot be overridden in the database):
 
 ```xml
 <property

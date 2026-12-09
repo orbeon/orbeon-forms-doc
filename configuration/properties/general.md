@@ -287,14 +287,15 @@ Orbeon Forms uses an efficient caching system. Orbeon Forms automatically determ
 
 ### oxf.xpath.environment-variable.enabled
 
-Access to environment variables with the [`environment-variable()` function](../../xforms/xpath/standard-functions.md#environment-variable) is disabled by default. If you wish to make this XPath function available, set the following property to `true`.
+[\[DEPRECATED SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
-```xml
-<property 
-    as="xs:boolean" 
-    name="oxf.xpath.environment-variable.enabled"
-    value="true"/>
-```
+Starting with Orbeon Forms 2026.1, access to the [`environment-variable()` function](../../xforms/xpath/standard-functions.md#environment-variable) is controlled through [Allowed XPath functions](form-runner-allowed-functions.md) rather than this global property:
+
+- **In Form Runner user forms:** `fn:environment-variable()` is disallowed by default. To expose an API key or integration secret to HTTP services or formulas, define an encrypted secret and retrieve it with [`fr:secret()`](../../xforms/xpath/extension-form-runner.md#frsecret) (see [Encrypted configuration secrets and KEK rotation](../advanced/secrets.md)). If a specific form needs to read a non-sensitive environment variable directly, allow `+fn:environment-variable` for that form via [`oxf.fr.detail.formula.allowed-functions.<app>.<form>`](form-runner-allowed-functions.md) (no `oxf.xpath.environment-variable.enabled` property is required).
+- **In server-side configurations and developer files:** `environment-variable()` is available by default in `properties-local.xml` attribute value templates (where supported, such as attachment directories and S3 configurations), XPL pipelines, XSLT stylesheets, and standalone XForms (unless restricted via [`oxf.xforms.allowed-functions`](xforms.md#allowed-xpath-functions)).
+- **Cryptographic environment variables:** Environment variables starting with `ORBEON_CRYPTO_` are always blocked and return an empty sequence.
+
+For backward compatibility, if `oxf.xpath.environment-variable.enabled` is explicitly set to `false` in `properties-local.xml`, Orbeon Forms logs a deprecation warning and disables `environment-variable()` outside `properties-local.xml` attribute value templates.
 
 ### oxf.cache.xpath.size
 

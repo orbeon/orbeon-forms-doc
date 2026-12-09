@@ -34,6 +34,7 @@ Starting with this release, user forms operate under a restricted XPath function
 * `xxf:get-request-attribute()` / `xxf:set-request-attribute()`
 * `xxf:get-session-attribute()` / `xxf:set-session-attribute()`
 * `fn:doc()`, `fn:collection()`, and `fn:unparsed-text()`
+* `fn:environment-variable()` and `fn:available-environment-variables()`
 * `xxf:call-xpl()`
 * Java reflection methods (`java:*`)
 
@@ -62,6 +63,14 @@ To re-allow all functions and restore previous unrestricted behavior for a legac
 For full details, see:
 * [Allowed XPath functions in Form Runner formulas](../configuration/properties/form-runner-allowed-functions.md)
 * [Low-level XForms allowed functions configuration](../configuration/properties/xforms.md#allowed-xpath-functions)
+
+### Environment variable XPath property deprecation
+
+The [`oxf.xpath.environment-variable.enabled`](../configuration/properties/general.md#oxf.xpath.environment-variable.enabled) property is deprecated ([#2745](https://github.com/orbeon/orbeon-forms/issues/2745)):
+
+* In Form Runner user forms, `fn:environment-variable()` is disallowed by default via [Allowed XPath functions](../configuration/properties/form-runner-allowed-functions.md) and can now be selectively allowed per form using `+fn:environment-variable` in `oxf.fr.detail.formula.allowed-functions.<app>.<form>` without setting `oxf.xpath.environment-variable.enabled`. For API keys and credentials, prefer encrypted configuration secrets and [`fr:secret()`](../xforms/xpath/extension-form-runner.md#frsecret) (see [Encrypted configuration secrets and KEK rotation](../configuration/advanced/secrets.md)).
+* In `properties-local.xml` attribute value templates (where supported), XPL pipelines, XSLT stylesheets, and unrestricted standalone XForms, `environment-variable()` is now enabled by default unless `oxf.xpath.environment-variable.enabled` is explicitly set to `false`.
+* Environment variables starting with `ORBEON_CRYPTO_` are always blocked in XPath.
 
 ### Wizard separate table of contents property deprecation
 
