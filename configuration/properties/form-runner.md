@@ -59,10 +59,13 @@ For the latest default values of Form Runner properties, see [properties-form-ru
     * `oxf.fr.detail.tiff.compression.quality`
     * `oxf.fr.detail.tiff.scale`
     * `oxf.fr.detail.tiff.filename`
-* [CSS variables](/form-runner/styling/css-variables.md)
-    * `oxf.fr.style.variable.<name>`
-    * `oxf.fr.style.variable.<name>.dark`
-    * `oxf.fr.style.variable.<name>.print`
+* [Themes](/form-runner/styling/themes.md)
+    * `oxf.fr.style.theme`
+    * `oxf.fr.style.themes.<theme>.base`
+    * `oxf.fr.style.themes.<theme>.default.<name>`
+    * `oxf.fr.style.themes.<theme>.dark.<name>`
+    * `oxf.fr.style.themes.<theme>.print.<name>`
+    * `oxf.fr.style.themes.<theme>.css-uri`
 
 ## Language
 

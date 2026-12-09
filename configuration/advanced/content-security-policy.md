@@ -22,7 +22,7 @@ With Orbeon Forms 2018.1 and newer, Orbeon Forms no longer produces inline scrip
 
 [\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
 
-Orbeon Forms serves the `<style>` elements of the `<head>` of the page from a URL: the `<xh:style>` elements of a form definition, the inline stylesheets of XBL components, and the CSS produced for the [`oxf.fr.style.variable` properties](/form-runner/styling/css-variables.md). With earlier versions, a policy which disallows inline styles, such as `default-src 'self'`, blocked them.
+Orbeon Forms serves the `<style>` elements of the `<head>` of the page from a URL: the `<xh:style>` elements of a form definition, the inline stylesheets of XBL components, and the CSS produced for the [values of a theme set with properties](/form-runner/styling/themes.md#defining-a-theme). With earlier versions, a policy which disallows inline styles, such as `default-src 'self'`, blocked them.
 
 A `<style>` element stays inline when:
 
