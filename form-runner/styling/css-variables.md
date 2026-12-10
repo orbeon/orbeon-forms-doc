@@ -26,31 +26,31 @@ The "Followed by" columns describe the 2026 theme with the light color scheme. W
 
 ### Text
 
-| Variable            | Use                     | Followed by                                                                                                                                                                                            | Stable |
-|---------------------|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
-| `base-color`        | Color of the text       | Labels, section titles, help, buttons, menus, navigation bar, alerts, code                                                                                                                             | Yes    |
-| `base-strong-color` | Text with more contrast | Values in fields, dialog and error summary titles, hovered tabs and table of contents entries                                                                                                          |        |
+| Variable            | Use                     | Followed by                                                                                                                                                                                                               | Stable |
+|---------------------|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
+| `base-color`        | Color of the text       | Labels, section titles, help, buttons, menus, navigation bar, alerts, code                                                                                                                                                | Yes    |
+| `base-strong-color` | Text with more contrast | Values in fields, dialog and error summary titles, hovered tabs and table of contents entries                                                                                                                             |        |
 | `base-muted-color`  | Text with less contrast | Hints, read-only labels, inactive tabs, subsections of the table of contents, footers of the Landing page cards, version number, Form Builder messages; mixed with the accent color, status labels and repetition numbers |        |
 
 ### Backgrounds and surfaces
 
-| Variable                             | Use                                   | Followed by                                                                                                                                                              | Stable |
-|--------------------------------------|---------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
-| `page-background-color`              | Background of the page                | Alerts, form description                                                                                                                                                 | Yes    |
-| `form-background-color`              | Background of the form                | Sections, tables, tabs, table of contents, error summary                                                                                                                 | Yes    |
-| `control-background-color`           | Background of fields                  | Checkboxes and radio buttons, signature pad, outline buttons, search navigation of the navigation bar                                                                    |        |
-| `control-read-only-background-color` | Background of read-only fields        | Read-only signature pad, read-only search field                                                                                                                          |        |
-| `floating-background-color`          | Background of what floats on the page | Menus, help popovers, dialogs                                                                                                                                            |        |
-| `base-muted-background-color`        | Background with less contrast         | Stripes, repeat menus, image attachments, Form Builder form area; mixed with the accent color, navigation bar, and bands such as section, table, dialog, and help titles |        |
-| `base-strong-background-color`       | Background with more contrast         | Tab bars, keyboard keys, revision history entries, add-ons, default buttons, field pills; mixed with the accent color, progress bars, hovered rows and items             |        |
+| Variable                             | Use                                   | Followed by                                                                                                                                                                               | Stable |
+|--------------------------------------|---------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
+| `page-background-color`              | Background of the page                | Alerts, form description                                                                                                                                                                  | Yes    |
+| `form-background-color`              | Background of the form                | Sections, tables, tabs, table of contents, error summary                                                                                                                                  | Yes    |
+| `control-background-color`           | Background of fields                  | Checkboxes and radio buttons, signature pad, outline buttons, search navigation of the navigation bar                                                                                     |        |
+| `control-read-only-background-color` | Background of read-only fields        | Read-only signature pad, read-only search field                                                                                                                                           |        |
+| `floating-background-color`          | Background of what floats on the page | Menus, help popovers, dialogs                                                                                                                                                             |        |
+| `base-muted-background-color`        | Background with less contrast         | Stripes, repeat menus, image attachments, Form Builder form area; mixed with the accent color, default buttons, navigation bar, and bands such as section, table, dialog, and help titles |        |
+| `base-strong-background-color`       | Background with more contrast         | Tab bars, keyboard keys, revision history entries, add-ons, field pills; mixed with the accent color, progress bars, hovered rows and items                                               |        |
 
-Most bands and hovers mix 5% of the accent color with `base-muted-background-color` or `base-strong-background-color`.
+Bands mix a little of the accent color with `base-muted-background-color`, and hovered rows and items with `base-strong-background-color`.
 
 ### Borders
 
 | Variable               | Use                  | Followed by                                                                                    | Stable |
 |------------------------|----------------------|------------------------------------------------------------------------------------------------|--------|
-| `base-border-color`    | Borders and dividers | Tables, tabs, sections, alerts, menus, Landing page cards, keyboard keys                        | Yes    |
+| `base-border-color`    | Borders and dividers | Tables, tabs, sections, alerts, menus, Landing page cards, keyboard keys                       | Yes    |
 | `control-border-color` | Borders of fields    | Checkboxes and radio buttons, help popovers, hovered sections, table headers, typed signatures | Yes    |
 
 ### Accent
@@ -59,7 +59,7 @@ Most bands and hovers mix 5% of the accent color with `base-muted-background-col
 |-------------------------|--------------------------|-------------------------------------------------------------------------------------------------|--------|
 | `accent-color`          | Brand color              | Primary buttons, focus, checked boxes, selected menu items, progress bars, links, hovered links | Yes    |
 | `accent-contrast-color` | Text on the accent color | Primary buttons, hovered and selected menu items, files dragged over an attachment              |        |
-| `link-color`            | Color of links           | Links of the Landing page cards                                                                 | Yes    |
+| `link-color`            | Color of links           | Links of the Landing page cards, selected choices, selected entry of the table of contents      | Yes    |
 
 ### Feedback
 
