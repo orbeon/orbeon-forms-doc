@@ -22,8 +22,15 @@ TODO
 - Security: Restrict allowed XPath functions in user forms ([#7266](https://github.com/orbeon/orbeon-forms/issues/7266))
 - PDF/A: images in CMYK, with 16 bits per component or with their own color profile no longer make the output fail validation ([#8054](https://github.com/orbeon/orbeon-forms/issues/8054)), and neither do U+FEFF characters ([#8055](https://github.com/orbeon/orbeon-forms/issues/8055)), a server locale with a non-Gregorian calendar ([#8052](https://github.com/orbeon/orbeon-forms/issues/8052)), or long documents with PDF/A-1a and 1b ([#8053](https://github.com/orbeon/orbeon-forms/issues/8053)). The documentation now lists what Orbeon Forms does to produce PDF/A files, and the remaining limitations ([doc](../form-runner/feature/pdf-automatic.md#pdf-a-conformance))
 - PDF: automatic PDFs no longer contain an empty interactive form ([#7394](https://github.com/orbeon/orbeon-forms/issues/7394))
+- Search API: support language-specific indexed values (such as Form Builder form titles and descriptions) via `<lang>` and `<lang>*</lang>` ([#8192](https://github.com/orbeon/orbeon-forms/issues/8192)) ([doc](../form-runner/api/persistence/search.md#language))
 
 ## Compatibility and upgrade notes
+
+### Relational database upgrade
+
+Between Orbeon Forms 2025.1 and 2026.1, you need to upgrade the database schema. For details, see [Relational database schema](../form-runner/persistence/relational-db-schema.md).
+
+In addition, for existing multilingual forms in Form Builder to show language-specific titles and descriptions on the Form Builder Summary page and in the New Form template picker ([#8192](https://github.com/orbeon/orbeon-forms/issues/8192)), reindex Form Builder data (either via the [reindexing service](../form-runner/api/persistence/reindexing.md) for `orbeon/builder` version `1`, or via a full reindex).
 
 ### Allowed XPath functions in user forms
 

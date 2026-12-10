@@ -226,7 +226,17 @@ The `page-size` and `page-number` elements control paging.
 
 ## Language
 
-### Since 2016.2
+### Since 2026.1
+
+When indexed elements carry an `xml:lang` attribute (such as Form Builder's form `<title>` and `<description>` metadata), the relational persistence layer stores each value's language in the index (`orbeon_i_control_text.lang`) and honors the `<lang>` element in `<search>`:
+
+- **Specific language** (e.g., `<lang>fr</lang>`): for a localized control, returns a single `<detail path="..." xml:lang="...">` element for the matching language. If the document does not have a non-empty value for the requested language, it falls back to the first non-empty language in document order. Sorting (`sort="asc"` or `sort="desc"`) on that control uses the same language resolution and fallback. Column filtering still matches across all languages so fallback-displayed values remain searchable.
+- **All languages** (`<lang>*</lang>`): for a localized control, returns one `<detail path="..." xml:lang="...">` element per language in document order.
+- **Omitted or empty** (`<lang/>`): preserves the backward-compatible behavior of returning all values concatenated with `", "` in a single `<detail>` element.
+
+Controls whose indexed elements do not carry `xml:lang` (including controls inside repeated grids or repeated sections) are unaffected and continue to return a single `<detail>` element with values separated by `", "`.
+
+### From 2016.2 to 2025.1
 
 The Form Runner Home page doesn't send the `<lang>` element, and the implementations of the API that ship with Orbeon Forms don't use it even if provided. Instead, when the persistence knows about multiple values corresponding to different languages for a "control", it returns all the values. In turn, the Summary page displays all the values. This is in line with what is done for controls inside repeated grids or repeated sections, which can have multiple values.
 
