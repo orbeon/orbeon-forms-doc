@@ -1,4 +1,4 @@
-# Encrypted configuration secrets and KEK rotation
+# Encrypted configuration secrets and root key rotation
 
 ## Availability
 
@@ -6,84 +6,84 @@
 
 ## Overview
 
-When managing configuration through the **Configuration** web UI (`/fr/orbeon/configuration`), Orbeon Forms stores overridden settings in the relational database. To ensure sensitive credentials—such as field-level encryption passwords, access token passwords, SMTP or S3 passwords, and REST API tokens—are never stored in cleartext in the database, Orbeon Forms encrypts every secret at rest using a root **Key Encryption Key (KEK)**.
+When managing configuration through the **Configuration** web UI (`/fr/orbeon/configuration`), Orbeon Forms stores overridden settings in the relational database. To ensure sensitive credentials—such as field-level encryption passwords, access token passwords, SMTP or S3 passwords, and REST API tokens—are never stored in cleartext in the database, Orbeon Forms encrypts every secret at rest using a **root key** (acting as a Key Encryption Key, or KEK).
 
 You can adopt secret management progressively without deploying external infrastructure upfront:
 
 1. **Step 1 — File-based baseline (`properties-local.xml`):** Keep operational passwords in `WEB-INF/resources/config/properties-local.xml` on the server filesystem with restricted OS file permissions. No database-stored secrets are required.
-2. **Step 2 — Database-encrypted secrets with a local KEK:** Configure a single root KEK outside the database (via an environment variable or `properties-local.xml`), and manage operational passwords, server credentials, and form integration secrets through `/fr/orbeon/configuration`.
-3. **Step 3 — Container / secret-manager file mounts or custom providers:** Inject the root KEK from a mounted secret file (`ORBEON_CRYPTO_CONFIGURATION_PASSWORD_FILE`—supported out of the box with Docker Secrets, Kubernetes `Secret` volumes, and HashiCorp Vault / AWS / Azure / GCP CSI Secrets Store drivers) so no secret appears in `properties-local.xml` or process environment variables, or fetch secrets dynamically using the [Property provider API](../../form-runner/api/other/property-provider.md).
+2. **Step 2 — Database-encrypted secrets with a local root key:** Configure a single root key outside the database (via an environment variable or `properties-local.xml`), and manage operational passwords, server credentials, and form integration secrets through `/fr/orbeon/configuration`.
+3. **Step 3 — Container / secret-manager file mounts or custom providers:** Inject the root key from a mounted secret file (`ORBEON_CRYPTO_ROOT_PASSWORD_FILE`—supported out of the box with Docker Secrets, Kubernetes `Secret` volumes, and HashiCorp Vault / AWS / Azure / GCP CSI Secrets Store drivers) so no secret appears in `properties-local.xml` or process environment variables, or fetch secrets dynamically using the [Property provider API](../../form-runner/api/other/property-provider.md).
 
-## Key architecture: KEK vs. operational passwords
+## Key architecture: root key vs. operational passwords
 
-Orbeon Forms separates the root **Key Encryption Key (KEK)** that protects configuration secrets in the database from the operational passwords and tokens used at runtime:
+Orbeon Forms separates the **root key** that protects configuration secrets in the database from the operational passwords and tokens used at runtime:
 
 | Key / Secret | Configuration | Where Stored | What Rotating It Affects |
 | :--- | :--- | :--- | :--- |
-| **Configuration KEK** | `oxf.crypto.configuration.password` *(or `ORBEON_CRYPTO_CONFIGURATION_PASSWORD[_FILE]`)* | Boot-only (mounted file, environment variable, or `properties-local.xml`; **never** in the database) | Re-encrypts configuration secrets in `/fr/orbeon/configuration` in one click (**no** form data or attachments need to be re-encrypted) |
+| **Root key** | [`oxf.crypto.root.password`](../properties/general.md#oxf.crypto.root.password) *(or `ORBEON_CRYPTO_ROOT_PASSWORD[_FILE]`)* | Boot-only (mounted file, environment variable, or `properties-local.xml`; **never** in the database) | Re-encrypts configuration secrets in `/fr/orbeon/configuration` in one click (**no** form data or attachments need to be re-encrypted) |
 | **Field-level encryption password** | [`oxf.fr.field-encryption.password`](../../form-builder/field-level-encryption.md) | `properties-local.xml` or encrypted in `/fr/orbeon/configuration` | Requires configuring `.read-fallback` and running [bulk re-encryption](../../form-runner/feature/forms-admin-page.md#re-encryption) on `/fr/admin` across forms with encrypted fields or attachments |
 | **Access token password** | [`oxf.fr.access-token.password`](../../form-runner/access-control/tokens.md) | `properties-local.xml` or encrypted in `/fr/orbeon/configuration` | Immediately revokes unexpired `?fr-access-token=...` links; does not affect stored form data |
-| **General crypto password** | [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) | Boot-only (`properties-local.xml`; **never** in the database) | Invalidates active in-flight browser sessions and transient runtime tokens; also acts as the fallback KEK when no dedicated configuration KEK is set |
+| **General crypto password** | [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) | Boot-only (`properties-local.xml`; **never** in the database) | Invalidates active in-flight browser sessions and transient runtime tokens; also acts as the fallback root key when no dedicated root key is set |
 | **Integration & server secrets** | Managed in `/fr/orbeon/configuration` → **Encryption & Secrets** (or `properties-local.xml`) | Encrypted in `/fr/orbeon/configuration` (or plain text in `properties-local.xml`) | Takes effect immediately for subsequent service calls or server operations |
 
-## Configuring the Key Encryption Key (KEK)
+## Configuring the root key
 
 ### Resolution precedence
 
-Orbeon Forms resolves the active KEK from boot sources in the following order of precedence (highest to lowest):
+Orbeon Forms resolves the active root key from boot sources in the following order of precedence (highest to lowest):
 
-1. **`ORBEON_CRYPTO_CONFIGURATION_PASSWORD_FILE`**: Path to a UTF-8 file containing the KEK (for example, `/run/secrets/orbeon_kek`; surrounding whitespace and trailing newlines added by secret mounts or editors are trimmed automatically). Recommended for containers and secret-manager volume mounts.
-2. **`ORBEON_CRYPTO_CONFIGURATION_PASSWORD`**: Environment variable containing the KEK.
-3. **`oxf.crypto.configuration.password`**: Property in `properties-local.xml`:
+1. **`ORBEON_CRYPTO_ROOT_PASSWORD_FILE`**: Path to a UTF-8 file containing the root password (for example, `/run/secrets/orbeon_root_key`; surrounding whitespace and trailing newlines added by secret mounts or editors are trimmed automatically). Recommended for containers and secret-manager volume mounts.
+2. **`ORBEON_CRYPTO_ROOT_PASSWORD`**: Environment variable containing the root password.
+3. **`oxf.crypto.root.password`**: Property in `properties-local.xml`:
 
     ```xml
     <property
         as="xs:string"
-        name="oxf.crypto.configuration.password"
-        value="SET A STRONG RANDOM KEK"/>
+        name="oxf.crypto.root.password"
+        value="SET A STRONG RANDOM ROOT PASSWORD"/>
     ```
 
-4. **Automatic fallback to the general crypto password**: If none of the three dedicated configuration KEK sources above is set, Orbeon Forms falls back to [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) in `properties-local.xml`.
+4. **Automatic fallback to the general crypto password**: If none of the three dedicated root key sources above is set, Orbeon Forms falls back to [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) in `properties-local.xml`.
 
 {% hint style="info" %}
-We recommend setting a dedicated `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_FILE` (or `oxf.crypto.configuration.password`) separate from `oxf.crypto.password` so you can rotate session/runtime keys and configuration KEKs on independent schedules. If you start with `oxf.crypto.password` and later configure a dedicated configuration KEK, Orbeon Forms automatically retains `oxf.crypto.password` as a fallback KEK so existing database secrets remain readable until you re-encrypt them.
+We recommend setting a dedicated `ORBEON_CRYPTO_ROOT_PASSWORD_FILE` (or `oxf.crypto.root.password`) separate from `oxf.crypto.password` so you can rotate session/runtime keys and the root key on independent schedules. If you start with `oxf.crypto.password` and later configure a dedicated root key, Orbeon Forms automatically retains `oxf.crypto.password` as a fallback root key so existing database secrets remain readable until you re-encrypt them.
 {% endhint %}
 
 ### Password strength and FIPS 140-3 requirements
 
-* When [`oxf.crypto.check-password-strength`](../properties/general.md#oxf.crypto.check-password-strength) is `true` (the default), Orbeon Forms validates the strength of configured KEKs and operational passwords.
-* When [`oxf.crypto.fips-mode`](fips.md) is `true`, all configured KEKs (including `.read-fallback` KEKs) and operational passwords must be at least **15 UTF-8 bytes (120 bits)**.
+* When [`oxf.crypto.check-password-strength`](../properties/general.md#oxf.crypto.check-password-strength) is `true` (the default), Orbeon Forms validates the strength of configured root passwords and operational passwords.
+* When [`oxf.crypto.fips-mode`](fips.md) is `true`, all configured root passwords (including `.read-fallback` root passwords) and operational passwords must be at least **15 UTF-8 bytes (120 bits)**.
 * All `oxf.crypto.*` properties (and the deprecated `oxf.xforms.password`) are boot-only and cannot be set in the database.
 
-## Zero-downtime KEK rotation
+## Zero-downtime root key rotation
 
-You can rotate the configuration KEK without downtime or re-encrypting form data:
+You can rotate the root key without downtime or re-encrypting form data:
 
-1. **Configure the new active KEK and move the previous KEK to `read-fallback`**:
-   * Set the new KEK via `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_FILE`, `ORBEON_CRYPTO_CONFIGURATION_PASSWORD`, or `oxf.crypto.configuration.password`.
-   * Set the previous KEK via one of:
-     * `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_READ_FALLBACK_FILE`
-     * `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_READ_FALLBACK`
-     * `oxf.crypto.configuration.password.read-fallback` in `properties-local.xml`
+1. **Configure the new active root key and move the previous root key to `read-fallback`**:
+   * Set the new root key via `ORBEON_CRYPTO_ROOT_PASSWORD_FILE`, `ORBEON_CRYPTO_ROOT_PASSWORD`, or `oxf.crypto.root.password`.
+   * Set the previous root key via one of:
+     * `ORBEON_CRYPTO_ROOT_PASSWORD_READ_FALLBACK_FILE`
+     * `ORBEON_CRYPTO_ROOT_PASSWORD_READ_FALLBACK`
+     * `oxf.crypto.root.password.read-fallback` in `properties-local.xml`
 
      ```xml
      <property
          as="xs:string"
-         name="oxf.crypto.configuration.password"
-         value="NEW_STRONG_KEK"/>
+         name="oxf.crypto.root.password"
+         value="NEW_STRONG_ROOT_PASSWORD"/>
      <property
          as="xs:string"
-         name="oxf.crypto.configuration.password.read-fallback"
-         value="PREVIOUS_STRONG_KEK"/>
+         name="oxf.crypto.root.password.read-fallback"
+         value="PREVIOUS_STRONG_ROOT_PASSWORD"/>
      ```
 
-   * Restart Orbeon Forms (or save `properties-local.xml` / update the mounted `*_FILE` file in place). Existing database secrets continue to decrypt seamlessly using the fallback KEK, while any newly saved secrets use the new active KEK.
-2. **Re-encrypt database secrets with the active KEK**:
+   * Restart Orbeon Forms (or save `properties-local.xml` / update the mounted `*_FILE` file in place). Existing database secrets continue to decrypt seamlessly using the fallback root key, while any newly saved secrets use the new active root key.
+2. **Re-encrypt database secrets with the active root key**:
    * Open `/fr/orbeon/configuration` and navigate to **Encryption & Secrets**.
-   * A **KEK Rotation Pending** banner shows how many secrets are still encrypted with a fallback KEK (`Fallback KEK` badge).
-   * Click **Re-encrypt Secrets with Active KEK**, then click **Save**. All database secrets are re-encrypted on the server under the new active KEK without exposing secret values to the browser.
-3. **Remove the fallback KEK**:
-   * Once all secrets show the `Encrypted` status badge (no `Fallback KEK` badges remain), remove the `*_READ_FALLBACK*` file, environment variable, or property.
+   * A **Root Key Rotation Pending** banner shows how many secrets are still encrypted with a fallback root key (`Fallback Root Key` badge).
+   * Click **Re-encrypt Secrets with Active Root Key**, then click **Save**. All database secrets are re-encrypted on the server under the new active root key without exposing secret values to the browser.
+3. **Remove the fallback root key**:
+   * Once all secrets show the `Encrypted in Database` status badge (no `Fallback Root Key` badges remain), remove the `*_READ_FALLBACK*` file, environment variable, or property.
 
 ## Managing secrets in the Configuration UI
 
@@ -180,7 +180,7 @@ For security reviews and compliance audits, database-backed configuration secret
 * **Authenticated encryption and key derivation**:
   * Each secret saved in `/fr/orbeon/configuration` is encrypted individually using `PBKDF2WithHmacSHA256` (with a fresh 16-byte random salt per encryption and a configurable iteration count via [`oxf.crypto.kdf.iterations`](../properties/general.md#oxf.crypto.kdf.iterations), `310000` by default) and `AES-256-GCM` (`AES/GCM/NoPadding`) through standard Java Cryptography Architecture (JCA) APIs.
   * Fully compatible with strict [FIPS 140-3](fips.md) JCA providers (such as `BCFIPS` in `approved_only` mode).
-  * Each encrypted entry carries a non-secret 8-hex-character key identifier derived via `HmacSHA256` from the KEK, allowing Orbeon Forms to select the matching active or fallback KEK during rotation without trial decryption across unrelated keys.
+  * Each encrypted entry carries a non-secret 8-hex-character key identifier derived via `HmacSHA256` from the root key, allowing Orbeon Forms to select the matching active or fallback root key during rotation without trial decryption across unrelated keys.
 * **Database tamper and privilege-escalation protection**:
   * The property name, access policy (`fr:secret-access`), and canonicalized allowed URL prefixes (`fr:secret-allowed-urls`) are cryptographically bound into the `AES-256-GCM` Additional Authenticated Data (AAD).
   * Modifying a database row directly—such as copying an encrypted value to another property name, escalating `Server only` or `HTTP Services only` to `Form XPath`, or widening `fr:secret-allowed-urls`—causes `AES-256-GCM` authentication to fail and the secret to be rejected.

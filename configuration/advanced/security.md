@@ -100,4 +100,4 @@ When the option of not encoding such values is chosen, the server still checks t
 - [Security checklist](security-checklist.md)
 - [Content-Security-Policy header](content-security-policy.md)
 - [FIPS 140-3 compliance](fips.md)
-- [Encrypted configuration secrets and KEK rotation](secrets.md)
+- [Encrypted configuration secrets and root key rotation](secrets.md)

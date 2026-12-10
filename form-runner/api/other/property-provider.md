@@ -140,7 +140,7 @@ Note that in many cases, only `getPropertiesIfNeeded()` needs to be implemented,
 [\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md) When a custom `PropertyProvider` supplies secrets or credentials (for example, fetched from a vault or KMS):
 
 - Override `isEncrypted()` on `PropertyDefinition` to return `true` (while returning the unwrapped plaintext from `getValue()`). Orbeon Forms treats any property with `isEncrypted() == true` as sensitive—masking it in logs, excluding it from client/offline JavaScript property bundles, and blocking access from `xxf:property()`.
-- Optionally override `getExtensionAttributes()` to supply foreign extension attributes keyed by EQName `Q{namespaceURI}localName` (or Clark `{namespaceURI}localName`), such as `Q{http://orbeon.org/oxf/xml/form-runner}secret-access` (`"none"`, `"service"`, or `"xpath"`) and `Q{http://orbeon.org/oxf/xml/form-runner}secret-allowed-urls` for [`fr:secret()`](/xforms/xpath/extension-form-runner.md#frsecret). See [Encrypted configuration secrets and KEK rotation](/configuration/advanced/secrets.md).
+- Optionally override `getExtensionAttributes()` to supply foreign extension attributes keyed by EQName `Q{namespaceURI}localName` (or Clark `{namespaceURI}localName`), such as `Q{http://orbeon.org/oxf/xml/form-runner}secret-access` (`"none"`, `"service"`, or `"xpath"`) and `Q{http://orbeon.org/oxf/xml/form-runner}secret-allowed-urls` for [`fr:secret()`](/xforms/xpath/extension-form-runner.md#frsecret). See [Encrypted configuration secrets and root key rotation](/configuration/advanced/secrets.md).
 
 In addition, the following context interfaces are provided to give access to information about the current request:
 
@@ -239,7 +239,7 @@ Orbeon Forms includes a standard provider which has the lowest priority and is a
 
 ## See also
 
-- [Encrypted configuration secrets and KEK rotation](/configuration/advanced/secrets.md)
+- [Encrypted configuration secrets and root key rotation](/configuration/advanced/secrets.md)
 - [Property profiles](/configuration/properties/property-profiles.md)
 - [Connection context API](connection-context-api.md)
 - [File scan API](file-scan-api.md)

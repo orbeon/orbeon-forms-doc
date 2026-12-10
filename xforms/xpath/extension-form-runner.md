@@ -608,7 +608,7 @@ Examples:
 
   *(Note: setting a service header dynamically from the Form Builder Action Editor via **Formula** evaluates the formula before the HTTP service request is sent and therefore currently requires **Form XPath** / `fr:secret-access="xpath"`.)*
 
-See [Encrypted configuration secrets and KEK rotation](/configuration/advanced/secrets.md) for full configuration details.
+See [Encrypted configuration secrets and root key rotation](/configuration/advanced/secrets.md) for full configuration details.
 
 ## Wizard functions
 

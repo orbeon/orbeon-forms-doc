@@ -129,7 +129,7 @@ As of Orbeon Forms 2021.1, this property is used for:
 * Form data encryption for the ["Test PDF"](../../form-builder/pdf-test.md) feature
   * SINCE Orbeon Forms 2021.1
 * The [XForms `hmac()` function](https://www.w3.org/TR/xforms11/#fn-hmac)
-* Fallback Key Encryption Key (KEK) for [encrypted database configuration secrets](../advanced/secrets.md) when [`oxf.crypto.configuration.password`](#oxf.crypto.configuration.password) is not set
+* Fallback root key for [encrypted database configuration secrets](../advanced/secrets.md) when [`oxf.crypto.root.password`](#oxf.crypto.root.password) is not set
   * [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 The following uses are considered legacy and not in use by default in Orbeon Forms anymore:
@@ -145,30 +145,30 @@ Orbeon Forms will cause an error when starting if the default value for `oxf.cry
 
 In addition, a password strength checker will also cause an error if the password is too weak. Ideally, use a randomly-generated strong password.
 
-### oxf.crypto.configuration.password
+### oxf.crypto.root.password
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
-This boot-only property sets the dedicated Key Encryption Key (KEK) used to encrypt and decrypt secrets stored in database-backed configuration (`/fr/orbeon/configuration`), using `PBKDF2WithHmacSHA256` and `AES-256-GCM`.
+This boot-only property sets the dedicated root key password used to encrypt and decrypt secrets stored in database-backed configuration (`/fr/orbeon/configuration`), using `PBKDF2WithHmacSHA256` and `AES-256-GCM`.
 
 ```xml
 <property
     as="xs:string"
-    name="oxf.crypto.configuration.password"
-    value="SET A STRONG RANDOM KEK"/>
+    name="oxf.crypto.root.password"
+    value="SET A STRONG RANDOM ROOT PASSWORD"/>
 ```
 
-Instead of storing the KEK in `properties-local.xml`, you can supply it via a mounted secret file or an environment variable (checked in order of precedence):
+Instead of storing the root password in `properties-local.xml`, you can supply it via a mounted secret file or an environment variable (checked in order of precedence):
 
-1. `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_FILE` (path to a UTF-8 file; trailing `\r`/`\n` stripped)
-2. `ORBEON_CRYPTO_CONFIGURATION_PASSWORD`
-3. `oxf.crypto.configuration.password` in `properties-local.xml`
+1. `ORBEON_CRYPTO_ROOT_PASSWORD_FILE` (path to a UTF-8 file; surrounding whitespace and trailing newlines stripped)
+2. `ORBEON_CRYPTO_ROOT_PASSWORD`
+3. `oxf.crypto.root.password` in `properties-local.xml`
 
 If none of these is set, Orbeon Forms falls back to [`oxf.crypto.password`](#oxf.crypto.password) in `properties-local.xml`.
 
-For zero-downtime KEK rotation, set `oxf.crypto.configuration.password.read-fallback` (or `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_READ_FALLBACK_FILE` / `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_READ_FALLBACK`) to the previous KEK while re-encrypting database secrets in `/fr/orbeon/configuration`.
+For zero-downtime root key rotation, set `oxf.crypto.root.password.read-fallback` (or `ORBEON_CRYPTO_ROOT_PASSWORD_READ_FALLBACK_FILE` / `ORBEON_CRYPTO_ROOT_PASSWORD_READ_FALLBACK`) to the previous root password while re-encrypting database secrets in `/fr/orbeon/configuration`.
 
-All `oxf.crypto.*` properties are boot-only and cannot be overridden in database-backed configuration. For full details, see [Encrypted configuration secrets and KEK rotation](../advanced/secrets.md).
+All `oxf.crypto.*` properties are boot-only and cannot be overridden in database-backed configuration. For full details, see [Encrypted configuration secrets and root key rotation](../advanced/secrets.md).
 
 ### oxf.crypto.check-password-strength
 
@@ -188,7 +188,7 @@ When this is set to `true`, passwords are checked upon first use for strength. T
 The following passwords are checked:
 
 * [`oxf.crypto.password`](general.md#oxf.crypto.password)
-* [`oxf.crypto.configuration.password`](general.md#oxf.crypto.configuration.password) (and `.read-fallback` KEKs) [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+* [`oxf.crypto.root.password`](general.md#oxf.crypto.root.password) [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 * [`oxf.fr.access-token.password`](../../form-runner/access-control/tokens.md)
 * [`oxf.fr.field-encryption.password`](../../form-builder/field-level-encryption.md)
 
@@ -196,7 +196,7 @@ The following passwords are checked:
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
-Enables strict FIPS 140-3 (and legacy FIPS 140-2) cryptographic enforcement (`false` by default). When `true`, Orbeon Forms uses `PBKDF2WithHmacSHA256` and `AES-256-GCM` across runtime and persistent encryption, prefers `BCFIPS` when registered, and requires all configured cryptographic passwords and KEKs to be at least **15 UTF-8 bytes (120 bits)**.
+Enables strict FIPS 140-3 (and legacy FIPS 140-2) cryptographic enforcement (`false` by default). When `true`, Orbeon Forms uses `PBKDF2WithHmacSHA256` and `AES-256-GCM` across runtime and persistent encryption, prefers `BCFIPS` when registered, and requires all configured cryptographic passwords and root keys to be at least **15 UTF-8 bytes (120 bits)**.
 
 ```xml
 <property
@@ -291,7 +291,7 @@ Orbeon Forms uses an efficient caching system. Orbeon Forms automatically determ
 
 Starting with Orbeon Forms 2026.1, access to the [`environment-variable()` function](../../xforms/xpath/standard-functions.md#environment-variable) is controlled through [Allowed XPath functions](form-runner-allowed-functions.md) rather than this global property:
 
-- **In Form Runner user forms:** `fn:environment-variable()` is disallowed by default. To expose an API key or integration secret to HTTP services or formulas, define an encrypted secret and retrieve it with [`fr:secret()`](../../xforms/xpath/extension-form-runner.md#frsecret) (see [Encrypted configuration secrets and KEK rotation](../advanced/secrets.md)). If a specific form needs to read a non-sensitive environment variable directly, allow `+fn:environment-variable` for that form via [`oxf.fr.detail.formula.allowed-functions.<app>.<form>`](form-runner-allowed-functions.md) (no `oxf.xpath.environment-variable.enabled` property is required).
+- **In Form Runner user forms:** `fn:environment-variable()` is disallowed by default. To expose an API key or integration secret to HTTP services or formulas, define an encrypted secret and retrieve it with [`fr:secret()`](../../xforms/xpath/extension-form-runner.md#frsecret) (see [Encrypted configuration secrets and root key rotation](../advanced/secrets.md)). If a specific form needs to read a non-sensitive environment variable directly, allow `+fn:environment-variable` for that form via [`oxf.fr.detail.formula.allowed-functions.<app>.<form>`](form-runner-allowed-functions.md) (no `oxf.xpath.environment-variable.enabled` property is required).
 - **In server-side configurations and developer files:** `environment-variable()` is available by default in `properties-local.xml` attribute value templates (where supported, such as attachment directories and S3 configurations), XPL pipelines, XSLT stylesheets, and standalone XForms (unless restricted via [`oxf.xforms.allowed-functions`](xforms.md#allowed-xpath-functions)).
 - **Cryptographic environment variables:** Environment variables starting with `ORBEON_CRYPTO_` are always blocked and return an empty sequence.
 

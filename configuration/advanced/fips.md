@@ -91,15 +91,15 @@ Configure the following properties in `properties-local.xml`:
     name="oxf.crypto.fips-mode"
     value="true"/>
 
-<!-- All configured passwords and KEKs must be at least 15 UTF-8 bytes in FIPS mode -->
+<!-- All configured passwords and root keys must be at least 15 UTF-8 bytes in FIPS mode -->
 <property
     as="xs:string"
     name="oxf.crypto.password"
     value="SET A STRONG PASSWORD OF AT LEAST 15 BYTES"/>
 <property
     as="xs:string"
-    name="oxf.crypto.configuration.password"
-    value="SET A STRONG KEK OF AT LEAST 15 BYTES"/>
+    name="oxf.crypto.root.password"
+    value="SET A STRONG ROOT PASSWORD OF AT LEAST 15 BYTES"/>
 <property
     as="xs:string"
     name="oxf.fr.field-encryption.password"
@@ -110,7 +110,7 @@ Configure the following properties in `properties-local.xml`:
     value="SET A STRONG PASSWORD OF AT LEAST 15 BYTES"/>
 ```
 
-*(Set `oxf.crypto.configuration.password`—or `ORBEON_CRYPTO_CONFIGURATION_PASSWORD_FILE` / `ORBEON_CRYPTO_CONFIGURATION_PASSWORD`—if you store [encrypted configuration secrets](secrets.md) in `/fr/orbeon/configuration`, and set `oxf.fr.field-encryption.password` and `oxf.fr.access-token.password` if you use [Field-level encryption](../../form-builder/field-level-encryption.md) or [Token-based permissions](../../form-runner/access-control/tokens.md), respectively.)*
+*(Set `oxf.crypto.root.password`—or `ORBEON_CRYPTO_ROOT_PASSWORD_FILE` / `ORBEON_CRYPTO_ROOT_PASSWORD`—if you store [encrypted configuration secrets](secrets.md) in `/fr/orbeon/configuration`, and set `oxf.fr.field-encryption.password` and `oxf.fr.access-token.password` if you use [Field-level encryption](../../form-builder/field-level-encryption.md) or [Token-based permissions](../../form-runner/access-control/tokens.md), respectively.)*
 
 ## Password rotation and data at rest
 
@@ -119,7 +119,7 @@ Not all cryptographic password properties protect persistent data at rest:
 * **`oxf.crypto.password`** and **`oxf.fr.access-token.password`** are **never** used to encrypt persistent form data or attachments at rest (since Orbeon Forms 2023.1). It is safe to change them—when enabling FIPS mode or on a regular rotation schedule—without affecting stored database records:
   * Changing [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) only invalidates active in-flight browser form sessions and transient internal tokens, so rotate it during a server restart or maintenance window.
   * Changing [`oxf.fr.access-token.password`](../../form-runner/access-control/tokens.md#token-revocation) immediately revokes any currently unexpired shared access-token links (`?fr-access-token=...`, within the configured `oxf.fr.access-token.validity.*.*` duration).
-* **`oxf.crypto.configuration.password`** *(if storing [encrypted secrets](secrets.md) in `/fr/orbeon/configuration`)* encrypts configuration secrets at rest in the database, not form data or attachments directly. Rotating the configuration KEK via `oxf.crypto.configuration.password.read-fallback` and **Re-encrypt Secrets with Active KEK** in `/fr/orbeon/configuration` only re-encrypts configuration secrets and does **not** require re-encrypting form data.
+* **`oxf.crypto.root.password`** *(if storing [encrypted secrets](secrets.md) in `/fr/orbeon/configuration`)* encrypts configuration secrets at rest in the database, not form data or attachments directly. Rotating the root key via `oxf.crypto.root.password.read-fallback` and **Re-encrypt Secrets with Active Root Key** in `/fr/orbeon/configuration` only re-encrypts configuration secrets and does **not** require re-encrypting form data.
 * **`oxf.fr.field-encryption.password`** **is** used to encrypt form fields and attachments at rest. Never edit `oxf.fr.field-encryption.password` in place without configuring `oxf.fr.field-encryption.password.read-fallback` and running re-encryption, or existing encrypted data will no longer be readable.
 
 ## Migrating encrypted data from a non-FIPS installation
@@ -225,6 +225,6 @@ When `oxf.crypto.fips-mode` is `true`, Orbeon Forms enforces the 15-UTF-8-byte m
 * [Form Runner Forms Admin page — Re-encryption](../../form-runner/feature/forms-admin-page.md#re-encryption)
 * [Token-based permissions](../../form-runner/access-control/tokens.md)
 * [General configuration properties — Encryption properties](../properties/general.md#encryption-properties)
-* [Encrypted configuration secrets and KEK rotation](secrets.md)
+* [Encrypted configuration secrets and root key rotation](secrets.md)
 * [Security configuration](security.md)
 * [Security checklist](security-checklist.md)

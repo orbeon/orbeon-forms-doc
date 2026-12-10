@@ -47,7 +47,7 @@
       * [Security checklist](configuration/advanced/security-checklist.md)
       * [Content-Security-Policy header](configuration/advanced/content-security-policy.md)
       * [FIPS 140-3 compliance](configuration/advanced/fips.md "FIPS 140-3")
-      * [Encrypted configuration secrets and KEK rotation](configuration/advanced/secrets.md "Configuration secrets")
+      * [Encrypted configuration secrets and root key rotation](configuration/advanced/secrets.md "Configuration secrets")
     * [Orbeon Forms in SAP Hybris Commerce](configuration/advanced/sap-hybris.md "SAP Hybris Module")
     * [XForms logging](configuration/advanced/xforms-logging.md)
   * [Troubleshooting Orbeon Forms](configuration/troubleshooting/README.md "Troubleshooting")
