@@ -108,6 +108,7 @@ Orbeon Forms exposes its built-in server passwords and provider credentials dire
 * **Email Transport Credentials (`oxf.fr.email.smtp.credentials.*.*`, `oxf.fr.email.sendgrid.api-key.*.*`)**: Managed under **Email** → **Transport & SMTP Server**, globally or overridden per application, form, or profile.
 * **Captcha Secret Keys (`oxf.xforms.xbl.fr.recaptcha.v2.private-key.*.*`, `oxf.xforms.xbl.fr.recaptcha.v3.private-key.*.*`, `oxf.xforms.xbl.fr.friendly-captcha.private-key.*.*`)**: Managed under **Detail Page** → **Captcha** alongside their public site keys and widget settings, globally or overridden per application, form, or profile.
 * **AI Assistant Proxy Keys (`oxf.fb.ai.proxy.api-key`, `oxf.fb.ai.proxy.friendly-captcha.private-key`, `oxf.fr.ai.proxy.api-key`, `oxf.fr.ai.proxy.friendly-captcha.private-key`)**: Managed under **AI Assistant** (**Form Builder AI Assistant** and **Form Runner AI Assistant**).
+* **S3 Storage Credentials (`oxf.fr.s3.<config-name>.accesskey`, `oxf.fr.s3.<config-name>.secretaccesskey`)**: Managed under **S3 Storage** alongside each named S3 configuration's `bucket`, `region`, `endpoint`, and `force-path-style` settings (see [Form Runner S3 storage](../../form-runner/feature/s3.md)).
 * **Permanently restricted to the server**: All built-in operational passwords and server credentials above (as well as `oxf.crypto.*` keys) are never accessible to form formulas, HTTP services, `xxf:property()`, or `fr:secret()`.
 
 ### User-defined secrets
