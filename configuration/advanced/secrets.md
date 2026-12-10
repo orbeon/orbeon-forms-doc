@@ -95,14 +95,20 @@ You can rotate the root key without downtime or re-encrypting form data:
 
 All secret dialogs in `/fr/orbeon/configuration` are **write-only**: once saved, secret values are never displayed again or sent back to the browser.
 
-### Field-level encryption and access token passwords
+### Built-in operational passwords and server credentials
+
+Orbeon Forms exposes its built-in server passwords and provider credentials directly in their corresponding `/fr/orbeon/configuration` categories:
 
 * **Field-Level Encryption (`oxf.fr.field-encryption.password`)**: Managed under **Encryption & Secrets** → **Field-Level Encryption**.
   * Provides a built-in random password generator, strength and length validation, and a confirmation checkbox reminding you to back up the password externally before saving.
   * When rotating an existing database-stored field-encryption password to a new value, the dialog can automatically move the previous encrypted password into `oxf.fr.field-encryption.password.read-fallback` so existing encrypted form data stays readable while you run [re-encryption](../../form-runner/feature/forms-admin-page.md#re-encryption) on `/fr/admin`.
   * If `oxf.fr.field-encryption.password` is currently set in `properties-local.xml` (Step 1) and you move or rotate it into `/fr/orbeon/configuration` (Step 2), keep or copy the previous password into `oxf.fr.field-encryption.password.read-fallback` if changing the password, then remove the plain-text property from `properties-local.xml` once verified.
 * **Access Token Password (`oxf.fr.access-token.password`)**: Managed under **Authentication & Security** (below **Access Token Validity** and **State Token Validity**).
-* **Permanently restricted to the server**: Field-level encryption passwords, access token passwords, and `oxf.crypto.*` keys are never accessible to form formulas, HTTP services, `xxf:property()`, or `fr:secret()`.
+* **MCP Token Passwords (`oxf.fb.mcp.token.password`, `oxf.fr.mcp.token.password`)**: Managed under **MCP** (**Form Builder MCP Server** and **Form Runner MCP Server**), with built-in strong password generation and validation.
+* **Email Transport Credentials (`oxf.fr.email.smtp.credentials.*.*`, `oxf.fr.email.sendgrid.api-key.*.*`)**: Managed under **Email** → **Transport & SMTP Server**, globally or overridden per application, form, or profile.
+* **Captcha Secret Keys (`oxf.xforms.xbl.fr.recaptcha.v2.private-key.*.*`, `oxf.xforms.xbl.fr.recaptcha.v3.private-key.*.*`, `oxf.xforms.xbl.fr.friendly-captcha.private-key.*.*`)**: Managed under **Detail Page** → **Captcha** alongside their public site keys and widget settings, globally or overridden per application, form, or profile.
+* **AI Assistant Proxy Keys (`oxf.fb.ai.proxy.api-key`, `oxf.fb.ai.proxy.friendly-captcha.private-key`, `oxf.fr.ai.proxy.api-key`, `oxf.fr.ai.proxy.friendly-captcha.private-key`)**: Managed under **AI Assistant** (**Form Builder AI Assistant** and **Form Runner AI Assistant**).
+* **Permanently restricted to the server**: All built-in operational passwords and server credentials above (as well as `oxf.crypto.*` keys) are never accessible to form formulas, HTTP services, `xxf:property()`, or `fr:secret()`.
 
 ### User-defined secrets
 
