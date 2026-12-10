@@ -98,8 +98,8 @@ Configure the following properties in `properties-local.xml`:
     value="SET A STRONG PASSWORD OF AT LEAST 15 BYTES"/>
 <property
     as="xs:string"
-    name="oxf.crypto.root.password"
-    value="SET A STRONG ROOT PASSWORD OF AT LEAST 15 BYTES"/>
+    name="oxf.crypto.root.key"
+    value="SET A STRONG ROOT KEY OF AT LEAST 15 BYTES"/>
 <property
     as="xs:string"
     name="oxf.fr.field-encryption.password"
@@ -110,7 +110,7 @@ Configure the following properties in `properties-local.xml`:
     value="SET A STRONG PASSWORD OF AT LEAST 15 BYTES"/>
 ```
 
-*(Set `oxf.crypto.root.password`—or `ORBEON_CRYPTO_ROOT_PASSWORD_FILE` / `ORBEON_CRYPTO_ROOT_PASSWORD`—if you store [encrypted configuration secrets](secrets.md) in `/fr/orbeon/configuration`, and set `oxf.fr.field-encryption.password` and `oxf.fr.access-token.password` if you use [Field-level encryption](../../form-builder/field-level-encryption.md) or [Token-based permissions](../../form-runner/access-control/tokens.md), respectively.)*
+*(Set `oxf.crypto.root.key`—or `ORBEON_CRYPTO_ROOT_KEY_FILE` / `ORBEON_CRYPTO_ROOT_KEY`—if you store [encrypted configuration secrets](secrets.md) in `/fr/orbeon/configuration`, and set `oxf.fr.field-encryption.password` and `oxf.fr.access-token.password` if you use [Field-level encryption](../../form-builder/field-level-encryption.md) or [Token-based permissions](../../form-runner/access-control/tokens.md), respectively.)*
 
 ## Password rotation and data at rest
 
@@ -119,7 +119,7 @@ Not all cryptographic password properties protect persistent data at rest:
 * **`oxf.crypto.password`** and **`oxf.fr.access-token.password`** are **never** used to encrypt persistent form data or attachments at rest (since Orbeon Forms 2023.1). It is safe to change them—when enabling FIPS mode or on a regular rotation schedule—without affecting stored database records:
   * Changing [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) only invalidates active in-flight browser form sessions and transient internal tokens, so rotate it during a server restart or maintenance window.
   * Changing [`oxf.fr.access-token.password`](../../form-runner/access-control/tokens.md#token-revocation) immediately revokes any currently unexpired shared access-token links (`?fr-access-token=...`, within the configured `oxf.fr.access-token.validity.*.*` duration).
-* **`oxf.crypto.root.password`** *(if storing [encrypted secrets](secrets.md) in `/fr/orbeon/configuration`)* encrypts configuration secrets at rest in the database, not form data or attachments directly. Rotating the root key via `oxf.crypto.root.password.read-fallback` and **Re-encrypt Secrets with Active Root Key** in `/fr/orbeon/configuration` only re-encrypts configuration secrets and does **not** require re-encrypting form data.
+* **`oxf.crypto.root.key`** *(if storing [encrypted secrets](secrets.md) in `/fr/orbeon/configuration`)* encrypts configuration secrets at rest in the database, not form data or attachments directly. Rotating the root key via `oxf.crypto.root.key.read-fallback` and **Re-encrypt Secrets with Active Root Key** in `/fr/orbeon/configuration` only re-encrypts configuration secrets and does **not** require re-encrypting form data.
 * **`oxf.fr.field-encryption.password`** **is** used to encrypt form fields and attachments at rest. Never edit `oxf.fr.field-encryption.password` in place without configuring `oxf.fr.field-encryption.password.read-fallback` and running re-encryption, or existing encrypted data will no longer be readable.
 
 ## Migrating encrypted data from a non-FIPS installation

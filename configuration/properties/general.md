@@ -129,7 +129,7 @@ As of Orbeon Forms 2021.1, this property is used for:
 * Form data encryption for the ["Test PDF"](../../form-builder/pdf-test.md) feature
   * SINCE Orbeon Forms 2021.1
 * The [XForms `hmac()` function](https://www.w3.org/TR/xforms11/#fn-hmac)
-* Fallback root key for [encrypted database configuration secrets](../advanced/secrets.md) when [`oxf.crypto.root.password`](#oxf.crypto.root.password) is not set
+* Fallback root key for [encrypted database configuration secrets](../advanced/secrets.md) when [`oxf.crypto.root.key`](#oxf.crypto.root.key) is not set
   * [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 The following uses are considered legacy and not in use by default in Orbeon Forms anymore:
@@ -145,28 +145,28 @@ Orbeon Forms will cause an error when starting if the default value for `oxf.cry
 
 In addition, a password strength checker will also cause an error if the password is too weak. Ideally, use a randomly-generated strong password.
 
-### oxf.crypto.root.password
+### oxf.crypto.root.key
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
-This boot-only property sets the dedicated root key password used to encrypt and decrypt secrets stored in database-backed configuration (`/fr/orbeon/configuration`), using `PBKDF2WithHmacSHA256` and `AES-256-GCM`.
+This boot-only property sets the dedicated root key used to encrypt and decrypt secrets stored in database-backed configuration (`/fr/orbeon/configuration`), using `PBKDF2WithHmacSHA256` and `AES-256-GCM`.
 
 ```xml
 <property
     as="xs:string"
-    name="oxf.crypto.root.password"
-    value="SET A STRONG RANDOM ROOT PASSWORD"/>
+    name="oxf.crypto.root.key"
+    value="SET A STRONG RANDOM ROOT KEY"/>
 ```
 
-Instead of storing the root password in `properties-local.xml`, you can supply it via a mounted secret file or an environment variable (checked in order of precedence):
+Instead of storing the root key in `properties-local.xml`, you can supply it via a mounted secret file or an environment variable (checked in order of precedence):
 
-1. `ORBEON_CRYPTO_ROOT_PASSWORD_FILE` (path to a UTF-8 file; surrounding whitespace and trailing newlines stripped)
-2. `ORBEON_CRYPTO_ROOT_PASSWORD`
-3. `oxf.crypto.root.password` in `properties-local.xml`
+1. `ORBEON_CRYPTO_ROOT_KEY_FILE` (path to a UTF-8 file; surrounding whitespace and trailing newlines stripped)
+2. `ORBEON_CRYPTO_ROOT_KEY`
+3. `oxf.crypto.root.key` in `properties-local.xml`
 
 If none of these is set, Orbeon Forms falls back to [`oxf.crypto.password`](#oxf.crypto.password) in `properties-local.xml`.
 
-For zero-downtime root key rotation, set `oxf.crypto.root.password.read-fallback` (or `ORBEON_CRYPTO_ROOT_PASSWORD_READ_FALLBACK_FILE` / `ORBEON_CRYPTO_ROOT_PASSWORD_READ_FALLBACK`) to the previous root password while re-encrypting database secrets in `/fr/orbeon/configuration`.
+For zero-downtime root key rotation, set `oxf.crypto.root.key.read-fallback` (or `ORBEON_CRYPTO_ROOT_KEY_READ_FALLBACK_FILE` / `ORBEON_CRYPTO_ROOT_KEY_READ_FALLBACK`) to the previous root key while re-encrypting database secrets in `/fr/orbeon/configuration`.
 
 All `oxf.crypto.*` properties are boot-only and cannot be overridden in database-backed configuration. For full details, see [Encrypted configuration secrets and root key rotation](../advanced/secrets.md).
 
@@ -188,7 +188,7 @@ When this is set to `true`, passwords are checked upon first use for strength. T
 The following passwords are checked:
 
 * [`oxf.crypto.password`](general.md#oxf.crypto.password)
-* [`oxf.crypto.root.password`](general.md#oxf.crypto.root.password) [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+* [`oxf.crypto.root.key`](general.md#oxf.crypto.root.key) [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 * [`oxf.fr.access-token.password`](../../form-runner/access-control/tokens.md)
 * [`oxf.fr.field-encryption.password`](../../form-builder/field-level-encryption.md)
 

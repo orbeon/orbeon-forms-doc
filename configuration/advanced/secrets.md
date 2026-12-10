@@ -12,15 +12,21 @@ You can adopt secret management progressively without deploying external infrast
 
 1. **Step 1 — File-based baseline (`properties-local.xml`):** Keep operational passwords in `WEB-INF/resources/config/properties-local.xml` on the server filesystem with restricted OS file permissions. No database-stored secrets are required.
 2. **Step 2 — Database-encrypted secrets with a local root key:** Configure a single root key outside the database (via an environment variable or `properties-local.xml`), and manage operational passwords, server credentials, and form integration secrets through `/fr/orbeon/configuration`.
-3. **Step 3 — Container / secret-manager file mounts or custom providers:** Inject the root key from a mounted secret file (`ORBEON_CRYPTO_ROOT_PASSWORD_FILE`—supported out of the box with Docker Secrets, Kubernetes `Secret` volumes, and HashiCorp Vault / AWS / Azure / GCP CSI Secrets Store drivers) so no secret appears in `properties-local.xml` or process environment variables, or fetch secrets dynamically using the [Property provider API](../../form-runner/api/other/property-provider.md).
+3. **Step 3 — Container / secret-manager file mounts or custom providers:** Inject the root key from a mounted secret file (`ORBEON_CRYPTO_ROOT_KEY_FILE`—supported out of the box with Docker Secrets, Kubernetes `Secret` volumes, and HashiCorp Vault / AWS / Azure / GCP CSI Secrets Store drivers) so no secret appears in `properties-local.xml` or process environment variables, or fetch secrets dynamically using the [Property provider API](../../form-runner/api/other/property-provider.md).
 
 ## Key architecture: root key vs. operational passwords
 
-Orbeon Forms separates the **root key** that protects configuration secrets in the database from the operational passwords and tokens used at runtime:
+Orbeon Forms uses a two-tier key hierarchy that separates the **root key** outside the database from the operational passwords and integration secrets stored inside `/fr/orbeon/configuration`:
+
+![Root key, configuration secrets, and encrypted form data](../images/secrets-architecture.svg)
+
+1. **Outside the database:** The **root key** (`oxf.crypto.root.key` or `ORBEON_CRYPTO_ROOT_KEY*`) is loaded from a mounted secret file, an environment variable, or `properties-local.xml`, and is never stored in the database.
+2. **Encrypted at rest in the database:** The root key encrypts the configuration secrets saved in `/fr/orbeon/configuration`—including the access token password, integration and server secrets, and the field-level encryption password. Submitted form fields and attachments are encrypted by the **field-level encryption password**, not directly by the root key.
+3. **Runtime uses:** Orbeon Forms decrypts configuration secrets in server memory to encrypt `?fr-access-token=…` links, authenticate outbound HTTP, SMTP, and S3 calls, and encrypt or decrypt submitted form data. Because of this two-tier separation, rotating the root key only re-encrypts the configuration entry in `/fr/orbeon/configuration`—submitted form data and attachments remain untouched.
 
 | Key / Secret | Configuration | Where Stored | What Rotating It Affects |
 | :--- | :--- | :--- | :--- |
-| **Root key** | [`oxf.crypto.root.password`](../properties/general.md#oxf.crypto.root.password) *(or `ORBEON_CRYPTO_ROOT_PASSWORD[_FILE]`)* | Boot-only (mounted file, environment variable, or `properties-local.xml`; **never** in the database) | Re-encrypts configuration secrets in `/fr/orbeon/configuration` in one click (**no** form data or attachments need to be re-encrypted) |
+| **Root key** | [`oxf.crypto.root.key`](../properties/general.md#oxf.crypto.root.key) *(or `ORBEON_CRYPTO_ROOT_KEY[_FILE]`)* | Boot-only (mounted file, environment variable, or `properties-local.xml`; **never** in the database) | Re-encrypts configuration secrets in `/fr/orbeon/configuration` in one click (**no** form data or attachments need to be re-encrypted) |
 | **Field-level encryption password** | [`oxf.fr.field-encryption.password`](../../form-builder/field-level-encryption.md) | `properties-local.xml` or encrypted in `/fr/orbeon/configuration` | Requires configuring `.read-fallback` and running [bulk re-encryption](../../form-runner/feature/forms-admin-page.md#re-encryption) on `/fr/admin` across forms with encrypted fields or attachments |
 | **Access token password** | [`oxf.fr.access-token.password`](../../form-runner/access-control/tokens.md) | `properties-local.xml` or encrypted in `/fr/orbeon/configuration` | Immediately revokes unexpired `?fr-access-token=...` links; does not affect stored form data |
 | **General crypto password** | [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) | Boot-only (`properties-local.xml`; **never** in the database) | Invalidates active in-flight browser sessions and transient runtime tokens; also acts as the fallback root key when no dedicated root key is set |
@@ -32,27 +38,27 @@ Orbeon Forms separates the **root key** that protects configuration secrets in t
 
 Orbeon Forms resolves the active root key from boot sources in the following order of precedence (highest to lowest):
 
-1. **`ORBEON_CRYPTO_ROOT_PASSWORD_FILE`**: Path to a UTF-8 file containing the root password (for example, `/run/secrets/orbeon_root_key`; surrounding whitespace and trailing newlines added by secret mounts or editors are trimmed automatically). Recommended for containers and secret-manager volume mounts.
-2. **`ORBEON_CRYPTO_ROOT_PASSWORD`**: Environment variable containing the root password.
-3. **`oxf.crypto.root.password`**: Property in `properties-local.xml`:
+1. **`ORBEON_CRYPTO_ROOT_KEY_FILE`**: Path to a UTF-8 file containing the root key (for example, `/run/secrets/orbeon_root_key`; surrounding whitespace and trailing newlines added by secret mounts or editors are trimmed automatically). Recommended for containers and secret-manager volume mounts.
+2. **`ORBEON_CRYPTO_ROOT_KEY`**: Environment variable containing the root key.
+3. **`oxf.crypto.root.key`**: Property in `properties-local.xml`:
 
     ```xml
     <property
         as="xs:string"
-        name="oxf.crypto.root.password"
-        value="SET A STRONG RANDOM ROOT PASSWORD"/>
+        name="oxf.crypto.root.key"
+        value="SET A STRONG RANDOM ROOT KEY"/>
     ```
 
 4. **Automatic fallback to the general crypto password**: If none of the three dedicated root key sources above is set, Orbeon Forms falls back to [`oxf.crypto.password`](../properties/general.md#oxf.crypto.password) in `properties-local.xml`.
 
 {% hint style="info" %}
-We recommend setting a dedicated `ORBEON_CRYPTO_ROOT_PASSWORD_FILE` (or `oxf.crypto.root.password`) separate from `oxf.crypto.password` so you can rotate session/runtime keys and the root key on independent schedules. If you start with `oxf.crypto.password` and later configure a dedicated root key, Orbeon Forms automatically retains `oxf.crypto.password` as a fallback root key so existing database secrets remain readable until you re-encrypt them.
+We recommend setting a dedicated `ORBEON_CRYPTO_ROOT_KEY_FILE` (or `oxf.crypto.root.key`) separate from `oxf.crypto.password` so you can rotate session/runtime keys and the root key on independent schedules. If you start with `oxf.crypto.password` and later configure a dedicated root key, Orbeon Forms automatically retains `oxf.crypto.password` as a fallback root key so existing database secrets remain readable until you re-encrypt them.
 {% endhint %}
 
-### Password strength and FIPS 140-3 requirements
+### Key strength and FIPS 140-3 requirements
 
-* When [`oxf.crypto.check-password-strength`](../properties/general.md#oxf.crypto.check-password-strength) is `true` (the default), Orbeon Forms validates the strength of configured root passwords and operational passwords.
-* When [`oxf.crypto.fips-mode`](fips.md) is `true`, all configured root passwords (including `.read-fallback` root passwords) and operational passwords must be at least **15 UTF-8 bytes (120 bits)**.
+* When [`oxf.crypto.check-password-strength`](../properties/general.md#oxf.crypto.check-password-strength) is `true` (the default), Orbeon Forms validates the strength of configured root keys and operational passwords.
+* When [`oxf.crypto.fips-mode`](fips.md) is `true`, all configured root keys (including `.read-fallback` root keys) and operational passwords must be at least **15 UTF-8 bytes (120 bits)**.
 * All `oxf.crypto.*` properties (and the deprecated `oxf.xforms.password`) are boot-only and cannot be set in the database.
 
 ## Zero-downtime root key rotation
@@ -60,21 +66,21 @@ We recommend setting a dedicated `ORBEON_CRYPTO_ROOT_PASSWORD_FILE` (or `oxf.cry
 You can rotate the root key without downtime or re-encrypting form data:
 
 1. **Configure the new active root key and move the previous root key to `read-fallback`**:
-   * Set the new root key via `ORBEON_CRYPTO_ROOT_PASSWORD_FILE`, `ORBEON_CRYPTO_ROOT_PASSWORD`, or `oxf.crypto.root.password`.
+   * Set the new root key via `ORBEON_CRYPTO_ROOT_KEY_FILE`, `ORBEON_CRYPTO_ROOT_KEY`, or `oxf.crypto.root.key`.
    * Set the previous root key via one of:
-     * `ORBEON_CRYPTO_ROOT_PASSWORD_READ_FALLBACK_FILE`
-     * `ORBEON_CRYPTO_ROOT_PASSWORD_READ_FALLBACK`
-     * `oxf.crypto.root.password.read-fallback` in `properties-local.xml`
+     * `ORBEON_CRYPTO_ROOT_KEY_READ_FALLBACK_FILE`
+     * `ORBEON_CRYPTO_ROOT_KEY_READ_FALLBACK`
+     * `oxf.crypto.root.key.read-fallback` in `properties-local.xml`
 
      ```xml
      <property
          as="xs:string"
-         name="oxf.crypto.root.password"
-         value="NEW_STRONG_ROOT_PASSWORD"/>
+         name="oxf.crypto.root.key"
+         value="NEW_STRONG_ROOT_KEY"/>
      <property
          as="xs:string"
-         name="oxf.crypto.root.password.read-fallback"
-         value="PREVIOUS_STRONG_ROOT_PASSWORD"/>
+         name="oxf.crypto.root.key.read-fallback"
+         value="PREVIOUS_STRONG_ROOT_KEY"/>
      ```
 
    * Restart Orbeon Forms (or save `properties-local.xml` / update the mounted `*_FILE` file in place). Existing database secrets continue to decrypt seamlessly using the fallback root key, while any newly saved secrets use the new active root key.

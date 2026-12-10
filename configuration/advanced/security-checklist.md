@@ -33,7 +33,7 @@ Apply the following measures to both Form Runner and Form Builder deployments:
 - [ ] **Set dedicated passwords for optional features:**
   - If using [Field-level encryption](../../form-builder/field-level-encryption.md), set a strong, separate password in `oxf.fr.field-encryption.password` and back it up securely.
   - If using [Token-based permissions](../../form-runner/access-control/tokens.md), set a strong, separate password in `oxf.fr.access-token.password`.
-  - If managing operational passwords or form integration secrets in the database through `/fr/orbeon/configuration`, configure a dedicated root key outside the database (`ORBEON_CRYPTO_ROOT_PASSWORD_FILE`, `ORBEON_CRYPTO_ROOT_PASSWORD`, or `oxf.crypto.root.password`). See [Encrypted configuration secrets and root key rotation](secrets.md).
+  - If managing operational passwords or form integration secrets in the database through `/fr/orbeon/configuration`, configure a dedicated root key outside the database (`ORBEON_CRYPTO_ROOT_KEY_FILE`, `ORBEON_CRYPTO_ROOT_KEY`, or `oxf.crypto.root.key`). See [Encrypted configuration secrets and root key rotation](secrets.md).
 - [ ] **Restrict configuration file permissions:** Restrict OS filesystem permissions on `properties-local.xml`, `web.xml`, `license.xml`, mounted root key secret files, container datasource configurations (such as Tomcat's `server.xml` or `orbeon.xml`), and keystores so that only the OS account running the servlet container can read them.
 
 ### HTTPS, cookies, and HTTP headers
