@@ -10,7 +10,7 @@ The theme editor creates and changes [themes](themes.md), and shows the result i
 
 The theme editor writes the same `oxf.fr.style.themes.<theme>.*` properties as those described in [Themes](themes.md): a theme starts from another theme, its base, and changes the values of some [CSS variables](css-variables.md). Nothing is saved until you save the Configuration page.
 
-<!-- screenshot: the editor open on a theme, light mode -->
+![The theme editor, with a theme which changes the accent color](../images/theme-editor.webp)
 
 ## Opening the theme editor
 
@@ -20,7 +20,7 @@ The theme editor writes the same `oxf.fr.style.themes.<theme>.*` properties as t
 
 The theme editor opens over the page. It shows the theme which you edited last, if it still exists. Otherwise, it shows the theme in effect for the scope which the page shows, such as **Global Settings**.
 
-<!-- screenshot: the Theme & Layout group of the Configuration page, with the Open theme editor button -->
+![The Theme & Layout group of the Configuration page](../images/theme-editor-open.webp)
 
 ## Choosing the theme to edit
 
@@ -79,7 +79,7 @@ Values which aren't colors, such as sizes, fonts, and corners, are the same in b
 
 See [Default, dark, and print values](themes.md#default-dark-and-print-values).
 
-<!-- screenshot: the editor in dark mode, with a dark value of the accent color -->
+![The theme editor in dark mode, with a dark value of the accent color](../images/theme-editor-dark.webp)
 
 ## All variables
 
@@ -94,7 +94,7 @@ To add a variable which the CSS file doesn't declare, for example a variable of 
 
 The theme editor doesn't create values for PDF files. A theme which has `print` values, set with properties, shows them in light mode, marked as "PDF only", and you can change or remove them.
 
-<!-- screenshot: All variables, with a search and a value of the theme -->
+![All variables, with a search and a value of the theme](../images/theme-editor-all-variables.webp)
 
 ## Preview
 
@@ -104,8 +104,6 @@ The preview shows a sample form with the theme, in the color scheme chosen with 
 - the zoom: **Fit**, or 50% to 125%.
 
 The browser remembers these choices, and the color scheme.
-
-<!-- screenshot: the preview toolbar, with the list of devices open -->
 
 ## Apply, Cancel, and Save
 
@@ -122,8 +120,6 @@ The theme editor doesn't choose where a theme applies: the Configuration page do
 - **Global Theme** chooses the theme of the Landing, Forms, and Admin pages, the `oxf.fr.style.theme` property. It is only in **Global Settings**.
 
 Both lists have the built-in themes and the themes of the theme editor. See [Choosing a theme](themes.md#choosing-a-theme).
-
-<!-- screenshot: the Theme (Per Form) list of an app scope, with a theme of the editor -->
 
 ## Limitations
 
