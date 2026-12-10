@@ -53,7 +53,7 @@ In addition to [`oxf.fr.css.custom.uri`](/configuration/properties/form-runner.m
 
 Orbeon Forms provides CSS variables that allow you to customize various styling aspects such as font sizes, font families, font weights, colors, background colors, and border colors. You can override these variables in a custom CSS file referenced using the `oxf.fr.css.custom.uri.*.*` property.
 
-_NOTE: This is a work in progress. More variables will be introduced in future releases. Variable names are subject to change, except for the [main variables marked as stable](css-variables.md#main-variables) [SINCE Orbeon Forms 2026.1]._
+_NOTE: This is a work in progress. More variables will be introduced in future releases. Variable names are subject to change. We try to keep those of the [main variables](css-variables.md#main-variables) [SINCE Orbeon Forms 2026.1]._
 
 You can view the available CSS variables in the `theme.less` LESS file of each theme on GitHub: [2026 theme](https://github.com/orbeon/orbeon-forms/blob/master/form-runner/jvm/src/main/assets/apps/fr/themes/2026/theme.less), [2025 theme](https://github.com/orbeon/orbeon-forms/blob/master/form-runner/jvm/src/main/assets/apps/fr/themes/2025/theme.less).
 

@@ -8,7 +8,7 @@
 
 The theme editor creates and changes [themes](themes.md), and shows the result in a preview. It is part of the Configuration page.
 
-The theme editor writes the same `oxf.fr.style.themes.<theme>.*` properties as those described in [Themes](themes.md): a theme starts from another theme, its base, and changes the values of some [CSS variables](css-variables.md). Nothing is saved until you save the Configuration page.
+A theme starts from another theme, and changes the values of some [CSS variables](css-variables.md). The theme editor writes the properties described in [Themes](themes.md). Nothing is saved until you save the Configuration page.
 
 ![The theme editor, with a theme which changes the accent color](../images/theme-editor.webp)
 
@@ -19,8 +19,6 @@ The theme editor writes the same `oxf.fr.style.themes.<theme>.*` properties as t
 3. In the **Theme & Layout** group, click **Open theme editor**.
 
 The theme editor opens over the page. It shows the theme which you edited last, if it still exists. Otherwise, it shows the theme in effect for the scope which the page shows, such as **Global Settings**. When you choose another scope, or another theme for the scope, the theme editor shows the theme in effect for that scope.
-
-The `oxf.fr.configuration.theme-editor.enable` property enables the theme editor. It is `true` by default. When it is `false`, the Configuration page has no **Open theme editor** button, and it shows the properties of the themes as custom properties.
 
 ![The Theme & Layout group of the Configuration page](../images/theme-editor-open.webp)
 
@@ -63,12 +61,12 @@ When you change a value, the theme gets its own value for this variable, and the
 
 Hover the name of a line to see the name of the variable, where its value comes from (this theme, a base, or the CSS file), and how many variables follow it.
 
-A value which isn't a valid CSS value isn't kept: the line says so, and the field shows the value in effect again. See [Values](themes.md#values).
+A value which isn't a valid CSS value isn't kept: the line says so, and the field shows the value in effect again. See [Themes and values which are ignored](themes.md#themes-and-values-which-are-ignored).
 
-The theme editor only warns about a value which is valid, but which doesn't give a color:
+The theme editor keeps the following values, but warns about them:
 
-- When your browser can't read the value as a color, such as `notacolor`, the line says so, and a red line crosses the swatch. The value is kept, and saved with the page: another browser might read it, for example if it is a recent form of color. Check the preview: where the browser can't read the value, the element loses its color.
-- When PDF files don't show the color, the line says so too. See [Values in PDF files](themes.md#values-in-pdf-files).
+- A value which your browser can't read as a color, such as `notacolor`. It is saved with the page, as another browser might read it: check the preview.
+- A color which PDF files don't show. See [Values in PDF files](themes.md#values-in-pdf-files).
 
 ## Light and dark values
 
@@ -102,7 +100,7 @@ The theme editor doesn't create values for PDF files. A theme which has `print` 
 
 The preview shows a sample form with the theme, in the color scheme chosen with **Light** and **Dark**. The preview toolbar sets:
 
-- the device: **Responsive**, which uses the space available, **Desktop**, **Tablet**, or **Mobile**, and a list of devices, which the `oxf.fr.preview.devices` property defines;
+- the device: **Responsive**, which uses the space available, **Desktop**, **Tablet**, **Mobile**, or a device from a list;
 - the zoom: **Fit**, or 50% to 125%. The zoom applies to a device: it is not available with **Responsive**.
 
 The browser remembers these choices, and the color scheme.
@@ -110,9 +108,9 @@ The browser remembers these choices, and the color scheme.
 ## Apply, Cancel, and Save
 
 - **Apply** closes the theme editor and keeps the changes in the Configuration page.
-- **Cancel** closes the theme editor and puts back the themes as they were when you opened it. If you changed something, the theme editor asks you to confirm first. The Escape key does the same as **Cancel**, except while you type a value: it then cancels what you typed.
+- **Cancel** closes the theme editor and puts back the themes as they were when you opened it. If you changed something, the theme editor asks you to confirm first.
 
-Nothing is saved until you save the Configuration page. The Configuration page can't be saved while a theme has a value which isn't valid.
+After **Apply**, save the Configuration page. You can't save it while a theme has a value which isn't valid.
 
 ## Choosing the theme of a scope
 
