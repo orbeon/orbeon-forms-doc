@@ -6,9 +6,9 @@ If you are creating a public form, you might want to add a [captcha](https://en.
 
 ## Which captcha is right for you
 
-[reCAPTCHA](https://en.wikipedia.org/wiki/ReCAPTCHA) is almost a de facto standard on the web: more than a hundred million reCAPTCHA are solved every day, it is used by a large number of mainstream sites and is constantly updated providing a high level of security. This service is owned by Google.
+[reCAPTCHA](https://en.wikipedia.org/wiki/ReCAPTCHA) is almost a de facto standard on the web: more than a hundred million reCAPTCHA challenges are solved every day, it is used by a large number of mainstream sites, and it is constantly updated, providing a high level of security. This service is owned by Google.
 
-Because of the high level of safety provided by reCAPTCHA, we recommend you use it, unless doing so isn't possible in your situation. Maybe, for instance, you don't want the server on which Orbeon Forms runs to connect to any external service, which the reCAPTCHA component does to verify the answer provided. If you can't use the reCAPTCHA, Orbeon Forms provides an alternate component which runs entirely within Orbeon Forms, without the need to connect to any external server.
+Because of the high level of safety provided by reCAPTCHA, we recommend you use it, unless doing so isn't possible in your situation. Maybe, for instance, you don't want the server on which Orbeon Forms runs to connect to any external service, which the reCAPTCHA component does to verify the answer provided. If you can't use reCAPTCHA, Orbeon Forms provides an on-premise component which runs entirely within Orbeon Forms, without the need to connect to any external server.
 
 [\[SINCE Orbeon Forms 2023.1.4\]](../../release-notes/orbeon-forms-2023.1.4.md)
 
@@ -16,19 +16,23 @@ Using [Friendly Captcha](https://friendlycaptcha.com/) is another solid option. 
 
 ## Enabling and choosing a component
 
-You enable a captcha by adding the following property to your `properties-local.xml`. For example:
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
-\[SINCE Orbeon Forms 2020.1]
+In Orbeon Forms PE, you can select a captcha component and configure its settings and encrypted private keys directly in the Configuration UI (`/fr/orbeon/configuration`, under **Detail Page → Captcha**; see [Secrets](../../configuration/advanced/secrets.md)).
+
+You can also enable a captcha in `properties-local.xml`. For example:
+
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 ```xml
 <property
     as="xs:string"
-    name="oxf.fr.detail.captcha.component.*.*"  
+    name="oxf.fr.detail.captcha.component.*.*"
     value="fr:recaptcha"
     xmlns:fr="http://orbeon.org/oxf/xml/form-runner"/>
 ```
 
-\[UNTIL Orbeon Forms 2019.2]
+[\[UNTIL Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
 
 ```xml
 <property
@@ -37,35 +41,26 @@ You enable a captcha by adding the following property to your `properties-local.
     value="reCAPTCHA"/>
 ```
 
-The property name changed in Orbeon Forms 2020.1 with the introduction of new captcha-related properties (more on this below). The old property name, without the `component` part, is still supported, but deprecated. Allowed values are:
+The property name changed in Orbeon Forms 2020.1 with the introduction of additional captcha-related properties (see below). The old property name, without the `component` part, is still supported, but deprecated. Allowed values are:
 
-* Blank or empty string: no captcha is added to your form (default)
-* `fr:recaptcha`
-  * This enables [reCAPTCHA](https://en.wikipedia.org/wiki/ReCAPTCHA).
-  * You can also use the deprecated token `reCAPTCHA` for backward compatibility.
-  * Make sure that, at the top of your properties-local.xml file, you have `xmlns:fr="http://orbeon.org/oxf/xml/form-runner"` defined (this should be present by default).
-* `fr:friendly-captcha`
-  * This enables [Friendly Captcha](https://friendlycaptcha.com/).
+* Blank or empty string: no captcha is added to your form (default).
+* `fr:recaptcha`:
+  * Enables [reCAPTCHA](https://en.wikipedia.org/wiki/ReCAPTCHA).
+  * The deprecated token `reCAPTCHA` is still accepted for backward compatibility.
+* `fr:friendly-captcha`:
   * [\[SINCE Orbeon Forms 2023.1.4\]](../../release-notes/orbeon-forms-2023.1.4.md)
-  * make sure that, at the top of your properties-local.xml file, you have `xmlns:fr="http://orbeon.org/oxf/xml/form-runner"` defined (this should be present by default)
-* `fr:on-premise-captcha`
+  * Enables [Friendly Captcha](https://friendlycaptcha.com/).
+* `fr:on-premise-captcha`:
   * [\[SINCE Orbeon Forms 2023.1.1\]](../../release-notes/orbeon-forms-2023.1.1.md)
-  * This enables the [Kaptcha](https://github.com/youkol/kaptcha) implementation.
-  * You can also use the deprecated tokens `OnPremiseCaptcha` or `SimpleCaptcha` for backward compatibility.
-  * Make sure that, at the top of your properties-local.xml file, you have `xmlns:fr="http://orbeon.org/oxf/xml/form-runner"` defined (this should be present by default).
-* `SimpleCaptcha`
-  * [\[DEPRECATED SINCE Orbeon Forms 2023.1.1\]](../../release-notes/orbeon-forms-2023.1.1.md)
-  * [\[UNTIL Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md)
-    * This uses the SimpleCaptcha implementation.
-  * [\[SINCE Orbeon Forms 2023.1.1\]](../../release-notes/orbeon-forms-2023.1.1.md)
-    * This uses the [Kaptcha](https://github.com/youkol/kaptcha) implementation.
-    * If you use Orbeon Forms 2023.1.1 or newer, use `fr:on-premise-captcha` instead.
-* Qualified name of an XBL component that implements a captcha
+  * Enables the built-in [Kaptcha](https://github.com/youkol/kaptcha) implementation.
+  * The deprecated tokens `OnPremiseCaptcha` and `SimpleCaptcha` are still accepted for backward compatibility ([\[UNTIL Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md), `SimpleCaptcha` used the SimpleCaptcha implementation).
+* Qualified name of a custom XBL component that implements a captcha:
   * \[SINCE Orbeon Forms 2017.2]
   * Example: `acme:custom-captcha`
-  * When doing so, you need to have a namespace defined in your property file for the component prefix you're using, say `xmlns:acme="http://acme.org/"`.
 
-If using the reCAPTCHA, you'll also need to add properties to specify your reCAPTCHA public and private keys.
+When using a qualified component name, make sure the corresponding namespace prefix is declared in `properties-local.xml`: `xmlns:fr="http://orbeon.org/oxf/xml/form-runner"` for the built-in `fr:*` components (present by default on `<properties>`), or your custom namespace (e.g. `xmlns:acme="http://acme.org/"`).
+
+If using reCAPTCHA or Friendly Captcha, you also need to configure public and private keys, as described below.
 
 ## Captcha implementations
 
@@ -73,7 +68,7 @@ If using the reCAPTCHA, you'll also need to add properties to specify your reCAP
 
 #### Supported versions
 
-Orbeon Forms supports the reCAPTCHA v2 since Orbeon Forms 2018.1 and 2017.2.2, and reCAPTCHA v3 since Orbeon Forms 2024.1. Google [stopped supporting reCAPTCHA v1](https://developers.google.com/recaptcha/docs/faq#what-happens-to-recaptcha-v1) used by earlier versions of Orbeon Forms after March 31, 2018. Hence, if you're using the reCAPTCHA, and are using an older version of Orbeon Forms, you'll want to upgrade to a newer version which supports reCAPTCHA v2 or v3.
+Orbeon Forms supports reCAPTCHA v2 since Orbeon Forms 2018.1 and 2017.2.2, and reCAPTCHA v3 since Orbeon Forms 2024.1. Google [stopped supporting reCAPTCHA v1](https://developers.google.com/recaptcha/docs/faq#what-happens-to-recaptcha-v1) used by earlier versions of Orbeon Forms after March 31, 2018. Hence, if you're using reCAPTCHA on an older version of Orbeon Forms, you'll want to upgrade to a newer version which supports reCAPTCHA v2 or v3.
 
 #### Usage
 
@@ -81,9 +76,12 @@ You can use this component to show users a captcha, like the one shown in the fo
 
 <figure><img src="images/xbl-recaptcha.gif" alt="" width="308"><figcaption></figcaption></figure>
 
-1. First, you need to [sign up with reCAPTCHA](https://www.google.com/recaptcha/admin#list) to get your own public/private key pair.
-2. Store your public keys (now called "site keys") and private keys in your properties, as follows:
-   *   [\[SINCE Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md)
+1. First, you need to [sign up with reCAPTCHA](https://www.google.com/recaptcha/admin#list) to get your own public/private key pair(s).
+2. Store your public keys ("site keys") and private keys ("secret keys") in the Configuration UI or in `properties-local.xml`:
+   * [\[SINCE Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md)
+     * To use **reCAPTCHA v2** only, set the `v2` public and private keys (and leave the `v3` keys blank).
+     * To use **reCAPTCHA v3**, set **both** the `v3` and `v2` key pairs: reCAPTCHA v3 runs invisibly first, and automatically falls back to the visible reCAPTCHA v2 challenge when the v3 score is at or below the configured threshold.
+     * For Form Builder / Form Runner forms, you can append `.*.*` or `.<app>.<form>` to scope any `oxf.xforms.xbl.fr.recaptcha.*` property to a specific application or form (bare property names apply globally and to standalone XForms pages):
 
        ```xml
        <property
@@ -103,7 +101,7 @@ You can use this component to show users a captcha, like the one shown in the fo
            name="oxf.xforms.xbl.fr.recaptcha.v3.private-key"
            value="..."/>
        ```
-   *   \[UNTIL Orbeon Forms 2023.1]
+   * [\[UNTIL Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md)
 
        ```xml
        <property
@@ -116,25 +114,25 @@ You can use this component to show users a captcha, like the one shown in the fo
            value="..."/>
        ```
 3. Add the reCAPTCHA component to your form:
-   *   For forms you're creating in Form Builder, enable the reCAPTCHA by setting the following property:
-       *   [\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
+   * For forms created in Form Builder, enable reCAPTCHA by setting:
+     * [\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
-           ```xml
-           <property
-               as="xs:string"
-               name="oxf.fr.detail.captcha.component.*.*"
-               value="fr:recaptcha"
-               xmlns:fr="http://orbeon.org/oxf/xml/form-runner"/>
-           ```
-       *   [\[UNTIL Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
+         ```xml
+         <property
+             as="xs:string"
+             name="oxf.fr.detail.captcha.component.*.*"
+             value="fr:recaptcha"
+             xmlns:fr="http://orbeon.org/oxf/xml/form-runner"/>
+         ```
+     * [\[UNTIL Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
 
-           ```xml
-           <property
-               as="xs:string"
-               name="oxf.fr.detail.captcha.*.*"
-               value="reCAPTCHA"/>
-           ```
-   *   For forms you're creating by writing XForms "by hand", add the component to your form as follows. You'll also want to add handlers for the `fr-verify-done` and maybe `fr-verify-error` events.
+         ```xml
+         <property
+             as="xs:string"
+             name="oxf.fr.detail.captcha.*.*"
+             value="reCAPTCHA"/>
+         ```
+   * For standalone XForms pages written by hand, add the component to your page and listen for `fr-verify-done` (and optionally `fr-verify-error`):
 
        ```xml
        <fr:recaptcha id="my-recaptcha"/>
@@ -144,32 +142,32 @@ You can use this component to show users a captcha, like the one shown in the fo
 
 You can configure:
 
-* The theme using properties, either:
-  *   For forms you're creating with Form Builder, with:
+* The reCAPTCHA v2 widget color theme (`light` or `dark`):
+  * For forms created with Form Builder:
 
       ```xml
-      <property 
-          as="xs:string" 
-          name="oxf.xforms.xbl.fr.recaptcha.theme.*.*" 
+      <property
+          as="xs:string"
+          name="oxf.xforms.xbl.fr.recaptcha.theme.*.*"
           value="light"/>
       ```
-  *   For forms you're creating by writing XForms "by hand", with:
+  * For standalone XForms pages written by hand:
 
       ```xml
-      <property 
-          as="xs:string" 
-          name="oxf.xforms.xbl.fr.recaptcha.theme"     
+      <property
+          as="xs:string"
+          name="oxf.xforms.xbl.fr.recaptcha.theme"
           value="light"/>
       ```
 * The language with the `lang` attribute on the `<html>` element.
-*   When a control is invalid, an alert message appears directly below it. This applies to the reCAPTCHA as well. However, the error summary typically appears just below the reCAPTCHA, causing the alert to be shown twice: once below the reCAPTCHA and again in the summary. To address this, the reCAPTCHA alert is hidden by default using CSS. If you want the alert to be visible below the reCAPTCHA, perhaps because you're not showing the error summary, you can use the following CSS:
+* When a control is invalid, an alert message appears directly below it. This applies to reCAPTCHA as well. However, the error summary typically appears just below the captcha, causing the alert to be shown twice: once below the captcha and again in the summary. To address this, the reCAPTCHA alert is hidden by default using CSS. If you want the alert to be visible below reCAPTCHA, perhaps because you're not showing the error summary, you can use the following CSS:
 
     ```css
     .orbeon .fr-captcha .xbl-fr-recaptcha.xforms-visited .xforms-alert.xforms-active {
-    	display: block;
+        display: block;
     }
     ```
-*   The score threshold (for reCAPTCHA v3 only). When verifying the response, the reCAPTCHA API returns a score between 0 and 1. If the score is higher than the threshold, the verification is considered successful. If it is lower, the component will switch to reCAPTCHA v2 (visible reCAPTCHA) for further verification. The default score threshold is 0.5. You can customize this threshold with the following property:
+* The score threshold (for reCAPTCHA v3 only). When verifying the response, the reCAPTCHA API returns a score between `0.0` and `1.0`. If the score is strictly higher than the threshold, verification succeeds; otherwise, the component switches to reCAPTCHA v2 (visible challenge) for further verification. The default score threshold is `0.5`. You can customize this threshold (with or without an `.*.*` / `.<app>.<form>` suffix) using:
 
     ```xml
     <property
@@ -178,29 +176,29 @@ You can configure:
         value="0.5"/>
     ```
 
-See the [reCAPTCHA documentation](https://developers.google.com/recaptcha/docs/display), under _Look & Feel Customizations_ for more information on the possible values for the `theme` and `lang` properties.
+See the [reCAPTCHA documentation](https://developers.google.com/recaptcha/docs/display), under _Look & Feel Customizations_, for more information on the possible values for `theme` and `lang`.
 
 #### Resetting the captcha
 
 When users submit a form with a captcha and subsequently navigate away from the page containing that form, they can use their browser's back functionality to return to the form. By default, the captcha will appear as already resolved. In some cases, you might prefer to require users to complete a new captcha for each submission they make. If so, you'll want to _reset_ the captcha.
 
-[\[SINCE Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md)
+[\[SINCE Orbeon Forms 2023.1.4\]](../../release-notes/orbeon-forms-2023.1.4.md) [\[SINCE Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md)
 
-Add the following to the process you are running, before the action that navigates away from the page.
+Add the following to the process you are running, before the action that navigates away from the page:
 
 ```xml
 then captcha-reset
 then navigate(uri = "https://www.orbeon.com")
 ```
 
-\[SINCE Orbeon Forms 2022.1.8, 2023.1.3, 2024.1]
+[\[SINCE Orbeon Forms 2022.1.8\]](../../release-notes/orbeon-forms-2022.1.8.md) [\[SINCE Orbeon Forms 2023.1.3\]](../../release-notes/orbeon-forms-2023.1.3.md)
 
-Add the following to the process you are running, before the action that navigates away from the page.
+Add the following to the process you are running, before the action that navigates away from the page:
 
 ```xml
 then xf:dispatch(
-	name     = 'fr-reload',
-	targetid = 'fr-captcha'
+    name     = 'fr-reload',
+    targetid = 'fr-captcha'
 )
 ```
 
@@ -212,11 +210,11 @@ You can use this component to show users a simple captcha like the one shown in 
 
 ![](images/xbl-simple-captcha.png)
 
-Note that this doesn't offer as much security as reCAPTCHA, for example, but it is entirely handled by Orbeon Forms and does not call external services.
+Note that this doesn't offer as much security as reCAPTCHA or Friendly Captcha, for example, but it is entirely handled by Orbeon Forms and does not call external services.
 
 #### Configuration
 
-You enable the simple on-premise captcha by adding the following property to your `properties-local.xml`:
+You enable the on-premise captcha by setting the following property in the Configuration UI or in `properties-local.xml`:
 
 [\[SINCE Orbeon Forms 2023.1.1\]](../../release-notes/orbeon-forms-2023.1.1.md)
 
@@ -224,10 +222,11 @@ You enable the simple on-premise captcha by adding the following property to you
 <property
     as="xs:string"
     name="oxf.fr.detail.captcha.component.*.*"
-    value="OnPremiseCaptcha"/>
+    value="fr:on-premise-captcha"
+    xmlns:fr="http://orbeon.org/oxf/xml/form-runner"/>
 ```
 
-**NOTE: The older `SimpleCaptcha` value is still accepted but deprecated.**
+**NOTE: The older `OnPremiseCaptcha` and `SimpleCaptcha` values are still accepted for backward compatibility, but deprecated.**
 
 [\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md) [\[UNTIL Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md)
 
@@ -251,46 +250,55 @@ You enable the simple on-premise captcha by adding the following property to you
 
 To use this component with plain XForms, where you want the captcha to show in your form, add:
 
+[\[SINCE Orbeon Forms 2023.1.1\]](../../release-notes/orbeon-forms-2023.1.1.md)
+
+```xml
+<fr:on-premise-captcha id="my-on-premise-captcha"/>
+```
+
+[\[UNTIL Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md)
+
 ```xml
 <fr:simple-captcha id="my-simple-captcha"/>
 ```
 
-Most likely, you'll want to add code dispatching an `fr-verify` event to your component to trigger a verification, and listeners on the `fr-verify-done` and `fr-verify-error` events. For more information on this, see the section _Events_ below.
+You'll also want to add listeners on the `fr-verify-done` and `fr-verify-error` events; see _Events_ below.
 
 ### Friendly Captcha
 
 [\[SINCE Orbeon Forms 2023.1.4\]](../../release-notes/orbeon-forms-2023.1.4.md)
 
-Similar to reCAPTCHA, you must configure properties in `properties-local.xml`. You start by enabling Friendly Captcha by setting the following property:
+Similar to reCAPTCHA, you can configure Friendly Captcha in the Configuration UI or in `properties-local.xml`. Start by enabling Friendly Captcha:
 
 ```xml
 <property
     as="xs:string"
     name="oxf.fr.detail.captcha.component.*.*"
-    value="fr:friendly-captcha"/>
+    value="fr:friendly-captcha"
+    xmlns:fr="http://orbeon.org/oxf/xml/form-runner"/>
 ```
 
-You must configure keys, which you obtain by signing up with [Friendly Captcha](https://friendlycaptcha.com/) and following their [documentation](https://docs.friendlycaptcha.com/).
+You must configure keys, which you obtain by signing up with [Friendly Captcha](https://friendlycaptcha.com/) and following their [documentation](https://docs.friendlycaptcha.com/). In Form Runner, all `oxf.xforms.xbl.fr.friendly-captcha.*` properties below can also be suffixed with `.*.*` or `.<app>.<form>` to scope them to specific applications or forms.
 
-The public key (or application, or "site key") is set with:
+The public key (or application / "site key") is set with:
 
 ```xml
 <property
-	as="xs:string"
-	name="oxf.xforms.xbl.fr.friendly-captcha.public-key"
-	value="..."/>
+    as="xs:string"
+    name="oxf.xforms.xbl.fr.friendly-captcha.public-key"
+    value="..."/>
 ```
 
 The private key is set with:
 
 ```xml
 <property
-	as="xs:string"
-	name="oxf.xforms.xbl.fr.friendly-captcha.private-key"
-	value="..."/>
+    as="xs:string"
+    name="oxf.xforms.xbl.fr.friendly-captcha.private-key"
+    value="..."/>
 ```
 
-The private key will remain on the Orbeon Forms server and be sent server-side to the Friendly Captcha API endpoint to verify the captcha. It will never be shown to the end-user.
+The private key remains on the Orbeon Forms server and is sent server-side to the Friendly Captcha API endpoint to verify the captcha. It is never exposed to the end-user.
 
 As of Orbeon Forms 2023.1.4, Orbeon Forms uses version 0.9.16 of the Friendly Captcha widget. You can change the URL to the widget script with the following property:
 
@@ -304,9 +312,9 @@ As of Orbeon Forms 2023.1.4, Orbeon Forms uses version 0.9.16 of the Friendly Ca
 You can configure the Friendly Captcha start mode with the following property:
 
 ```xml
-<property 
-    as="xs:string" 
-    name="oxf.xforms.xbl.fr.friendly-captcha.start-mode"                
+<property
+    as="xs:string"
+    name="oxf.xforms.xbl.fr.friendly-captcha.start-mode"
     value="auto"/>
 ```
 
@@ -316,13 +324,28 @@ Allowed values:
 * `focus`: the solver starts when the user focuses in the form or presses the start button in the widget
 * `none`: the solver only starts when the user presses the start button
 
+[\[SINCE Orbeon Forms 2023.1.7\]](../../release-notes/orbeon-forms-2023.1.7.md) [\[SINCE Orbeon Forms 2024.1.1\]](../../release-notes/orbeon-forms-2024.1.1.md)
+
+If you use Friendly Captcha's dedicated EU endpoints (or custom proxy endpoints), you can override the server verification URL and client puzzle endpoint:
+
+```xml
+<property
+    as="xs:string"
+    name="oxf.xforms.xbl.fr.friendly-captcha.server-endpoint"
+    value="https://eu-api.friendlycaptcha.eu/api/v1/siteverify"/>
+<property
+    as="xs:string"
+    name="oxf.xforms.xbl.fr.friendly-captcha.client-endpoint"
+    value="https://eu-api.friendlycaptcha.eu/api/v1/puzzle"/>
+```
+
 ## Advanced configuration
 
 ### Captcha location
 
 #### Configuration
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 The following property allows you to configure where the captcha is shown, if enabled. The possible values are:
 
@@ -334,9 +357,9 @@ The following property allows you to configure where the captcha is shown, if en
 Only use `inside-wizard`, `inside-wizard-first-page`, or `inside-wizard-last-page` if your form is using the [wizard view](../feature/wizard-view.md). If you use one of these tokens without the wizard view, the captcha will not be displayed.
 
 ```xml
-<property 
-    as="xs:string"  
-    name="oxf.fr.detail.captcha.location.*.*"                         
+<property
+    as="xs:string"
+    name="oxf.fr.detail.captcha.location.*.*"
     value="inside-wizard"/>
 ```
 
@@ -356,41 +379,43 @@ Then:
 
 ### Captcha visibility
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
-When the captcha is enabled, you can control its visibility with the following property. The default value is `true` (shown below), and you can use a [value template](../../xforms/attribute-value-templates.md), to make it dynamic.
+When the captcha is enabled, you can control its visibility with the following property. The default value is `true` (shown below), and you can use a [value template](../../xforms/attribute-value-templates.md) to make it dynamic.
 
 Even when not visible according to this property (i.e. your value template returns `false`), as long as the captcha is enabled, solving it is required; so this property isn't intended to be used to dynamically decide whether to have a captcha on a page or not, but it is to decide at what point during the form filling process you want the captcha to show.
 
 ```xml
-<property 
-    as="xs:string"  
-    name="oxf.fr.detail.captcha.visible.*.*"                          
+<property
+    as="xs:string"
+    name="oxf.fr.detail.captcha.visible.*.*"
     value="true"/>
 ```
 
 ### Events
 
-The `fr:recaptcha`, `fr:on-premise-captcha` (formerly: `fr:simple-captcha`), and `fr:friendly-captcha` components support the same events:
+The `fr:recaptcha`, `fr:on-premise-captcha` (formerly `fr:simple-captcha`), and `fr:friendly-captcha` components support the same events:
 
-1. **Verifying the answer entered by users** — Some implementations don't include a _Verify_ button that triggers the value entered by users to be checked. This is to give more control to you, the form author, as to when the verification is done. For instance, you might want to verify the captcha when users click on a _Save_ button on your form. To trigger the value to be verified, dispatch a `fr-verify` event to the captcha.
-2. **Verification succeeded** — When the verification succeeds, the component dispatches a `fr-verify-done` event. The example below, using the reCAPTCHA, listens to that event to run a submission.
-3. **Verification failed** — When the verification fails, you get the `fr-verify-error` event. The example below, using the reCAPTCHA, listens to that event to show a case id `failure-case` (which might tell users the verification failed).
-4.  **Loading another captcha** — Specifically for the reCAPTCHA, as part of the context information for the fr-verify-error event, you get an error code, which you can access with `event('fr-error-code')`. This is the error code returned by the reCAPTCHA API, which is a string. Its value can either be:
+1. **Triggering verification**:
+   * [\[SINCE Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md) Verification happens automatically as soon as the user completes the captcha challenge (or enters an answer in `fr:on-premise-captcha`).
+   * [\[UNTIL Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md) To trigger verification of the answer entered by the user (for example when clicking a _Save_ button), dispatch an `fr-verify` event to the captcha component.
+2. **Verification succeeded** — When verification succeeds, the component dispatches an `fr-verify-done` event. The example below, using `fr:recaptcha`, listens to that event to run a submission.
+3. **Verification failed** — When verification fails, the component dispatches an `fr-verify-error` event. The example below listens to that event to show a case with id `failure-case` (which might tell users verification failed).
+4. **Loading another challenge** — Dispatching `fr-reload` to the captcha component resets it and loads a new challenge. Specifically for `fr:recaptcha`, as part of the context information for the `fr-verify-error` event, you can read the error code via `event('fr-error-code')`:
+   * `empty` — users didn't complete the challenge; you can notify users and keep the same challenge.
+   * One of the values listed in the [reCAPTCHA API documentation](https://developers.google.com/recaptcha/docs/verify?csw=1) (under _Error Code Reference_) — when this happens, you can notify users and dispatch `fr-reload` to load a new challenge (for added safety, reCAPTCHA does not allow retrying the same challenge).
 
-    * `empty` — this tells you users didn't provide any answer. When that happens, you could notify users and keep the same challenge.
-    * One of the values listed in the [reCAPTCHA API documentation](https://developers.google.com/recaptcha/docs/verify?csw=1) (look for the table under _Error Code Reference_). When this happens, you could notify users, and _need_ to change the challenge by dispatching `fr-reload` to the reCAPTCHA. (For added safety, the reCAPTCHA won't let users try to solve the same captcha multiple times.)
-
-    ```xml
-    <fr:recaptcha id="my-captcha">
-        <xf:send ev:event="fr-verify-done" submission="save-submission"/>
-        <xf:action ev:event="fr-verify-error">
-            <xf:toggle case="failure-case"/>
-            <xf:dispatch target="my-captcha" name="fr-reload"/>
-        </xf:action>
-    </fr:recaptcha>
-    ```
+   ```xml
+   <fr:recaptcha id="my-captcha">
+       <xf:send event="fr-verify-done" submission="save-submission"/>
+       <xf:action event="fr-verify-error">
+           <xf:toggle case="failure-case"/>
+           <xf:dispatch targetid="my-captcha" name="fr-reload"/>
+       </xf:action>
+   </fr:recaptcha>
+   ```
 
 ## See also
 
+* [Secrets](../../configuration/advanced/secrets.md)
 * [Stop spammers by adding a CAPTCHA to your forms](https://blog.orbeon.com/2011/12/stop-spammer-by-adding-captcha-to-your.html)
