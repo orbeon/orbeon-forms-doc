@@ -134,17 +134,19 @@ You can set HTTP headers dynamically when calling an HTTP service, in the same w
 To set an HTTP header:
 
 1. First, define the header in the HTTP Service Editor under the "HTTP Headers" section (see [HTTP headers](http-services.md#http-headers)).
-2. In the Actions Editor, under "Service Request Actions", select "Control Value" or "Formula" in the first dropdown.
-3. In the destination dropdown, select the header you want to set. Headers are grouped separately from URL parameters in the dropdown list.
+2. In the Action Editor, add a parameter to the **Call Service** step and select **Control Value**, **Formula**, or **Secret** in the first dropdown.
+3. In the destination dropdown, select the header you want to set. Headers are grouped separately from URL parameters in the dropdown list (and when **Secret** is selected, only HTTP headers are offered).
 
 Parameters:
 
 * **Control** (when using "Control Value"):
   * Specifies the control whose value must be used as the header value.
 * **Formula** (when using "Formula"):
-  * An XPath expression that evaluates to the header value.
+  * An XPath expression that evaluates to the header value (evaluated during the outbound HTTP service call, so `fr:secret()` works with **HTTP Services only** secrets).
+* **Secret** (when using "Secret"):
+  * Lets you pick a [configuration secret](../configuration/advanced/secrets.md) in scope for the form (or enter a secret name to be configured on the target environment) and format it as a **Raw value** or **Bearer token** (`Bearer <secret>`).
 * **Destination**:
-  * The dropdown lists both URL parameters and HTTP headers defined in the HTTP Service Editor, organized into separate groups for easy identification.
+  * The dropdown lists URL parameters and HTTP headers defined in the HTTP Service Editor, organized into separate groups for easy identification.
 
 ![Action request HTTP headers](images/actions-request-http-headers.png)
 

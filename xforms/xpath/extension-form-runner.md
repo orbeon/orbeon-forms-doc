@@ -570,8 +570,8 @@ Resolves a user-defined configuration secret on the server for the current Form 
 
 Access control (`@fr:secret-access` on the underlying `<property>`, configured under **Encryption & Secrets** in `/fr/orbeon/configuration`):
 
-* **`service` (HTTP Services only)**: Returns the secret value **only** while evaluating HTTP authentication credentials (`xxf:username` / `xxf:password`) or `<xf:header>` values of a server-side outbound `http://` or `https://` service submission (including Form Runner [`send()`](/form-runner/advanced/buttons-and-processes/actions-form-runner-send.md) request headers). When `@fr:secret-allowed-urls` is configured, the outbound request's target URL must match one of the allowed `http://` or `https://` URL prefixes; otherwise, `fr:secret()` returns the empty sequence.
-* **`xpath` (Form XPath)**: Returns the secret value in any server-side XPath expression within a matching `(app, form, profile)` (including formulas, `<xf:setvalue>`, and Actions Editor dynamic header formulas).
+* **`service` (HTTP Services only)**: Returns the secret value **only** while evaluating HTTP authentication credentials (`xxf:username` / `xxf:password`) or request headers (`<xf:header>`, Form Builder HTTP Service headers, Form Builder Action `<fr:service-call><fr:header>` steps, and Form Runner [`send()`](/form-runner/advanced/buttons-and-processes/actions-form-runner-send.md) request headers) of a server-side outbound `http://` or `https://` service submission. When `@fr:secret-allowed-urls` is configured, the outbound request's target URL must match one of the allowed `http://` or `https://` URL prefixes; otherwise, `fr:secret()` returns the empty sequence.
+* **`xpath` (Form XPath)**: Returns the secret value in any server-side XPath expression within a matching `(app, form, profile)`.
 * **`none` (Server only, default)**: Always returns the empty sequence in XPath.
 
 `fr:secret()` is evaluated exclusively on the server; secrets are never sent to the browser (including offline forms) and are never returned by `xxf:property()`. If no matching secret exists or the current execution context is not permitted, `fr:secret()` returns the empty sequence.
@@ -591,11 +591,9 @@ Examples:
     </property>
     ```
 
-* **Form Builder HTTP Service Basic Authentication** (works with `fr:secret-access="service"`): in the HTTP Service Editor → **Advanced** tab → enable **HTTP Authentication** and set **Password** to:
-
-    ```text
-    {fr:secret('crm-password')}
-    ```
+* **Form Builder HTTP Service & Action Editor** (works with `fr:secret-access="service"`):
+  * In the HTTP Service Editor, choose **Secret** as the **Source** of an HTTP header (with **Raw value** or **Bearer token** format), or choose **Secret** as the **Credential Source** under **Advanced** → **HTTP Authentication**.
+  * In the Action Editor, choose **Secret** on a **Call Service** parameter row targeting an HTTP header.
 
 * **XForms `<xf:submission>` header** (works with `fr:secret-access="service"`):
 
@@ -605,8 +603,6 @@ Examples:
         <xf:value value="concat('Bearer ', fr:secret('crm-token'))"/>
     </xf:header>
     ```
-
-  *(Note: setting a service header dynamically from the Form Builder Action Editor via **Formula** evaluates the formula before the HTTP service request is sent and therefore currently requires **Form XPath** / `fr:secret-access="xpath"`.)*
 
 See [Encrypted configuration secrets and root key rotation](/configuration/advanced/secrets.md) for full configuration details.
 

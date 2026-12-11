@@ -130,7 +130,7 @@ While the application, form, and profile scope determines **which forms** a secr
 | :--- | :--- | :--- | :--- |
 | **Server only** *(default)* | Orbeon Forms built-in server features (such as email/SMTP, S3, field-level encryption, and access tokens) | `fr:secret()`, `xxf:property()`, all form formulas, HTTP services, processes, offline forms, logs | Operational passwords, SMTP passwords, S3 credentials |
 | **HTTP Services only** *(recommended for integrations)* | `fr:secret('<name>')` **only** when evaluating HTTP authentication credentials or request headers of a server-side outbound `http://` or `https://` service call matching **Allowed URL Prefixes** | Non-matching destination URLs, form formulas (calculated values, validations, visibility), displayed fields, saved form data, browser redirects, `xxf:property()`, offline forms, logs | REST API `Bearer` tokens, HTTP Basic passwords, webhook API keys |
-| **Form XPath** | `fr:secret('<name>')` in any server-side XPath expression or action formula within a matching application, form, and profile | `xxf:property()`, browser and offline form definitions, logs | Custom server-side payload signing or dynamic header formulas in Form Builder actions |
+| **Form XPath** | `fr:secret('<name>')` in any server-side XPath expression or action formula within a matching application, form, and profile | `xxf:property()`, browser and offline form definitions, logs | Custom server-side payload signing or non-header formulas |
 
 When **HTTP Services only** is selected, we strongly recommend specifying **Allowed URL Prefixes**—one or more `http://` or `https://` URL prefixes (for example, `https://api.crm.acme.com/v1/`). Orbeon Forms will only resolve `fr:secret()` when the outbound HTTP request targets one of those prefixes, preventing a form author in scope from sending the credential to any other host or path.
 
@@ -151,13 +151,12 @@ Once an administrator has created a user-defined secret (for example, `crm-token
     </property>
     ```
 
-* **Form Builder [HTTP Services](../../form-builder/http-services.md) — HTTP Basic Authentication** *(works with **HTTP Services only**)*: in the HTTP Service Editor → **Advanced** tab, enable **HTTP Authentication** and set **Password** to:
+* **Form Builder [HTTP Services](../../form-builder/http-services.md) — HTTP Headers and HTTP Basic Authentication** *(works with **HTTP Services only**)*:
+  * In the HTTP Service Editor → **Definition** → **HTTP Headers**, add a header (such as `Authorization` or `X-Api-Key`), set **Source** to **Secret**, pick or enter the secret name (such as `crm-token`), and choose **Raw value** or **Bearer token** (`Bearer <secret>`).
+  * In the HTTP Service Editor → **Advanced** tab, enable **HTTP Authentication**, set **Credential Source** to **Secret**, and pick or enter the secret name (such as `crm-password`).
+  * Clicking **Test** inside the HTTP Service Editor resolves secrets in scope for the edited form's application and form name (provided your user has Form Builder permissions for that application and form), while still enforcing **Allowed URL Prefixes**.
 
-    ```text
-    {fr:secret('crm-password')}
-    ```
-
-* **Form Builder Actions — Dynamic HTTP header formula** *(currently requires **Form XPath** access)*: in the Action Editor, add a **Call Service** parameter with **Formula** set to `fr:secret('crm-token')` (or `concat('Bearer ', fr:secret('crm-token'))`) targeting the service header.
+* **Form Builder [Actions](../../form-builder/actions.md#setting-http-headers) — `Call Service` HTTP headers** *(works with **HTTP Services only**)*: in the Action Editor, add a parameter on a **Call Service** step, select **Secret** in the first dropdown, choose or enter the secret name (with **Raw value** or **Bearer token**), and pick the target HTTP header. (You can also select **Formula** to write a custom header expression calling `fr:secret('crm-token')`.)
 
 For complete details on `fr:secret()`, see [XPath Form Runner functions — `fr:secret()`](../../xforms/xpath/extension-form-runner.md#frsecret).
 

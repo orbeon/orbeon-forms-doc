@@ -69,8 +69,11 @@ Here is [how to set URL parameters from an action](actions.md#passing-url-parame
 The HTTP headers section allows you to specify custom HTTP headers to send with the service request, similar to how URL parameters work.
 
 * You can add as many HTTP headers as needed using the "+" button.
-* A non-blank header value specifies a default value for the header.
-* An action can set the value of a header.
+* For each header, choose how its default value is provided under **Source**:
+  * **Text**: A static literal default value (or leave blank when set dynamically by an action).
+  * **Formula**: An XPath expression evaluated when the service is called.
+  * **Secret**: A named [configuration secret](../configuration/advanced/secrets.md) in scope for the form, formatted either as a **Raw value** or as a **Bearer token** (`Bearer <secret>`).
+* An action can override the value of a header when calling the service.
 
 Here is [how to set HTTP headers from an action](actions.md#setting-http-headers).
 
@@ -113,9 +116,9 @@ The "Advanced" tab allows you to set advanced service parameters:
   * \[SINCE Orbeon Forms 2020.1]
   * Check this if you know that the service returns binary content, such as an image. This is necessary if the [`<fr:control-setattachment>`](actions-syntax.md#setting-the-value-of-an-attachment-control) action makes use of the response.
 * **HTTP Authentication**
-  * Whether to use HTTP authentication.
+  * Whether to use HTTP Basic authentication.
   * **Username:** Username to use.
-  * **Password:** Password to use.
+  * **Credential Source:** Choose **Password** to enter a password directly, or **Secret** to select or enter the name of a [configuration secret](../configuration/advanced/secrets.md).
 * **SOAP Service**
   * Whether this is a SOAP service
 * **SOAP Action**
