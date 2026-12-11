@@ -69,7 +69,7 @@ Here is [how to set URL parameters from an action](actions.md#passing-url-parame
 The HTTP headers section allows you to specify custom HTTP headers to send with the service request, similar to how URL parameters work.
 
 * You can add as many HTTP headers as needed using the "+" button.
-* For each header, choose how its default value is provided under **Source**:
+* Under **Default Value**, choose how each header's default value is provided:
   * **Text**: A static literal default value (or leave blank when set dynamically by an action).
   * **Formula**: An XPath expression evaluated when the service is called.
   * **Secret**: A named [configuration secret](../configuration/advanced/secrets.md) in scope for the form, formatted either as a **Raw value** or as a **Bearer token** (`Bearer <secret>`).
@@ -118,7 +118,7 @@ The "Advanced" tab allows you to set advanced service parameters:
 * **HTTP Authentication**
   * Whether to use HTTP Basic authentication.
   * **Username:** Username to use.
-  * **Credential Source:** Choose **Password** to enter a password directly, or **Secret** to select or enter the name of a [configuration secret](../configuration/advanced/secrets.md).
+  * **Password:** Choose **Password** to enter a password directly, or **Secret** to select or enter the name of a [configuration secret](../configuration/advanced/secrets.md).
 * **SOAP Service**
   * Whether this is a SOAP service
 * **SOAP Action**

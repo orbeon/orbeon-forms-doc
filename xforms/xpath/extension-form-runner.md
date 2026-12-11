@@ -592,7 +592,7 @@ Examples:
     ```
 
 * **Form Builder HTTP Service & Action Editor** (works with `fr:secret-access="service"`):
-  * In the HTTP Service Editor, choose **Secret** as the **Source** of an HTTP header (with **Raw value** or **Bearer token** format), or choose **Secret** as the **Credential Source** under **Advanced** → **HTTP Authentication**.
+  * In the HTTP Service Editor, choose **Secret** under **Default Value** for an HTTP header (with **Raw value** or **Bearer token** format), or choose **Secret** under **Advanced** → **HTTP Authentication** → **Password**.
   * In the Action Editor, choose **Secret** on a **Call Service** parameter row targeting an HTTP header.
 
 * **XForms `<xf:submission>` header** (works with `fr:secret-access="service"`):

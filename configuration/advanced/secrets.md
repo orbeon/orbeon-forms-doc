@@ -152,8 +152,8 @@ Once an administrator has created a user-defined secret (for example, `crm-token
     ```
 
 * **Form Builder [HTTP Services](../../form-builder/http-services.md) — HTTP Headers and HTTP Basic Authentication** *(works with **HTTP Services only**)*:
-  * In the HTTP Service Editor → **Definition** → **HTTP Headers**, add a header (such as `Authorization` or `X-Api-Key`), set **Source** to **Secret**, pick or enter the secret name (such as `crm-token`), and choose **Raw value** or **Bearer token** (`Bearer <secret>`).
-  * In the HTTP Service Editor → **Advanced** tab, enable **HTTP Authentication**, set **Credential Source** to **Secret**, and pick or enter the secret name (such as `crm-password`).
+  * In the HTTP Service Editor → **Definition** → **HTTP Headers**, add a header (such as `Authorization` or `X-Api-Key`), select **Secret** under **Default Value**, pick or enter the secret name (such as `crm-token`), and choose **Raw value** or **Bearer token** (`Bearer <secret>`).
+  * In the HTTP Service Editor → **Advanced** tab, enable **HTTP Authentication**, select **Secret** under **Password**, and pick or enter the secret name (such as `crm-password`).
   * Clicking **Test** inside the HTTP Service Editor resolves secrets in scope for the edited form's application and form name (provided your user has Form Builder permissions for that application and form), while still enforcing **Allowed URL Prefixes**.
 
 * **Form Builder [Actions](../../form-builder/actions.md#setting-http-headers) — `Call Service` HTTP headers** *(works with **HTTP Services only**)*: in the Action Editor, add a parameter on a **Call Service** step, select **Secret** in the first dropdown, choose or enter the secret name (with **Raw value** or **Bearer token**), and pick the target HTTP header. (You can also select **Formula** to write a custom header expression calling `fr:secret('crm-token')`.)
