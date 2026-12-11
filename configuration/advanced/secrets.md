@@ -124,7 +124,7 @@ Orbeon Forms exposes its built-in server passwords and provider credentials dire
 Under **Encryption & Secrets** → **User-Defined Secrets**, administrators can create and scope encrypted secrets—globally, or for a specific application or form selected in the left sidebar (and optionally scoped to [property profiles](../properties/property-profiles.md)):
 
 * Named with a short identifier such as `crm-token` or `erp-password` (letters, digits, `-`, or `_`).
-* Retrieved on the server using [`fr:secret('crm-token')`](../../xforms/xpath/extension-form-runner.md#frsecret) according to the configured **Form Access** policy below (or kept **Server only** for custom server-side Scala/Java code reading `oxf.fr.secret.<name>.<app>.<form>`).
+* Retrieved on the server using [`fr:secret('crm-token')`](../../xforms/xpath/extension-form-runner.md#frsecret) according to the configured **Form Access** policy below (or set to **Disabled** to temporarily turn off a secret, revoke an inherited secret for a specific application or form, or reserve it for custom server-side JVM code).
 
 {% hint style="warning" %}
 To prevent accidental plain-text storage, the **Custom Properties** tab rejects unencrypted properties whose names contain sensitive terms (such as `password`, `credential`, `api-key`, `accesskey`, `private-key`, or `oxf.fr.secret.*`), and arbitrary regular properties cannot be encrypted. Manage user-defined integration secrets in **Encryption & Secrets**, and built-in server credentials in their dedicated Configuration UI settings or in `properties-local.xml`.
@@ -136,9 +136,9 @@ While the application, form, and profile scope determines **which forms** a secr
 
 | Form Access | Where It Can Be Used | Where It Is Blocked | Typical Use Case |
 | :--- | :--- | :--- | :--- |
-| **Server only** *(default)* | Orbeon Forms built-in server features (such as email/SMTP, S3, field-level encryption, and access tokens) | `fr:secret()`, `xxf:property()`, all form formulas, HTTP services, processes, offline forms, logs | Operational passwords, SMTP passwords, S3 credentials |
-| **HTTP Services only** *(recommended for integrations)* | `fr:secret('<name>')` **only** when evaluating HTTP authentication credentials or request headers of a server-side outbound `http://` or `https://` service call matching **Allowed URL Prefixes** | Non-matching destination URLs, form formulas (calculated values, validations, visibility), displayed fields, saved form data, browser redirects, `xxf:property()`, offline forms, logs | REST API `Bearer` tokens, HTTP Basic passwords, webhook API keys |
+| **HTTP Services only** *(default; recommended for integrations)* | `fr:secret('<name>')` **only** when evaluating HTTP authentication credentials or request headers of a server-side outbound `http://` or `https://` service call matching **Allowed URL Prefixes** | Non-matching destination URLs, form formulas (calculated values, validations, visibility), displayed fields, saved form data, browser redirects, `xxf:property()`, offline forms, logs | REST API `Bearer` tokens, HTTP Basic passwords, webhook API keys |
 | **Form XPath** | `fr:secret('<name>')` in any server-side XPath expression or action formula within a matching application, form, and profile | `xxf:property()`, browser and offline form definitions, logs | Custom server-side payload signing or non-header formulas |
+| **Disabled** | Not accessible to forms (only readable directly from the server-side JVM `PropertySet` as `oxf.fr.secret.<name>.<app>.<form>`) | `fr:secret()`, `xxf:property()`, all form formulas, HTTP services, processes, offline forms, logs | Temporarily disabling a secret in place, revoking an inherited secret for a specific app/form scope, or custom JVM extensions |
 
 When **HTTP Services only** is selected, we strongly recommend specifying **Allowed URL Prefixes**—one or more `http://` or `https://` URL prefixes (for example, `https://api.crm.acme.com/v1/`). Orbeon Forms will only resolve `fr:secret()` when the outbound HTTP request targets one of those prefixes, preventing a form author in scope from sending the credential to any other host or path.
 
@@ -201,7 +201,7 @@ For security reviews and compliance audits, database-backed configuration secret
   * Each encrypted entry carries a non-secret 8-hex-character key identifier derived via `HmacSHA256` from the root key, allowing Orbeon Forms to select the matching active or fallback root key during rotation without trial decryption across unrelated keys.
 * **Database tamper and privilege-escalation protection**:
   * The property name, access policy (`fr:secret-access`), and canonicalized allowed URL prefixes (`fr:secret-allowed-urls`) are cryptographically bound into the `AES-256-GCM` Additional Authenticated Data (AAD).
-  * Modifying a database row directly—such as copying an encrypted value to another property name, escalating `Server only` or `HTTP Services only` to `Form XPath`, or widening `fr:secret-allowed-urls`—causes `AES-256-GCM` authentication to fail and the secret to be rejected.
+  * Modifying a database row directly—such as copying an encrypted value to another property name, escalating `Disabled` or `HTTP Services only` to `Form XPath`, or widening `fr:secret-allowed-urls`—causes `AES-256-GCM` authentication to fail and the secret to be rejected.
   * When an administrator updates a secret's scope, access policy, or allowed URL prefixes in `/fr/orbeon/configuration`, Orbeon Forms unwraps and re-encrypts the secret on the server under the updated policy AAD without requiring the secret to be re-entered.
   * Database-backed configuration rejects `oxf.crypto.*` boot properties, arbitrary regular properties marked `encrypted="true"`, and unencrypted properties whose names match sensitive patterns (`password`, `credential`, `api-key`, `accesskey`, `secretaccesskey`, `private-key`, `oxf.fr.secret.*`).
 * **Strict outbound URL-prefix matching**:
