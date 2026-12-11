@@ -29,7 +29,12 @@ In Form Builder, to mark a field for encryption, open the "Control Settings" dia
 	value="SET THIS PASSWORD"/>
 ```
 
-[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Alternatively, instead of storing `oxf.fr.field-encryption.password` in `properties-local.xml`, you can configure and rotate it through the **Configuration** web UI (`/fr/orbeon/configuration` → **Encryption & Secrets**), where it is stored encrypted in the database under the root key. See [Encrypted configuration secrets and root key rotation](../configuration/advanced/secrets.md).
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Alternatively, instead of storing `oxf.fr.field-encryption.password` in `properties-local.xml`, you can manage and rotate it through the **Configuration** web UI (`/fr/orbeon/configuration` → **Encryption & Secrets** → **Field-Level Encryption**), where it is stored encrypted in the database under the root key:
+
+* If `oxf.fr.field-encryption.password` is already set in `properties-local.xml`, click **Import to Database** and **Save** to encrypt the existing password in the database without changing it, then remove the plain-text entry from `properties-local.xml` (no database re-encryption required).
+* When rotating to a new password in `/fr/orbeon/configuration`, Orbeon Forms automatically stages the previous password as the read-only fallback, reminds you to re-encrypt forms on `/fr/admin`, and provides a **Verify Encrypted Data** check to confirm that all encrypted fields and attachments decrypt with the active password before you clear the fallback password.
+
+See [Encrypted configuration secrets and root key rotation](../configuration/advanced/secrets.md).
 
 {% hint style="warning" %}
 The field encryption password must remain stable to ensure that existing encrypted values can be read. If the password is changed or lost, the existing data will no longer be readable.

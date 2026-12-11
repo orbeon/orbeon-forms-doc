@@ -95,14 +95,22 @@ You can rotate the root key without downtime or re-encrypting form data:
 
 All secret dialogs in `/fr/orbeon/configuration` are **write-only**: once saved, secret values are never displayed again or sent back to the browser.
 
+### Importing existing secrets from `properties-local.xml`
+
+When a built-in password or server credential is currently configured in `properties-local.xml` (showing the `Configured in properties-local.xml` badge) and a root key is available, an **Import to Database** button appears on its card:
+
+* Clicking **Import to Database** reads the current secret on the server and encrypts it under the active root key without changing its value or sending it through the browser.
+* After clicking **Save**, the encrypted database entry overrides `properties-local.xml` (`Overrides properties-local.xml` badge). You can then remove the plain-text property from `properties-local.xml`—for `oxf.fr.field-encryption.password`, no form data or attachments need to be re-encrypted because the underlying field-encryption password has not changed.
+
 ### Built-in operational passwords and server credentials
 
 Orbeon Forms exposes its built-in server passwords and provider credentials directly in their corresponding `/fr/orbeon/configuration` categories:
 
-* **Field-Level Encryption (`oxf.fr.field-encryption.password`)**: Managed under **Encryption & Secrets** → **Field-Level Encryption**.
-  * Provides a built-in random password generator, strength and length validation, and a confirmation checkbox reminding you to back up the password externally before saving.
-  * When rotating an existing database-stored field-encryption password to a new value, the dialog can automatically move the previous encrypted password into `oxf.fr.field-encryption.password.read-fallback` so existing encrypted form data stays readable while you run [re-encryption](../../form-runner/feature/forms-admin-page.md#re-encryption) on `/fr/admin`.
-  * If `oxf.fr.field-encryption.password` is currently set in `properties-local.xml` (Step 1) and you move or rotate it into `/fr/orbeon/configuration` (Step 2), keep or copy the previous password into `oxf.fr.field-encryption.password.read-fallback` if changing the password, then remove the plain-text property from `properties-local.xml` once verified.
+* **Field-Level Encryption (`oxf.fr.field-encryption.password`)**: Managed under **Encryption & Secrets** → **Field-Level Encryption** (marked **Danger Area**).
+  * Provides a built-in random password generator, strength and length validation, and mandatory confirmation checks reminding you to back up the password externally and re-encrypt existing form data soon.
+  * **Rotating the password**: When rotating an existing field-encryption password (whether stored in the database or in `properties-local.xml`), the dialog automatically stages the previous password in `oxf.fr.field-encryption.password.read-fallback` so existing encrypted form data remains readable while you run [re-encryption](../../form-runner/feature/forms-admin-page.md#re-encryption) on `/fr/admin`. If you edit the new password again before saving, the original active password remains preserved as the read-fallback password.
+  * **Destructive-change confirmation**: If a read-fallback password is already saved from an earlier rotation (or if you uncheck keeping the previous password as fallback, or replace an existing fallback password), the dialog displays a danger warning and requires typing `ROTATE` or `REPLACE` to prevent accidentally losing access to older un-re-encrypted records.
+  * **Verifying encrypted data before clearing fallback**: Click **Verify Encrypted Data** in the **Field-Level Encryption** header to scan encrypted form records and attachments in the background. Orbeon Forms reports whether all encrypted records now decrypt with the active password—or lists any form versions (e.g. `app/form v1`) that still require the read-fallback password—so you know when it is safe to clear `oxf.fr.field-encryption.password.read-fallback`.
 * **Access Token Password (`oxf.fr.access-token.password`)**: Managed under **Authentication & Security** (below **Access Token Validity** and **State Token Validity**).
 * **MCP Token Passwords (`oxf.fb.mcp.token.password`, `oxf.fr.mcp.token.password`)**: Managed under **MCP** (**Form Builder MCP Server** and **Form Runner MCP Server**), with built-in strong password generation and validation.
 * **Email Transport Credentials (`oxf.fr.email.smtp.credentials.*.*`, `oxf.fr.email.sendgrid.api-key.*.*`)**: Managed under **Email** → **Transport & SMTP Server**, globally or overridden per application, form, or profile.
