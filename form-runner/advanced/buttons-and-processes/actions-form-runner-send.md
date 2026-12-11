@@ -134,6 +134,10 @@ The following parameters can be used:
         ```
         headers = "Foo: {//my-control}"
         ```
+    - [SINCE Orbeon Forms 2026.1] an encrypted [configuration secret](../../../configuration/advanced/secrets.md) configured with **HTTP Services only** (or **Form XPath**) access can be passed in `headers` via [`fr:secret()`](../../../xforms/xpath/extension-form-runner.md#frsecret) (either directly in the Process Editor by choosing **Secret** and **Raw value** or **Bearer token** on a header row, or in process code):
+        ```
+        headers = "Authorization: Bearer {fr:secret('crm-token')}"
+        ```
     - *NOTE: HTTP headers typically do not support all Unicode characters as header values.* 
 
 ### Using properties

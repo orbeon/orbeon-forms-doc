@@ -578,7 +578,7 @@ Access control (`@fr:secret-access` on the underlying `<property>`, configured u
 
 Examples:
 
-* **Form Runner `send()` process action with a `Bearer` token** (works with `fr:secret-access="service"`):
+* **Form Runner `send()` process action with a `Bearer` token** (works with `fr:secret-access="service"`; in the Process Editor, add `headers` on **Send HTTP** and choose **Secret** with **Raw value** or **Bearer token**):
 
     ```xml
     <property as="xs:string" name="oxf.fr.detail.process.send.acme.order">

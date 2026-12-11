@@ -139,6 +139,8 @@ When **HTTP Services only** is selected, we strongly recommend specifying **Allo
 Once an administrator has created a user-defined secret (for example, `crm-token` or `crm-password`), form authors and administrators can reference it by name without ever seeing its value:
 
 * **Form Runner [`send()`](../../form-runner/advanced/buttons-and-processes/actions-form-runner-send.md) process headers** *(works with **HTTP Services only**)*:
+  * In the Process Editor (in Form Builder or `/fr/orbeon/configuration`), add the `headers` parameter on a **Send HTTP** (`send`) step, enter the header name (such as `Authorization` or `X-Api-Key`), choose **Secret**, pick or enter the secret name (such as `crm-token`), and select **Raw value** or **Bearer token** (`Bearer <secret>`).
+  * Or directly in a process definition:
 
     ```xml
     <property as="xs:string" name="oxf.fr.detail.process.send.acme.order">
