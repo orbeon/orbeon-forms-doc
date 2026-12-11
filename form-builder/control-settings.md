@@ -200,18 +200,18 @@ Some controls have custom settings. For example:
 
 The following controls have custom settings:
 
-* [Number](../form-runner/component/number.md#form-builder-customer-settings)
-* [Currency](../form-runner/component/currency.md#form-builder-customer-settings)
+* [Number](../form-runner/component/number.md#form-builder-support)
+* [Currency](../form-runner/component/number.md#form-builder-support)
 * [Country](../form-runner/component/country.md#parameters-and-form-builder-settings) \[SINCE Orbeon Forms 2026.1]
 * [Phone Number](../form-runner/component/phone.md#parameters-and-form-builder-settings) \[SINCE Orbeon Forms 2026.1]
-* [US Phone Number](../form-runner/component/us-phone.md#form-builder-customer-settings)
+* [US Phone Number](../form-runner/component/us-phone.md)
 * Date
 * Time
 * Date and Time
-* [Dropdown Date](../form-runner/component/dropdown-date.md#form-builder-customer-settings)
+* [Dropdown Date](../form-runner/component/dropdown-date.md#configuration)
 * Dropdown
 * Dropdown with Search
-* [File Attachment](../form-runner/component/attachment.md#form-builder-customer-settings)
+* [File Attachment](../form-runner/component/attachment.md#disallowing-attachment-download)
 * [Image Attachment](../form-runner/component/image-attachment.md#form-builder-customer-settings) \[SINCE Orbeon Forms 2022.1]
 
 See also [Control metadata for the Control Settings dialog](metadata.md#control-metadata-for-the-control-settings-dialog)
