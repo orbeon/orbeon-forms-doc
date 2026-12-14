@@ -221,13 +221,13 @@ PDF files keep the font and the size of the built-in theme: to change them, set 
 
 In each of the following cases, Orbeon Forms logs a warning.
 
-Orbeon Forms ignores a theme, and uses the 2025 theme instead, if the theme:
+Orbeon Forms ignores a theme, and uses the 2026 theme instead, if the theme:
 
 - doesn't exist, for example because its name is misspelled;
 - has values, but no `base` property;
 - has a `base` property, but a name which isn't made of lowercase letters and digits, separated by single hyphens.
 
-If the base of a theme doesn't exist or is ignored, if the bases form a loop, or if there are more than 10 themes in the chain of bases, the theme keeps its own values, but on top of the 2025 theme.
+If the base of a theme doesn't exist or is ignored, if the bases form a loop, or if there are more than 10 themes in the chain of bases, the theme keeps its own values, but on top of the 2026 theme.
 
 Orbeon Forms ignores a property of a theme if:
 
