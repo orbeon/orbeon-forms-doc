@@ -89,10 +89,12 @@ This setup is best for cloud deployments where instances of Orbeon Forms typical
 4. Create `redisson-jcache.yaml` in Tomcat's `conf` directory, changing `redis.example.com` to point to your Redis server:
 
     ```yaml
-    codec: !<org.redisson.codec.FuryCodec> {}
+    codec: !<org.redisson.codec.ForyCodec> {}
     singleServerConfig:
         address: "redis://redis.example.com:6379"
     ```
+
+    *NOTE: Prior to Orbeon Forms 2026.1 (Redisson 3.x), this codec was named `org.redisson.codec.FuryCodec`.*
 
 5. In `properties-local.xml`, add the following (modifying the path to `redisson-jcache.yaml` as needed):
 

@@ -152,3 +152,18 @@ The same rule holds for the themes which you define with properties: for a color
 With the 2026 theme, PDF files also follow `accent-color` and the neutral colors, except where the theme sets a value of its own for PDF files, such as the black text and the white backgrounds. For example, another accent color also changes the color of the links in PDF files. To use other values in PDF files, set `print` values.
 
 For more details, see [Main variables](../form-runner/styling/css-variables.md#main-variables) and [PDF files](../form-runner/styling/themes.md#pdf-files).
+
+### Redis replication codec change (Redisson 4 / Apache Fory)
+
+Orbeon Forms 2026.1 upgrades `orbeon-redis-jars.zip` to Redisson 4.9.0 and replaces Apache Fury (`fury-core`) with Apache Fory (`fory-core` 1.7.8), following Apache Fury's rename to Apache Fory and Redisson 4's removal of `FuryCodec`.
+
+**Backward incompatibility:** If you use [Redis session and cache replication](../installation/replication.md#redis-configuration):
+
+* Replace the JAR files in Tomcat's `lib` directory with those from the new `orbeon-redis-jars.zip` (removing the old `redisson-*-3.x`, `fury-core-*`, `guava-*`, and `failureaccess-*` JARs).
+* Update `redisson-jcache.yaml` to use `org.redisson.codec.ForyCodec` instead of `org.redisson.codec.FuryCodec`:
+
+```yaml
+codec: !<org.redisson.codec.ForyCodec> {}
+```
+
+* Because `ForyCodec` is not wire-compatible with `FuryCodec`, flush existing Redis session/cache entries or drain sessions before switching nodes to Orbeon Forms 2026.1 (mixed-version rolling upgrades sharing the same Redis keys are not supported).
