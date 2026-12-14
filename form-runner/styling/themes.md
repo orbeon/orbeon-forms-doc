@@ -92,6 +92,8 @@ The same goes for PDF files: if the base has its own print value for a variable,
 
 A value is a CSS value, as you would write it after the name of the variable in a CSS file. It can use CSS functions, such as `calc()` or `color-mix()`, and refer to other variables, such as `var(--orbeon-accent-color)`.
 
+A value can't use `url()` or `@import`, so that the theme works with a strict [Content-Security-Policy header](/configuration/advanced/content-security-policy.md). To show an image, such as a logo, use a [custom CSS file](css.md#adding-your-own-css-files).
+
 Orbeon Forms doesn't check that a value fits the variable, for example that the value of a color is a color. Check the result in the browser, with both color schemes, and in a PDF file.
 
 ### Bases
@@ -233,6 +235,7 @@ Orbeon Forms ignores a property of a theme if:
 - the property has app and form names, such as `oxf.fr.style.themes.acme.default.accent-color.*.*`;
 - the value has a `;`, a `{`, a `}`, a `[`, a `]`, a `\`, a `!`, or a comment outside of quotes, or a `<` anywhere;
 - the value has a quote which isn't closed, or parentheses which don't match;
+- the value has `url(` or `@import`, even between quotes;
 - the theme is a built-in theme, or another theme with a `css-uri` property.
 
 So `!important` isn't allowed: see [Order of precedence](css-variables.md#order-of-precedence).

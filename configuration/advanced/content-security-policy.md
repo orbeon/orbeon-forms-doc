@@ -30,6 +30,8 @@ A `<style>` element stays inline when:
 - it contains `url(` or `@import`;
 - [combined resources](/configuration/advanced/javascript-css-assets.md#combined-asset-resources) are disabled.
 
+The values of a theme don't keep its CSS inline: Orbeon Forms ignores a value with `url(` or `@import`. See [Themes and values which are ignored](/form-runner/styling/themes.md#themes-and-values-which-are-ignored).
+
 Orbeon Forms doesn't change `style` attributes, for example in rich text content, or the styles which JavaScript libraries add to the page in the browser.
 
 ### Configuration property

@@ -61,7 +61,7 @@ When you change a value, the theme gets its own value for this variable, and the
 
 Hover the name of a line to see the name of the variable, where its value comes from (this theme, a base, or the CSS file), and how many variables follow it.
 
-A value which isn't a valid CSS value isn't kept: the line says so, and the field shows the value in effect again. See [Themes and values which are ignored](themes.md#themes-and-values-which-are-ignored).
+A value which isn't a valid CSS value, or which uses `url()` or `@import`, isn't kept: the line says so, and the field shows the value in effect again. See [Themes and values which are ignored](themes.md#themes-and-values-which-are-ignored).
 
 The theme editor keeps the following values, but warns about them:
 
