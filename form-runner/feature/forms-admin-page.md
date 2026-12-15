@@ -20,21 +20,18 @@ Until Orbeon Forms 2021.1, this page was combined with the [Published Forms page
 
 ## Permissions
 
-If the user has permissions set in `form-builder-permissions.xml`, the Forms Admin page shows and is linked from the Landing page.
+By default, access to `/fr/admin` is denied (`403 Forbidden`). Access and application/form scope are controlled by `oxf.fr.forms-admin.roles` [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) and `form-builder-permissions.xml`:
 
-The list of forms listed depends on the roles set in `form-builder-permissions.xml`. For example, with:
-
-```xml
-<role name="*" app="*" form="*"/>
-```
-
-the user can perform any admin operation on any form. But with:
+* **When `oxf.fr.forms-admin.roles` is set**: only users holding a role listed in `oxf.fr.forms-admin.roles` can open `/fr/admin`. If `form-builder-permissions.xml` has no `<role>` elements, they can administer all published forms across all applications (including global **Reindex** and **Reload Properties**); if `form-builder-permissions.xml` defines `<role>` elements, visible forms on `/fr/admin` are filtered to the user's allowed `app` and `form` scope.
+* **When `oxf.fr.forms-admin.roles` is blank (default)**: access to `/fr/admin` comes from `form-builder-permissions.xml`. With `<role ... app="*" form="*"/>`, the user can administer all forms and run global **Reindex** and **Reload Properties**; with a scoped `<role>`, such as:
 
 ```xml
 <role name="orbeon-user" app="acme" form="*"/>
 ```
 
-the user can perform admin operations on `acme` forms only.
+the user can perform form-level admin operations on `acme` forms only, while global **Reindex** and **Reload Properties** actions remain hidden and restricted to global (`*/*`) Forms Administrators.
+
+For full details on securing `/fr/admin` alongside the Configuration, System Console, and Analytics pages, see [Access control for built-in and admin pages](../access-control/pages.md).
 
 ## Admin operations on published forms
 
@@ -219,7 +216,7 @@ Depending on how much data you have, the reindexing operation can take a while, 
 
 ### UI
 
-In admin view, the Forms Admin page shows a reindex button:
+When signed in with global (`*/*`) Forms Admin permissions (`oxf.fr.forms-admin.roles` with unrestricted scope, or `app="*" form="*"` in `form-builder-permissions.xml`), the Forms Admin page shows a **Reindex** button:
 
 ![Reindex button](../images/home-reindex-button.png)
 
@@ -300,5 +297,6 @@ For each form definition the current user has access to, the following links are
 * [Published Forms page](published-forms-page.md)
 * [Landing page](landing-page.md)
 * [Summary page](summary-page.md)
+* [Access control for built-in and admin pages](../access-control/pages.md)
 * [Access control for deployed forms](../access-control/deployed-forms.md)
 * [Form Builder permissions](../access-control/editing-forms.md#form-builder-permissions)

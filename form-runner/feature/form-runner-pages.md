@@ -20,10 +20,17 @@ The Published Forms page lists all the published forms that are available to the
 
 ## Forms Admin page
 
-The Forms Admin page allows administrators to manage published forms, including making them available or unavailable, and deleting them.
+The Forms Admin page (`/fr/admin`) allows administrators and form authors to manage published forms, including making them available or unavailable, upgrading them, and deleting them.
 
 - **Documentation**: [Forms Admin page](forms-admin-page.md)
 - **Availability**: Since Orbeon Forms 2022.1.
+
+## Configuration, System Console, and Analytics pages
+
+Orbeon Forms also provides administrative and operational pages for managing configuration properties and encrypted secrets (`/fr/orbeon/configuration`), inspecting JVM memory and caches (`/fr/console`, Orbeon Forms PE), and analyzing form sessions and submitted data (`/fr/analytics` and `/fr/<app>/<form>/analytics`).
+
+- **Access control documentation**: [Access control for built-in and admin pages](../access-control/pages.md)
+- **Availability**: Since Orbeon Forms 2026.1.
 
 ## Home page
 

@@ -41,6 +41,11 @@ For the latest default values of Form Runner properties, see [properties-form-ru
     * `oxf.fr.persistence.[provider].versioning`
     * `oxf.fr.persistence.[provider].data-format-version`
 * [Form Runner Access Control](/form-runner/access-control/README.md)
+    * `oxf.fr.configuration.roles`
+    * `oxf.fr.console.roles`
+    * `oxf.fr.forms-admin.roles`
+    * `oxf.fr.analytics.roles.*.*`
+    * `oxf.fr.navbar.admin-menu.enable`
     * `oxf.fr.support-owner-group`
     * `oxf.fr.authentication.method`
     * `oxf.fr.authentication.container.roles`

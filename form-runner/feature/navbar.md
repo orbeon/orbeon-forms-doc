@@ -19,6 +19,9 @@ It features the following elements:
   * [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
   * this is enabled by default
   * available on the Detail page in Edit/View modes when opened from the Summary page
+* The Admin menu
+  * [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+  * this is enabled by default and shown only when the user is authorized for at least one administrative or analytics page
 * The login menu
   * \[SINCE Orbeon Forms 2018.2]
   * this is disabled by default
@@ -81,6 +84,21 @@ Search navigation in the navbar is enabled by default (except in Form Builder). 
 
 You can also place `search-prev` and `search-next` buttons in the Detail page button bar via `oxf.fr.detail.buttons.*.*` or use the `search-prev` and `search-next` actions in custom processes. See [Predefined buttons, processes and dialogs](../advanced/buttons-and-processes/predefined.md) and [Form Runner actions](../advanced/buttons-and-processes/actions-form-runner.md).
 
+### Admin menu
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+When a user is authorized for at least one administrative or analytics page (**Forms Admin**, **Configuration**, **System Console**, or **Forms Analytics**), the navigation bar displays an **Admin** dropdown listing only the pages that user is allowed to open. You can disable this menu globally by setting:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.fr.navbar.admin-menu.enable"
+    value="false"/>
+```
+
+See [Access control for built-in and admin pages](../access-control/pages.md#navigation-bar-admin-menu) for details.
+
 ### Login menu
 
 \[SINCE Orbeon Forms 2018.2]
@@ -132,6 +150,7 @@ See [Token-based permissions](../access-control/tokens.md#using-the-share-dialog
 
 * [Default logo](../../configuration/properties/form-runner.md#default-logo)
 * [Dark mode](dark-mode.md)
+* [Access control for built-in and admin pages](../access-control/pages.md)
 * [Login & Logout](../access-control/login-logout.md)
 * [Token-based permissions](../access-control/tokens.md#using-the-share-dialog)
 * [Revision history](revision-history.md)

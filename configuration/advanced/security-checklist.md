@@ -68,12 +68,12 @@ Use this checklist when deploying an Orbeon Forms instance dedicated to running 
 ### Restrict administrative and discovery pages
 
 - [ ] **Restrict or disable the Landing, Published Forms, and Admin pages:**
-  - If end users access forms only through direct links (for example, `/fr/$app/$form/new`), block access to `/fr/` ([Landing page](../../form-runner/feature/landing-page.md)), `/fr/forms` ([Published Forms page](../../form-runner/feature/published-forms-page.md)), and `/fr/admin` ([Forms Admin page](../../form-runner/feature/forms-admin-page.md)) at the reverse proxy or via `<security-constraint>` in `web.xml`.
+  - If end users access forms only through direct links (for example, `/fr/$app/$form/new`), block access to `/fr/` ([Landing page](../../form-runner/feature/landing-page.md)), `/fr/forms` ([Published Forms page](../../form-runner/feature/published-forms-page.md)), `/fr/admin` ([Forms Admin page](../../form-runner/feature/forms-admin-page.md)), `/fr/orbeon/configuration/*`, `/fr/console`, and `/fr/analytics` at the reverse proxy or via `<security-constraint>` in `web.xml`. See [Access control for built-in and admin pages](../../form-runner/access-control/pages.md).
   - Hide the Landing page link in the navigation bar by setting `oxf.fr.navbar.home-link.enable` to `false`. See [Form Runner navigation bar](../../form-runner/feature/navbar.md#landing-page-link).
   - If authenticated users use the Landing page (`/fr/`), configure `oxf.fr.landing.cards` to exclude `form-builder-forms`, `demo-forms`, and (unless needed) `quick-links`.
-- [ ] **Lock down `form-builder-permissions.xml`:**
-  - If no administrative UI operations are needed on this server, leave `WEB-INF/resources/config/form-builder-permissions.xml` without `<role>` elements (which disables unpublishing/publishing and hides unavailable forms on the Admin page) and block `/fr/admin`.
-  - If administrators use `/fr/admin` on this instance (for example, to toggle form availability, reindex, or re-encrypt), map only a dedicated administrator role in `form-builder-permissions.xml` (never `name="*"`) and require authentication for `/fr/admin`. See [Editing forms](../../form-runner/access-control/editing-forms.md#form-runner-home-page).
+- [ ] **Configure per-page administrative role properties and lock down `form-builder-permissions.xml`:**
+  - If no administrative UI operations are needed on this server, leave `oxf.fr.configuration.roles`, `oxf.fr.console.roles`, `oxf.fr.forms-admin.roles`, and `oxf.fr.analytics.roles.*.*` unset, leave `WEB-INF/resources/config/form-builder-permissions.xml` without `<role>` elements, and block administrative paths at the reverse proxy.
+  - If administrators use `/fr/orbeon/configuration`, `/fr/console`, `/fr/admin`, or `/fr/analytics` on this instance, set only the corresponding role properties (`oxf.fr.configuration.roles`, `oxf.fr.console.roles`, `oxf.fr.forms-admin.roles`, `oxf.fr.analytics.roles.*.*`) to dedicated roles (never `*`) and require authentication for those paths. See [Access control for built-in and admin pages](../../form-runner/access-control/pages.md).
 
 ### Configure access control and permissions for deployed forms
 
@@ -119,11 +119,12 @@ Use this checklist when deploying an internal Orbeon Forms instance where form a
 
 ### Authentication and authoring permissions
 
-- [ ] **Require authentication for Form Builder and admin paths:** Configure your reverse proxy (header-driven method) or `<security-constraint>` in `WEB-INF/web.xml` (container-driven method) to require authentication for `/fr/orbeon/builder/*`, `/fr/admin`, and `/fr/`. See [Users](../../form-runner/access-control/users.md).
-- [ ] **Configure `form-builder-permissions.xml` with least privilege:**
-  - Define explicit `<role name="..." app="..." form="*"/>` entries in `WEB-INF/resources/config/form-builder-permissions.xml` so each group of form authors can only create, edit, and administer forms in their designated application(s).
+- [ ] **Require authentication for Form Builder and admin paths:** Configure your reverse proxy (header-driven method) or `<security-constraint>` in `WEB-INF/web.xml` (container-driven method) to require authentication for `/fr/orbeon/builder/*`, `/fr/admin`, `/fr/orbeon/configuration/*`, `/fr/console`, `/fr/analytics`, and `/fr/`. See [Users](../../form-runner/access-control/users.md) and [Access control for built-in and admin pages](../../form-runner/access-control/pages.md).
+- [ ] **Separate administrative roles from Form Authors:**
+  - Configure `oxf.fr.configuration.roles` (boot-only in `properties-local.xml`), `oxf.fr.console.roles`, `oxf.fr.forms-admin.roles`, and `oxf.fr.analytics.roles.*.*` with dedicated roles so that form authors in `form-builder-permissions.xml` do not automatically gain access to `/fr/orbeon/configuration`, `/fr/console`, `/fr/admin`, or production submission analytics (`/fr/analytics` and `/fr/<app>/<form>/analytics`).
+  - Define explicit `<role name="..." app="..." form="*"/>` entries in `WEB-INF/resources/config/form-builder-permissions.xml` so each group of form authors can only create and edit forms in their designated application(s).
   - Do **not** leave `form-builder-permissions.xml` empty or use `<role name="*" app="*" form="*"/>`, as this allows any user who can reach Form Builder, authenticated or not, to create or modify forms in any application.
-  - Note that roles listed in `form-builder-permissions.xml` also grant access to the [Forms Admin page](../../form-runner/feature/forms-admin-page.md) (`/fr/admin`) for the matching applications. See [Editing forms](../../form-runner/access-control/editing-forms.md).
+  - Note that when `oxf.fr.forms-admin.roles` is left blank, roles in `form-builder-permissions.xml` also grant scoped access to the [Forms Admin page](../../form-runner/feature/forms-admin-page.md) (`/fr/admin`); set `oxf.fr.forms-admin.roles` to gate `/fr/admin` to dedicated Forms Administrators. See [Access control for built-in and admin pages](../../form-runner/access-control/pages.md).
 
 ### Restrict high-risk Form Builder toolbox capabilities
 

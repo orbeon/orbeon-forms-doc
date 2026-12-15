@@ -26,17 +26,20 @@ Orbeon Forms can infer the roles for the current user either based on informatio
 
 ![New Form App Dropdown](../../form-builder/images/new-form-app-dropdown.png)
 
-_LIMITATION: Restrictions on the form name in `form-builder-permissions.xml` are at this point not supported; only restrictions on the app name are supported. This means that you should always use `form="*"`. If you define a restriction on the form name, it won't be enforced at the time the form is created, allowing users to create, save, and publish a form with an undesirable name. However they then won't be able to see the form they created when going back to the Summary page._
+_NOTE: When restricting a role to a specific `form` name (instead of `form="*"`), the Form Builder Summary page, Edit/View modes, publishing, and Form Builder MCP all enforce both `app` and `form`. When creating a new form (`/fr/orbeon/builder/new`), Form Builder constrains the application choice and pre-fills the allowed form name, while the form name input in the Form Settings dialog remains editable; however, saving a draft under an unauthorized form name prevents the user from publishing it, seeing it on the Summary page, or reopening it. See [Filtering by app and form name](pages.md#filtering-by-app-and-form-name) for the full page-by-page breakdown._
 
-## Form Runner Home page
+## Forms Admin and other administrative pages
 
 \[SINCE Orbeon Forms 4.3]
 
-`form-builder-permissions.xml` also impacts the Forms Admin page, which supports making forms available and unavailable.
+`form-builder-permissions.xml` also determines app/form scope on the [Forms Admin page](../feature/forms-admin-page.md) (`/fr/admin`, formerly part of the Home page).
 
-If the configuration is unchanged, by default users cannot unpublish/publish from the Home page. In order to allow this feature, you must configure at least one `<role>`.
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) Each administrative and operational page has its own orthogonal role property:
 
-In general, the behavior is as follows:
+* `oxf.fr.forms-admin.roles` gates access to `/fr/admin` when set (while still filtering visible applications and forms through `form-builder-permissions.xml` when `<role>` entries exist); when `oxf.fr.forms-admin.roles` is blank, `/fr/admin` uses `form-builder-permissions.xml` alone as in 2025.1.
+* **Configuration** (`/fr/orbeon/configuration`), **System Console** (`/fr/console`), and **Analytics** (`/fr/analytics` and `/fr/<app>/<form>/analytics`) do **not** use `form-builder-permissions.xml` and are controlled exclusively via `oxf.fr.configuration.roles`, `oxf.fr.console.roles`, and `oxf.fr.analytics.roles.*.*`, respectively. For a complete overview, see [Access control for built-in and admin pages](pages.md).
+
+In general, when `oxf.fr.forms-admin.roles` is not set, `form-builder-permissions.xml` behaves as follows:
 
 *   by default no `<role>` elements are present
 
@@ -77,6 +80,7 @@ Orbeon Forms does not specifically provide a mechanism to protect access based o
 
 * [Set up users for access control](users.md) - How to set up Orbeon Forms so that users and roles are provided.
 * [Login & Logout](login-logout.md) - Optional user menu for providing links to login and logout functions.
+* [Access control for built-in and admin pages](pages.md) - How to secure the Landing, Published Forms, Forms Admin, Configuration, System Console, and Analytics pages.
 * [Access control for deployed forms](deployed-forms.md) - How to control access to deployed forms.
 * [Form fields](form-fields.md) - How to control access to specific form fields based on the user's roles.
 * Access control for editing forms - How to control access to Form Builder.

@@ -18,7 +18,7 @@ Until Orbeon Forms 2021.1, this page was combined with the [Forms Admin page](fo
 
 ## Permissions
 
-Depending on your [permissions](../access-control/deployed-forms.md), only the subset of the forms that you have access to is shown.
+Depending on your [deployed-form permissions](../access-control/deployed-forms.md), only the published and available non-library forms that you have access to as a form user are shown. Administrative role properties (`oxf.fr.configuration.roles`, `oxf.fr.console.roles`, `oxf.fr.forms-admin.roles`, `oxf.fr.analytics.roles.*.*`) and `form-builder-permissions.xml` are ignored on `/fr/forms`; see [Access control for built-in and admin pages](../access-control/pages.md#published-forms-page).
 
 ## Published forms
 
@@ -99,5 +99,6 @@ For each form definition the current user has access to, the following links are
 * [Forms Admin page](forms-admin-page.md)
 * [Landing page](landing-page.md)
 * [Summary page](summary-page.md)
+* [Access control for built-in and admin pages](../access-control/pages.md#published-forms-page)
 * [Access control for deployed forms](../access-control/deployed-forms.md)
 * [Form Builder permissions](../access-control/editing-forms.md#form-builder-permissions)

@@ -212,6 +212,7 @@
   * [Form Runner access control and permissions](form-runner/access-control/README.md "Access control and permissions")
     * [Users and authentication in Form Runner](form-runner/access-control/users.md "Users")
     * [Form Runner login and logout](form-runner/access-control/login-logout.md "Login & Logout")
+    * [Access control for built-in and admin pages](form-runner/access-control/pages.md "Built-in and admin pages")
     * [Access control for deployed forms](form-runner/access-control/deployed-forms.md "Deployed forms")
     * [Access control for form fields](form-runner/access-control/form-fields.md "Form fields")
     * [Access control for editing forms](form-runner/access-control/editing-forms.md "Editing forms")
