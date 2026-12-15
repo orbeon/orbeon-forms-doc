@@ -29,6 +29,19 @@ A load balancer is required. It is in charge of proxying client requests to spec
 
 ## Configuration
 
+### Enabling replication
+
+Whichever configuration you use (Infinispan, Redis, or Ehcache), you must enable replication in your `properties-local.xml`. By default, this property is set to `false`, because there is a cost to serializing the state of forms after each update in memory.
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.xforms.replication"
+    value="true"/>
+```
+
+Without this property, forms work normally until a server restarts or fails, but users who were filling out forms on that server can't continue their work on another server.
+
 ### Which configuration to use
 
 When to use the Infinispan configuration:
@@ -83,6 +96,7 @@ This setup is best for cloud deployments where instances of Orbeon Forms typical
 4. In `properties-local.xml`, add the following (modifying the path to `redisson-jcache.yaml` as needed):
 
     ```xml
+    <property as="xs:boolean" name="oxf.xforms.replication"                             value="true"/>
     <property as="xs:string"  name="oxf.xforms.store.provider"                          value="jcache"/>
     <property as="xs:string"  name="oxf.xforms.store.jcache.classname"                  value="org.redisson.jcache.JCachingProvider"/>
     <property as="xs:string"  name="oxf.xforms.store.jcache.uri"                        value="file:/usr/local/tomcat/conf/redisson-jcache.yaml"/>
@@ -107,16 +121,7 @@ This setup is best for cloud deployments where instances of Orbeon Forms typical
 
 [DEPRECATED AS OF Orbeon Forms 2025.1]
 
-Orbeon Forms has a single property enabling replication. By default, it is set to `false`, because there is a cost to serializing the state of forms after each update in memory. 
-
-```xml
-<property
-    as="xs:boolean"
-    name="oxf.xforms.replication"
-    value="true"/>
-```
-
-The Orbeon Forms `ehcache.xml` must be modified to include replication settings, which are turned off by default. This is similar to Tomcat session replication. To modify this file, extract it from the `WEB-INF/lib/orbeon-core.jar`, and copy it in the `WEB-INF/resources/config` directory. You can then modify the `ehcache.xml` in that directory, and your updated version will take precedence over the built-in version of that file found inside `orbeon-core.jar`.
+In addition to [enabling replication](#enabling-replication), the Orbeon Forms `ehcache.xml` must be modified to include replication settings, which are turned off by default. This is similar to Tomcat session replication. To modify this file, extract it from the `WEB-INF/lib/orbeon-core.jar`, and copy it in the `WEB-INF/resources/config` directory. You can then modify the `ehcache.xml` in that directory, and your updated version will take precedence over the built-in version of that file found inside `orbeon-core.jar`.
 
 *NOTE: There isn't a single set of settings to replicate the Tomcat servlet session and Ehcache, as the two products use different libraries for replication. But the idea is that both configurations should behave as closely as possible from each other.* 
 
