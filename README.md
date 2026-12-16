@@ -4,7 +4,7 @@
 
 This is the landing page for the [Orbeon Forms](https://www.orbeon.com/) documentation.
 
-<figure><img src="form-runner/images/landing-form-data-card.png" alt=""><figcaption><p>Orbeon Forms</p></figcaption></figure>
+<figure><img src="images/orbeon-forms-hero.webp" alt="Orbeon Forms — Form Builder, Form Runner in dark mode, and mobile view"><figcaption><p>Orbeon Forms</p></figcaption></figure>
 
 ### Things you can do next
 
@@ -17,4 +17,4 @@ This is the landing page for the [Orbeon Forms](https://www.orbeon.com/) documen
   * [Form Runner Landing page](form-runner/feature/landing-page.md)
   * And more!
 * [Download](https://www.orbeon.com/download) Orbeon Forms.
-* Review the [latest release notes for Orbeon Forms 2025.1.2](release-notes/orbeon-forms-2025.1.2.md)!
+* Review the [latest release notes for Orbeon Forms 2025.1.3](release-notes/orbeon-forms-2025.1.3.md)!

@@ -66,3 +66,4 @@ node lib/markdown-check.mjs
 - `recipes/04-controls-missing.mjs` — Missing and refreshed pre-existing form controls (`form-runner/images/`)
 - `recipes/05-form-builder.mjs` — Form Builder workspace, dialogs, editors, and toolbox (`form-builder/images/`)
 - `recipes/06-form-runner-features.mjs` — Form Runner pages, themes, mobile, PDF, wizard, and DnD (`form-runner/images/`)
+- `recipes/07-homepage-hero.mjs` — Documentation homepage Trio composite hero (`images/orbeon-forms-hero.webp`, composited via `lib/compose-hero.py`)
