@@ -2,6 +2,7 @@
 .idea
 doc.iml
 .bsp/
+tools/screenshots/.tmp/
 
 # Added by GitBook (maybe better not remove this?)
 .grunt

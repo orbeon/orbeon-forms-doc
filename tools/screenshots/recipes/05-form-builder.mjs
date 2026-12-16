@@ -1,0 +1,266 @@
+import { gotoOrbeon, capturePage, captureElement, captureDialog, waitForAjax } from '../lib/capture.mjs';
+
+const EXPENSE_FB = '/fr/orbeon/builder/edit/9de81c414b44318ef24b08acc6554a75c8282013';
+const SERVICES_FB = '/fr/orbeon/builder/edit/bf27fe61cf153db2c9fd41d57fdd66aed527d7b7';
+const SELECTION_FB = '/fr/orbeon/builder/edit/7d9e4f2a1b8c6e3d5a0f9b2c4e6d8a1f3b5c7d9e';
+
+async function openAdvancedButton(page, labelRegex) {
+  const advTab = page
+    .locator('.fb-toolbox [role="tab"], .fb-toolbox .nav-tabs a, .fb-toolbox .nav-tabs button')
+    .filter({ hasText: /^Advanced$/i })
+    .first();
+  if (await advTab.count()) {
+    await advTab.click();
+    await waitForAjax(page, 350);
+  }
+  const btn = page.locator('.fb-toolbox button:visible').filter({ hasText: labelRegex }).first();
+  await btn.click();
+  await waitForAjax(page, 600);
+}
+
+export const shots = [
+  {
+    id: 'fb-workspace-2026',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-workspace-2026.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1200 });
+      // Click a control cell so the top mini-toolbar is active
+      const firstCell = page.locator('.fb-main-inner .fr-grid-td:has(.xforms-control)').first();
+      if (await firstCell.count()) {
+        await firstCell.click();
+        await waitForAjax(page, 400);
+      }
+      return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-workspace-dark',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-workspace-dark.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'dark', extraWaitMs: 1200 });
+      return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-toolbox-2026',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-toolbox-2026.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1000 });
+      return captureElement(page, '.fb-toolbox', output, { padding: 8, maxHeight: 780, scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-quick-insert',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-quick-insert.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1000 });
+      await page.keyboard.press('Meta+k');
+      await waitForAjax(page, 400);
+      let palette = page.locator('.fb-quick-insert-panel').first();
+      if (!(await palette.isVisible().catch(() => false))) {
+        await page.keyboard.press('Control+k');
+        await waitForAjax(page, 400);
+        palette = page.locator('.fb-quick-insert-panel').first();
+      }
+      await palette.waitFor({ state: 'visible', timeout: 10000 });
+      return captureElement(page, palette, output, { padding: 12, scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-controls-overview',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-controls-overview.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1000 });
+      await openAdvancedButton(page, /Controls Overview/i);
+      const dlg = page.locator('dialog[open]').last();
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-check-form',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-check-form.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1000 });
+      await openAdvancedButton(page, /Check Form/i);
+      const dlg = page.locator('dialog[open]').last();
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-buttons-editor',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-buttons-editor.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1000 });
+      await openAdvancedButton(page, /Buttons/i);
+      const dlg = page.locator('dialog[open]').last();
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-process-editor',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-process-editor.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1000 });
+      await openAdvancedButton(page, /Processes/i);
+      const dlg = page.locator('dialog[open]').last();
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-action-editor',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-action-editor.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, SERVICES_FB, { scheme: 'light', extraWaitMs: 1200 });
+      const advTab = page
+        .locator('.fb-toolbox [role="tab"], .fb-toolbox .nav-tabs a, .fb-toolbox .nav-tabs button')
+        .filter({ hasText: /^Advanced$/i })
+        .first();
+      await advTab.click();
+      await waitForAjax(page, 400);
+      // Supports both post-#8229 Actions dialog button and inline action items
+      const actionsDlgBtn = page.locator('.fb-toolbox button:visible').filter({ hasText: /^Actions/i }).first();
+      if (await actionsDlgBtn.count()) {
+        await actionsDlgBtn.click();
+        await waitForAjax(page, 500);
+        const editBtn = page.locator('dialog[open]').last().locator('button').filter({ hasText: /Edit|init-states-catalog/i }).first();
+        if (await editBtn.count()) {
+          await editBtn.click();
+          await waitForAjax(page, 600);
+        }
+      } else {
+        const inlineAction = page.locator('.fb-toolbox button:visible').filter({ hasText: /init-states-catalog|populate-regional-cities/i }).first();
+        await inlineAction.click();
+        await waitForAjax(page, 700);
+      }
+      const activeDlg = page.locator('dialog[open]').last();
+      return captureDialog(page, activeDlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-http-service-editor',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-http-service-editor.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, SERVICES_FB, { scheme: 'light', extraWaitMs: 1200 });
+      const advTab = page
+        .locator('.fb-toolbox [role="tab"], .fb-toolbox .nav-tabs a, .fb-toolbox .nav-tabs button')
+        .filter({ hasText: /^Advanced$/i })
+        .first();
+      await advTab.click();
+      await waitForAjax(page, 400);
+      const svcDlgBtn = page.locator('.fb-toolbox button:visible').filter({ hasText: /HTTP Services/i }).first();
+      if (await svcDlgBtn.count()) {
+        await svcDlgBtn.click();
+        await waitForAjax(page, 500);
+        const editBtn = page.locator('dialog[open]').last().locator('button').filter({ hasText: /Edit|fetch-states-catalog/i }).first();
+        if (await editBtn.count()) {
+          await editBtn.click();
+          await waitForAjax(page, 600);
+        }
+      } else {
+        const inlineSvc = page.locator('.fb-toolbox button:visible').filter({ hasText: /fetch-states-catalog|load-cities/i }).first();
+        await inlineSvc.click();
+        await waitForAjax(page, 700);
+      }
+      const dlg = page.locator('dialog[open]').last();
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-control-settings-formulas',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-control-settings-formulas.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1200 });
+      // Click a formula badge if present, else hover first control and open Control Settings
+      const badge = page.locator('.fb-cell-badge, .fb-formula-badge, [class*="formula-badge"]').first();
+      if (await badge.count()) {
+        await badge.click();
+        await waitForAjax(page, 600);
+      } else {
+        const cell = page.locator('.fb-main-inner .fr-grid-td:has(.xforms-control)').first();
+        await cell.hover();
+        await waitForAjax(page, 300);
+        const gear = page.locator('.fb-control-edit-details, [title*="Control Settings" i], [aria-label*="Control Settings" i]').first();
+        await gear.click();
+        await waitForAjax(page, 600);
+        const formulasTab = page.locator('dialog[open] [role="tab"], dialog[open] .nav-tabs a, dialog[open] .nav-tabs button').filter({ hasText: /Formulas/i }).first();
+        if (await formulasTab.count()) {
+          await formulasTab.click();
+          await waitForAjax(page, 500);
+        }
+      }
+      const dlg = page.locator('dialog[open]').last();
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-edit-choices-2026',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-edit-choices-2026.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, SELECTION_FB, { scheme: 'light', extraWaitMs: 1200 });
+      const selectCell = page.locator('.fb-main-inner .fr-grid-td:has(.xforms-select1, .xforms-select, .xbl-fr-dropdown-select1)').first();
+      await selectCell.hover();
+      await waitForAjax(page, 300);
+      const editItemsBtn = page.locator('.fb-control-edit-items, [title*="Edit Choices" i], [aria-label*="Edit Choices" i]').first();
+      await editItemsBtn.click();
+      await waitForAjax(page, 600);
+      const dlg = page.locator('dialog[open]').last();
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-web-test-responsive',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-web-test-responsive.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1200 });
+      const testBtn = page.locator('.fr-buttons button').filter({ hasText: /\bTest\b/i }).first();
+      await testBtn.click();
+      await waitForAjax(page, 1400);
+      // If a drop-up menu opened, click the Web Test / Test menu item
+      const testMenuItem = page.locator('.dropdown-menu.show a, .dropdown-menu.show button').filter({ hasText: /^Test$/i }).first();
+      if (await testMenuItem.count()) {
+        await testMenuItem.click();
+        await waitForAjax(page, 1400);
+      }
+      // Switch to Tablet preset if preview toolbar exists inside Test dialog
+      const tabletBtn = page.locator('dialog[open] button, .fb-test-dialog button').filter({ hasText: /Tablet/i }).first();
+      if (await tabletBtn.count()) {
+        await tabletBtn.click();
+        await waitForAjax(page, 600);
+      }
+      return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-keyboard-shortcuts-2026',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-keyboard-shortcuts-2026.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1000 });
+      await openAdvancedButton(page, /Keyboard Shortcuts/i);
+      const dlg = page.locator('dialog[open]').last();
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-summary-2026',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-summary-2026.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, '/fr/orbeon/builder/summary', { scheme: 'light', extraWaitMs: 800 });
+      return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
+    },
+  },
+];
