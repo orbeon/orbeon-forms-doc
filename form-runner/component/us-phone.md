@@ -8,6 +8,8 @@ Starting with Orbeon Forms 2026.1, use the [Phone Number](phone.md) (`fr:phone`)
 
 This component represents a US phone number. It:
 
+<figure><img src="../images/control-us-phone.webp" alt="US Phone Number component" width="296"></figure>
+
 - *validates* the stored format to make sure it contains exactly 10 digits.
 - *removes* all `()*-[].#/'': ` characters from the input string before storing the value.
 - *formats* the value as `(123) 456-7890` when displaying the value, but only if the stored value is only made of digits.

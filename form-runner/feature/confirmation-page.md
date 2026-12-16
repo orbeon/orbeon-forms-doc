@@ -40,7 +40,7 @@ Both title and message body can be configured with template parameters which can
 
 ![Confirmation Page Templates dialog with parameters](../images/confirmation-page-settings-template-params.webp)
 
-You can also choose whether a PDF download button is available. The PDF is produced as follows:
+You can also choose whether a PDF download button is available. [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) When multiple PDF templates are attached to the form, you can select which PDF template to download on the Confirmation page. The PDF is produced as follows:
 
 * If, in a previous page, a process used the `send()` or `email()` action and a PDF was produced at that time, then that PDF is used.
 * Otherwise, the PDF is produced at the time the confirmation page is shown.

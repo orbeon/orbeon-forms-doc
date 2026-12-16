@@ -10,6 +10,8 @@ On the desktop and mobile:
 
 The value is stored in the form data in ISO 8601 format (`YYYY-MM-DDTHH:mm:ss`).
 
+<figure><img src="../images/control-date-and-time.webp" alt="Date and Time component" width="440"></figure>
+
 ## Basic usage
 
 From Form Builder, insert the **Date and Time** control from the **Date and Time** section of the toolbox.

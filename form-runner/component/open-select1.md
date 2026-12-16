@@ -65,3 +65,19 @@ With `appearance="full"` (Radio Buttons with "Other"), the text field remains vi
 The predefined radio buttons have a _label_ and a _value_, and, like all radio buttons, store their _value_ into the data.
 
 The text of the custom choice entered by the user is saved directly into the data.
+
+## Checkboxes with "Other" (`fr:open-select`)
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+For multiple-choice questions where users may select several predefined choices **and** enter a custom "Other" value, use the **Checkboxes with "Other"** control (`fr:open-select`, also supporting horizontal layout via `appearance="full horizontal"`).
+
+<figure><img src="../images/control-checkboxes-with-other.webp" alt="Checkboxes with Other component" width="424"></figure>
+
+```xml
+<fr:open-select ref="flavors">
+    <xf:label>Preferred Flavors</xf:label>
+    <xf:item><xf:label>Chocolate</xf:label><xf:value>chocolate</xf:value></xf:item>
+    <xf:item><xf:label>Vanilla</xf:label><xf:value>vanilla</xf:value></xf:item>
+</fr:open-select>
+```

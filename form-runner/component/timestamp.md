@@ -87,6 +87,12 @@ The format described above allows placing the date or time first, and choosing t
 
 As of Orbeon Forms 2025.1.1, there is no UI to specify the date format, but the `output-format` attribute on the `<fr:timestamp>` component allows overriding the default format on a per-component basis.
 
+### Field width
+
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
+
+The `field-width` parameter (`natural` or `full`) controls whether the Timestamp control expands to fill its grid cell, configurable in Form Builder's Control Settings or via `oxf.xforms.xbl.fr.timestamp.field-width.*.*`.
+
 ## XForms usage
 
 You use the timestamp component:

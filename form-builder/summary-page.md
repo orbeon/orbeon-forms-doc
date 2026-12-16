@@ -24,7 +24,12 @@ _NOTE: The exact URL might be provided by your IT organization._
 
 Once you reach the Summary page, you will either see an empty list, or a list containing existing form definitions, as shown in this screenshot.
 
-![The Summary page](images/summary.png)
+![Form Builder Summary page](images/fb-summary-2026.webp)
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+* **Published version pills & status tracking**: Rows display clickable published version pills and indicate whether the working Form Builder definition is **Identical**, **Modified**, **Diverged**, or has an **Updated section library** compared to the published version.
+* **Language-specific titles and descriptions**: Multilingual forms display titles and descriptions matching the current language (see the [Search API `<lang>` support](../form-runner/api/persistence/search.md#language) and [2026.1 reindex note](../release-notes/orbeon-forms-2026.1.md#relational-database-upgrade)).
 
 For each form definition, the list shows:
 

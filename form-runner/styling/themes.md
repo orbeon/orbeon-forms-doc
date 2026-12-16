@@ -13,6 +13,10 @@ Orbeon Forms comes with two built-in themes: `2026`, the default, and `2025`. Yo
 - with the [theme editor](theme-editor.md) of the Configuration page;
 - or with properties, as described on this page. The theme editor writes the same properties.
 
+![Orbeon Forms 2026 theme in light mode](../images/detail-page-2026.webp)
+
+![Orbeon Forms 2026 theme in dark mode](../images/detail-page-dark-2026.webp)
+
 ## Choosing a theme
 
 The `oxf.fr.style.theme` property chooses the theme of the forms of an app, or of a single form. Its value is the name of a built-in theme, or of a theme which you define:

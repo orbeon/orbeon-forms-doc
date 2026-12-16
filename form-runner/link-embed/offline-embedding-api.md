@@ -11,6 +11,8 @@ As of Orbeon Forms 2023.1 this feature is considered in "beta" status.
 See the [Offline test](/form-builder/offline-test.md) feature for a rationale and for the quickest way to preview this
 feature.
 
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md) Offline mode includes the 2026 theme, bundled form thumbnails, client-side image transformations on upload, attachment downloads in new offline sessions, and `xxf:excluded-dates` support.
+
 ## Uses
 
 As of Orbeon Forms 2023.1:

@@ -8,6 +8,8 @@
 
 The `fr:country` component allows users to select a country or territory from the 249 official [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) countries and territories.
 
+<figure><img src="../images/control-country.webp" alt="Country component" width="440"></figure>
+
 Key features:
 
 * **Standard ISO codes**: Stores the 2-letter ISO 3166-1 alpha-2 code (such as `US`, `CH`, `GB`, `FR`, `JP`) in the form data.

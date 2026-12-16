@@ -94,17 +94,24 @@ You can also switch a regular grid to be repeated. See [Repeat settings](repeat-
 
 ## Form controls
 
-The toolbox contains the user interface controls you can insert into your form, grouped by category:
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
-| Category               | Description                                                                |
-| ---------------------- | -------------------------------------------------------------------------- |
-| **Text Controls**      | for capturing text                                                         |
-| **Utility Controls**   | for descriptions and calculations                                          |
-| **Typed Controls**     | for capturing other data like numbers, emails, phone numbers, etc.         |
-| **Date and Time**      | for capturing a date, a time or both                                       |
-| **Selection Controls** | for selecting one or more values, like dropdown menus, radio buttons, etc. |
-| **Attachments**        | for attaching images or files                                              |
-| **Buttons**            | for action buttons                                                         |
+The Controls Toolbox has been reorganized into **10 logical categories** to accommodate the expanded library of form controls, while Actions and Services have moved into dedicated dialogs under the **Advanced** tab. You can also search and insert any control type from anywhere on the canvas via the [Quick-Insert Command Palette](quick-control-search.md) (`⌘K`/`⌃K`) or the empty-cell `+` picker.
+
+<figure><img src="images/fb-toolbox-2026.webp" alt="Reorganized Form Builder 2026.1 Controls Toolbox" width="240"></figure>
+
+| Category | Built-in Controls |
+| --- | --- |
+| **Text Controls** | Input Field, Plain Text Area, [Autosize Text Area](../form-runner/component/autosize-textarea.md), [Formatted Text Area](../form-runner/component/rich-text-editor.md), [Markdown](../form-runner/component/markdown.md), Password Field, [Masked Input](../form-runner/component/masked-input.md), [Character Counter](../form-runner/component/character-counter.md), [Content Filter](../form-runner/component/content-filter.md), [Clipboard Copy](../form-runner/component/clipboard-copy.md), [Web Address (URL)](../form-runner/component/url.md), [Tags](../form-runner/component/tags-input.md), [Segmented Code Input](../form-runner/component/code-input.md) |
+| **Number Controls** | [Number](../form-runner/component/number.md), [Numeric Stepper](../form-runner/component/number-stepper.md), [Currency](../form-runner/component/currency.md), [Percentage](../form-runner/component/percentage.md), [Quantity](../form-runner/component/quantity.md), [Range Slider](../form-runner/component/range.md) |
+| **Date and Time** | [Date](../form-runner/component/date.md), [Dropdown Date](../form-runner/component/dropdown-date.md), [Fields Date](../form-runner/component/fields-date.md), [Month/Year & Year](../form-runner/component/year-and-month-year.md), [Time](../form-runner/component/time.md), [Date and Time](../form-runner/component/date-and-time.md), [Date Range](../form-runner/component/date-range.md), [Partial / Approximate Date](../form-runner/component/partial-date.md), [Duration](../form-runner/component/duration.md), [Timestamp](../form-runner/component/timestamp.md) |
+| **Selection Controls** | [Dropdown Menu, Searchable Combobox, Dynamic Dropdown, Compact & Dynamic Multiselect](../form-runner/component/static-dynamic-dropdown.md), [Dropdown & Radio Buttons & Checkboxes with "Other"](../form-runner/component/open-select1.md), Radio Buttons (vertical/horizontal), [Segmented Buttons](../form-runner/component/segmented-buttons.md), [Choice Cards (single/multiple)](../form-runner/component/choice-cards.md), Checkboxes (vertical/horizontal), [Scrollable Checkboxes](../form-runner/component/box-select.md), [Single Checkbox](../form-runner/component/checkbox-input.md), [Toggle Switch](../form-runner/component/switch-input.md), [Yes/No Answer](../form-runner/component/yesno-input.md), [Color Selector](../form-runner/component/color.md), [Star Rating](../form-runner/component/rating.md), [Scale](../form-runner/component/scale.md) |
+| **International Controls** | Email Address, [Phone Number](../form-runner/component/phone.md), [Country](../form-runner/component/country.md), [IBAN](../form-runner/component/iban.md), [LEI](../form-runner/component/lei.md), [ISIN](../form-runner/component/isin.md) |
+| **US Controls** | [US State](../form-runner/component/us-state.md), [US SSN](../form-runner/component/us-ssn.md), [US EIN](../form-runner/component/us-ein.md) |
+| **Attachments** | [File Attachment (single & multiple)](../form-runner/component/attachment.md), [Image Attachment (single & multiple)](../form-runner/component/image-attachment.md), [Video Attachment](../form-runner/component/video-attachment.md), [Audio Attachment](../form-runner/component/audio-attachment.md), [Static Image](../form-runner/component/image.md), [Static Video](../form-runner/component/video.md), [Static Audio](../form-runner/component/audio.md), [Image Annotation](../form-runner/component/image-annotation.md) |
+| **Signatures & Consent** | [Handwritten Signature](../form-runner/component/handwritten-signature.md), [Typed Signature](../form-runner/component/typed-signature.md), [Agreement Checkbox](../form-runner/component/agreement-checkbox.md) |
+| **Buttons** | Standard Button, Link Button |
+| **Utility Controls** | [Explanatory Text](../form-runner/component/explanation.md), Calculated Value, [Hyperlink](../form-runner/component/hyperlink.md), [QR Code](../form-runner/component/qr-code.md), [Barcode](../form-runner/component/barcode.md), [Hidden Field](../form-runner/component/hidden.md) |
 
 To add a control to your form, simply click on the control. The following insertion logic is implemented:
 
@@ -222,11 +229,9 @@ The controls appear like this at design time:
 
 ![](images/attachment-controls-design-time.png)
 
-Here is an example of attachment control with multiple selection enabled:
+Here is an example of an attachment control with multiple selection enabled:
 
-![The attachment control with multiple selection enabled](images/attachment-controls-design-time.png)
-
-/form-runner/component/images/xbl-attachment-multiple.png
+![The attachment control with multiple selection enabled](../form-runner/component/images/xbl-attachment-multiple.png)
 
 This is the Handwritten Signature control (which of course you usually leave blank at design time):
 

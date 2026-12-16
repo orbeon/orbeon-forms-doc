@@ -24,6 +24,13 @@ You can decide whether the published form is _available_ to end users with the "
 
 ## Versioning
 
+### Publish status tracking and validation
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+* **Canonical content hash & publish status**: Form Builder compares canonical content hashes and section library provenance between your working definition and published versions to distinguish **Identical**, **Modified**, **Diverged**, and **Updated section library** states—both in the Publish dialog and as clickable published version pills on the [Form Builder Summary page](summary-page.md).
+* **Pre-publish validation**: Built-in structural and semantic validation ([Check Form](check-form.md)) runs before publishing so invalid IDs, binds, LHHA references, or static itemset errors are caught early.
+
 ### New version or overwrite
 
 When versioning is enabled, you have a choice, when publishing, of whether to _create a new form version_ or to _overwrite an existing one_.

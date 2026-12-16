@@ -32,6 +32,17 @@ You can choose to have each one of your Static or Dynamic Dropdowns show as a re
 
 The dropdown "with search" doesn't use the native browser dropdown, but instead uses a dropdown implemented in JavaScript that allows users to search for the choice they want to select by typing part of the label, which is typically useful when the list of choices can be pretty long, and it is thus hard for users to visually just pick one of the choices offered when the dropdown opens.
 
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+* **Unified native searchable popovers**: Single- and multi-selection searchable dropdowns now use Orbeon Forms' built-in accessible popover UI (removing the legacy Select2 dependency).
+* **Searchable Combobox**: Supports free-text entry alongside existing-value suggestions, with Summary page search integration.
+* **Compact Multiselect**: Closed dropdown-style multi-selection control that saves vertical space.
+* **Grouped choices and dynamic choice sources**: Organize choices into one-level collapsible groups and bind selection controls directly to a dataset, repeated grid/section, or XPath expression—including on the Summary page.
+
+<figure><img src="../images/control-searchable-combobox.webp" alt="Searchable Combobox control" width="285"></figure>
+
+<figure><img src="../images/control-compact-multiselect.webp" alt="Compact Multiselect control" width="285"></figure>
+
 ### Example with search
 
 <figure><img src="images/dynamic-data-dropdown-search-country.gif" alt="" width="478"><figcaption><p>Doing a search to select a country</p></figcaption></figure>

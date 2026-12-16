@@ -13,7 +13,18 @@ The Landing page is organized in cards which provide quick access to:
 * Your in-progress Form Builder forms
 * Demo forms
 
-![The Landing page](../images/landing-form-data-card.png)
+![The redesigned Form Runner Landing page](../images/landing-2026-light.webp)
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+The Landing page has been redesigned as a modern hub for both form users and administrators:
+
+* **Modernized cards, icons, and sticky columns**: Subgrid-aligned cards, updated icons, aligned columns with sticky primary columns on form data cards, a lazy-loaded Demos tab, and thumbnails (including a default thumbnail for Form Builder).
+* **Unified Published & In-Progress forms cards**: Combine published forms and Form Builder in-progress forms on a single card with hover/footer actions and a `+ New Form` toolbar button.
+* **Quick Links & Admin menu**: Compact Quick Links cards and an Admin card/navbar menu (shown across pages when authorized) group administrative shortcuts (Forms Admin, [Admin Console](admin-console.md), [Forms Analytics](forms-analytics.md), [Configuration](../../configuration/configuration-ui.md)), configurable via the visual Landing Cards editor in the Configuration page.
+* **Sorting, in-place refresh, and direct `/new` links**: Sort form data cards directly, refresh cards in place without reloading the page, link quick links straight to `/new` pages, and enforce the `list` permission on data cards.
+
+![Form Runner Landing page in dark mode](../images/landing-2026-dark.webp)
 
 Some cards directly list content, including the list of published forms and the list of in-progress Form Builder forms.
 

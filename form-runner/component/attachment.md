@@ -89,6 +89,15 @@ In all cases, the mediatype provided by the browser cannot be trusted and is ind
 
 When the browser does not provide a mediatype, or provides a generic mediatype such as `application/octet-stream`, Orbeon Forms uses the file extension, when present, to guess a mediatype.
 
+## 2026.1 upload improvements
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+* **Click anywhere on the drop area**: Clicking anywhere inside the upload drop zone opens the OS file picker.
+* **Available upload size display**: Shows available/remaining upload capacity when size limits are configured.
+* **Upload progress & rejection feedback**: Clearer upload-in-progress feedback and optional inline messages when an uploaded file is rejected (for example due to size or disallowed type).
+* **Extension-first validation**: The file extension is now treated as the source of truth when validating uploaded file types.
+
 This means for example that a `.docx` file will map to `application/vnd.openxmlformats-officedocument.wordprocessingml.document` even if the browser is unaware of Microsoft Word files.
 
 ## Events

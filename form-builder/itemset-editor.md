@@ -2,9 +2,9 @@
 
 ## Introduction
 
-You can edit the possible choices for selection controls by clicking on the icon that shows to the right of a control. When doing so, a dialog, like the one shown in the following screenshot, will appear.
+You can edit the possible choices for selection controls by clicking on the icon that shows to the right of a control (or using the Edit Choices keyboard shortcut). When doing so, a dialog, like the one shown in the following screenshot, will appear.
 
-![](images/itemset-editor.png)
+![Form Builder Choices Editor dialog](images/fb-edit-choices-2026.webp)
 
 For each choice, you can enter:
 
@@ -87,6 +87,25 @@ $allow-fruits/string() = 'true' or value != 'strawberry'
 [\[SINCE Orbeon Forms 2025.1.3\]](../release-notes/orbeon-forms-2025.1.3.md)
 
 The "Copy to Clipboard" and "Paste from Clipboard" buttons allow you to easily copy/paste items from/to the itemset editor. The former takes all items (label/value/hint) and stores them into the clipboard, and the latter does the opposite (Hint being optional). You can, for example, paste/copy to/from Google Sheets and Excel, in order to manage or track items in a spreadsheet.
+
+## Choice grouping (categories)
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+You can organize choices into one-level collapsible **groups/categories** inside the Choices Editor. Grouped choices render cleanly across dropdowns, searchable popovers, radio buttons, and checkboxes.
+
+## Dynamic choice sources
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+In addition to static choices, the Choices Editor lets you bind a selection control directly to dynamic choice sources:
+
+* **Static choices**: Defined manually in the Choices Editor.
+* **Dataset**: Populated from a [Form Runner dataset](../form-runner/feature/datasets.md) returned by an HTTP or database service.
+* **Repeated grid or section**: Dynamically derived from iterations entered by the user in another repeated grid or repeated section of the same form.
+* **XPath expression**: Generated dynamically from any XPath expression.
+
+Dynamic choice sources also work cleanly on the [Form Runner Summary page](../form-runner/feature/summary-page.md) for displaying and filtering choice labels.
 
 When pasting items, they are matched by value, for the current language:
 

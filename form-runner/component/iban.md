@@ -10,6 +10,8 @@ This component represents an [International Bank Account Number (IBAN)](https://
 
 It allows the user to enter an International Bank Account Number (IBAN) such as `BE68539007547034`.
 
+<figure><img src="../images/control-iban.webp" alt="IBAN component" width="440"></figure>
+
 * The user input is validated:
   * to ensure that it matches the IBAN format: two letters, two digits, followed by alphanumeric characters
   * to ensure that the checksum is correct, using the [mod-97 algorithm](https://en.wikipedia.org/wiki/International_Bank_Account_Number#Validating_the_IBAN)

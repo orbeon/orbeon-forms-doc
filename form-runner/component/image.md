@@ -8,6 +8,10 @@
 
 The `fr:image` component shows an image. Unlike [fr:image-attachment](image-attachment.md), `fr:image` doesn't have an associated upload control and cannot be changed by the end-user of a form.
 
+<figure><img src="../images/control-static-image.webp" alt="Static Image component" width="424"></figure>
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) You can configure the display size of a static image directly in Form Builder's Control Settings dialog.
+
 ## Basic usage
 
 ```xml

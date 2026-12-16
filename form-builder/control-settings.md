@@ -4,6 +4,15 @@
 
 The Control Settings dialog allows controlling all the aspects of a control besides its label and hint. The dialog has several tabs, detailed below.
 
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+* **Switch control type in place**: A searchable control-type dropdown lets you switch a control to a compatible control type without deleting and recreating it (preserving name, labels, bindings, and formulas where compatible).
+* **Always-visible syntax-highlighted formula editors**: On the **Formulas** tab, XPath formula editors are always visible with syntax highlighting, formatting, and autocompletion.
+* **Initial focus**: Configure `initial-focus` directly in Control Settings so a specific field receives keyboard focus when the form opens.
+* **Shorter, filtered PDF field names**: PDF template field pickers show concise, filtered names for faster mapping.
+
+![Control Settings Formulas tab with syntax highlighting](images/fb-control-settings-formulas.webp)
+
 ### Basic Settings
 
 ![Basic Settings tab](images/control-settings.png)

@@ -31,6 +31,13 @@ The "Custom CSS classes" field allows adding CSS classes which will be placed on
 
 See [Control Settings](control-settings.md#custom-css-classes) for more about custom CSS classes.
 
+### Cell alignment and horizontal control labels
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+* **Vertical and horizontal cell alignment**: Align grid cell content vertically (top, middle, bottom) and horizontally directly from Grid/Cell Settings or the top mini-toolbar.
+* **Horizontal control labels**: Configure control labels to sit horizontally beside their input fields rather than stacked above them.
+
 ### Formulas
 
 * **Visibility:** Specifies whether the section or grid is visible. This can be either "Yes" (default), "No", or an XPath formula, in which case the section or grid is visible only if the formula evaluates to `true()`.

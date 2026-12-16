@@ -23,14 +23,34 @@ You also may enter at this time a form title and description.
 
 ## General Form Builder layout
 
-Form Builder's form editor is organized in 4 areas:
+Form Builder's form editor is organized into these main areas:
 
-* **Top:** title area with status information and selection of the Form Builder user interface language.
-* **Left:** the [toolbox](toolbox.md), which might scroll vertically depending on your browser or monitor size.
-* **Bottom:** status icons and buttons.
-* **Center:** WYSIWYG [form area](form-area.md) where you actually edit your form definition. This area might scroll vertically depending on your browser or monitor size or the size of the form you are editing.
+* **Top navigation bar & mini-toolbar**: Navigation links, Form Builder UI language selector, color scheme selector (light/dark/system), and—starting in Orbeon Forms 2026.1—a compact **top mini-toolbar** providing one-click access to common control and container settings without opening a modal dialog.
+* **Left**: The [toolbox](toolbox.md) with **Controls** and **Advanced** tabs.
+* **Center**: WYSIWYG [form area](form-area.md) where you author your form, edit the form title in place, drag and drop controls/rows/grids/sections, and click formula icon badges directly on controls.
+* **Right**: Starting in Orbeon Forms 2026.1, a collapsible **Outline view** showing sections and grids for rapid navigation in large forms, alongside a right tool rail for toggling the toolbar, cell badges, single-section focus mode, and the [AI Assistant](ai-assistant.md).
+* **Bottom**: Document status icons (including autosave status) and action buttons ([Buttons bar](buttons-bar.md)).
 
-![General Layout of Form Builder](images/general-layout.png)
+![Form Builder 2026.1 workspace with top mini-toolbar, formula badges, and Outline view](images/fb-workspace-2026.webp)
+
+### Dark mode in Form Builder
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+Form Builder supports full **dark mode**—including the canvas, toolbox, Outline view, and modal dialogs—selectable from the navigation bar color scheme switcher.
+
+![Form Builder in dark mode](images/fb-workspace-dark.webp)
+
+### Workspace highlights in 2026.1
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+* **Top mini-toolbar**: Adjust frequently used control and container settings directly from the top bar.
+* **Drag-and-drop for sections, grids, and grid rows**: Reorder sections, grids, and individual grid rows directly on the canvas with visual drop target indicators and unified left row/cell toolbars positioned outside cells so authoring widths match runtime widths.
+* **Outline view & single-section focus**: Jump across sections and grids from the Google Docs–style right outline panel, or isolate a single section while editing so surrounding sections stay out of the way.
+* **In-place form title editing**: Edit the form title directly on the canvas without opening Form Settings.
+* **Clickable formula icon badges**: Visual badges on controls show at a glance when visibility, read-only, calculated, or validation formulas are configured; clicking a badge opens [Control Settings](control-settings.md) directly to the relevant tab and field.
+* **Smooth section expand/collapse animations**: Sections animate smoothly when collapsed or expanded.
 
 ## The top bar
 

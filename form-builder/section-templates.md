@@ -118,6 +118,15 @@ When you open Form Builder, the latest version of the controls and section templ
 
 If you make changes to section templates by modifying and publishing a library form, you must reload the toolbox in your form to reflect the latest changes using the "Reload Toolbox" icon at the top of the toolbox (Orbeon Forms 2017.1 and earlier) or the "Reload Toolbox" button in the "Advanced" tab (Orbeon Forms 2017.2).
 
+### 2026.1 enhancements
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+* **Direct library creation and editing**: The toolbox provides direct links to create or edit your global and application section template libraries.
+* **Hover identification**: Hovering over an inserted section template reveals its library and template name.
+* **Cross-template value dependencies & actions**: Supports value dependencies across section templates, targeting controls inside named section templates with `control-setvalue`, and `<fr:repeat-*>` actions inside unmerged section templates.
+* **Revision history & publish tracking**: Section template provenance is tracked for publish status (**Updated section library**), and section templates are supported in [Form Runner Revision History](../form-runner/feature/revision-history.md).
+
 <figure><img src="images/advanced-menu.png" alt="" width="218"></figure>
 
 For more about reloading, see [Reloading the toolbox](toolbox.md#reloading-the-toolbox)

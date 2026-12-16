@@ -4,7 +4,15 @@
 
 The Buttons bar includes a "Test" menu button. Clicking on it opens an overlay with a preview of your form:
 
-![Form Preview overlay](images/web-test.png)
+![Form Preview overlay with responsive device presets](images/fb-web-test-responsive.webp)
+
+### Responsive and device preview
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+The Form Preview dialog includes a responsive preview toolbar so you can test your form across **Responsive**, **Desktop**, **Tablet**, and **Mobile** viewports (plus configurable device presets via the `oxf.fr.preview.devices` property) and zoom levels, directly inside Form Builder.
+
+Configured Form Runner Detail page buttons are also shown in the preview (with unsafe side-effect processes suppressed), and you can press `Esc` to close the Test dialog.
 
 Here, many of your form's functions are available, including:
 

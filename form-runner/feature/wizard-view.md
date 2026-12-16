@@ -6,7 +6,13 @@ By default, with Form Runner all the form sections appear in the same page, on t
 
 With the wizard view, top-level sections instead appear in a table of contents area to the left, and only a single top-level section is shown at any given time in a separate wizard "page":
 
-![Form Runner Wizard](../images/wizard.webp)
+![Form Runner Wizard](../images/control-wizard-overview.webp)
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+* **Hide the table of contents**: Configure `oxf.xforms.xbl.fr.wizard.toc.position` (replacing the deprecated `separate-toc` property) to hide the TOC completely when desired.
+* **Automatic completion of optional sections**: Visited sections containing no required fields are automatically marked as completed.
+* **URL page parameter control**: Configure whether `fr-wizard-page` updates in the browser URL as users navigate between steps.
 
 You can navigate between pages by clicking on a title in the table of contents, or you can use the navigation arrows. You can also use "Prev" and "Next" buttons when configured.
 

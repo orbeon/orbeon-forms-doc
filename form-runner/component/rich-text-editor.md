@@ -2,9 +2,15 @@
 
 ## Rationale
 
-This component wraps the [TinyMCE](https://www.tiny.cloud/) rich text editor.
+This component provides a rich HTML text editor (powered by [HugeRTE](https://hugerte.org/) starting in Orbeon Forms 2026.1, replacing TinyMCE for license-friendly distribution while keeping the `fr:tinymce` element name and configuration compatibility).
 
-<figure><img src="images/xbl-tinymce.png" alt="" width="545"></figure>
+![Formatted Text / Rich Text Editor component](../images/control-rich-text-editor.webp)
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+* **Full UI localization**: The editor toolbar and dialogs automatically match the active form language.
+* **Incremental mode**: Supports `incremental="true"` for live updates as the user types.
+* **Dark mode & readonly wrapping**: Full dark mode support (including the link dialog) and clean wrapping of long unbroken strings in read-only mode.
 
 ## Use
 

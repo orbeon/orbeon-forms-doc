@@ -10,7 +10,9 @@ The Forms Admin page is very similar to the [Published Forms](published-forms-pa
 
 This page is also accessible directly from the [Landing page](landing-page.md).
 
-![The Forms Admin page](../../release-notes/images/form-runner-admin.png)
+![The Forms Admin page](../images/forms-admin-2026.webp)
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) Application and Form Name filters support autocomplete and are automatically filtered by user permissions (hiding single-value filters), and table column widths stay steady across pagination.
 
 ## Availability and compatibility
 

@@ -18,11 +18,11 @@ Dark mode is available for the following pages:
 * **Forms Admin page**: Form management and admin operations
 * **Form Builder**: Form editor, including its dialogs and toolbox [SINCE Orbeon Forms 2026.1]
 
-![Detail page in dark mode](../images/dark-mode-detail.webp)
+![Detail page in dark mode](../images/detail-page-dark-2026.webp)
 
-![Landing page in dark mode](../images/dark-mode-landing.webp)
+![Landing page in dark mode](../images/landing-2026-dark.webp)
 
-![Summary page in dark mode](../images/dark-mode-summary.webp)
+![Form Builder in dark mode](../../form-builder/images/fb-workspace-dark.webp)
 
 ## Navigation bar color scheme selector
 
@@ -42,6 +42,8 @@ Form Runner includes a color scheme selector in the top [navigation bar](navbar.
   - **Auto**: Automatically follows the user's operating system or browser preference (`prefers-color-scheme`).
 
 Selecting an option switches the color scheme dynamically without reloading the page.
+
+![Navigation bar with language and color scheme selectors](../images/navbar-color-scheme-2026.webp)
 
 ### Persistence
 

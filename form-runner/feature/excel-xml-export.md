@@ -12,6 +12,12 @@ Orbeon Forms includes a few ways to export form definitions and form data. This 
 
 For a different type of export, see also [Form definitions and form data Zip Export](exporting-form-definitions-and-form-data.md).
 
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+* **Faster Excel exports with data**: Significant performance improvements when exporting forms with data.
+* **Consistent column order**: Exported columns follow the same order as the [Summary page](summary-page.md).
+* **`POST`-based exports & meaningful ZIP filenames**: Exports use `POST` requests to avoid URL length limits, and ZIP exports generate meaningful filenames.
+
 ## How to use the feature
 
 ### Locations

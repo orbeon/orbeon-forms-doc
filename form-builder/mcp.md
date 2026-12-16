@@ -41,7 +41,7 @@ To use the MCP server:
 
 ### Orbeon Forms
 
-Set the following three properties in your `properties-local.xml`:
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) You can configure these settings directly in the [Configuration page](../configuration/configuration-ui.md) under **MCP** so that `oxf.fb.mcp.token.password` is stored as an [encrypted secret](../configuration/advanced/secrets.md). Alternatively, set the following three properties in your `properties-local.xml`:
 
 1. The first enables the MCP server (it is disabled by default).
 2. The second sets the password used to sign the token. You need to set the value of this property to a secure password. Should you, in the future, want to revoke all tokens issued, simply change this password.
@@ -195,3 +195,20 @@ With MCP support, you can use your AI agent to interact with Form Builder in var
 The result of the first prompt might look like this:
 
 ![Example of a form created by an AI agent](images/mcp-widgets-form.webp)
+
+## Expanded tool coverage and permissions
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+Orbeon Forms 2026.1 expands Form Builder MCP across the full form authoring lifecycle:
+
+* **Lifecycle & search**: Search in-progress forms (`form_search`), create/open/view/save/close forms, and publish forms with version control (`form_publish`).
+* **Structure & settings**: Insert and move sections (including nested sections), grids, and controls; read and update form, container, and control settings (including [Clear Value When Hidden](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls)); configure choices, validations, and multi-language labels using explicit language maps.
+* **PDF templates, thumbnails, and attachments**: Attach PDF templates and map PDF fields, attach or remove form thumbnails, and attach files to controls using short-lived file tokens.
+* **Permissions enforcement**: Tool calls enforce `form-builder-permissions.xml` so AI clients only access and modify forms the authenticated user is authorized to manage.
+
+## See also
+
+* [Form Builder AI Assistant](ai-assistant.md)
+* [Form Runner MCP](../form-runner/mcp.md)
+* [Configuration page](../configuration/configuration-ui.md)

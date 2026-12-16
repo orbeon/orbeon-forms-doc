@@ -25,12 +25,19 @@ The Forms Admin page (`/fr/admin`) allows administrators and form authors to man
 - **Documentation**: [Forms Admin page](forms-admin-page.md)
 - **Availability**: Since Orbeon Forms 2022.1.
 
-## Configuration, System Console, and Analytics pages
+## Configuration, Admin Console, and Analytics pages
 
-Orbeon Forms also provides administrative and operational pages for managing configuration properties and encrypted secrets (`/fr/orbeon/configuration`), inspecting JVM memory and caches (`/fr/console`, Orbeon Forms PE), and analyzing form sessions and submitted data (`/fr/analytics` and `/fr/<app>/<form>/analytics`).
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
+Orbeon Forms also provides built-in administrative and operational pages:
+
+- **[Configuration page](../../configuration/configuration-ui.md)** (`/fr/orbeon/configuration/new`): Manage configuration properties, themes, permissions, and encrypted secrets directly in the browser.
+- **[Admin Console](admin-console.md)** (`/fr/console`, Orbeon Forms PE): Inspect live JVM heap memory, caches, disk stores, and active XForms documents.
+- **[Forms Analytics](forms-analytics.md)** (`/fr/analytics`, Orbeon Forms PE): Track form sessions, submissions, errors, abandonment, and timings across your deployment.
+- **[Form Data Analytics](form-data-analytics.md)** (`/fr/<app>/<form>/analytics`, Orbeon Forms PE): Explore interactive charts and statistics over submitted data for any published form.
 - **Access control documentation**: [Access control for built-in and admin pages](../access-control/pages.md)
-- **Availability**: Since Orbeon Forms 2026.1.
+
+![Orbeon Forms Admin Console](../images/admin-console-overview.webp)
 
 ## Home page
 

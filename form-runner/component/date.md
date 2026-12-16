@@ -75,6 +75,8 @@ As usual, the property can use an app name and form name (with possible wildcard
 
 By default, the `output-format` parameter is not set, and the global `oxf.xforms.format.input.date` property is used for backward compatibility.
 
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) You can also configure the date ordering, separator, and padding directly per control or per form in Form Builder's Control Settings and Form Settings dialogs, and optionally adjust date/time values to the browser's client timezone.
+
 ### Browser date form control
 
 On iOS, the native browser date form control is used by default, unless users enabled Request Desktop Website in Safari, in which case they will see the same behavior as they would on the desktop.

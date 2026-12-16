@@ -8,7 +8,9 @@ You access the Form Runner Published Forms page by adding `fr/forms` to the path
 
 This page is also accessible directly from the [Landing page](landing-page.md).
 
-![The Published Forms page](../../release-notes/images/form-runner-forms.png)
+![The Published Forms page](../images/published-forms-2026.webp)
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) Application and Form Name filters support autocomplete, and table column widths stay steady across pagination.
 
 ## Availability and compatibility
 

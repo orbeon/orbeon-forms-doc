@@ -4,7 +4,7 @@
 
 The Form Runner Detail page is the page where users create, edit, and view form data. This page can operate in several distinct *modes*. Each mode is designed for a specific task, such as creating new data, editing existing data, or simply viewing data in a read-only format.
 
-[//]: # (TODO: image of a Detail page)
+![Form Runner Detail page in edit/new mode](../images/detail-page-2026.webp)
 
 The primary modes are:
 

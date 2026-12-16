@@ -2,15 +2,19 @@
 
 ## Introduction
 
-The Form Builder Actions Editor is an [Orbeon Forms PE](https://www.orbeon.com/download) feature and allows you to implement simple actions in your form. The basic philosophy goes as follows:
+The Form Builder Actions Editor is an [Orbeon Forms PE](https://www.orbeon.com/download) feature and allows you to implement actions in your form.
 
-1. React to an event occurring on the form, such as the form being loaded or a user action.
-2. Call an HTTP or database service:
-   * passing in parameters from the form,
-   * receiving parameters back from the service.
-3. Use the returned parameters to update the form
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
-Actions are tightly coupled with services. In the future, support might be added for actions which do not require services.
+Orbeon Forms 2026.1 introduces a completely redesigned **Visual Action Editor** supporting the full power of [Action Syntax](actions-syntax.md) without hand-editing XML:
+
+* **Visual and Code tabs**: Switch seamlessly between visual step blocks (with drag-and-drop reordering and a categorized searchable step picker) and syntax-highlighted Action Syntax XML.
+* **Multiple triggers, controls, events, and modes**: Trigger one action from multiple controls, events (including `upload-done`), or form modes.
+* **Service-less actions & service reuse**: Run actions without calling an HTTP or database service (for example setting control values, adding/removing/setting repeated grid or section iterations, or calling a process), and reuse a single HTTP or database service definition across multiple actions.
+* **Secret picker & section template targeting**: Pick encrypted configuration secrets for service headers and target controls inside named section templates via `control-setvalue`.
+* **Dedicated Actions & Services dialogs**: Actions and services lists now live in clean dedicated dialogs accessed from the **Advanced** tab rather than cluttering the left toolbox.
+
+![Form Builder Visual Action Editor dialog](images/fb-action-editor.webp)
 
 ## Basic action configuration
 

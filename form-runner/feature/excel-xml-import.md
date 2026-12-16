@@ -25,6 +25,10 @@ The Named ranges format does not replace the Headings format but complements it.
 
 A new XML format is supported.
 
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+Excel import can report granular validation error details per row and field when imported records fail validation.
+
 ## Allowed import formats
 
 [\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)

@@ -9,7 +9,7 @@ Form Builder includes a dedicated Keyboard Shortcuts dialog that lists all avail
 - By pressing <kbd>⇧?</kbd> (`shift` + `?`).
 - In the Form Builder toolbox's Advanced tab, click the "Keyboard Shortcuts" button.
 
-![Form Builder Keyboard Shortcuts](images/form-builder-keyboard-shortcuts-dialog.webp)
+![Form Builder Keyboard Shortcuts dialog](images/fb-keyboard-shortcuts-2026.webp)
 
 ## List of shortcuts
 
@@ -29,9 +29,13 @@ Form Builder includes a dedicated Keyboard Shortcuts dialog that lists all avail
 |                           | `⌘⇧Z`/`⌃Y`   | Redo the last operation                                                   | [2020.1](/release-notes/orbeon-forms-2020.1.md)     |
 | All dialogs               | `⇧↵`         | Open the [Control Settings dialog](/form-builder/control-settings.md)     | [2020.1](/release-notes/orbeon-forms-2020.1.md)     |
 |                           | `⌘↵`/`⌃↵`    | Apply/OK dialog (clicks primary button)                                   | [2024.1](/release-notes/orbeon-forms-2024.1.md)     |
-|                           | `⌘J`/`⌃J`    | Open the [Quick control search](/form-builder/quick-control-search.md)    | [2021.1](/release-notes/orbeon-forms-2021.1.md)     |
+|                           | `Esc`        | Close Form Settings, Form Preview, and other dialogs                      | [2026.1](/release-notes/orbeon-forms-2026.1.md)     |
+|                           | `⌘K`/`⌃K` or `⌘J`/`⌃J` | Open the [Quick-insert palette & control search](/form-builder/quick-control-search.md) | [2026.1](/release-notes/orbeon-forms-2026.1.md) |
 |                           | `O F`        | Open [Form Settings](/form-builder/form-settings.md)                      | [2023.1.3](/release-notes/orbeon-forms-2023.1.3.md) |
+|                           | `O C`        | Open [Controls Overview](/form-builder/controls-overview.md)              | [2026.1](/release-notes/orbeon-forms-2026.1.md)     |
 |                           | `O P`        | Open [Permissions](/form-runner/access-control/deployed-forms.md)         | [2023.1.3](/release-notes/orbeon-forms-2023.1.3.md) |
+|                           | `O B`        | Open [Buttons Editor](/form-builder/buttons-editor.md)                    | [2026.1](/release-notes/orbeon-forms-2026.1.md)     |
+|                           | `O R`        | Open [Process Editor](/form-builder/process-editor.md)                    | [2026.1](/release-notes/orbeon-forms-2026.1.md)     |
 |                           | `O E`        | Open [Email Settings](/form-builder/email-settings.md)                    | [2023.1.3](/release-notes/orbeon-forms-2023.1.3.md) |
 |                           | `O M`        | Open [Messages](/form-builder/messages.md)                                | [2023.1.3](/release-notes/orbeon-forms-2023.1.3.md) |
 |                           | `O S`        | Open [Edit Source](/form-builder/edit-source.md)                          | [2023.1.3](/release-notes/orbeon-forms-2023.1.3.md) |
@@ -39,6 +43,7 @@ Form Builder includes a dedicated Keyboard Shortcuts dialog that lists all avail
 |                           | `T P`        | [Test PDF production](/form-builder/pdf-test.md)                          | [2023.1.3](/release-notes/orbeon-forms-2023.1.3.md) |
 |                           | `T O`        | [Test the offline form](/form-builder/offline-test.md)                    | [2023.1.3](/release-notes/orbeon-forms-2023.1.3.md) |
 |                           | `T F`        | [Inspect formulas](/form-builder/formulas-inspector.md)                   | [2023.1.3](/release-notes/orbeon-forms-2023.1.3.md) |
+|                           | `⇧F12`       | Open/close the [XForms Inspector](/form-runner/component/xforms-inspector.md) | [2026.1](/release-notes/orbeon-forms-2026.1.md) |
 | Control Settings dialog   | `⌃[`         | Go to previous control                                                    | [2024.1.3](/release-notes/orbeon-forms-2024.1.3.md) |
 |                           | `⌃]`         | Go to next control                                                        | [2024.1.3](/release-notes/orbeon-forms-2024.1.3.md) |
 | Tab Navigation            | `⌃}`         | Move to next tab                                                          | [2024.1.2](/release-notes/orbeon-forms-2024.1.2.md) |

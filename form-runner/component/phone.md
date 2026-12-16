@@ -8,6 +8,8 @@
 
 The `fr:phone` component allows users to enter and validate national and international phone numbers. It combines a searchable country calling-code selector with a national phone number input field.
 
+<figure><img src="../images/control-phone.webp" alt="Phone Number component" width="440"></figure>
+
 Key features:
 
 * **Standard E.164 storage**: Valid phone numbers are normalized and stored in the canonical [ITU-T E.164](https://en.wikipedia.org/wiki/E.164) format (such as `+16502530000`, `+41446681800`, or `+442079460000`). If the user enters an invalid phone number, the raw text is preserved in the bound node so that validation (`type="fr:phone"`) marks the control as invalid without losing the user's input.

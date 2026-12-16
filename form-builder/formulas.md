@@ -10,6 +10,12 @@ In general, you don't need to know about XPath in Form Builder, with the excepti
 
 _NOTE: Incorrect XPath expressions may cause the form to behave improperly, so caution must be applied._
 
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+* **Syntax highlighting, formatting, and autocompletion**: XPath formulas in Form Builder are syntax-highlighted and formatted with completion popups, and formula editors in the Control Settings **Formulas** tab are always visible for faster editing.
+* **Clickable formula icon badges**: Controls with visibility, read-only, calculated, or validation formulas display compact icon badges directly on the Form Builder canvas; clicking a badge opens Control Settings directly to that formula.
+* **Restricted allowed functions by default**: For security, user-authored formulas run under an allow-list of safe XPath functions by default. See [Allowed XPath functions in Form Runner formulas](../configuration/properties/form-runner-allowed-functions.md).
+
 ## Examples of formulas
 
 See [Examples of formulas](formulas-examples.md).

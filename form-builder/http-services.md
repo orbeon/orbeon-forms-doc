@@ -6,9 +6,15 @@ The HTTP Service Editor allows you to create simple REST services. The idea is t
 
 To create a new HTTP service, click the Add icon under "HTTP Services". The HTTP Service Editor opens.
 
-The following screenshot shows an example of a filled-out service:
+The following screenshot shows an example of a configured HTTP service in Orbeon Forms 2026.1:
 
-<figure><img src="images/service-definition.png" alt="Definition tab" width="561"><figcaption><p>Definition tab</p></figcaption></figure>
+![Form Builder HTTP Service Editor dialog](images/fb-http-service-editor.webp)
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+* **Custom HTTP headers & Secret picker**: Configure default or formula-driven HTTP headers and bind credentials directly from encrypted [configuration secrets](../configuration/advanced/secrets.md).
+* **Test with `echo:` URLs**: Use `echo:` URLs to test request payloads and headers locally without an external endpoint.
+* **Formatted JSON Response Body tab**: Inspect pretty-printed JSON responses directly in a dedicated tab when testing JSON services.
 
 ## Service definition
 

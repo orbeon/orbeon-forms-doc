@@ -61,6 +61,12 @@ The buttons bar also includes transient messages, which appear in the messages a
 
 ![The buttons bar with a status message](images/buttons-bar-message.png)
 
+### Document status icons and autosave
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+The Form Builder toolbar displays clear document status icons (showing whether changes are saved, unsaved, or autosaved) and supports Form Builder autosave along with canonical-hash oversave protection so saving an unchanged form does not create unnecessary database revisions.
+
 ## See also
 
 * [Form editor](form-editor.md)

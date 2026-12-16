@@ -10,6 +10,8 @@ The XForms Inspector allows you to:
 2. Type in XPath expressions, and see what the result is when they are evaluated.
 3. See what is logged by your form to the XForms inspector console (_experimental_).
 
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) You can open and close the XForms Inspector using `Shift-F12`, and it remembers the previously selected model and instance across interactions.
+
 ![](images/xbl-xforms-inspector.png)
 
 ## Configuration

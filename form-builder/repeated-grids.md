@@ -20,7 +20,13 @@ Whether there is a single or multiple repeatable rows, you can add and remove re
 
 At runtime, notice how in the first grid a single row is repeated, and in the second grid the two rows are repeated.
 
-![Repeated grids](../form-runner/images/repeated-grids.png)
+![Repeated grids](../form-runner/images/control-repeater-overview.webp)
+
+### Drag-and-drop row reordering
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+End users can reorder rows in repeated grids intuitively by dragging and dropping rows using their drag handles, with a clear horizontal drop-target indicator bar showing where the row will land.
 
 In review mode and PDF mode, icons and menus disappear and the grid appears entirely readonly.
 

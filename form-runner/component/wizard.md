@@ -6,6 +6,8 @@
 
 The `fr:wizard` component presents the nested list of `fr:section` elements as a series of navigable steps, with only one section visible at a time. The component also shows a table of contents and buttons allowing users to navigate between sections.
 
+![Wizard component with table of contents and step navigation](../images/control-wizard-overview.webp)
+
 [SINCE Orbeon Forms 2016.2]
 
 `fr:wizard` also supports optional navigation through the first level of subsections.

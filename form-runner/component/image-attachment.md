@@ -4,6 +4,15 @@
 
 This component represents an attachment to a form which has to contain an image. The image is displayed by the component when attached.
 
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+* **Multiple Image Attachment**: Upload, preview, and manage multiple images in either a **grid** or **carousel** layout (`multiple="true"`, `view-mode`, `columns`, `max-rows`, `carousel-size`).
+* **Configurable display size**: Control the displayed size of single image attachments (`size`).
+* **Image Lightbox**: Click any attached image to inspect it full-size in an interactive lightbox (`lightbox="true"`, enabled by default via `oxf.xforms.xbl.fr.image-attachment.lightbox`).
+* **Summary page thumbnails**: Attached images render directly as thumbnails on the [Summary page](../feature/summary-page.md) with uniform row heights.
+
+![Multiple Image Attachment component in grid and carousel layouts](../images/control-image-attachment-multiple.webp)
+
 ## Accepted mediatypes
 
 By default the component accepts `image/*` mediatypes.
