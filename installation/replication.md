@@ -85,7 +85,8 @@ This setup is best for cloud deployments where instances of Orbeon Forms typical
 
 1. Extract `orbeon-redis-jars.zip` which is part of the Orbeon Forms distribution.
 2. Copy the jar files it contains to Tomcat's `lib` directory.
-3. Create `redisson-jcache.yaml` in Tomcat's `conf` directory, changing `redis.example.com` to point to your Redis server:
+3. Remove `cache-api-*.jar` from the `WEB-INF/lib` directory of the Orbeon Forms web app. The Redis jar files already contain this library, and having it in both places prevents Orbeon Forms from using Redis.
+4. Create `redisson-jcache.yaml` in Tomcat's `conf` directory, changing `redis.example.com` to point to your Redis server:
 
     ```yaml
     codec: !<org.redisson.codec.FuryCodec> {}
@@ -93,7 +94,7 @@ This setup is best for cloud deployments where instances of Orbeon Forms typical
         address: "redis://redis.example.com:6379"
     ```
 
-4. In `properties-local.xml`, add the following (modifying the path to `redisson-jcache.yaml` as needed):
+5. In `properties-local.xml`, add the following (modifying the path to `redisson-jcache.yaml` as needed):
 
     ```xml
     <property as="xs:boolean" name="oxf.xforms.replication"                             value="true"/>
@@ -102,7 +103,7 @@ This setup is best for cloud deployments where instances of Orbeon Forms typical
     <property as="xs:string"  name="oxf.xforms.store.jcache.uri"                        value="file:/usr/local/tomcat/conf/redisson-jcache.yaml"/>
     ```
 
-5. Inside the `<Context>` for Orbeon Forms (typically found in the Tomcat `server.xml` or an `orbeon.xml`), add:
+6. Inside the `<Context>` for Orbeon Forms (typically found in the Tomcat `server.xml` or an `orbeon.xml`), add:
 
     ```xml
     <Manager
