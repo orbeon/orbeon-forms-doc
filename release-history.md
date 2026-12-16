@@ -16,7 +16,8 @@ The following table lists all the releases since Orbeon Forms 4.0 as well as the
 
 | Year | Date   | Version     | PE support             | Release notes                                                                                                                        |
 |------|--------|-------------|------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| 2026 | Dec 2  | 2025.1.1 CE | N/A (CE)               | [Release notes](/release-notes/orbeon-forms-2025.1.1-ce.md)                                                                          |
+| 2026 | Dec 31 | 2026.1      | 🟩 Until Dec 31, 2029  | [Release notes](/release-notes/orbeon-forms-2026.1.md)                                                                               |
+|      | Dec 2  | 2025.1.1 CE | N/A (CE)               | [Release notes](/release-notes/orbeon-forms-2025.1.1-ce.md)                                                                          |
 |      | Dec 2  | 2024.1.1 CE | N/A (CE)               | [Release notes](/release-notes/orbeon-forms-2024.1.1-ce.md)                                                                          |
 |      | Nov 6  | 2025.1.3    | 🟩 Until Dec 31, 2028  | [Release notes](/release-notes/orbeon-forms-2025.1.3.md)                                                                             | 
 |      | Nov 4  | 2024.1.6   | 🟩 Until Dec 31, 2027  | [Release notes](/release-notes/orbeon-forms-2024.1.6.md)                                                                             | 
