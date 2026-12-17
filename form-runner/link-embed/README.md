@@ -50,7 +50,7 @@ The following versions of Liferay have been tested:
 | 4.9                  | Liferay 6.0                | yes           | yes          |
 |                      | Liferay 6.1.2 CE GA3       | yes           | yes          |
 
-[SINCE Orbeon Forms 2026.1, 2025.1.3] Starting with Liferay DXP 2025.Q3, Liferay moved from the Java EE (`javax.*`) packages to the Jakarta EE (`jakarta.*`) packages. The Orbeon Forms proxy portlet WAR supports both `javax` and `jakarta` packages in the same artifact; see [Deploying the proxy portlet](liferay-proxy-portlet.md#deploy-the-proxy-portlet) for how to configure `WEB-INF/portlet.xml` depending on your target Liferay version.
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), 2025.1.3\] Starting with Liferay DXP 2025.Q3, Liferay moved from the Java EE (`javax.*`) packages to the Jakarta EE (`jakarta.*`) packages. The Orbeon Forms proxy portlet WAR supports both `javax` and `jakarta` packages in the same artifact; see [Deploying the proxy portlet](liferay-proxy-portlet.md#deploy-the-proxy-portlet) for how to configure `WEB-INF/portlet.xml` depending on your target Liferay version.
 
 ### Servlet vs. Liferay portal deployment
 

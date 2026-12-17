@@ -4,7 +4,7 @@
 
 ### Orbeon Forms 2026.1
 
-For Orbeon Forms 2026.1, we are planning to work on the following items:
+For [Orbeon Forms 2026.1](release-notes/orbeon-forms-2026.1.md), we are planning to work on the following items:
 
 - Form Builder user interface:
     - __Improved actions editor:__ We would like to improve the current editor to progressively support more of the action syntax. Actions are powerful but not always easy to use, and we want to make them more accessible to users of all levels. Our plan is to do this in three steps:

@@ -201,7 +201,7 @@ The following elements and attributes are returned:
                 - `other`: other (unspecified) types of changes
             - `name` (attribute): the name of the control, grid, or section
             - `section-name` (attribute):
-                - [SINCE Orbeon Forms 2026.1, 2025.1.4]
+                - \[SINCE [Orbeon Forms 2026.1](../../../release-notes/orbeon-forms-2026.1.md), 2025.1.4\]
                 - when the control, grid, or section is inside a section template, the name of the enclosing section in the form; omitted otherwise (prior to Orbeon Forms 2025.1.4, section templates were not supported in diffs)
             - `count` (attribute): the number of iterations added or removed (for `iteration-added` and `iteration-removed` types)
             - `label` (sub-element): the label for the control, grid, or section in the specified language (if available)

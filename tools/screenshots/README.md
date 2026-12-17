@@ -6,7 +6,7 @@ Reproducible Playwright recipes for generating and updating screenshots across `
 
 - **Node.js 20+** (e.g. `/opt/homebrew/bin/node` or `nvm use 24`)
 - **Python 3** with `Pillow` (`PIL`) and `cwebp` (for WebP encoding & dialog alpha/shadow post-processing)
-- A running **Orbeon Forms 2026.1 PE** instance (e.g. `http://localhost:8080/orbeon` or `http://localhost:9090/orbeon-forms-pe`)
+- A running **[Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md) PE** instance (e.g. `http://localhost:8080/orbeon` or `http://localhost:9090/orbeon-forms-pe`)
 
 ## First-time setup
 

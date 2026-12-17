@@ -211,8 +211,8 @@ The following controls have custom settings:
 
 * [Number](../form-runner/component/number.md#form-builder-support)
 * [Currency](../form-runner/component/number.md#form-builder-support)
-* [Country](../form-runner/component/country.md#parameters-and-form-builder-settings) \[SINCE Orbeon Forms 2026.1]
-* [Phone Number](../form-runner/component/phone.md#parameters-and-form-builder-settings) \[SINCE Orbeon Forms 2026.1]
+* [Country](../form-runner/component/country.md#parameters-and-form-builder-settings) [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+* [Phone Number](../form-runner/component/phone.md#parameters-and-form-builder-settings) [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 * [US Phone Number](../form-runner/component/us-phone.md)
 * Date
 * Time

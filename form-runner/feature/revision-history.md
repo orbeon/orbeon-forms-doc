@@ -31,7 +31,7 @@ Activating the icon opens the Revision History pane:
 
 ![Revision History pane](../images/fr-revision-history-pane.webp)
 
-[SINCE Orbeon Forms 2026.1] You can disable revision history on an app and form basis using the [`oxf.fr.persistence.proxy.disable-version-history.*.*` property](../../configuration/properties/persistence.md#disabling-version-history).
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) You can disable revision history on an app and form basis using the [`oxf.fr.persistence.proxy.disable-version-history.*.*` property](../../configuration/properties/persistence.md#disabling-version-history).
 
 ## The Revision History pane
 

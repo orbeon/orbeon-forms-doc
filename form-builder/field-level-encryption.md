@@ -61,7 +61,7 @@ See also [Encrypted configuration secrets and root key rotation](../configuratio
 1. Make a database backup. This is essential, as the following steps will re-encrypt all your data in place, which can result in data loss if something goes wrong during re-encryption.
 2. Set `oxf.fr.field-encryption.password.read-fallback` to the current value of `oxf.fr.field-encryption.password`.
 3. Set `oxf.fr.field-encryption.password` to the new password.
-4. Go to the [Forms Admin page](../form-runner/feature/forms-admin-page.md#re-encryption) (`/fr/admin`), select the forms containing encrypted fields or attachments, and choose **Operations** → **Re-encrypt form definitions** (since Orbeon Forms 2026.1, re-encryption covers both encrypted fields and encrypted attachments).
+4. Go to the [Forms Admin page](../form-runner/feature/forms-admin-page.md#re-encryption) (`/fr/admin`), select the forms containing encrypted fields or attachments, and choose **Operations** → **Re-encrypt form definitions** (since [Orbeon Forms 2026.1](../release-notes/orbeon-forms-2026.1.md), re-encryption covers both encrypted fields and encrypted attachments).
 5. Once re-encryption is complete, remove the `oxf.fr.field-encryption.password.read-fallback` property, as the data is now encrypted with the new password.
 6. Open existing data that contains encrypted fields to verify that you can read the data with the new password.
 

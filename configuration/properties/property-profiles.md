@@ -2,7 +2,7 @@
 
 ## Availability
 
-[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 ## Overview
 
@@ -135,7 +135,7 @@ When multiple property definitions match a given property query, the resolution 
 
 ## Limitations
 
-As of Orbeon Forms 2026.1, property profiles are not supported for the following:
+As of [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), property profiles are not supported for the following:
 
 - Landing, Published Forms, and Admin pages: these do not pertain to a specific form, so they cannot be assigned a profile.
 - Summary page (`oxf.fr.default-timezone`, `oxf.fr.summary.show-$column.*.*`, `oxf.fr.summary.show-version-selector.*.*`, `oxf.fr.summary.page-size.*.*`)

@@ -65,7 +65,7 @@ With earlier versions of Orbeon Forms, the _List_ permission was not checked sep
 
 Forms created and edited with earlier versions of Orbeon Forms that have the _Read_ permission enabled also implicitly have the _List_ permission enabled, for backward compatibility. Opening such a form in Form Builder will show both the _Read_ and _List_ permissions. If the form author deselects the _List_ permission, and then publishes the form, then the form will not allow the _List_ permission, as expected.
 
-\[SINCE Orbeon Forms 2026.1] The _List_ permission is also required for the navigation between documents on the Detail page, and for the form data cards of the Landing page. Without it, the Detail page opens without the navigation, and the card shows no data.
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) The _List_ permission is also required for the navigation between documents on the Detail page, and for the form data cards of the Landing page. Without it, the Detail page opens without the navigation, and the card shows no data.
 
 ## Per-app and global permissions
 

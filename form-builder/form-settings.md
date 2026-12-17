@@ -12,7 +12,7 @@ General settings allow you to set the following form definition metadata:
 * Form name
 * Form title in the current language
 * Form description in the current language
-* Profile [SINCE Orbeon Forms 2026.1]: assign a [property profile](../configuration/properties/property-profiles.md) to this form definition to share and reuse configuration properties
+* Profile [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md): assign a [property profile](../configuration/properties/property-profiles.md) to this form definition to share and reuse configuration properties
 * Form thumbnail display [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md): optionally display the form's thumbnail in Form Runner Summary and Detail page headers
 * Configurable required title/description & New Form wizard steps [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md): administrators can require form title (`oxf.fb.form-title.required.*.*`) or description (`oxf.fb.form-description.required.*.*`) and customize New Form wizard steps (`oxf.fb.new-form.wizard-steps`, defaulting to `templates general-settings`)
 * Autosave & oversave protection [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md): Form Builder supports autosave and compares canonical form hashes so unchanged forms do not create redundant revisions
@@ -173,7 +173,7 @@ For details, see [Wizard View](../form-runner/feature/wizard-view.md).
   * Use property: use the [`oxf.xforms.xbl.fr.wizard.subsections-toc` property](../form-runner/feature/wizard-view.md#visibility-in-the-table-of-contents)
   * "Show subsections for the active section only", "Show subsections for all sections", "Don't show subsections": use the given setting for this form definition, no matter how the property is configured.
 * Wizard Table of Contents
-  * Form Builder setting [SINCE Orbeon Forms 2026.1]
+  * Form Builder setting [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
   * Use property: use the [`oxf.xforms.xbl.fr.wizard.toc.position` property](../form-runner/feature/wizard-view.md#table-of-contents-position)
   * Left, Separate, or None: use the given table of contents position for this form definition, no matter how the property is configured.
   * Replaces the former "Wizard Separate Table of Contents" setting.
@@ -229,7 +229,7 @@ See also the [blog post](https://blog.orbeon.com/2019/11/new-layout-choices-for-
 
 ## Summary Page
 
-\[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
 This tab allows you to configure the visibility of form metadata columns (Created, Last Modified, Workflow Stage, Created By, Last Modified By) on the [Summary page](../form-runner/feature/summary-page.md). For each column, you can choose to use the global property, show, or hide the column, and optionally restrict visibility by role.
 

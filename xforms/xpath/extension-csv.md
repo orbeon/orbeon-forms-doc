@@ -2,7 +2,7 @@
 
 ## xxf:csv-to-xml()
 
-[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 The `xxf:csv-to-xml()` function takes a CSV string and returns an XML document following the [XForms 2.0 CSV conversion scheme](https://www.w3.org/community/xformsusers/wiki/XForms_2.0#External_CSV_values).
 
@@ -106,7 +106,7 @@ Without a header row:
 
 ## xxf:xml-to-csv()
 
-[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 The `xxf:xml-to-csv()` function takes an XML document or element following the [XForms 2.0 CSV conversion scheme](https://www.w3.org/community/xformsusers/wiki/XForms_2.0#External_CSV_values) and converts it to a CSV string.
 

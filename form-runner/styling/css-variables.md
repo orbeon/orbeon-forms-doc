@@ -105,7 +105,7 @@ The built-in themes and the CSS produced for the properties of a theme implement
 
 If the CSS file of the theme doesn't put its values in the `orbeon-theme` layer, for example a CSS file of your own made from the `theme.less` of Orbeon Forms 2025.1, Orbeon Forms writes the values of the theme outside of any layer, so that they still apply. It does the same if it can't read the CSS file, for example because another site serves it. The order above is then not guaranteed.
 
-To get the order above, make your CSS file from the `theme.less` of a built-in theme of Orbeon Forms 2026.1, which uses the layers.
+To get the order above, make your CSS file from the `theme.less` of a built-in theme of [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), which uses the layers.
 
 ## See also
 

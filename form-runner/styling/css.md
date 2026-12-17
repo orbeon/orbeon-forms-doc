@@ -53,7 +53,7 @@ In addition to [`oxf.fr.css.custom.uri`](/configuration/properties/form-runner.m
 
 Orbeon Forms provides CSS variables that allow you to customize various styling aspects such as font sizes, font families, font weights, colors, background colors, and border colors. You can override these variables in a custom CSS file referenced using the `oxf.fr.css.custom.uri.*.*` property.
 
-_NOTE: This is a work in progress. More variables will be introduced in future releases. Variable names are subject to change. We try to keep those of the [main variables](css-variables.md#main-variables) [SINCE Orbeon Forms 2026.1]._
+_NOTE: This is a work in progress. More variables will be introduced in future releases. Variable names are subject to change. We try to keep those of the [main variables](css-variables.md#main-variables) [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)._
 
 You can view the available CSS variables in the `theme.less` LESS file of each theme on GitHub: [2026 theme](https://github.com/orbeon/orbeon-forms/blob/master/form-runner/jvm/src/main/assets/apps/fr/themes/2026/theme.less), [2025 theme](https://github.com/orbeon/orbeon-forms/blob/master/form-runner/jvm/src/main/assets/apps/fr/themes/2025/theme.less).
 
@@ -266,7 +266,7 @@ When defining your own CSS, make sure to use a strong selector, so its precedenc
 
 Since Orbeon Forms 4.0, Form Runner uses [Bootstrap](https://getbootstrap.com/docs/5.1/) for some aspects of its layout and styling.
 
-\[SINCE Orbeon Forms 2026.1] Form Runner uses Bootstrap 5. Earlier versions used Bootstrap 2. If your custom CSS uses Bootstrap 2 class names which Bootstrap 5 renamed or removed, such as `span12`, `row-fluid`, `navbar-inner`, `btn-small`, or `pull-left`, you have to update it.
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) Form Runner uses Bootstrap 5. Earlier versions used Bootstrap 2. If your custom CSS uses Bootstrap 2 class names which Bootstrap 5 renamed or removed, such as `span12`, `row-fluid`, `navbar-inner`, `btn-small`, or `pull-left`, you have to update it.
 
 *NOTE: If you have custom CSS which works with Orbeon Forms 3.9, it is likely that you will have to update it to work with Orbeon Forms 4.0.*
 
@@ -278,7 +278,7 @@ See [Automatic PDF](automatic-pdf.md).
 
 The default width is 940px.
 
-\[SINCE Orbeon Forms 2026.1] Change it with the `--orbeon-view-max-width` CSS variable, for instance to 720px:
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) Change it with the `--orbeon-view-max-width` CSS variable, for instance to 720px:
 
 ```css
 .orbeon { --orbeon-view-max-width: 720px }

@@ -55,7 +55,7 @@ In edit mode, the Date and Time control delegates date and time input to the emb
 
 ### Formats in readonly modes
 
-[SINCE Orbeon Forms 2026.1 and 2025.1.3]
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md) and 2025.1.3\]
 
 In readonly modes (such as Form Runner view mode and PDF export), the Date and Time control formats the value as follows:
 
@@ -89,11 +89,11 @@ For supported picture string tokens for dates and times, see [Date output format
 
 ### Format in readonly modes
 
-[SINCE Orbeon Forms 2026.1 and 2025.1.3]
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md) and 2025.1.3\]
 
 In earlier versions of Orbeon Forms, the Date and Time control in readonly modes did not use the date and time components' output formats. Instead, it formatted its value using the global `oxf.xforms.format.output.dateTime` property, which defaults to a long format (such as `Wednesday January 7, 2004 04:38:35 UTC`). As a result, the value in view mode often appeared in a completely different format than the one seen in edit mode.
 
-Starting with Orbeon Forms 2026.1 and 2025.1.3:
+Starting with [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md) and 2025.1.3:
 
 * The Date and Time control in readonly modes no longer uses the `oxf.xforms.format.output.dateTime` property.
 * It now uses the combined date and time formats or the `output-format` parameter as described above.

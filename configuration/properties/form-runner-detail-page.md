@@ -66,7 +66,7 @@ Available values:
 
 This property allows you to switch between the light and dark color schemes.
 
-_NOTE: Until Orbeon Forms 2025.1, Form Builder only supports the light color scheme. Since Orbeon Forms 2026.1, Form Builder supports the dark color scheme as well. See [Dark mode](../../form-runner/feature/dark-mode.md)._
+_NOTE: Until Orbeon Forms 2025.1, Form Builder only supports the light color scheme. Since [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), Form Builder supports the dark color scheme as well. See [Dark mode](../../form-runner/feature/dark-mode.md)._
 
 For Form Runner Detail pages, use:
 
@@ -137,7 +137,7 @@ Where to place the error summary: `top`, `bottom`, `both`, or `none`.
 
 ## Ephemeral messages
 
-[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 Form Runner displays feedback messages to users when running actions such as [`success-message`](../../form-runner/advanced/buttons-and-processes/actions-form-runner.md#success-message-and-error-message) or [`error-message(appearance = "ephemeral")`](../../form-runner/advanced/buttons-and-processes/actions-form-runner.md#success-message-and-error-message).
 

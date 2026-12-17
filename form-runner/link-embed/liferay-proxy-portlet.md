@@ -84,7 +84,7 @@ For Orbeon Forms 4.0 and newer, no particular configuration is needed.
 
 #### Choosing between `javax` and `jakarta` packages
 
-\[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 Starting with Liferay DXP 2025.Q3 (running on Tomcat 10.1+), Liferay transitioned from the Java EE (`javax.portlet` and `javax.servlet`) packages to the Jakarta EE (`jakarta.portlet` and `jakarta.servlet`) packages.
 

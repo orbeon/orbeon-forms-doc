@@ -29,10 +29,10 @@ You also may enter at this time a form title and description.
 
 Form Builder's form editor is organized into these main areas:
 
-* **Top navigation bar & mini-toolbar**: Navigation links, Form Builder UI language selector, color scheme selector (light/dark/system), and—starting in Orbeon Forms 2026.1—a compact **top mini-toolbar** providing one-click access to common control and container settings without opening a modal dialog.
+* **Top navigation bar & mini-toolbar**: Navigation links, Form Builder UI language selector, color scheme selector (light/dark/system), and—starting in [Orbeon Forms 2026.1](../release-notes/orbeon-forms-2026.1.md)—a compact **top mini-toolbar** providing one-click access to common control and container settings without opening a modal dialog.
 * **Left**: The [toolbox](toolbox.md) with **Controls** and **Advanced** tabs.
 * **Center**: WYSIWYG [form area](form-area.md) where you author your form, edit the form title in place, drag and drop controls/rows/grids/sections, and click formula icon badges directly on controls.
-* **Right**: Starting in Orbeon Forms 2026.1, a collapsible **Outline view** showing sections and grids for rapid navigation in large forms, alongside a right tool rail for toggling the toolbar, cell badges, single-section focus mode, and the [AI Assistant](ai-assistant.md).
+* **Right**: Starting in [Orbeon Forms 2026.1](../release-notes/orbeon-forms-2026.1.md), a collapsible **Outline view** showing sections and grids for rapid navigation in large forms, alongside a right tool rail for toggling the toolbar, cell badges, single-section focus mode, and the [AI Assistant](ai-assistant.md).
 * **Bottom**: Document status icons (including autosave status) and action buttons ([Buttons bar](buttons-bar.md)).
 
 ![Form Builder 2026.1 workspace with top mini-toolbar, formula badges, and Outline view](images/fb-workspace-2026.webp)

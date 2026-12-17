@@ -1,6 +1,6 @@
 # Summary page form settings
 
-\[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 <figure><img src="../images/fb-form-settings-summary-page.webp" alt="Summary Page tab of the Form Settings dialog"><figcaption><p>Summary Page tab of the Form Settings dialog</p></figcaption></figure>
 

@@ -68,7 +68,7 @@ This function returns the value of the specified environment variable, or an emp
 environment-variable('SERVICE_HOST')
 ```
 
-- **Starting with Orbeon Forms 2026.1:**
+- **Starting with [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md):**
   - In Form Runner user forms, `environment-variable()` is disallowed by default via [Allowed XPath functions](../../configuration/properties/form-runner-allowed-functions.md). For API keys and credentials, prefer defining an encrypted secret and retrieving it with [`fr:secret()`](extension-form-runner.md#frsecret) (see [Encrypted configuration secrets and root key rotation](../../configuration/advanced/secrets.md)). To allow `environment-variable()` in a specific form, add `+fn:environment-variable` to [`oxf.fr.detail.formula.allowed-functions.<app>.<form>`](../../configuration/properties/form-runner-allowed-functions.md) — no global `oxf.xpath.environment-variable.enabled` property is required.
   - In `properties-local.xml` attribute value templates (where supported), XPL pipelines, XSLT stylesheets, and unrestricted standalone XForms, `environment-variable()` is available by default.
   - Environment variables starting with `ORBEON_CRYPTO_` are always blocked and return an empty sequence.

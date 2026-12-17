@@ -49,7 +49,7 @@ This is the control with the `minimal` appearance:
 
 <figure><img src="../images/control-open-select1-minimal.webp" alt="Open selection component with minimal appearance and Other selected" width="285"><figcaption><p>With "Other" selected</p></figcaption></figure>
 
-\[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 With `appearance="minimal"` (Dropdown with "Other"):
 

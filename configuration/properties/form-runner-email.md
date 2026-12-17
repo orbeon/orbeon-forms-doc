@@ -32,10 +32,10 @@ The following properties control the connection to the SMTP server when using th
     * `tls`: use TLS
     * `ssl`: use SSL
 - `username`: optional SMTP username
-    - [SINCE Orbeon Forms 2026.1, 2025.1.4] Optional even when TLS or SSL is used (for example with SMTP relays that authenticate senders by IP address). Before Orbeon Forms 2025.1.4, `username` was required when `encryption` was set to `tls` or `ssl`.
+    - \[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), 2025.1.4\] Optional even when TLS or SSL is used (for example with SMTP relays that authenticate senders by IP address). Before Orbeon Forms 2025.1.4, `username` was required when `encryption` was set to `tls` or `ssl`.
 - `credentials`: SMTP password
 - `helo-name`: local host name sent in the SMTP `EHLO`/`HELO` command
-    - [SINCE Orbeon Forms 2026.1, 2025.1.3]
+    - \[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), 2025.1.3\]
     - By default, when this property is blank or unset, Form Runner auto-detects the local hostname. In some environments, auto-detection can resolve to `localhost`, and certain mail servers and relays—such as the Google Workspace SMTP Relay (`smtp-relay.gmail.com`)—strictly reject `EHLO localhost` with a `421-4.7.0` error and immediately close the connection (causing a `MessagingException: [EOF]`). In such cases you'll want to set the `helo-name` using this property.
 
 ```xml
@@ -69,7 +69,7 @@ The following properties control the connection to the SMTP server when using th
     value="forms.example.com"/>
 ```
 
-[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 The following optional properties control SMTP timeouts:
 

@@ -185,7 +185,7 @@ In most cases you'll want to use this action in conjunction with [`navigate`](ac
       * `dialog`: the message is shown in a modal dialog
       * `ephemeral`: the message is shown as an ephemeral notification
 
-\[SINCE Orbeon Forms 2026.1] Ephemeral messages (`success-message` and `error-message` with `appearance = "ephemeral"`) are displayed as floating **toast notifications** fixed to the screen viewport and automatically dismissed after a configurable delay. See [Ephemeral messages](../../feature/ephemeral-messages.md) for details and configuration properties.
+[\[SINCE Orbeon Forms 2026.1\]](../../../release-notes/orbeon-forms-2026.1.md) Ephemeral messages (`success-message` and `error-message` with `appearance = "ephemeral"`) are displayed as floating **toast notifications** fixed to the screen viewport and automatically dismissed after a configurable delay. See [Ephemeral messages](../../feature/ephemeral-messages.md) for details and configuration properties.
 
 \[SINCE Orbeon Forms 4.7] The value of the `message` parameter and the message to which points the resource key in the `resource` parameter are interpreted as an XPath Value Template.
 

@@ -291,7 +291,7 @@ NOTE: Since Orbeon Forms 4.0, this property doesn't have an impact on the Form B
 
 ## Favicon
 
-[SINCE Orbeon Forms 2026.1, 2025.1.3]
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), 2025.1.3\]
 
 With this property, you can set the favicon URI. This favicon appears in the browser tab on Form Runner pages (Detail, Summary, Landing, Forms Admin, Form Builder, etc.).
 
@@ -413,7 +413,7 @@ After setting these properties, make sure to restart your application server, as
 
 ### Resources for XBL components
 
-[SINCE Orbeon Forms 2026.1, Orbeon Forms 2025.1.3]
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), Orbeon Forms 2025.1.3\]
 
 Form Runner components implemented using XBL (such as [Attachment](/form-runner/component/attachment.md) or [Content Filter](/form-runner/component/content-filter.md)) sometimes define localizable resources. You can override these resources using properties.
 
@@ -450,7 +450,7 @@ This mechanism also works with custom XBL components, provided that within the c
 
 #### Available component resources
 
-As of Orbeon Forms 2026.1, the following built-in Form Runner XBL components resources can be overridden via properties:
+As of [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), the following built-in Form Runner XBL components resources can be overridden via properties:
 
 | Component               | Resource Key       | Default (English)                                     | Description                                                |
 |-------------------------|--------------------|-------------------------------------------------------|------------------------------------------------------------|

@@ -6,7 +6,7 @@ The Form Builder Actions Editor is an [Orbeon Forms PE](https://www.orbeon.com/d
 
 [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
-Orbeon Forms 2026.1 introduces a completely redesigned **Visual Action Editor** supporting the full power of [Action Syntax](actions-syntax.md) without hand-editing XML:
+[Orbeon Forms 2026.1](../release-notes/orbeon-forms-2026.1.md) introduces a completely redesigned **Visual Action Editor** supporting the full power of [Action Syntax](actions-syntax.md) without hand-editing XML:
 
 * **Visual and Code tabs**: Switch seamlessly between visual step blocks (with drag-and-drop reordering and a categorized searchable step picker) and syntax-highlighted Action Syntax XML.
 * **Multiple triggers, controls, events, and modes**: Trigger one action from multiple controls, events (including `upload-done`), or form modes.
@@ -135,7 +135,7 @@ Parameters:
 
 ### Setting HTTP headers
 
-\[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
 You can set HTTP headers dynamically when calling an HTTP service, in the same way you can set URL parameters.
 

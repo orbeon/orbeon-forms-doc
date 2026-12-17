@@ -470,7 +470,7 @@ The function returns an empty sequence if the process contains at least one asyn
 
 ### fr:process-dateTime()
 
-[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 ```xpath
 fr:process-dateTime() as xs:dateTime
@@ -647,7 +647,7 @@ Whether the currently-shown wizard page is the last relevant page. For instance,
 
  ### fr:wizard-toc-position()
 
-[SINCE Orbeon Forms 2026.1, Orbeon Forms 2025.1.3]
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), Orbeon Forms 2025.1.3\]
 
 ```xpath
 fr:wizard-toc-position() as xs:string?

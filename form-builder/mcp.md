@@ -200,7 +200,7 @@ The result of the first prompt might look like this:
 
 [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
-Orbeon Forms 2026.1 expands Form Builder MCP across the full form authoring lifecycle:
+[Orbeon Forms 2026.1](../release-notes/orbeon-forms-2026.1.md) expands Form Builder MCP across the full form authoring lifecycle:
 
 * **Lifecycle & search**: Search in-progress forms (`form_search`), create/open/view/save/close forms, and publish forms with version control (`form_publish`).
 * **Structure & settings**: Insert and move sections (including nested sections), grids, and controls; read and update form, container, and control settings (including [Clear Value When Hidden](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls)); configure choices, validations, and multi-language labels using explicit language maps.

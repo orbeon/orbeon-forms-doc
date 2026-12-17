@@ -6,7 +6,7 @@ While XForms gets you a long way towards creating a dynamic user-friendly user i
 
 ## DOM events
 
-[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
 Two custom DOM events are fired during the XForms Ajax lifecycle:
 

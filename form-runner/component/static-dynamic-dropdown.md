@@ -175,7 +175,7 @@ You can specify a minimum input length, in characters, before a dropdown with se
 
 ## Dynamic Multiselect
 
-\[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 ### Overview
 

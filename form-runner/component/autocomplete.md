@@ -1,6 +1,6 @@
 # Autocomplete component
 
-\[SINCE Orbeon Forms 2026.1] This component has been removed. Existing uses opened in Form Builder are automatically migrated to a Dynamic Dropdown with Search. The information below applies only to older versions.
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) This component has been removed. Existing uses opened in Form Builder are automatically migrated to a Dynamic Dropdown with Search. The information below applies only to older versions.
 
 \[SINCE Orbeon Forms 2019.1] This component is deprecated. We recommend you update your forms to use the new [dynamic dropdown](static-dynamic-dropdown.md), as the autocomplete control isn't maintained anymore.
 

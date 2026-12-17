@@ -6,7 +6,7 @@
 
 Form authors can specify XPath formulas for control calculations, validations, visibility, initial values, and actions. In multi-tenant environments or setups where forms are authored by users who should not have access to server internals, allowing arbitrary XPath functions can pose a security risk.
 
-Starting with Orbeon Forms 2026.1, Form Runner enforces a secure-by-default list of allowed functions on all user-defined formulas and expressions.
+Starting with [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), Form Runner enforces a secure-by-default list of allowed functions on all user-defined formulas and expressions.
 
 ## Where restrictions apply
 

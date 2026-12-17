@@ -146,7 +146,7 @@ When a username for HTTP Basic authentication is specified, cookies are not forw
 
 ### Session cookie name
 
-[SINCE Orbeon Forms 2026.1, 2025.1.3, 2024.1.6, and 2023.1.9]
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), 2025.1.3, 2024.1.6, and 2023.1.9\]
 
 The name of the session cookie is determined by the `oxf.http.forward-cookies.session-cookie-name` property:
 
@@ -161,7 +161,7 @@ The default value is `JSESSIONID`.
 
 > [!WARNING]
 > **Backward Incompatibility**:
-> Prior to Orbeon Forms 2026.1, 2025.1.3, 2024.1.6, and 2023.1.9, Orbeon Forms assumed by convention that the first cookie listed in `oxf.http.forward-cookies` was the session cookie. This is no longer the case:
+> Prior to [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), 2025.1.3, 2024.1.6, and 2023.1.9, Orbeon Forms assumed by convention that the first cookie listed in `oxf.http.forward-cookies` was the session cookie. This is no longer the case:
 > - If your servlet container or application server uses a custom session cookie name other than `JSESSIONID` (for example, in WebLogic), you must explicitly set `oxf.http.forward-cookies.session-cookie-name` to that name.
 > - The order of cookies in `oxf.http.forward-cookies` no longer determines which cookie is treated as the session cookie. Cookies are forwarded in the order they are listed.
 

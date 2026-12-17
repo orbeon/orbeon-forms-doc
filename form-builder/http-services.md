@@ -6,7 +6,7 @@ The HTTP Service Editor allows you to create simple REST services. The idea is t
 
 To create a new HTTP service, click the Add icon under "HTTP Services". The HTTP Service Editor opens.
 
-The following screenshot shows an example of a configured HTTP service in Orbeon Forms 2026.1:
+The following screenshot shows an example of a configured HTTP service in [Orbeon Forms 2026.1](../release-notes/orbeon-forms-2026.1.md):
 
 ![Form Builder HTTP Service Editor dialog](images/fb-http-service-editor.webp)
 
@@ -70,7 +70,7 @@ Here is [how to set URL parameters from an action](actions.md#passing-url-parame
 
 ### HTTP headers
 
-\[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
 The HTTP headers section allows you to specify custom HTTP headers to send with the service request, similar to how URL parameters work.
 

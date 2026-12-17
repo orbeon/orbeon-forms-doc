@@ -153,13 +153,13 @@ The wizard supports configuring the display and position of the table of content
 * **`separate`:** [SINCE Orbeon Forms 2016.2]
   * The table of contents takes the entire width when landing on the form.
   * When selecting a section, the view toggles to the selected section (top-level or subsection depending on whether subsection navigation is enabled).
-* **`none`:** [SINCE Orbeon Forms 2026.1]
+* **`none`:** [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
   * The table of contents is completely hidden, and the wizard section content takes the entire width.
   * Navigation is performed using wizard buttons (e.g. "Prev" and "Next").
 
 ### Using a property
 
-[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 Use the `oxf.xforms.xbl.fr.wizard.toc.position` property:
 
@@ -178,7 +178,7 @@ Supported values are:
 
 #### Deprecated separate-toc property
 
-[FROM Orbeon Forms 2016.2 to 2025.1, DEPRECATED SINCE Orbeon Forms 2026.1]
+\[FROM Orbeon Forms 2016.2 to 2025.1, DEPRECATED SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md)\]
 
 In earlier versions, the `oxf.xforms.xbl.fr.wizard.separate-toc` property was used:
 
@@ -203,7 +203,7 @@ When determining the table of contents position:
 
 ### From Form Builder
 
-[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 You can configure the table of contents position for a form definition in Form Builder under **Form Settings** &rarr; **Wizard** &rarr; **Wizard Table of Contents**:
 

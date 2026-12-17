@@ -162,8 +162,8 @@ The controls appear like this at design time:
 | **Number**          | number field with formatting, validation and rounding                                                                                                                 |
 | **Email Address**   | text field which validates that the content is an email address                                                                                                       |
 | **Currency**        | US dollar currency                                                                                                                                                    |
-| **Country**         | country selector, see [Country](../form-runner/component/country.md) \[SINCE Orbeon Forms 2026.1]                                                                     |
-| **Phone Number**    | phone number field with country calling-code selector, formatting, and validation, see [Phone Number](../form-runner/component/phone.md) \[SINCE Orbeon Forms 2026.1] |
+| **Country**         | country selector, see [Country](../form-runner/component/country.md) [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)                                                                     |
+| **Phone Number**    | phone number field with country calling-code selector, formatting, and validation, see [Phone Number](../form-runner/component/phone.md) [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) |
 | **US Phone Number** | US phone number with automatic formatting                                                                                                                             |
 | **US State**        | US state selector                                                                                                                                                     |
 
@@ -201,7 +201,7 @@ The controls appear like this at design time:
 | **Scrollable Checkboxes**      | multiple  | scrollable checkboxes                                        |
 | **Yes/No Answer**              | single    | a simple "Yes" or "No" choice                                |
 | **Dynamic Data Dropdown**      | single    | dynamic dropdown bound to a REST service                     |
-| **Dynamic Multiselect**        | multiple  | dynamic multiple selection bound to a REST service, see [Dynamic Multiselect](../form-runner/component/static-dynamic-dropdown.md#dynamic-multiselect) \[SINCE Orbeon Forms 2026.1] |
+| **Dynamic Multiselect**        | multiple  | dynamic multiple selection bound to a REST service, see [Dynamic Multiselect](../form-runner/component/static-dynamic-dropdown.md#dynamic-multiselect) [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) |
 | **Autocomplete**               | single    | autocompletion                                               |
 
 You edit the choices of most selection controls with the [Choices editor](itemset-editor.md).

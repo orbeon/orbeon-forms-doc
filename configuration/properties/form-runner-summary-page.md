@@ -49,7 +49,7 @@ By default, the Summary page shows Created and Modified columns:
 
 You can remove either one of those columns by setting the appropriate property value to `false`.
 
-\[SINCE Orbeon Forms 2026.1] These properties can also be overridden per form using the [Summary Page tab](../../form-builder/form-settings/summary-page.md) of the Form Settings dialog.
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) These properties can also be overridden per form using the [Summary Page tab](../../form-builder/form-settings/summary-page.md) of the Form Settings dialog.
 
 ```xml
 <property
@@ -69,7 +69,7 @@ You can remove either one of those columns by setting the appropriate property v
 
 See [Workflow stage](../../form-runner/feature/workflow-stage.md#showing-the-workflow-stage-in-the-summary-page).
 
-\[SINCE Orbeon Forms 2026.1] This property can also be overridden per form using the [Summary Page tab](../../form-builder/form-settings/summary-page.md) of the Form Settings dialog.
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) This property can also be overridden per form using the [Summary Page tab](../../form-builder/form-settings/summary-page.md) of the Form Settings dialog.
 
 ## Show created by and last modified by users
 
@@ -77,7 +77,7 @@ See [Workflow stage](../../form-runner/feature/workflow-stage.md#showing-the-wor
 
 You can add either one of those columns by setting the appropriate property value to `true`.
 
-\[SINCE Orbeon Forms 2026.1] These properties can also be overridden per form using the [Summary Page tab](../../form-builder/form-settings/summary-page.md) of the Form Settings dialog.
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) These properties can also be overridden per form using the [Summary Page tab](../../form-builder/form-settings/summary-page.md) of the Form Settings dialog.
 
 ```xml
 <property 

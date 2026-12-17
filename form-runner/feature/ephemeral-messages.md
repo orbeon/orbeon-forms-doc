@@ -2,13 +2,13 @@
 
 ## Availability
 
-[SINCE Orbeon Forms 2026.1] For toast notification appearance, custom positioning, and auto-dismiss delay configuration.
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) For toast notification appearance, custom positioning, and auto-dismiss delay configuration.
 
 ## Overview
 
 In Form Runner, processes can display feedback messages to users upon completing actions, such as saving draft data, sending an email, or performing background submissions. These messages are triggered by the [`success-message`](../advanced/buttons-and-processes/actions-form-runner.md#success-message-and-error-message) and [`error-message(appearance = "ephemeral")`](../advanced/buttons-and-processes/actions-form-runner.md#success-message-and-error-message) actions.
 
-Starting with Orbeon Forms 2026.1, ephemeral messages are rendered as floating **toast notifications** fixed to the viewport.
+Starting with [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), ephemeral messages are rendered as floating **toast notifications** fixed to the viewport.
 
 ![Ephemeral Toast Notification](../images/toast-message.webp)
 

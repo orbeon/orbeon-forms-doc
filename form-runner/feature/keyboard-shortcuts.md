@@ -1,6 +1,6 @@
 # Form Runner keyboard shortcuts
 
-[SINCE Orbeon Forms 2026.1]
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 | Area         | Key | Description                                 | Since  |
 |--------------|-----|---------------------------------------------|--------|

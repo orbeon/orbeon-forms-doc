@@ -94,7 +94,7 @@ This setup is best for cloud deployments where instances of Orbeon Forms typical
         address: "redis://redis.example.com:6379"
     ```
 
-    *NOTE: Prior to Orbeon Forms 2026.1 (Redisson 3.x), this codec was named `org.redisson.codec.FuryCodec`.*
+    *NOTE: Prior to [Orbeon Forms 2026.1](../release-notes/orbeon-forms-2026.1.md) (Redisson 3.x), this codec was named `org.redisson.codec.FuryCodec`.*
 
 5. In `properties-local.xml`, add the following (modifying the path to `redisson-jcache.yaml` as needed):
 

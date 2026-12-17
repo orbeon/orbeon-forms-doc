@@ -2,7 +2,7 @@
 
 ## Rationale
 
-This component provides a rich HTML text editor (powered by [HugeRTE](https://hugerte.org/) starting in Orbeon Forms 2026.1, replacing TinyMCE for license-friendly distribution while keeping the `fr:tinymce` element name and configuration compatibility).
+This component provides a rich HTML text editor (powered by [HugeRTE](https://hugerte.org/) starting in [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), replacing TinyMCE for license-friendly distribution while keeping the `fr:tinymce` element name and configuration compatibility).
 
 ![Formatted Text / Rich Text Editor component](../images/control-rich-text-editor.webp)
 

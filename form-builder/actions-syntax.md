@@ -358,9 +358,9 @@ When calling an [HTTP service](http-services.md), you can set XML request body v
 | `control`  | No        | control name                                          | either this or `value` must be specified                                                                                        |
 | `value`    | No        | value expression                                      | either this or `control` must be specified                                                                                      |
 | `ref`      | Yes       | destination expression                                | points to an element or attribute in the request XML (must point to an element when `control` references an attachment control) |
-| `metadata` | No        | space-separated list: `filename`, `mediatype`, `size` | attachment metadata to include when `control` references an attachment control \[SINCE Orbeon Forms 2026.1]                     |
+| `metadata` | No        | space-separated list: `filename`, `mediatype`, `size` | attachment metadata to include when `control` references an attachment control [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)                     |
 
-\[SINCE Orbeon Forms 2026.1] When `control` references a single or multiple attachment control (such as `<fr:attachment>`, `<fr:image-attachment>`, `<fr:video-attachment>`, or `<fr:audio-attachment>`), Orbeon Forms reads the attached file(s) and encodes their binary content as Base64 in the service request body instead of passing an internal attachment URL.
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) When `control` references a single or multiple attachment control (such as `<fr:attachment>`, `<fr:image-attachment>`, `<fr:video-attachment>`, or `<fr:audio-attachment>`), Orbeon Forms reads the attached file(s) and encodes their binary content as Base64 in the service request body instead of passing an internal attachment URL.
 
 You can optionally include any subset of `filename`, `mediatype`, and `size` via the `metadata` attribute:
 
@@ -526,7 +526,7 @@ With `my-repeated-grid` nested within `my-repeated-section`:
 | `at`              | No        | space-delimited position tokens: `start`, `end`, or a positive integer           | missing leading tokens default to `end`                                                              |
 | `apply-defaults ` | No        | whether to apply initial value formulas when adding iterations: `true` or `false` | if missing, use the repeated section or grid's "Apply initial value formulas when adding iterations" |
 
-`apply-defaults` is \[SINCE Orbeon Forms 2026.1\]/\[SINCE Orbeon Forms 2025.1.1\]/\[SINCE Orbeon Forms 2024.1.5\]/\[SINCE Orbeon Forms 2023.1.9\].
+`apply-defaults` is [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)/\[SINCE Orbeon Forms 2025.1.1\]/\[SINCE Orbeon Forms 2024.1.5\]/\[SINCE Orbeon Forms 2023.1.9\].
 
 This action starts by identifying a single repeated grid or section with the `repeat` attribute. If the repeated grid or section is at the top-level, there is only one possible match. If the repeated grid or section is _nested_ within one or more repeated sections, then a single repetition of the ancestor repeated sections is determined using the optional `at` attribute.
 

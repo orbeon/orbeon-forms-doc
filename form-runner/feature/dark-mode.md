@@ -16,7 +16,7 @@ Dark mode is available for the following pages:
 * **Landing page**: Application landing page
 * **Published Forms page**: Listing of published forms
 * **Forms Admin page**: Form management and admin operations
-* **Form Builder**: Form editor, including its dialogs and toolbox [SINCE Orbeon Forms 2026.1]
+* **Form Builder**: Form editor, including its dialogs and toolbox [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 ![Detail page in dark mode](../images/detail-page-dark-2026.webp)
 
