@@ -1,5 +1,9 @@
 # Form Runner simple process syntax
 
+{% hint style="info" %}
+Starting with Orbeon Forms 2026.1, you can create and edit processes using the [Process Editor](../../../form-builder/process-editor.md), available both in Form Builder and in the [Configuration page](../../../configuration/configuration-ui.md). Whenever possible, we recommend using the Process Editor rather than hand-editing properties in `properties-local.xml`, as it validates the correctness of your process—including checking the syntax when you enter or edit a process directly in its **Code** tab.
+{% endhint %}
+
 ## Defining a process
 
 A process is defined with some text following a specific syntax. For example:

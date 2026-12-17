@@ -22,7 +22,7 @@ In Form Builder:
 Each process can be authored in either of two synchronized views:
 
 * **Visual**: Add, edit, and reorder process steps using a categorized searchable action picker (covering validation, saving, sending, emailing, navigation, confirmation, and calling sub-processes via **Call Process**), with drag-and-drop step reordering, conditional `if` / `else` branches, grouped steps, and structured fields for action parameters.
-* **Code**: Inspect or edit the underlying [simple process syntax](../form-runner/advanced/buttons-and-processes/syntax.md) directly with syntax highlighting, formatting, and one-click copy, then switch back to Visual mode.
+* **Code**: Inspect or edit the underlying [simple process syntax](../form-runner/advanced/buttons-and-processes/syntax.md) directly with syntax highlighting, syntax checking, formatting, and one-click copy, then switch back to Visual mode.
 
 For example, the built-in `save-final` process in **Visual** mode:
 
