@@ -60,7 +60,7 @@ The operations listed in the Operation menu are then available depending on the 
 * **Make available local forms:** make an unavailable form definition available again.
 * **Make unavailable local forms:** make a published form definition unavailable.
 
-![Unavailable](../images/home-unavailable.png)
+![Unavailable](../images/fr-admin-unavailable.webp)
 
 Initially, when publishing a form definition with Form Builder, the form definition is made available, unless you choose the option "Make published form available" to "No".
 
@@ -133,13 +133,13 @@ This feature allows you to configure access to a remote server and to make avail
 
 To configure remote server access, use the `oxf.fr.home.remote-servers` property; see the [Remote servers configuration](../../configuration/properties/form-runner.md#remote-servers) documentation.
 
-![Multiple Remote Servers](../images/remote-server-credentials.png)
+<figure><img src="../images/fr-admin-remote-server-credentials.webp" alt="Multiple Remote Servers" width="647"></figure>
 
 ### Remote operations
 
 When the remote server is configured as above, the first time you go to the Forms Admin page you are prompted for credentials:
 
-![Credentials](../images/home-credentials.png)
+<figure><img src="../images/fr-admin-remote-server-credentials.webp" alt="Credentials" width="647"></figure>
 
 Once the credentials are correct, the Forms Admin page retrieves the remote server's list of deployed forms and metadata, which appears in a new _Remote_ column group. You then have access to new operations:
 
@@ -149,11 +149,11 @@ Once the credentials are correct, the Forms Admin page retrieves the remote serv
 * **Pull from remote:** copy a form definition and its attachments from the remote to the local server.
 * **Upgrade remote form definitions:** upgrade the remote form definition (see [Upgrading form definitions](forms-admin-page.md#upgrading-form-definitions)).
 
-![Push to Remote](../images/home-push.png)
+<figure><img src="../images/fr-admin-home-push.webp" alt="Push to Remote" width="685"></figure>
 
 You are always prompted to confirm the operation to perform:
 
-![Confirmation](../images/home-confirmation.png)
+<figure><img src="../images/fr-admin-home-confirmation.webp" alt="Confirmation" width="647"></figure>
 
 In addition, if the latest modification time of the form definitions differs, a _Newer_ label appears:
 
@@ -232,7 +232,7 @@ If, for some reason, you want to stop reindexing, you can do so by clicking on t
 
 Finally, once reindexing is done, you'll see:
 
-![Reindex done](../images/home-reindex-done.png)
+![Reindex done](../images/fr-admin-reindex-done.webp)
 
 ### Logging
 

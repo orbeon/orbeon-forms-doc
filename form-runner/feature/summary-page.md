@@ -73,7 +73,7 @@ When the corresponding [`oxf.fr.summary.show-*` properties](../../configuration/
 
 The created by, modified by, and workflow stage search fields contain distinct values from accessible data.
 
-<figure><img src="../images/summary-search-created-last-modified.png" alt="Search by created, modified, etc." width="578"></figure>
+![Search by created, modified, etc.](../images/fr-summary-search-created-last-modified.webp)
 
 ### Dynamic dropdowns
 
@@ -117,7 +117,7 @@ When more than one [form version](versioning.md) is available, the user has the 
 
 Just like for search options, you can open the bulk edit area using the "Show Bulk Edit" button. The bulk edit area contains individual fields which allow performing a bulk edit of multiple forms at once.
 
-![Bulk Edit](../images/summary-bookshelf-bulk-edit.png)
+![Bulk Edit](../images/fr-summary-bookshelf-bulk-edit.webp)
 
 You specify which fields appear in the bulk edit area when editing the form definition, using the [Control Settings dialog](../../form-builder/control-settings.md).
 

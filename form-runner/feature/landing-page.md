@@ -32,7 +32,7 @@ You can configure whether you want to have a particular card on the Landing page
 
 All Form Runner and Form Builder navigation bars now provide a direct link to the Landing page. This can be disabled if not desired.
 
-![Landing page navigation](../../release-notes/images/summary-navigation.png)
+![Landing page navigation](../images/fr-landing-page-nav.webp)
 
 ## Configuration properties
 

@@ -22,7 +22,7 @@ See below for concrete examples.
 
 In what follows, we'll see how you can populate a _Department_ dropdown in your form using values stored in a `departments` table of your relational database.
 
-![Dropdown](images/database-services-dropdown.png)
+<figure><img src="images/fb-database-services-dropdown.webp" alt="Dropdown" width="361"></figure>
 
 ### 1. Connect with the database
 
@@ -65,13 +65,13 @@ This diagram summarizes the mapping:
 
 To "link" the service to the dropdown, you create a new action, set it to run on _Form Load_, call the service you earlier named `list-departments`. Here is how the user interface looks like:
 
-![Action general settings](images/action-itemset-example-general.png)
+![Action general settings](images/fb-action-itemset-example-general.webp)
 
 With the result of the service you want to set the list of possible values of a _Department_ dropdown you have in the form. This is where you extract data from the XML document seen earlier, and you do this with 3 XPath expressions. The first points to the "rows", and will almost always be `/response/row`. Next, you need to tell Orbeon Forms where it can find, inside the `<row>`, the label (the text shown to users) and the value (what is stored in data when users make a selection).
 
 Here is how the user interface looks like:
 
-![Action response](images/action-itemset-example-response.png)
+![Action response](images/fb-action-itemset-example-response.webp)
 
 This diagram summarizes the mapping:
 
@@ -105,7 +105,7 @@ Finally, you use the _Set Response Control Values_ section of the _Actions Edito
 
 Say you will be passing a request parameter `employee-id=100` to your form, and want to load data from a relational database about the employee with specified id, this to pre-populate some fields, such as their first name, last name, hire date, and department, as shown in the screenshot below.
 
-![Pre-populated fields](images/database-services-pre-population.png)
+![Pre-populated fields](images/fb-database-services-pre-population.webp)
 
 You can do this as follows, in Form Builder:
 

@@ -148,7 +148,7 @@ This helps you troubleshoot the service call.
 
 <figure><img src="images/fb-http-service-test-headers.webp" alt="Test Results tab with response headers"><figcaption><p>Test Results tab with response headers</p></figcaption></figure>
 
-<figure><img src="images/service-definition-test-original-response-body.png" alt="Test Results tab with response body" width="562"><figcaption><p>Test Results tab with response body</p></figcaption></figure>
+<figure><img src="images/fb-http-service-test-response-body.webp" alt="Test Results tab with response body"><figcaption><p>Test Results tab with response body</p></figcaption></figure>
 
 ### XML view of JSON responses
 

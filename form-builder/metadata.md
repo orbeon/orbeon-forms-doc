@@ -134,7 +134,7 @@ All the controls share certain properties, like the control name. However, some 
 * an XPath expression extracting the items from the XML document,
 * and two XPath expressions returning the label and value for each item.
 
-![](images/toolbox-fields.png)
+<figure><img src="images/fb-metadata-custom-fields.webp" alt="Custom control settings fields" width="556"></figure>
 
 You can create a custom user interface within Form Builder for XBL components that require such additional properties by adding XForms controls under the `<fb:control-details>` element, which you add under `<fb:metadata>`.
 
@@ -144,7 +144,7 @@ See also [Custom control settings](control-settings.md#custom-control-settings).
 
 `<fb:control-details>` can contain any XForms control. This allows for more flexible layouts:
 
-![Custom Control Settings](<images/control-settings-custom-properties.png>)
+![Custom Control Settings](images/fb-control-settings-custom-properties.webp)
 
 In addition, you can place an `<xf:model>`, which can be used for:
 

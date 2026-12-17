@@ -11,15 +11,15 @@ It is useful for a form to be able to show a confirmation page to the user once 
 * displaying a message to the user once the form is successfully submitted
 * allowing the user to download a PDF copy of the submitted data
 
-<figure><img src="../images/confirmation-page-example.webp" alt="Confirmation page example" width="590"><figcaption><p>Confirmation page example</p></figcaption></figure>
+![Confirmation page example](../images/confirmation-page-example.webp)
 
 Like email templates, the confirmation page can be customized using Form Builder, using _confirmation page templates_.
 
 ## Form Builder user interface
 
-You open the "Confirmation Page Settings" dialog from the Form Builder "Advanced" tab.
+You open the "Confirmation Page" dialog from the Form Builder "Advanced" tab.
 
-<figure><img src="../images/advanced-tab.webp" alt="Advanced tab in Form Builder toolbox" width="219"><figcaption><p>Advanced tab in Form Builder toolbox</p></figcaption></figure>
+<figure><img src="../images/advanced-tab.webp" alt="Advanced tab in Form Builder toolbox" width="224"><figcaption><p>Advanced tab in Form Builder toolbox</p></figcaption></figure>
 
 The "Confirmation Page Settings" dialog allows you to create multiple templates, each with a name and optional language. The confirmation page selects a template as follows:
 

@@ -29,7 +29,7 @@ You can override this default by specifying the `fb-language` URL parameter (not
 
 When navigating to `/fr/orbeon/builder/new`, Form Builder usually presents the user with the New Form dialog, which asks for at least an app and form name.
 
-![New Form Dialog](images/fb-new-form-dialog.webp)
+![New Form Dialog](images/fb-new-form-name-dialog.webp)
 
 It is possible to bypass that dialog by providing the following URL parameters:
 
@@ -52,7 +52,7 @@ In case the app and/or form name are missing or invalid, Form Builder presents t
 /fr/orbeon/builder/new?fr-app=acme&fr-form=o/rder&fr-title=This+is+a+wonderful+form!
 ```
 
-![New Form Dialog with Error](images/new-form-dialog-error.png)
+![New Form Dialog with Error](images/fb-new-form-dialog-error.webp)
 
 ## See also
 

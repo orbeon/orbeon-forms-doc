@@ -12,9 +12,9 @@ This feature allows form authors to mark certain fields so any data entered by u
 
 ## Marking fields for encryption
 
-In Form Builder, to mark a field for encryption, open the "Control Settings" dialog for that field, and click on the "Encrypt data at rest" checkbox, as done in the screenshot below.
+In Form Builder, to mark a field for encryption, open the "Control Settings" dialog for that field, go to the **Advanced** tab, and click on the "Encrypt data at rest" checkbox, as done in the screenshot below.
 
-![Checkbox to mark field for encryption](images/field-level-encryption-ssn.png)
+![Checkbox to mark field for encryption](images/fb-field-level-encryption-ssn.webp)
 
 ## Configuration
 
@@ -42,7 +42,21 @@ The field encryption password must remain stable to ensure that existing encrypt
 
 ### Changing the encryption password
 
-[\[SINCE Orbeon Forms 2024.1.3\]](../release-notes/orbeon-forms-2024.1.3.md) You can change the field encryption password using the following procedure:
+#### Using the Configuration page
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) You can rotate the field encryption password directly from the **Configuration** web UI (`/fr/orbeon/configuration` → **Encryption & Secrets** → **Field-Level Encryption**):
+
+1. Make a database backup. This is essential, as re-encryption updates all encrypted data in place, which can result in data loss if something goes wrong during re-encryption.
+2. Open `/fr/orbeon/configuration`, go to **Encryption & Secrets** → **Field-Level Encryption**, enter the new encryption password, and click **Save**. Orbeon Forms automatically stages the previous password as a read-only fallback so existing encrypted data remains readable.
+3. Go to the [Forms Admin page](../form-runner/feature/forms-admin-page.md#re-encryption) (`/fr/admin`), select the forms containing encrypted fields or attachments, and choose **Operations** → **Re-encrypt form definitions**.
+4. Return to `/fr/orbeon/configuration` → **Encryption & Secrets** → **Field-Level Encryption** and click **Verify Encrypted Data** to confirm that all encrypted fields and attachments decrypt with the new active password.
+5. Once verification succeeds, clear the staged fallback password and click **Save**.
+
+See also [Encrypted configuration secrets and root key rotation](../configuration/advanced/secrets.md).
+
+#### Using `properties-local.xml`
+
+[\[SINCE Orbeon Forms 2024.1.3\]](../release-notes/orbeon-forms-2024.1.3.md) If you manage `oxf.fr.field-encryption.password` in `properties-local.xml`, you can change the field encryption password using the following procedure:
 
 1. Make a database backup. This is essential, as the following steps will re-encrypt all your data in place, which can result in data loss if something goes wrong during re-encryption.
 2. Set `oxf.fr.field-encryption.password.read-fallback` to the current value of `oxf.fr.field-encryption.password`.
@@ -95,19 +109,13 @@ However, overwriting an existing form definition at publication time won't re-en
 
 ## Limitations
 
-1. Currently, the search API isn't able to handle encrypted fields.
-   * This has the following consequences:
-     * You can't search values of encrypted fields, whether from a [Summary page](summary-page.md) or using the [search API](../form-runner/api/persistence/search.md).
-     * Neither the Summary page nor the search API is able to show or return the values of encrypted fields (it will instead show/return the encrypted values).
-   * Consequently, fields marked for encryption shouldn't be marked to be shown on the Summary page, or to be included in bulk edit.
-2. Re-encryption doesn't support changing the encryption key, that is decrypting with a first key (the old key) and encrypting with a second key (the new key). If you need to change the encryption key, for now you need to:
-   1. For any published form, with encrypted fields, for which data exists, edit the form to unmark all encrypted fields, and re-publish the form overwriting the relevant version.
-   2. From the Form Runner Home page, trigger a re-encryption for all the forms that had encrypted fields.
-   3. Change the key in your properties. After this, none of the fields in your form data will be encrypted in the database.
-   4. Repeat step 1, but this time marking fields for encryption.
-   5. Repeat step 2, after which the relevant fields will be encrypted with the new key.
+Currently, the search API isn't able to handle encrypted fields:
 
-We expect these limitations to be lifted in future versions of Orbeon Forms.
+* You can't search values of encrypted fields, whether from a [Summary page](summary-page.md) or using the [search API](../form-runner/api/persistence/search.md).
+* Neither the Summary page nor the search API is able to show or return the values of encrypted fields (it will instead show/return the encrypted values).
+* Consequently, fields marked for encryption shouldn't be marked to be shown on the Summary page, or to be included in bulk edit.
+
+We expect this limitation to be lifted in future versions of Orbeon Forms.
 
 ## See also
 

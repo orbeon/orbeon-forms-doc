@@ -82,9 +82,9 @@ The following example does the following:
 
 The following screenshots show what the form looks like when using the wizard view:
 
-![Master view](images/sync-master.png)
+![Master view](images/fb-sync-master.webp)
 
-![Detail view](images/sync-detail.png)
+![Detail view](images/fb-sync-detail.webp)
 
 ## Paging large repeated sections
 
@@ -92,9 +92,9 @@ The following screenshots show what the form looks like when using the wizard vi
 
 When paging of large repeated sections is enabled, optionally with a repetition label, each master repetition appears as its own wizard page. This reduces the size of wizard pages and makes it easier to fill out a form.
 
-![Detail view](images/sync-detail-paging-alice.png)
+![Detail view](images/fb-sync-detail-paging-alice.webp)
 
-![Detail view](images/sync-detail-paging-bob.png)
+![Detail view](images/fb-sync-detail-paging-bob.webp)
 
 See [Paging large repeated sections](../form-runner/feature/wizard-view.md#paging-large-repeated-sections) for detail of the configuration.
 
