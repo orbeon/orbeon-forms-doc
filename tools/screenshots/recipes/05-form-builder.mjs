@@ -107,11 +107,122 @@ export const shots = [
     id: 'fb-process-editor',
     group: 'form-builder',
     output: 'form-builder/images/fb-process-editor.webp',
-    async run({ page, baseUrl, output, scale, keepPng }) {
-      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1000 });
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, {
+        scheme: 'light',
+        viewport: { width: 1440, height: 1500 },
+        extraWaitMs: 1000,
+      });
       await openAdvancedButton(page, /Processes/i);
       const dlg = page.locator('dialog[open]').last();
-      return captureDialog(page, dlg, output, { scale, keepPng });
+      await dlg.waitFor({ state: 'visible', timeout: 10000 });
+
+      const saveFinalCode = [
+        'require-uploads',
+        'then validate-all',
+        'then save',
+        'then new-to-edit',
+        'then if ("xxf:open-dialogs() = 0") then success-message("save-success")',
+        'recover (',
+        '    error-message("database-error")',
+        '    then terminate-with-failure',
+        ')',
+      ].join('\n');
+
+      const submitExpenseCode = [
+        'require-uploads',
+        'then validate-all',
+        'then save',
+        'then if ("$total-amount > 1000") then (',
+        '    set-workflow-stage(name = "pending-approval")',
+        '    then email(template = "manager-approval")',
+        ') else (',
+        '    set-workflow-stage(name = "approved")',
+        '    then email(template = "receipt")',
+        ')',
+        'then change-mode(mode = "confirmation")',
+        'recover (',
+        '    error-message("database-error")',
+        '    then terminate-with-failure',
+        ')',
+      ].join('\n');
+
+      const fillProcess = async (name, code) => {
+        const nameInput = dlg.locator('[id*="fr-process-name"] input:visible, input[id*="fr-process-name"]:visible').first();
+        await nameInput.fill(name);
+        await nameInput.press('Tab');
+        await waitForAjax(page, 300);
+
+        const codeTab = dlg.locator('.fr-process-mode-tab button:visible, .fr-process-mode-tab:visible').filter({ hasText: /^Code$/i }).first();
+        await codeTab.click();
+        await waitForAjax(page, 400);
+
+        const ta = dlg.locator('.fr-process-text-textarea textarea:visible, textarea:visible').first();
+        await ta.waitFor({ state: 'visible', timeout: 8000 });
+        await ta.fill(code);
+        await ta.press('Tab');
+        await waitForAjax(page, 500);
+      };
+
+      // Populate first process: submit-expense (realistic multi-step with condition + else group + recover group)
+      await fillProcess('submit-expense', submitExpenseCode);
+
+      // Add second process: built-in save-final so the sidebar lists multiple processes
+      const addOneBtn = dlg.locator('button:visible, a:visible').filter({ hasText: /\+ Add One|Add One/i }).first();
+      if (await addOneBtn.count()) {
+        await addOneBtn.click();
+        await waitForAjax(page, 500);
+        await fillProcess('save-final', saveFinalCode);
+      }
+
+      // Switch to submit-expense Visual tab for primary screenshot (fb-process-editor.webp)
+      const submitTab = dlg.locator('a:visible, button:visible').filter({ hasText: /^submit-expense$/i }).first();
+      if (await submitTab.count()) {
+        await submitTab.click();
+        await waitForAjax(page, 450);
+      }
+      const visualTab = dlg.locator('.fr-process-mode-tab button:visible, .fr-process-mode-tab:visible').filter({ hasText: /^Visual$/i }).first();
+      await visualTab.click();
+      await waitForAjax(page, 600);
+
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(250);
+
+      const rVisual = await captureDialog(page, dlg, output, { scale, keepPng });
+
+      // Switch to built-in save-final and capture Visual tab (fb-process-editor-save.webp) and synchronized Code tab (fb-process-editor-code.webp)
+      const saveTab = dlg.locator('a:visible, button:visible').filter({ hasText: /^save-final$/i }).first();
+      if (await saveTab.count()) {
+        await saveTab.click();
+        await waitForAjax(page, 450);
+
+        // Code tab of save-final (all 9 lines fit cleanly without scrolling)
+        const codeTab = dlg.locator('.fr-process-mode-tab button:visible, .fr-process-mode-tab:visible').filter({ hasText: /^Code$/i }).first();
+        await codeTab.click();
+        await waitForAjax(page, 500);
+        await page.evaluate(() => document.activeElement?.blur?.());
+        await page.mouse.move(5, 5);
+        await page.waitForTimeout(200);
+        await captureDialog(page, dlg, 'form-builder/images/fb-process-editor-code.webp', { scale, keepPng });
+
+        // Visual tab of save-final
+        const visualTab2 = dlg.locator('.fr-process-mode-tab button:visible, .fr-process-mode-tab:visible').filter({ hasText: /^Visual$/i }).first();
+        await visualTab2.click();
+        await waitForAjax(page, 500);
+        await page.evaluate(() => document.activeElement?.blur?.());
+        await page.mouse.move(5, 5);
+        await page.waitForTimeout(200);
+        await captureDialog(page, dlg, 'form-builder/images/fb-process-editor-save.webp', { scale, keepPng });
+      }
+
+      return rVisual;
     },
   },
   {

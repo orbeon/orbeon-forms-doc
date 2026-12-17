@@ -21,8 +21,16 @@ In Form Builder:
 
 Each process can be authored in either of two synchronized views:
 
-* **Visual**: Add, edit, and reorder process steps using a categorized searchable action picker (covering validation, saving, sending, emailing, navigation, confirmation, and calling sub-processes via **Call Process**), with drag-and-drop step reordering and structured fields for action parameters.
-* **Code**: Inspect or edit the underlying [simple process syntax](../form-runner/advanced/buttons-and-processes/syntax.md) directly with syntax highlighting, then switch back to Visual mode.
+* **Visual**: Add, edit, and reorder process steps using a categorized searchable action picker (covering validation, saving, sending, emailing, navigation, confirmation, and calling sub-processes via **Call Process**), with drag-and-drop step reordering, conditional `if` / `else` branches, grouped steps, and structured fields for action parameters.
+* **Code**: Inspect or edit the underlying [simple process syntax](../form-runner/advanced/buttons-and-processes/syntax.md) directly with syntax highlighting, formatting, and one-click copy, then switch back to Visual mode.
+
+For example, the built-in `save-final` process in **Visual** mode:
+
+![Built-in save-final process in the Visual tab](images/fb-process-editor-save.webp)
+
+And the same `save-final` process in the synchronized **Code** tab:
+
+![Built-in save-final process in the Code tab](images/fb-process-editor-code.webp)
 
 ## Encrypted secrets in `send()` headers
 
