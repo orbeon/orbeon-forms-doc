@@ -2,7 +2,7 @@
 
 [\[SINCE Orbeon Forms 2023.1\]](../release-notes/orbeon-forms-2023.1.md)
 
-![Messages dialog](images/messages.png)
+![Messages dialog](images/fb-messages-dialog.webp)
 
 ## Purpose
 
@@ -12,7 +12,7 @@ Some of the [Form Runner actions](../form-runner/advanced/buttons-and-processes/
 
 You can open the Messages dialog by clicking on the "Messages" button, under the "Advanced" tab, in the toolbox.
 
-<figure><img src="images/advanced-menu.png" alt="" width="218"></figure>
+<figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox" width="240"></figure>
 
 Each message must have a language, a name, and a value.
 

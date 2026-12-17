@@ -18,7 +18,7 @@ General settings allow you to set the following form definition metadata:
 * Autosave & oversave protection [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md): Form Builder supports autosave and compares canonical form hashes so unchanged forms do not create redundant revisions
 * Visual PDF Header/Footer Editor [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md): configure automatic PDF headers and footers visually (see [Automatic PDF header and footer configuration](../form-runner/feature/pdf-automatic-header-footer.md#visual-pdf-header-and-footer-editor))
 
-![General Settings](form-settings/general.png)
+![General Settings](images/fb-form-settings-general.webp)
 
 \[SINCE Orbeon Forms 2020.1]
 
@@ -32,7 +32,7 @@ The description can optionally use rich text.
 
 Form options include options which apply to the entire form definition.
 
-![Form Options](form-settings/form-options.png)
+![Form Options](images/fb-form-settings-options.webp)
 
 * Singleton Form
   * Enable or disable singleton form behavior.
@@ -76,7 +76,7 @@ Here is how hints appear depending on the type of control they are associated wi
 
 ## Time Window
 
-![Time Window](form-settings/time-window.png)
+![Time Window](images/fb-form-settings-time-window.webp)
 
 See [Time Window](form-settings/time-window.md).
 
@@ -88,9 +88,9 @@ This tab shows settings for specific controls. Those settings apply to all contr
 
 For example, you can set a "Digits After Decimal" setting global to the form, and then override it on specific number controls as needed.
 
-![Number Control Settings](form-settings/controls-number.png)
+![Number Control Settings](images/fb-form-settings-controls-number.webp)
 
-![Date Control Settings](form-settings/controls-date.png)
+![Date Control Settings](images/fb-form-settings-controls-date.webp)
 
 See also the [blog post](https://blog.orbeon.com/2019/03/form-level-and-control-level-settings.html).
 
@@ -100,7 +100,7 @@ See also the [blog post](https://blog.orbeon.com/2019/03/form-level-and-control-
 
 \[SINCE Orbeon Forms 2018.1] These options are now in a separate tab.
 
-![Appearance](form-settings/appearance.png)
+![Appearance](images/fb-form-settings-appearance.webp)
 
 * Browser page layout
   * \[SINCE Orbeon Forms 2019.2]
@@ -153,7 +153,7 @@ See also:
 
 ## Wizard
 
-![Wizard](form-settings/wizard.png)
+![Wizard](images/fb-form-settings-wizard.webp)
 
 For details, see [Wizard View](../form-runner/feature/wizard-view.md).
 
@@ -187,7 +187,7 @@ See also the [blog post](https://blog.orbeon.com/2019/11/new-layout-choices-for-
 
 \[SINCE Orbeon Forms 2019.2]
 
-![PDF](form-settings/pdf.png)
+![PDF](images/fb-form-settings-pdf.webp)
 
 * PDF page orientation
   * Use property: use the [`oxf.fr.detail.rendered-page-orientation` property](../configuration/properties/form-runner-pdf.md#automatic-pdf-page-size-and-orientation)
@@ -203,7 +203,7 @@ See also the [blog post](https://blog.orbeon.com/2019/11/new-layout-choices-for-
 
 ## Formulas
 
-![Formulas](form-settings/formulas.png)
+![Formulas](images/fb-form-settings-formulas.webp)
 
 * Calculations in Read-Only Modes (Review, PDF)
   * \[SINCE Orbeon Forms 2021.1]
@@ -237,7 +237,7 @@ See [Summary Page](form-settings/summary-page.md).
 
 ## About this Form
 
-![About this Form](form-settings/about.png)
+![About this Form](images/fb-form-settings-about.webp)
 
 ### Versions
 

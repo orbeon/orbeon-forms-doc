@@ -4,7 +4,7 @@
 
 The buttons bar sits at the bottom of the Form Builder screen.
 
-![The buttons bar](images/buttons-bar.png)
+![The buttons bar](images/fb-buttons-bar.webp)
 
 By default, the bar includes the following buttons:
 

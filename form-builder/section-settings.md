@@ -8,7 +8,7 @@ See [Section and grid settings](container-settings.md).
 
 ### Overview
 
-![](images/section-settings.png)
+![Section Settings](images/fb-section-settings-basic.webp)
 
 ### Section collapsing
 
@@ -60,7 +60,7 @@ However, sections also support _dynamic_ labels and help messages. This means th
 
 For more, see [Template syntax](template-syntax.md).
 
-![](images/section-settings-label.png)
+![Section Label](images/fb-section-settings-label.webp)
 
 ![](images/section-settings-help.png)
 

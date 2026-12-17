@@ -14,7 +14,7 @@ The notion of _publishing_ is central to Form Builder/Form Runner.
 
 When you start publishing a form with the Publish button at the bottom of Form Builder, a dialog opens to confirm the application name and form name:
 
-![Creating a new version](images/publish-initial.png)
+<figure><img src="images/fb-publish-dialog.webp" alt="Publish Form dialog" width="571"></figure>
 
 If you decide to go ahead with publishing, simply use the Publish button.
 
@@ -57,7 +57,7 @@ You can add or update a textual comment associated with the given published vers
 
 When creating a new version, the field is initially empty:
 
-![Empty comment](images/publish-initial.png)
+<figure><img src="images/fb-publish-dialog.webp" alt="Empty comment" width="571"></figure>
 
 You can set an explanatory comment:
 

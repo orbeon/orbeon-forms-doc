@@ -20,11 +20,11 @@ You use the number component like a regular input field, for example:
 
 Form Builder shows extended control settings for Number and Currency fields:
 
-<figure><img src="images/xbl-number-control-settings.png" alt="Number and Currency field control settings" width="492"></figure>
+![Number and Currency field control settings](../../form-builder/images/fb-control-settings-number.webp)
 
 These are also available at the form level:
 
-![Number and Currency field form settings](images/xbl-number-form-settings.png)
+![Number and Currency field form settings](../../form-builder/images/fb-form-settings-controls-number.webp)
 
 ## Datatype
 

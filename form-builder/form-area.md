@@ -11,7 +11,7 @@ Form Builder is built around a simple layout concept: _sections_ and _grids_. Th
 
 Starting with Orbeon Forms 2017.2, Form Builder grids are more flexible than with earlier versions and follow a 12-column layout.
 
-![Form Builder and the main form area](images/form-area.png)
+![Form Builder and the main form area](images/fb-form-area.webp)
 
 ## Sections
 

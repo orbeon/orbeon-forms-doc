@@ -6,7 +6,7 @@
 
 The top of the toolbox has the usual cut, copy, and paste icons:
 
-![Cut, copy and paste icons](images/xcv.png)
+<figure><img src="images/fb-cut-copy-paste-undo.webp" alt="Cut, copy and paste icons" width="241"></figure>
 
 They allow performing the usual cut/copy/paste operations on form controls.
 

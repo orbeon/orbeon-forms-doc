@@ -127,7 +127,7 @@ If you make changes to section templates by modifying and publishing a library f
 * **Cross-template value dependencies & actions**: Supports value dependencies across section templates, targeting controls inside named section templates with `control-setvalue`, and `<fr:repeat-*>` actions inside unmerged section templates.
 * **Revision history & publish tracking**: Section template provenance is tracked for publish status (**Updated section library**), and section templates are supported in [Form Runner Revision History](../form-runner/feature/revision-history.md).
 
-<figure><img src="images/advanced-menu.png" alt="" width="218"></figure>
+<figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox" width="240"></figure>
 
 For more about reloading, see [Reloading the toolbox](toolbox.md#reloading-the-toolbox)
 

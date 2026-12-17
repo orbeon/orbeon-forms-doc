@@ -6,7 +6,7 @@ With Orbeon Forms, [formulas](formulas.md) are very important: they are used for
 
 This new, still experimental feature allows you to inspect formulas. You access it under the "Test" menu.
 
-<figure><img src="images/inspect-formulas-button.png" alt="The &quot;Inspect Formulas&quot; button" width="290"></figure>
+<figure><img src="images/fb-test-menu.webp" alt="The &quot;Inspect Formulas&quot; button" width="260"></figure>
 
 ## Availability
 
@@ -28,7 +28,7 @@ You select the category of formulas from the list. Then the results table shows,
 
 The following example shows dependencies between "Calculated Value" formulas and controls. A color scheme indicates the dependency relationships between controls via formulas.
 
-![Example showing "Calculated Value" dependencies](images/inspect-formulas-example.png)
+![Example showing "Calculated Value" dependencies](images/fb-inspect-formulas-dialog.webp)
 
 ## Results table
 

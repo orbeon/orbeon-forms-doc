@@ -15,7 +15,7 @@ The Control Settings dialog allows controlling all the aspects of a control besi
 
 ### Basic Settings
 
-![Basic Settings tab](images/control-settings.png)
+![Basic Settings tab](images/fb-control-settings-basic.webp)
 
 #### Basic options
 
@@ -262,13 +262,13 @@ The global default is "Show the selected value only".
 
 ### Validations and alerts
 
-![Validations and alerts tab](images/control-settings-validations.png)
+![Validations and alerts tab](images/fb-control-settings-validations.webp)
 
 See [Form Builder Validation](validation.md) for details.
 
 ### Formulas
 
-![Formulas tab](images/control-settings-formulas.png)
+![Formulas tab](images/fb-control-settings-formulas.webp)
 
 See [Formulas](formulas.md) for details.
 
@@ -302,7 +302,7 @@ For the Explanatory Text control only, you can modify the text in this location,
 
 In addition to setting a control's label and hint in place in the form area, you can also set and update them in this tab. You can switch between plain text and HTML text as well. The "Previous" and "Next" buttons allow quick navigation between controls.
 
-![Label tab](images/control-settings-label-hint.png)
+![Label tab](images/fb-control-settings-label-hint.webp)
 
 #### Automatic hints
 

@@ -42,7 +42,7 @@ Once a grid is inserted, you can edit its properties with the "Grid Settings" ic
 
 _NOTE: Since Orbeon Forms 4.8, these settings (correctly) apply to the entire grid. Previously, the grid's repeat headers did not hide properly for example when the grid was hidden. See issue_ [_#635_](https://github.com/orbeon/orbeon-forms/issues/635)_._
 
-![Basic Settings and Formulas](images/grid-settings.png)
+![Basic Settings and Formulas](images/fb-grid-settings-basic.webp)
 
 \[SINCE Orbeon Forms 2019.1]
 

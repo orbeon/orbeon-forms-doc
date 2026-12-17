@@ -9,7 +9,7 @@ Form Builder supports grids and sections with repeated content.
 
 Both repeated grids and repeated sections have _repeat settings_ in the "Section/Grid Settings" dialog's "Repeated Content" tab.
 
-![Repeated Content](images/container-settings-repeated-content.png)
+![Repeated Content](images/fb-repeat-settings.webp)
 
 ## Repeat Content
 

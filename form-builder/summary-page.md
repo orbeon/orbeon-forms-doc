@@ -59,7 +59,7 @@ To search: enter a search term and press the "Search" button or the "enter" key.
 
 Tip: to clear the search and list all the form definitions again, clear all search fields and press the "Search" button or the "enter" key.
 
-![](images/summary-search.png)
+![Form Builder Summary search](images/fb-summary-page.webp)
 
 ## Creating a new form definition
 

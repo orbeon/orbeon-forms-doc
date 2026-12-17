@@ -60,7 +60,7 @@ For more, see [Versioning of section templates](section-templates.md#versioning-
 
 The "Reload Toolbox" button is located at the top of the "Advanced" tab.
 
-<figure><img src="images/advanced-menu.png" alt="" width="218"></figure>
+<figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox" width="240"></figure>
 
 ### Orbeon Forms 2017.1 and earlier
 
@@ -231,7 +231,7 @@ The controls appear like this at design time:
 
 Here is an example of an attachment control with multiple selection enabled:
 
-![The attachment control with multiple selection enabled](../form-runner/component/images/xbl-attachment-multiple.png)
+<figure><img src="../form-runner/images/control-attachment-multiple.webp" alt="The attachment control with multiple selection enabled" width="420"></figure>
 
 This is the Handwritten Signature control (which of course you usually leave blank at design time):
 

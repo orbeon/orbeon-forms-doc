@@ -12,7 +12,7 @@ The exception is anything that is documented in the Orbeon Forms documentation, 
 
 The "Edit Source" button under the "Advanced" tab in the toolbox opens the "Edit Source" dialog.
 
-<figure><img src="images/advanced-menu.png" alt="" width="218"></figure>
+<figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox" width="240"></figure>
 
 ## With Orbeon Forms 2017.1 and earlier
 
@@ -26,7 +26,7 @@ This is an advanced feature, and it must be used very carefully.
 
 Form Builder uses XHTML+XForms as form definition representation. The format must be well-formed XML. The dialog shows a text editor containing that representation.
 
-![Source editor](images/edit-source-editor.png)
+![Source editor](images/fb-edit-source-dialog.webp)
 
 It is possible to edit the XML representation in the dialog, or to copy/paste it to an external editor for further changes. After saving changes from the dialog, those are immediately taken into account by Form Builder.
 

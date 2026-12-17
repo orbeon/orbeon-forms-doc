@@ -179,7 +179,7 @@ In the Control Settings dialog, formulas are used to specify the following aspec
 
 #### Validations and alerts
 
-![Validations](images/control-settings-validations.png)
+![Validations](images/fb-control-settings-validations.webp)
 
 * **Constraint:** Boolean expression specifying whether the control is valid.
   * If this field is left blank, then the validity of the control depends on the data type and the "Required" option.
@@ -187,7 +187,7 @@ In the Control Settings dialog, formulas are used to specify the following aspec
 
 #### Formulas
 
-![Formulas](images/control-settings-formulas.png)
+![Formulas](images/fb-control-settings-formulas.webp)
 
 * **Visibility:**
   * Specifies whether the control is visible. This can be either "Yes" (default), "No", or an XPath formula.
@@ -207,7 +207,7 @@ In the Control Settings dialog, formulas are used to specify the following aspec
 
 ### Section/Grid Settings dialog
 
-![Basic Settings and Formulas](images/section-settings.png)
+![Basic Settings and Formulas](images/fb-section-settings-basic.webp)
 
 In the Section/Grid Settings dialog, formulas are used to specify the following aspects of a section or grid:
 

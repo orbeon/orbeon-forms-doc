@@ -2,7 +2,7 @@
 
 \[SINCE Orbeon Forms 2026.1]
 
-<figure><img src="summary-page.png" alt="Summary Page tab of the Form Settings dialog"><figcaption><p>Summary Page tab of the Form Settings dialog</p></figcaption></figure>
+<figure><img src="../images/fb-form-settings-summary-page.webp" alt="Summary Page tab of the Form Settings dialog"><figcaption><p>Summary Page tab of the Form Settings dialog</p></figcaption></figure>
 
 ## Introduction
 

@@ -8,7 +8,7 @@ See [Section and grid settings](container-settings.md).
 
 ### Overview
 
-![](images/grid-settings.png)
+![Grid Settings](images/fb-grid-settings-basic.webp)
 
 ### Number of Grid Columns
 

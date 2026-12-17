@@ -9,7 +9,7 @@
 
 ### Overview
 
-![](images/section-settings.png)
+![Section Settings](images/fb-section-settings-basic.webp)
 
 ### Section or grid name
 

@@ -14,7 +14,7 @@ In addition, some values might be correct, but the user should be encouraged to 
 
 Form Builder supports this kind of validations via the "Validations and Alerts" tab of the "Control Settings" dialog. You open the dialog with the "Control Settings" icon to the right of each control.
 
-![Control validation settings](images/validation.png)
+![Control validation settings](images/fb-control-settings-validations.webp)
 
 ## Validation types
 

@@ -10,7 +10,7 @@ Form Builder has localization support. This means that your form's titles, label
 
 By default, only one language is present, typically English. The default language is configurable by the Form Builder system administrator. By pressing the "⊕" icon, a dropdown dialog shows. The dropdown list allows you to pick a new language to add to the list of languages of the form.
 
-<figure><img src="images/language-add.png" alt="Adding a language" width="391"></figure>
+<figure><img src="images/fb-language-add-dialog.webp" alt="Adding a language" width="431"></figure>
 
 When a new language is added:
 
@@ -19,7 +19,7 @@ When a new language is added:
 
 You switch between languages by clicking on the language selector. All localizable resources edits impact the currently selected language.
 
-![Selecting a language](images/language-select.png)
+<figure><img src="images/fb-language-select.webp" alt="Selecting a language" width="155"></figure>
 
 You can remove the currently selected language by pressing the "⊖" icon. This will remove all the resources associated with that language, so you must be careful before proceeding. A warning dialog will appear before the deletion is completed.
 

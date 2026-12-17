@@ -68,3 +68,4 @@ node lib/markdown-check.mjs
 - `recipes/06-form-runner-features.mjs` — Form Runner pages, themes, mobile, PDF, wizard, and DnD (`form-runner/images/`)
 - `recipes/07-homepage-hero.mjs` — Documentation homepage Trio composite hero (`images/orbeon-forms-hero.webp`, composited via `lib/compose-hero.py`)
 - `recipes/08-refresh-components.mjs` — 2026.1 theme refresh for pre-existing Form Runner component docs (`form-runner/images/`)
+- `recipes/09-refresh-form-builder-core.mjs` — 2026.1 theme refresh for core Form Builder workspace, settings dialogs, and editors (`form-builder/images/`)
