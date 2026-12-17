@@ -4,7 +4,7 @@
 
 The Form Runner navigation bar shows at the top of the page when Orbeon Forms is not [embedded](../link-embed/) within another application.
 
-![Form Runner navigation bar](../images/navbar.png)
+![Form Runner navigation bar](../images/fr-navbar.webp)
 
 It features the following elements:
 
@@ -66,7 +66,7 @@ When you open a document from the [Summary page](summary-page.md) (by clicking a
 
 The navigation bar then displays Previous / Next controls along with the current position and total count of matching documents (for example `< 9 / 13 >`):
 
-![Search navigation in the Form Runner navigation bar](../images/navbar-search-navigation.webp)
+<figure><img src="../images/navbar-search-navigation.webp" alt="Search navigation in the Form Runner navigation bar" width="640"></figure>
 
 * Clicking **Previous** or **Next** re-runs the search to account for concurrent changes and navigates directly to the adjacent matching document.
 * If the current document no longer matches the search (for example, after editing a filtered field or changing its workflow stage), the last-known position is used so you can still step cleanly to the next or previous remaining matching document.
@@ -127,7 +127,7 @@ This button opens the Revision History pane. It is disabled by default, but you 
 ```xml
 <property
     as="xs:boolean"
-    name="oxf.fr.navbar.data-history.enable.*.*"
+    name="oxf.fr.navbar.revision-history.enable.*.*"
     value="true"/>
 ```
 
@@ -136,7 +136,7 @@ Form Builder explicitly disables it by default, so if you'd like to enable the R
 ```xml
 <property
     as="xs:boolean"
-    name="oxf.fr.navbar.data-history.enable.orbeon.builder"
+    name="oxf.fr.navbar.revision-history.enable.orbeon.builder"
     value="true"/>
 ```
 

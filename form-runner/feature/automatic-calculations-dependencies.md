@@ -47,7 +47,7 @@ Each Row Total is expressed with the following calculated value formula:
 $units * $unit-price
 ```
 
-![Row totals](../images/calculations-dependencies-row-total.png)
+![Row totals](../images/fr-calculations-dependencies-row-total.webp)
 
 And the Total Units and Total Price are expressed with the following calculated value formula:
 
@@ -61,7 +61,7 @@ and:
 sum($row-total)
 ```
 
-![Total price](../images/calculations-dependencies-global-total.png)
+![Total price](../images/fr-calculations-dependencies-global-total.webp)
 
 Automatic calculations dependencies ensure that the totals update correctly as the user modifies the "Units" and "Unit Price" fields. This is the case whether the totals are positioned after or before the fields they depend on in the form.
 

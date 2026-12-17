@@ -24,7 +24,7 @@ Orbeon Forms can infer the roles for the current user either based on informatio
 1. The Form Builder Summary page will only show the forms users have access to.
 2. When they create a new form, if users don't have the right to create a form in any app, instead of seeing a text field where they can enter the application name, they will see a drop-down listing the possible applications, as shown in the following screenshot:
 
-![New Form App Dropdown](../../form-builder/images/new-form-app-dropdown.png)
+![New Form App Dropdown](../../form-builder/images/fb-new-form-app-dropdown.webp)
 
 _NOTE: When restricting a role to a specific `form` name (instead of `form="*"`), the Form Builder Summary page, Edit/View modes, publishing, and Form Builder MCP all enforce both `app` and `form`. When creating a new form (`/fr/orbeon/builder/new`), Form Builder constrains the application choice and pre-fills the allowed form name, while the form name input in the Form Settings dialog remains editable; however, saving a draft under an unauthorized form name prevents the user from publishing it, seeing it on the Summary page, or reopening it. See [Filtering by app and form name](pages.md#filtering-by-app-and-form-name) for the full page-by-page breakdown._
 

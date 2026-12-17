@@ -70,17 +70,17 @@ or, for a control in a nested repeated section or grid:
 
 etc.
 
-![Name of the PDF field in the Control Settings dialog](../../form-builder/images/fb-control-settings-basic.webp)
+![Name of the PDF field in the Control Settings dialog](../../form-builder/images/fb-control-settings-advanced.webp)
 
 [\[SINCE Orbeon Forms 2024.1.2\]](../../release-notes/orbeon-forms-2024.1.2.md)
 
-Orbeon Forms allows you to set a custom PDF field name. If there is at least one PDF template attached to the form, you can pick a field name from the list.
+Orbeon Forms allows you to set a custom PDF field name. If there is at least one PDF template attached to the form, you can pick a field name from the list (the setting is also shown directly in the **Basic Settings** tab when a PDF template is attached).
 
-<figure><img src="../../form-builder/images/control-settings-pdf-field-name-from-list.png" alt="" width="481"><figcaption><p>Custom PDF field name from the dropdown</p></figcaption></figure>
+<figure><img src="../../form-builder/images/fb-control-settings-pdf-field-name-from-list.webp" alt="Custom PDF field name from the dropdown" width="560"><figcaption><p>Custom PDF field name from the dropdown</p></figcaption></figure>
 
 In any case, you can also enter your own custom field name.
 
-<figure><img src="../../form-builder/images/control-settings-pdf-field-name-from-field.png" alt="" width="481"><figcaption><p>Custom PDF field name</p></figcaption></figure>
+<figure><img src="../../form-builder/images/fb-control-settings-pdf-field-name-from-field.webp" alt="Custom PDF field name" width="560"><figcaption><p>Custom PDF field name</p></figcaption></figure>
 
 ## Controls
 

@@ -70,7 +70,7 @@ With this enhancement, the updated form definition can now move (without renamin
 
 Simply moving a form control this way allows you to reorganize your form while keeping access to existing data.
 
-![Moving a control across section boundaries](../images/simple-data-migration-move.png)
+![Moving a control across section boundaries](../images/fr-simple-data-migration-move.webp)
 
 When you load existing data with the updated form definition, the following happens:
 

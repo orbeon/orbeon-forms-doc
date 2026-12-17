@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<orbeon-export
+    export-date="2026-12-17T12:00:00.000Z"
+    export-lang="en"
+    export-format-version="2021.1">
+    <form-metadata>
+        <application-name>acme</application-name>
+        <form-name>contact</form-name>
+        <title>ACME Contact Form</title>
+    </form-metadata>
+    <form-data>
+        <form xmlns:fr="http://orbeon.org/oxf/xml/form-runner" fr:data-format-version="2019.1.0">
+            <contact>
+                <grid-1>
+                    <first-name>Alice</first-name>
+                    <last-name>Chen</last-name>
+                    <email>achen@example.com</email>
+                    <phone>4155550101</phone>
+                </grid-1>
+            </contact>
+            <message>
+                <grid-2>
+                    <order-number>ORD-1001</order-number>
+                    <topic/>
+                    <comments>Please confirm the expected delivery date for this order.</comments>
+                </grid-2>
+            </message>
+        </form>
+    </form-data>
+</orbeon-export>

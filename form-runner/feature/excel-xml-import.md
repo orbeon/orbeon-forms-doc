@@ -68,10 +68,10 @@ In order to import an Excel file, you follow a process in the Import page as des
 You start the import from the Form Runner Import page, accessible from the [Summary page](summary-page.md) when the "Import" button is configured, or directly with the path:
 
 ```
-/fr/import/$app/$form
+/fr/$app/$form/import
 ```
 
-![](../images/excel-import-summary.png)
+![](../images/fr-excel-import-summary.webp)
 
 You enable the "Import" button on the [Summary page](summary-page.md) by adding the `import` token to the `oxf.fr.summary.buttons.*.*` property. Here for the ACME Contact form:
 
@@ -89,39 +89,37 @@ If form definition versioning is supported, and if the given form definition has
 
 Selecting a version shows the versioning comment, if any, associated with the version, as well as the number of data records available in the database for that version.
 
-![](../images/excel-import-version.png)
+![](../images/fr-excel-import-version.webp)
 
 ### Upload the file
 
 You navigate to the Upload section and select the Excel 2007 file to upload and import.
 
-![](../images/excel-import-select.png)
+![](../images/fr-excel-import-select.webp)
 
 ### Validate the data
 
 You navigate to the Validation section. From there, data validation starts automatically, giving you an indication of the progress.
 
-![](../images/excel-import-validating.png)
+![](../images/fr-excel-import-validating.webp)
 
-![](../images/excel-import-validated.png)
+![](../images/fr-excel-import-validated.webp)
 
-With the `excel-named-ranges` and `xml-form-structure-and-data` formats, information about valid and invalid fields shows.
+With the `excel-named-ranges` and `xml-form-structure-and-data` formats, information about valid and invalid fields shows, along with any validation issues.
 
-![](../images/excel-import-named-ranges-validation-errors.png)
+![](../images/fr-excel-import-named-ranges-validation-errors.webp)
 
 ### Import the data
 
 _NOTE: This step only applies to the `excel-headings` format._
 
-Once validation is terminated, you navigate to the Import section. From there, you can start the data import. When using the Headings format, you have the option to add to existing data for the given form, or remove all existing data first.
-
-![](../images/excel-import-import.png)
+Once validation is complete, press **Submit** to start the data import. When configured with `oxf.fr.import.allow-delete-existing-records.*.*` or `oxf.fr.import.allow-invalid-documents.*.*`, options to delete existing database records or import records with invalid data appear on the validation screen before submitting.
 
 Import takes place and gives you an indication of the progress.
 
-![](../images/excel-import-importing.png)
+![](../images/fr-excel-import-importing.webp)
 
-![](../images/excel-import-imported.png)
+![](../images/fr-excel-import-imported.webp)
 
 _NOTE: Only the Excel 2007 `.xlsx` format (Office Open XML) is supported. The older, `.xls` format is not supported._
 
@@ -131,7 +129,7 @@ _NOTE: This step only applies to the `excel-named-ranges` and `xml-form-structur
 
 Before the data is saved to the database, you can review errors if any and decide to correct them or to perform a new import.
 
-![](../images/excel-import-named-ranges-data-review.png)
+![](../images/fr-excel-import-named-ranges-data-review.webp)
 
 ## Form controls mapping
 
@@ -198,9 +196,9 @@ You can enable the optional import of invalid data with the following property:
 
 By default, it is set to `false` and the user is not provided with an option to skip invalid data.
 
-When set to `true`, the user is provided with an option to skip invalid data at the time of import:
+When set to `true`, the user is provided with an option to import records with invalid data when validation finds issues:
 
-![](../images/excel-import-validate-allow-invalid.png)
+![](../images/fr-excel-import-validate-allow-invalid.webp)
 
 ### Restricting to the latest version
 
@@ -267,7 +265,7 @@ _NOTE: This property only applies to the `excel-named-ranges` and `xml-form-stru
 You can pass a document id to the import page. This is useful if you want to propagate a document id to the data review page to update or merge with an existing document in the database. This example shows how to pass the `document-id` parameter:
 
 ```
-/fr/import/orbeon/contact?document-id=123
+/fr/orbeon/contact/import?document-id=123
 ```
 
 ### Customizing the buttons in the buttons bar

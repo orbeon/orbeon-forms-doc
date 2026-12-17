@@ -1,0 +1,118 @@
+<xh:html xmlns:xh="http://www.w3.org/1999/xhtml"
+         xmlns:xf="http://www.w3.org/2002/xforms"
+         xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns:ev="http://www.w3.org/2001/xml-events"
+         xmlns:xi="http://www.w3.org/2001/XInclude"
+         xmlns:xxi="http://orbeon.org/oxf/xml/xinclude"
+         xmlns:xxf="http://orbeon.org/oxf/xml/xforms"
+         xmlns:imx="http://orbeon.org/oxf/xml/xforms-internal"
+         xmlns:fr="http://orbeon.org/oxf/xml/form-runner"
+         xmlns:saxon="http://saxon.sf.net/"
+         xmlns:frf="java:org.orbeon.oxf.fr.FormRunner"
+         xmlns:sql="http://orbeon.org/oxf/xml/sql"
+         xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+         xmlns:fb="http://orbeon.org/oxf/xml/form-builder">
+    <xh:head>
+        <xh:title>Order Calculations</xh:title>
+        <xf:model id="fr-form-model" xxf:expose-xpath-types="true" xxf:analysis.calculate="true">
+            <xf:instance id="fr-form-instance" xxf:exclude-result-prefixes="#all" xxf:index="id">
+                <form>
+                    <section-1>
+                        <order-grid>
+                            <order-grid-iteration>
+                                <description/>
+                                <units/>
+                                <unit-price/>
+                                <row-total/>
+                            </order-grid-iteration>
+                        </order-grid>
+                        <global-total/>
+                    </section-1>
+                </form>
+            </xf:instance>
+            <xf:bind id="fr-form-binds" ref="instance('fr-form-instance')">
+                <xf:bind id="section-1-bind" name="section-1" ref="section-1">
+                    <xf:bind id="order-grid-bind" name="order-grid" ref="order-grid">
+                        <xf:bind id="order-grid-iteration-bind" name="order-grid-iteration" ref="order-grid-iteration">
+                            <xf:bind id="description-bind" name="description" ref="description"/>
+                            <xf:bind id="units-bind" name="units" ref="units" type="xf:integer"/>
+                            <xf:bind id="unit-price-bind" name="unit-price" ref="unit-price" type="xf:decimal"/>
+                            <xf:bind id="row-total-bind" name="row-total" ref="row-total" type="xf:decimal" calculate="$units * $unit-price" readonly="true()"/>
+                        </xf:bind>
+                    </xf:bind>
+                    <xf:bind id="global-total-bind" name="global-total" ref="global-total" type="xf:decimal" calculate="sum($row-total)" readonly="true()"/>
+                </xf:bind>
+            </xf:bind>
+            <xf:instance id="fr-form-metadata" xxf:readonly="true" xxf:exclude-result-prefixes="#all">
+                <metadata>
+                    <application-name>orbeon-screenshots</application-name>
+                    <form-name>order-calc</form-name>
+                    <title xml:lang="en">Order Calculations</title>
+                    <created-with-version>2026.1</created-with-version>
+                    <updated-with-version>2026.1</updated-with-version>
+                </metadata>
+            </xf:instance>
+            <xf:instance id="fr-form-attachments" xxf:exclude-result-prefixes="#all"><attachments/></xf:instance>
+            <xf:instance id="fr-form-resources" xxf:readonly="false" xxf:exclude-result-prefixes="#all">
+                <resources>
+                    <resource xml:lang="en">
+                        <section-1><label>Order</label></section-1>
+                        <description><label>Description</label><hint/></description>
+                        <units><label>Units</label><hint/></units>
+                        <unit-price><label>Unit Price</label><hint/></unit-price>
+                        <row-total><label>Row Total</label><hint/></row-total>
+                        <global-total><label>Total</label><hint/></global-total>
+                    </resource>
+                </resources>
+            </xf:instance>
+            <xf:instance id="order-grid-template" xxf:exclude-result-prefixes="#all">
+                <order-grid-iteration>
+                    <description/>
+                    <units/>
+                    <unit-price/>
+                    <row-total/>
+                </order-grid-iteration>
+            </xf:instance>
+        </xf:model>
+    </xh:head>
+    <xh:body>
+        <fr:view>
+            <fr:body xmlns:xbl="http://www.w3.org/ns/xbl" xmlns:p="http://www.orbeon.com/oxf/pipeline" xmlns:oxf="http://www.orbeon.com/oxf/processors">
+                <fr:section id="section-1-section" bind="section-1-bind">
+                    <xf:label ref="$form-resources/section-1/label"/>
+                    <fr:grid id="order-grid-grid" bind="order-grid-bind" repeat="content" min="1" template="instance('order-grid-template')">
+                        <fr:c y="1" x="1" w="3">
+                            <xf:input id="description-control" bind="description-bind">
+                                <xf:label ref="$form-resources/description/label"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c y="1" x="4" w="3">
+                            <fr:number id="units-control" bind="units-bind">
+                                <xf:label ref="$form-resources/units/label"/>
+                            </fr:number>
+                        </fr:c>
+                        <fr:c y="1" x="7" w="3">
+                            <fr:currency id="unit-price-control" bind="unit-price-bind">
+                                <xf:label ref="$form-resources/unit-price/label"/>
+                            </fr:currency>
+                        </fr:c>
+                        <fr:c y="1" x="10" w="3">
+                            <fr:currency id="row-total-control" bind="row-total-bind">
+                                <xf:label ref="$form-resources/row-total/label"/>
+                            </fr:currency>
+                        </fr:c>
+                    </fr:grid>
+                    <fr:grid id="totals-grid">
+                        <fr:c y="1" x="1" w="9"/>
+                        <fr:c y="1" x="10" w="3">
+                            <fr:currency id="global-total-control" bind="global-total-bind">
+                                <xf:label ref="$form-resources/global-total/label"/>
+                            </fr:currency>
+                        </fr:c>
+                    </fr:grid>
+                </fr:section>
+            </fr:body>
+        </fr:view>
+    </xh:body>
+</xh:html>
