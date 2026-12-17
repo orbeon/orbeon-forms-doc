@@ -12,7 +12,7 @@ The XForms Inspector allows you to:
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) You can open and close the XForms Inspector using `Shift-F12`, and it remembers the previously selected model and instance across interactions.
 
-![](images/xbl-xforms-inspector.png)
+<figure><img src="images/xbl-xforms-inspector.webp" alt="Orbeon Forms XForms Inspector" width="600"></figure>
 
 ## Configuration
 

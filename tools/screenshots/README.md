@@ -77,3 +77,4 @@ node lib/markdown-check.mjs
 - `recipes/15-refresh-custom-control-settings.mjs` — 2026.1 refresh for remaining custom control settings screenshots (`xbl-us-ssn-settings.webp`, `content-filter-form-builder.webp`, `xbl-dynamic-dropdown-auto-select.webp`, `xbl-dynamic-dropdown-store-label.webp`)
 - `recipes/16-refresh-wave6-features.mjs` — 2026.1 theme refresh for calculation dependencies formulas, Form Runner lease banners, annotated Form Runner navbar, custom PDF field names, Revision History, simple data migration, live Java Embedding API demo, login/logout user menus, and restricted New Form app dropdown
 - `recipes/17-refresh-wave6-import.mjs` — 2026.1 theme refresh for all Excel and XML Import wizard steps (`form-runner/images/fr-excel-import-*.webp`)
+- `recipes/18-refresh-wave7-components.mjs` — 2026.1 refresh for Content Filter runtime view (`content-filter-form-runner.webp`) and XForms Inspector (`xbl-xforms-inspector.webp`)
