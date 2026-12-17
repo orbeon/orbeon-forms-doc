@@ -205,4 +205,41 @@ export const shots = [
       return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
     },
   },
+  {
+    id: 'rn-controls-image-lightbox',
+    group: 'release-notes',
+    sessionKey: 'rn-controls',
+    output: 'release-notes/images/2026.1/controls-image-lightbox.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await ensureControls(page, baseUrl);
+      await selectWizardSection(page, 'Attachments');
+      await waitForAjax(page, 400);
+      await selectWizardSection(page, 'Images');
+      await waitForAjax(page, 600);
+
+      // Hide XForms Inspector bar if globally enabled on the test server
+      await page.evaluate(() => {
+        document.querySelectorAll('.fr-xforms-inspector').forEach((el) => {
+          el.style.display = 'none';
+        });
+      });
+
+      // Open the lightbox from the Multiple Image Attachments control on the 2nd image (2 / 4)
+      // so both Previous and Next carousel arrows and the multi-image counter are clearly shown
+      const multiCtrl = page.locator('[id*="multiple-image-attachment-control"]').first();
+      const imgs = multiCtrl.locator('img:visible');
+      const imgCount = await imgs.count();
+      const targetImg = imgCount >= 2 ? imgs.nth(1) : imgs.first();
+      await targetImg.scrollIntoViewIfNeeded();
+      await targetImg.click();
+      await waitForAjax(page, 600);
+
+      // Wait for lightbox dialog/overlay to be visible
+      await page.locator('dialog[open], .fr-lightbox, [class*="lightbox"]:visible').first().waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(300);
+
+      return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
+    },
+  },
 ];
