@@ -54,7 +54,7 @@ These options are controlled in Form Builder or using configuration properties:
 * at the form level, using the "Form Settings" dialog
 * in configuration properties
 
-![US Social Security Number (SSN) field settings](images/xbl-us-ssn-settings.webp)
+<figure><img src="images/xbl-us-ssn-settings.webp" alt="US Social Security Number (SSN) field settings" width="556"></figure>
 
 The default properties are as follows:
 

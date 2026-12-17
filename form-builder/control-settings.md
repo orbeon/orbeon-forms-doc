@@ -205,7 +205,7 @@ See also [How the new Form Builder Appearance Selector Works](https://blog.orbeo
 
 Some controls have custom settings. For example:
 
-![Custom Control Settings](images/control-settings-custom-properties.png)
+![Custom Control Settings](images/fb-control-settings-custom-properties.webp)
 
 The following controls have custom settings:
 

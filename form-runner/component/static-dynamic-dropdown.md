@@ -126,7 +126,7 @@ In the Control Settings dialog box, open selection can be disabled (using the No
 
 In certain scenarios, the list of choices offered by the dropdown may depend on values entered by users through other controls in the form. You might encounter situations where this list includes only one item. In such cases, it may seem redundant to require users to select that single item, as it is their only choice. Therefore, you might want to enable the 'Auto-select unique choice' option, as shown below.
 
-<figure><img src="images/dynamic-data-dropdown-auto-select.png" alt="" width="198"><figcaption><p>Option in the Control Settings dialog</p></figcaption></figure>
+<figure><img src="images/xbl-dynamic-dropdown-auto-select.webp" alt="Auto-select unique choice option in Edit Choices" width="458"><figcaption><p>Option in the Edit Choices dialog</p></figcaption></figure>
 
 ### Store label
 
@@ -138,7 +138,7 @@ However, when the "Service performs search" option is not selected, by default t
 
 The "Store label" option allows you to store the label also when the "Service performs search" option is not selected. This is useful if the service cannot run. For example, a user might be filling the form in a first environment and another user viewing it in another. If this option is not selected, the field will not be able to show a label associated with the selected value. Enabling this option allows the label to show even if the service is not running. In that case, it is useful to make the field readonly as well.
 
-<figure><img src="images/dynamic-data-dropdown-store-label.png" alt="" width="108"><figcaption><p>Store label option in the Control Settings dialog</p></figcaption></figure>
+<figure><img src="images/xbl-dynamic-dropdown-store-label.webp" alt="Store label option in Edit Choices" width="458"><figcaption><p>Store label option in the Edit Choices dialog</p></figcaption></figure>
 
 The following table summarizes the behavior of the options:
 
