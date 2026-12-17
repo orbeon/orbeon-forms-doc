@@ -38,7 +38,7 @@ The help message is configured in the "Help Message" tab. Similarly, the help me
 
 A short label can be configured in the "Short Label" tab. This short label is used instead of the regular label in the table of contents when using the [wizard view](../form-runner/feature/wizard-view.md).
 
-![](images/section-settings-short-label-1.png)
+![Section Settings Short Label tab](images/fb-section-settings-short-label.webp)
 
 ![](images/section-settings-short-label-2.png)
 
@@ -62,7 +62,7 @@ For more, see [Template syntax](template-syntax.md).
 
 ![Section Label](images/fb-section-settings-label.webp)
 
-![](images/section-settings-help.png)
+![Section Settings Help tab](images/fb-section-settings-help.webp)
 
 ### Dynamic iteration label
 
@@ -72,7 +72,7 @@ For sections with repeated content, the "Repetition Label" tab allows you to set
 
 When using the [Wizard view](../form-runner/feature/wizard-view.md), repetition labels will show in the Wizard's table of contents.
 
-![](images/section-settings-repetition-label.png)
+![Section Settings Repetition Label tab](images/fb-section-settings-repetition-label.webp)
 
 ### Custom "Add Repetition" label
 
@@ -80,7 +80,7 @@ When using the [Wizard view](../form-runner/feature/wizard-view.md), repetition 
 
 For sections with repeated content, the "Add Repetition Label" tab allows you to set a label that applies to the button used to add repetitions.
 
-![](images/section-settings-add-repetition-label.png)
+![Section Settings Add Repetition Label tab](images/fb-section-settings-add-repetition-label.webp)
 
 ## See also
 

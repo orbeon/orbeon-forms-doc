@@ -294,7 +294,7 @@ The "Clear Value When Hidden" setting controls whether this control's value is i
 
 For the Explanatory Text control only, you can modify the text in this location, including making the text dynamic using templates as is the case for the Label, Hint and Help Message.
 
-![Explanatory Text tab](images/control-settings-explanatory-text.png)
+![Explanatory Text tab](images/fb-control-settings-explanatory-text.webp)
 
 ### Label and Hint
 
@@ -321,7 +321,7 @@ Automatic hints are disabled by default, and you can enable them for a specific 
 
 ### Help Message
 
-![Help tab](images/control-settings-help.png)
+![Help tab](images/fb-control-settings-help.webp)
 
 This allows specifying some help text, which can be plain text or rich text when the "Use HTML" checkbox is selected.
 
@@ -345,7 +345,7 @@ For more, see [Template syntax](template-syntax.md).
 
 When multiple languages are available for the form, a language selector allows selecting the language for which localizable texts are being edited (e.g. Validations and Alerts, Label, Hint, and Help Message) directly from the Control Settings dialog.
 
-![Language selector](images/control-settings-language.selector.png)
+![Language selector](images/fb-control-settings-language-selector.webp)
 
 ## Keyboard shortcuts
 

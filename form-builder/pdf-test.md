@@ -15,11 +15,11 @@ There are two ways to access the "Test PDF" function:
 
 When accessed directly, "Test PDF" shows the following dialog:
 
-![The "Test PDF Production" dialog](images/test-pdf-no-data.png)
+<figure><img src="images/fb-test-pdf-no-data.webp" alt="The &quot;Test PDF Production&quot; dialog" width="647"></figure>
 
 When accessed from the "Test Form" window, "Test PDF" shows the following dialog:
 
-![The "Test PDF Production" dialog](images/test-pdf-use-data.png)
+<figure><img src="images/fb-test-pdf-use-data.webp" alt="The &quot;Test PDF Production&quot; dialog with Use entered form data" width="647"></figure>
 
 You have access to the following options:
 
@@ -49,7 +49,7 @@ Selecting "Continue" opens the resulting PDF, which will show in your browser wi
 
 The "Test PDF" dialog lets you choose between the [automatic PDF](../form-runner/feature/pdf-automatic.md) or one of the available [PDF templates](../form-runner/feature/pdf-templates.md) when testing.
 
-![Selecting a PDF template for PDF testing](images/test-pdf-use-pdf-template.png)
+<figure><img src="images/fb-test-pdf-use-pdf-template.webp" alt="Selecting a PDF template for PDF testing" width="647"></figure>
 
 ## Showing hints and alerts
 
@@ -57,7 +57,7 @@ The "Test PDF" dialog lets you choose between the [automatic PDF](../form-runner
 
 Two options allow you to show controls hints and alerts in the resulting PDF:
 
-![Options to show hints, alerts, and required](images/test-pdf-hints-alerts-required.png)
+<figure><img src="images/fb-test-pdf-hints-alerts-required.webp" alt="Options to show hints, alerts, and required" width="647"></figure>
 
 This is an example of the resulting PDF with hints and alerts:
 

@@ -40,7 +40,7 @@ Still in the _Database Service Editor_, you write the SQL query to run in the da
 
 The user interface in Form Builder looks like this:
 
-![Database Service Editor](images/database-services-example.png)
+![Database Service Editor](images/fb-database-service-editor.webp)
 
 Example response:
 

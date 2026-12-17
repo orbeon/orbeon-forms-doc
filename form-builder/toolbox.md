@@ -70,7 +70,7 @@ The "Reload Toolbox" icon is located at the top of the toolbox:
 
 ## Form structure
 
-<figure><img src="images/form-structure.png" alt="" width="200"></figure>
+<figure><img src="images/fb-toolbox-form-structure.webp" alt="Form structure controls" width="215"></figure>
 
 ### New Section button
 
@@ -130,7 +130,7 @@ You can also drag a control directly from the toolbox to a grid cell in the form
 
 ### Text Controls
 
-<figure><img src="images/text-controls.png" alt="" width="200"></figure>
+<figure><img src="images/fb-toolbox-text-controls.webp" alt="Text controls" width="215"></figure>
 
 | Name                    | Description                                    |
 | ----------------------- | ---------------------------------------------- |
@@ -145,7 +145,7 @@ The controls appear like this at design time:
 
 ### Utility Controls
 
-<figure><img src="images/utility-controls.png" alt="" width="200"></figure>
+<figure><img src="images/fb-toolbox-utility-controls.webp" alt="Utility controls" width="215"></figure>
 
 | Name                 | Description                                                                                                                                                                                         |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -155,7 +155,7 @@ The controls appear like this at design time:
 
 ### Typed Controls
 
-<figure><img src="images/typed-controls.png" alt="" width="200"></figure>
+<figure><img src="images/fb-toolbox-number-controls.webp" alt="Number controls" width="215"></figure>
 
 | Name                | Description                                                                                                                                                           |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -173,7 +173,7 @@ The controls appear like this at design time:
 
 ### Date and time Controls
 
-<figure><img src="images/date-time-controls.png" alt="" width="200"></figure>
+<figure><img src="images/fb-toolbox-datetime-controls.webp" alt="Date and time controls" width="215"></figure>
 
 | Name              | Description                                  |
 | ----------------- | -------------------------------------------- |
@@ -189,7 +189,7 @@ The controls appear like this at design time:
 
 ### Selection Controls
 
-<figure><img src="images/selection-controls.png" alt="" width="200"></figure>
+<figure><img src="images/fb-toolbox-selection-controls.webp" alt="Selection controls" width="215"></figure>
 
 | Name                           | Selection | Description                                                  |
 | ------------------------------ | --------- | ------------------------------------------------------------ |
@@ -214,7 +214,7 @@ _NOTE: The "Scrollable List" control is deprecated since Orbeon Forms 2016.1 and
 
 ### Attachment Controls
 
-<figure><img src="images/attachment-controls.png" alt="" width="200"></figure>
+<figure><img src="images/fb-toolbox-attachment-controls.webp" alt="Attachment controls" width="215"></figure>
 
 | Name                          | Description                                                                                                                                                                                                                                                                        |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -239,7 +239,7 @@ This is the Handwritten Signature control (which of course you usually leave bla
 
 ### Button Controls
 
-<figure><img src="images/button-controls.png" alt="" width="200"></figure>
+<figure><img src="images/fb-toolbox-button-controls.webp" alt="Button controls" width="215"></figure>
 
 | Name            | Description                |
 | --------------- | -------------------------- |

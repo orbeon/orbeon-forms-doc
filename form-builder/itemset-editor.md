@@ -19,7 +19,7 @@ If you provide a hint for a choice, that choice will be highlighted and the hint
 
 For radio buttons and checkboxes, the "Mark this checkbox if you'd like to type HTML tags" option shows. If you check the HTML checkbox, all the hints and labels you type in the dialog are interpreted as HTML, allowing you to use HTML tags in labels and hints, say to make text bold or italic:
 
-![](images/itemset-editor-html.png)
+![Choices Editor with HTML enabled](images/fb-itemset-editor-html.webp)
 
 This results in the following hint:
 
@@ -29,7 +29,7 @@ You add items using the "+" button.
 
 You move, insert and remove items using the menu to the left of each row. For example to remove an item entirely, use the "Remove Line" menu item:
 
-![](images/itemset-editor-remove.png)
+![Row actions menu in the Choices Editor](images/fb-itemset-editor-remove.webp)
 
 ## Selected items
 
@@ -41,7 +41,7 @@ For radio buttons, the choices editor allows you to clear the selected value wit
 
 When the form has more than one language, the choices editor opens in the language selected in Form Builder. You can switch between languages directly in the choices editor. Switching the language allows you to localize labels and hints. However, values are shared between all languages.
 
-![](images/itemset-editor-language.png)
+![Language selector dropdown in the Choices Editor](images/fb-itemset-editor-language.webp)
 
 Item values are not localizable: they remain the same for each language. On the other hand, item labels can be localized. For example:
 
@@ -54,7 +54,7 @@ Item values are not localizable: they remain the same for each language. On the 
 
 This ensures that the data captured is machine-readable even if the user interface language changes.
 
-![](images/itemset-editor-french.png)
+![Choices Editor localized in French](images/fb-itemset-editor-french.webp)
 
 ## Removing all items
 
@@ -80,7 +80,7 @@ In the following example, the following formula will filter out the item with `s
 $allow-fruits/string() = 'true' or value != 'strawberry'
 ```
 
-![](images/itemset-editor-filter.png)
+![Filter Formula in the Choices Editor](images/fb-itemset-editor-filter.webp)
 
 ## Copying and Pasting Items
 

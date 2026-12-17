@@ -24,7 +24,7 @@ General settings allow you to set the following form definition metadata:
 
 The description can optionally use rich text.
 
-![Form description with rich text](form-settings/general-html.png)
+![Form description with rich text](form-settings/fb-general-html.webp)
 
 ## Form Options
 
@@ -137,15 +137,15 @@ See also:
 
 Here is how the same form layout looks with the three different form density settings. First, the default "Compact" setting:
 
-![Compact](form-settings/form-density-compact.png)
+![Compact](form-settings/fb-form-density-compact.webp)
 
 Second, the "Comfortable" setting. Notice how the controls are spaced out more:
 
-![Comfortable](form-settings/form-density-comfortable.png)
+![Comfortable](form-settings/fb-form-density-comfortable.webp)
 
 Finally, the "Roomy" setting:
 
-![Roomy](form-settings/form-density-roomy.png)
+![Roomy](form-settings/fb-form-density-roomy.webp)
 
 See also:
 

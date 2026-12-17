@@ -4,7 +4,7 @@
 
 XBL components can be loaded by the Form Builder toolbox. In order for Form Builder to have information about those components, metadata can be added to each XBL binding.
 
-<figure><img src="images/text-controls.png" alt="" width="200"></figure>
+<figure><img src="images/fb-toolbox-text-controls.webp" alt="Text controls in Form Builder toolbox" width="215"></figure>
 
 ## Namespace
 

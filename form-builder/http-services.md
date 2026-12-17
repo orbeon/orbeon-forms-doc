@@ -130,7 +130,7 @@ The "Advanced" tab allows you to set advanced service parameters:
 * **SOAP Action**
   * If selected, the value of the `SOAPAction` header.
 
-<figure><img src="images/service-definition-advanced.png" alt="Advanced tab" width="562"><figcaption><p>Advanced tab</p></figcaption></figure>
+<figure><img src="images/fb-http-service-advanced.webp" alt="Advanced tab"><figcaption><p>Advanced tab</p></figcaption></figure>
 
 ## Testing a service
 
@@ -146,7 +146,7 @@ The "Test" button allows you to test the service. Before doing this, you have to
 
 This helps you troubleshoot the service call.
 
-<figure><img src="images/service-definition-test.png" alt="Test Results tab with response headers" width="562"><figcaption><p>Test Results tab with response headers</p></figcaption></figure>
+<figure><img src="images/fb-http-service-test-headers.webp" alt="Test Results tab with response headers"><figcaption><p>Test Results tab with response headers</p></figcaption></figure>
 
 <figure><img src="images/service-definition-test-original-response-body.png" alt="Test Results tab with response body" width="562"><figcaption><p>Test Results tab with response body</p></figcaption></figure>
 
@@ -160,7 +160,7 @@ This is useful when you want to use XPath expressions to access a JSON response,
 
 See also [JSON support](../xforms/submission-json.md).
 
-<figure><img src="images/service-definition-test-xml-response-body.png" alt="Test Results tab with XML response body" width="562"><figcaption><p>Test Results tab with XML response body</p></figcaption></figure>
+<figure><img src="images/fb-http-service-test-xml.webp" alt="Test Results tab with XML response body"><figcaption><p>Test Results tab with XML response body</p></figcaption></figure>
 
 ## Saving the service
 

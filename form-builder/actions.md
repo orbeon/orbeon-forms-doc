@@ -16,6 +16,10 @@ Orbeon Forms 2026.1 introduces a completely redesigned **Visual Action Editor** 
 
 ![Form Builder Visual Action Editor dialog](images/fb-action-editor.webp)
 
+![Visual Action Editor showing trigger, Call Service parameters, and response steps](images/fb-actions-visual-steps.webp)
+
+![Visual Action Editor Code tab](images/fb-actions-code.webp)
+
 ## Basic action configuration
 
 ### Creating or updating an action
