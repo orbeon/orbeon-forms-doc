@@ -20,9 +20,9 @@ It is now possible to control whether an individual grid has 24 columns instead 
 
 The default remains 12 columns. To change to 24 columns, choose the "24" option. The grid then allows moving cell boundaries on a 24-column resolution.
 
-![Moving cell boundaries with a 12-column grid](images/grid-12-columns.png)
+![Moving cell boundaries with a 12-column grid](images/fb-grid-12-columns.webp)
 
-![Moving cell boundaries with a 24-column grid](images/grid-24-columns.png)
+![Moving cell boundaries with a 24-column grid](images/fb-grid-24-columns.webp)
 
 When going from 12 to 24 columns, the grid cells positions and widths are adjusted so that the grid looks the same. Similarly, when going from 24 to 12 columns, the grid cells positions and widths are adjusted so that the grid looks the same. However, if the grid contains controls whose position or width does not allow migrating the grid back to 12 columns, the "12" option is disabled.
 

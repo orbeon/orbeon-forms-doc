@@ -9,7 +9,7 @@ Form Builder is built around a simple layout concept: _sections_ and _grids_. Th
 * absolute positioning, which is rarely appropriate for web forms
 * complex dynamic layouts, which often confuse form authors
 
-Starting with Orbeon Forms 2017.2, Form Builder grids are more flexible than with earlier versions and follow a 12-column layout.
+Form Builder grids follow a flexible 12-column layout (with an option for 24 columns in [Grid Settings](grid-settings.md#number-of-grid-columns)).
 
 ![Form Builder and the main form area](images/fb-form-area.webp)
 
@@ -58,66 +58,39 @@ When your mouse pointer hovers over a grid, the grid boundaries, cells and icons
 
 #### Introduction
 
-\[SINCE Orbeon Forms 2017.2]
-
-A grid always has 12 columns when shown on a wide display. Note that on narrower displays, grids still collapse to a vertical layout (see [Responsive design](../form-runner/feature/responsive-design.md)).
-
-See also [the blog post](https://blog.orbeon.com/2018/05/the-12-column-layout.html).
+By default, every grid uses a 12-column layout on wide displays (and can optionally be switched to a [24-column layout](grid-settings.md#number-of-grid-columns) for denser fluid forms). On narrower displays, grids automatically collapse to a single-column vertical layout (see [Responsive design](../form-runner/feature/responsive-design.md)).
 
 #### Operations
 
 You can perform the following operations on grids:
 
-* Add grid rows by clicking on the up and down arrows on the left of each row.
-* Delete a row by clicking on the "minus" icon on the left of a row.
-* Expand/shrink grid cells horizontally or vertically.
-* Using icons to the left of the grid
-  * Open the Grid Settings dialog (cogwheel icon)
-    * _NOTE: Until Orbeon Forms 2018.2, this was only available for repeated grids._
+* Add or delete grid rows using the row toolbar on the left of each row.
+* Reorder rows or grids via drag-and-drop handles.
+* Expand or shrink grid cells horizontally (spanning columns) or vertically (spanning rows).
+* Use the grid action toolbar on the left of the grid to:
+  * Open the [Grid Settings](grid-settings.md) dialog (cogwheel icon)
   * Delete the entire grid (minus icon)
-  * Moving a grid relative to its sibling grids (arrow icons)
-    * _NOTE: Until Orbeon Forms 2018.2, this was only available for repeated grids._
-  * Cut or copy the entire grid to the clipboard (scissors or copy icons)
-    * _NOTE: Until Orbeon Forms 2018.2, this was only available for repeated grids._
+  * Move a grid relative to its sibling grids (arrow icons or drag handle)
+  * [Cut or copy](cut-copy-paste.md#cut-copy-and-paste-of-grids-and-sections) the entire grid to the clipboard (scissors or copy icons)
+  * Switch label placement between top and left
 
-<figure><img src="images/grid-icons.png" alt="Grid icons" width="400"></figure>
+![Grid and row action icons in Form Builder](images/fb-grid-icons.webp)
 
-Expanding/shrinking cells horizontally makes grid cells span _columns_. This allows grid cells to have a width of 1, 2, and up to 12 columns.
+Expanding or shrinking cells horizontally makes grid cells span _columns_, allowing cells to take any width from 1 up to 12 columns (or up to 24 columns in a 24-column grid):
 
-![Grid cell widths at runtime](../form-runner/images/runtime-grid-cell-widths.png)
+![Grid cell widths at runtime](../form-runner/images/fr-runtime-grid-cell-widths.webp)
 
-With Orbeon Forms 2017.2, you use the arrow icons within the grid to expand into empty adjacent cells.
+To resize a cell horizontally, drag its vertical cell boundary handle across the column guides into adjacent empty space:
 
-![Expanding cell boundaries](images/grid-icons-cell-boundaries.png)
+![Dragging cell boundaries horizontally across the 12-column grid](images/fb-grid-12-columns.webp)
 
-With Orbeon Forms 2018.1 and newer, you drag the cell boundary to expand into empty adjacent cells. See also the [blog post](https://blog.orbeon.com/2018/10/resizing-cells-with-drag-drop-in-form.html).
+You can also expand or shrink cells vertically so they span multiple _rows_—useful when placing a taller control such as a radio-button group or text area next to multiple shorter rows:
 
-![Dragging cell boundaries horizontally](images/grid-dragging-cell-boundaries-horizontally.png)
-
-Expanding/shrinking cells vertically makes grid cells span _rows_. This allows making some cells taller when next to other cells, for example to allow for taller radio buttons lists.
-
-![Dragging cell boundaries vertically](images/grid-dragging-cell-boundaries-vertically.png)
+![Expanding a grid cell vertically across rows](images/fb-grid-drag-vertical.webp)
 
 #### Undoing operations
 
-Destructive operations do not ask for confirmation but add the operation to the Undo stack, allowing you to undo the operation from the toolbox. See [Undo and redo](undo-redo.md).
-
-### Until Orbeon Forms 2017.1
-
-A grid has between 1 and 4 columns, but it is possible to make Form Builder support more than 4 via a configuration property.
-
-You can perform the following operations on grids:
-
-* Add grid columns by clicking on the left and right arrows at the top of each column.
-* Add grid rows by clicking on the up and down arrows on the left of each row.
-* Delete a column by clicking on the trashcan icon at the top of a column.
-* Delete a row by clicking on the trashcan icon on the left of a row.
-* Delete the entire grid by clicking on the trashcan icon on the top left corner of the grid.
-* Expand/shrink grid cells vertically only.
-
-For delete operations, a warning dialog shows if controls will be deleted as a result.
-
-<figure><img src="../form-runner/component/images/xbl-alert-dialog.png" alt="Column confirmation dialog" width="502"></figure>
+Destructive operations do not ask for confirmation; instead, they are added to the Undo stack so you can undo them from the toolbox or via keyboard shortcuts. See [Undo and redo](undo-redo.md).
 
 ## Grid cells and controls
 

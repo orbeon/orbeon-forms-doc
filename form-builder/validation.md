@@ -35,7 +35,7 @@ This simple validation has 3 possibilities:
 * _No_: a value is not required and can be empty.
 * _Formula_: an XPath expression to dynamically control whether the control is valid or not. \[SINCE Orbeon Forms 4.7]
 
-![Options for required validation](images/required-formula.png)
+![Options for required validation](images/fb-validation-required-formula.webp)
 
 When the value is required, an asterisk appears next to the control to signify to the user that the value is required.
 
@@ -57,7 +57,7 @@ This option is also useful for non-required fields which must not contain leadin
 
 See also [Required fields: more subtle than you might think](https://blog.orbeon.com/2016/02/required-fields-more-subtle-than-you.html).
 
-![Whitespace trimming](images/whitespace-trimming.png)
+<figure><img src="images/fb-validation-whitespace.webp" alt="Whitespace trimming" width="256"></figure>
 
 ### Data type validation
 
@@ -142,7 +142,7 @@ Each formula can have a _level_ associated with it and a custom alert message.
 
 The Dates to Exclude constraint takes a list (sequence) of dates to exclude, provided by a formula. The constraint fails if users type a date that is in the supplied list of dates to exclude. Also, dates in this list are disabled in the non-native date picker, so users cannot select them, as in the case of the 18th and 20th in the screenshot below. When the date picker is native, the dates are not disabled because the native date picker doesn't support disabling specific dates, but the validation still applies.
 
-<figure><img src="images/validation-excluded-dates.png" alt="Dates disabled in date picker" width="239"><figcaption></figcaption></figure>
+<figure><img src="images/fb-validation-excluded-dates.webp" alt="Dates disabled in date picker" width="200"><figcaption></figcaption></figure>
 
 You might have a service storing the list of dates to exclude in a [dataset](../form-runner/feature/datasets.md), for example. From that dataset, you can extract and convert the dates to XPath dates.
 
@@ -212,7 +212,7 @@ for $d in fr:dataset('my-excluded-dates')/date return xs:date($d)
 
 In the future, it is expected that more common constraints will be added (see [#2281](https://github.com/orbeon/orbeon-forms/issues/2281)).
 
-![Min and max length constraints](images/min-max-constraints.png)
+![Min and max length constraints](images/fb-validation-min-max.webp)
 
 ## Control validity
 
@@ -278,7 +278,7 @@ Alert messages appear:
 * as badge counts in the navigation bar
 * as a general count in the browser's title bar
 
-![Alert Messages](<../form-runner/images/validation.png>)
+![Alert Messages](../form-runner/images/fr-validation-alerts.webp)
 
 ## Validation errors and review messages dialog
 

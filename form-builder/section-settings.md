@@ -40,9 +40,9 @@ A short label can be configured in the "Short Label" tab. This short label is us
 
 ![Section Settings Short Label tab](images/fb-section-settings-short-label.webp)
 
-![](images/section-settings-short-label-2.png)
+![Short label shown in Wizard TOC on step 1](images/fb-section-short-label-runtime-1.webp)
 
-![](images/section-settings-short-label-3.png)
+![Short label shown in Wizard TOC on step 2](images/fb-section-short-label-runtime-2.webp)
 
 [\[SINCE Orbeon Forms 2023.1.3\]](../release-notes/orbeon-forms-2023.1.3.md)
 

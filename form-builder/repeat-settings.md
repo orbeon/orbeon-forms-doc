@@ -21,7 +21,7 @@ Select this checkbox to enable repeated content. This enables a series of detail
 
 By default, the form user is allowed to add, remove, or move repetitions. To disable this behavior, deselect the "Allow the user to add, remove, or move repetitions" option. When the checkbox is deselected, the user does not have direct access to buttons, icons or menus to change repetitions.
 
-![Allow the user to add, remove, or move repetitions](images/container-settings-repeated-content-one-repetition-highlighted.png)
+![Allow the user to add, remove, or move repetitions](images/fb-repeat-settings-disallow-user.webp)
 
 When this option is deselected, the minimum, maximum and frozen repetitions settings do not apply.
 
@@ -37,17 +37,17 @@ Deselecting this option makes sense in particular when the number of repetitions
 
 For grids only, selecting this option automatically shows a row number at the beginning of each grid repetition.
 
-![Show repetition number](images/container-settings-repeated-content-show-repetition-number-highlighted.png)
+![Show repetition number](images/fb-repeat-settings-show-number.webp)
 
 This is how the repetition number appears at runtime.
 
-<figure><img src="images/container-settings-repeated-content-repetition-number-runtimep-highlighted.png" alt="Repetition number at runtime" width="722"></figure>
+![Repetition number at runtime](images/fb-repeat-number-runtime.webp)
 
 ## Minimum and maximum number of repetitions
 
 These settings can be predefined numbers or formulas when selecting "Other". Here is an example of using a formula for the maximum number of repetitions.
 
-![Formula for the maximum number of repetitions](images/container-settings-repeated-content-maximum-other-highlighted.png)
+![Formula for the maximum number of repetitions](images/fb-repeat-settings-max-formula.webp)
 
 ## Freeze repetitions
 

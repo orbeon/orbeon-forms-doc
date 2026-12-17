@@ -205,7 +205,7 @@ The permissions dialog allows form authors, amongst other things, to assign perm
 
 The value of this property is an array of strings in the JSON format. For instance, the following screenshot shows the dialog with the above property set (see the line for "Organization owner"), and where the form author added a line for an "admin" role.
 
-![Permissions dialog with Organization Owner role](../images/fb-permissions-organization-owner.png)
+<figure><img src="../images/fb-permissions-organization-owner.webp" alt="Permissions dialog with Organization Owner role" width="731"></figure>
 
 See also [Access control for deployed forms](../../form-runner/access-control/deployed-forms.md).
 

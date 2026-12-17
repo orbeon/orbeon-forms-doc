@@ -64,7 +64,7 @@ _NOTE: It is for now not possible to copy and paste items between different brow
 
 When hovering over a grid or section, "Cut" and "Copy" icons are available:
 
-!["Cut" and "Copy" icons for grids and sections](images/cut-copy-grids-sections.png)
+!["Cut" and "Copy" icons for grids and sections](images/fb-cut-copy-grids-sections.webp)
 
 _NOTE: The "Cut" icon is not available if the section or grid is the last one in its container._
 
@@ -80,7 +80,7 @@ You paste a cut or copied grid or section using the toolbox's "Paste" icon (see 
 
 If pasting the grid or section can cause name conflicts, a dialog shows:
 
-![Control Names dialog](<images/section-template-merge-dialog.png>)
+<figure><img src="images/fb-control-names-merge.webp" alt="Control Names dialog" width="531"></figure>
 
 The dialog shows a list of all control names within the grid or section and how they will be changed after pasting. Since control names are unique within a form definition, two controls cannot have the same name. Names that are available show in green. Names that conflict show in yellow and an automatic name is generated.
 
@@ -89,7 +89,7 @@ You can optionally set a prefix and/or a suffix for all names. This can help pre
 * first, with all control names prefixed by `shipping-`
 * second, with all control names prefixed by `billing-`
 
-![Control Names dialog with prefix](<images/section-template-merge-dialog-prefix.png>)
+<figure><img src="images/fb-control-names-merge-prefix.webp" alt="Control Names dialog with prefix" width="531"></figure>
 
 ## Undoing and redoing cut and paste operations
 

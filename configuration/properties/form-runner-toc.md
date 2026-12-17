@@ -4,7 +4,7 @@
 
 The table of contents is a list of sections in the form. It is shown at the top or left of the form, and allows users to navigate to a particular section.
 
-![Table of contents on top](../../form-runner/images/toc-top.png)
+![Table of contents on top](../../form-runner/images/fr-toc-top.webp)
 
 Note the following:
 
@@ -51,7 +51,7 @@ The following property does the same as `oxf.fr.detail.toc.min-sections` but is 
 
 Where to place the table of contents: `top`, `left`, or `none`. The default is `top`. If neither `top` nor `left` is specified, the table of contents is not shown.
 
-![Table of contents on the left](../../form-runner/images/toc-left.png)
+![Table of contents on the left](../../form-runner/images/fr-toc-left.webp)
 
 In PDF mode, the `left` position is not supported and the table of contents is always shown at the top.
 

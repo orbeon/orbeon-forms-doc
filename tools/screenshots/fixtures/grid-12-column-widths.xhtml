@@ -1,0 +1,96 @@
+<xh:html xmlns:xh="http://www.w3.org/1999/xhtml"
+         xmlns:xf="http://www.w3.org/2002/xforms"
+         xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns:ev="http://www.w3.org/2001/xml-events"
+         xmlns:xi="http://www.w3.org/2001/XInclude"
+         xmlns:xxi="http://orbeon.org/oxf/xml/xinclude"
+         xmlns:xxf="http://orbeon.org/oxf/xml/xforms"
+         xmlns:imx="http://orbeon.org/oxf/xml/xforms-internal"
+         xmlns:fr="http://orbeon.org/oxf/xml/form-runner"
+         xmlns:saxon="http://saxon.sf.net/"
+         xmlns:frf="java:org.orbeon.oxf.fr.FormRunner"
+         xmlns:sql="http://orbeon.org/oxf/xml/sql"
+         xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+         xmlns:fb="http://orbeon.org/oxf/xml/form-builder">
+    <xh:head>
+        <xh:title>12-Column Grid Widths</xh:title>
+        <xf:model id="fr-form-model" xxf:expose-xpath-types="true" xxf:analysis.calculate="true">
+            <xf:instance id="fr-form-instance" xxf:exclude-result-prefixes="#all" xxf:index="id">
+                <form>
+                    <section-1>
+                        <c1/><c2/><c3/><c4/><c5/><c6/><c7/><c8/><c9/><c10/><c11/><c12/>
+                    </section-1>
+                </form>
+            </xf:instance>
+            <xf:bind id="fr-form-binds" ref="instance('fr-form-instance')">
+                <xf:bind id="section-1-bind" name="section-1" ref="section-1">
+                    <xf:bind id="c1-bind" name="c1" ref="c1"/>
+                    <xf:bind id="c2-bind" name="c2" ref="c2"/>
+                    <xf:bind id="c3-bind" name="c3" ref="c3"/>
+                    <xf:bind id="c4-bind" name="c4" ref="c4"/>
+                    <xf:bind id="c5-bind" name="c5" ref="c5"/>
+                    <xf:bind id="c6-bind" name="c6" ref="c6"/>
+                    <xf:bind id="c7-bind" name="c7" ref="c7"/>
+                    <xf:bind id="c8-bind" name="c8" ref="c8"/>
+                    <xf:bind id="c9-bind" name="c9" ref="c9"/>
+                    <xf:bind id="c10-bind" name="c10" ref="c10"/>
+                    <xf:bind id="c11-bind" name="c11" ref="c11"/>
+                    <xf:bind id="c12-bind" name="c12" ref="c12"/>
+                </xf:bind>
+            </xf:bind>
+            <xf:instance id="fr-form-metadata" xxf:readonly="true" xxf:exclude-result-prefixes="#all">
+                <metadata>
+                    <application-name>orbeon-screenshots</application-name>
+                    <form-name>grid-12-column-widths</form-name>
+                    <title xml:lang="en">12-Column Grid Widths</title>
+                    <created-with-version>2026.1</created-with-version>
+                    <updated-with-version>2026.1</updated-with-version>
+                </metadata>
+            </xf:instance>
+            <xf:instance id="fr-form-attachments" xxf:exclude-result-prefixes="#all"><attachments/></xf:instance>
+            <xf:instance id="fr-form-resources" xxf:readonly="false" xxf:exclude-result-prefixes="#all">
+                <resources>
+                    <resource xml:lang="en">
+                        <section-1><label>Grid Column Widths</label></section-1>
+                        <c1><label>1</label><hint/></c1>
+                        <c2><label>2 columns</label><hint/></c2>
+                        <c3><label>3 columns</label><hint/></c3>
+                        <c4><label>4 columns</label><hint/></c4>
+                        <c5><label>5 columns</label><hint/></c5>
+                        <c6><label>6 columns</label><hint/></c6>
+                        <c7><label>7 columns</label><hint/></c7>
+                        <c8><label>8 columns</label><hint/></c8>
+                        <c9><label>9 columns</label><hint/></c9>
+                        <c10><label>10 columns</label><hint/></c10>
+                        <c11><label>11 columns</label><hint/></c11>
+                        <c12><label>12 columns</label><hint/></c12>
+                    </resource>
+                </resources>
+            </xf:instance>
+        </xf:model>
+    </xh:head>
+    <xh:body>
+        <fr:view>
+            <fr:body xmlns:xbl="http://www.w3.org/ns/xbl" xmlns:p="http://www.orbeon.com/oxf/pipeline" xmlns:oxf="http://www.orbeon.com/oxf/processors">
+                <fr:section id="section-1-section" bind="section-1-bind">
+                    <xf:label ref="$form-resources/section-1/label"/>
+                    <fr:grid id="grid-1-grid">
+                        <fr:c y="1" x="1" w="1"><xf:input id="c1-control" bind="c1-bind"><xf:label ref="$form-resources/c1/label"/></xf:input></fr:c>
+                        <fr:c y="1" x="2" w="2"><xf:input id="c2-control" bind="c2-bind"><xf:label ref="$form-resources/c2/label"/></xf:input></fr:c>
+                        <fr:c y="1" x="4" w="3"><xf:input id="c3-control" bind="c3-bind"><xf:label ref="$form-resources/c3/label"/></xf:input></fr:c>
+                        <fr:c y="1" x="7" w="4"><xf:input id="c4-control" bind="c4-bind"><xf:label ref="$form-resources/c4/label"/></xf:input></fr:c>
+                        <fr:c y="2" x="1" w="5"><xf:input id="c5-control" bind="c5-bind"><xf:label ref="$form-resources/c5/label"/></xf:input></fr:c>
+                        <fr:c y="2" x="6" w="6"><xf:input id="c6-control" bind="c6-bind"><xf:label ref="$form-resources/c6/label"/></xf:input></fr:c>
+                        <fr:c y="3" x="1" w="7"><xf:input id="c7-control" bind="c7-bind"><xf:label ref="$form-resources/c7/label"/></xf:input></fr:c>
+                        <fr:c y="4" x="1" w="8"><xf:input id="c8-control" bind="c8-bind"><xf:label ref="$form-resources/c8/label"/></xf:input></fr:c>
+                        <fr:c y="5" x="1" w="9"><xf:input id="c9-control" bind="c9-bind"><xf:label ref="$form-resources/c9/label"/></xf:input></fr:c>
+                        <fr:c y="6" x="1" w="10"><xf:input id="c10-control" bind="c10-bind"><xf:label ref="$form-resources/c10/label"/></xf:input></fr:c>
+                        <fr:c y="7" x="1" w="11"><xf:input id="c11-control" bind="c11-bind"><xf:label ref="$form-resources/c11/label"/></xf:input></fr:c>
+                        <fr:c y="8" x="1" w="12"><xf:input id="c12-control" bind="c12-bind"><xf:label ref="$form-resources/c12/label"/></xf:input></fr:c>
+                    </fr:grid>
+                </fr:section>
+            </fr:body>
+        </fr:view>
+    </xh:body>
+</xh:html>
