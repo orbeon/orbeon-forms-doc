@@ -6,7 +6,7 @@
 
 This component represents an attachment to a form which has to contain a video. The video is displayed by the component when attached.
 
-![Video attachment component](images/xbl-video-attachment.png)
+<figure><img src="../images/control-video-attachment.webp" alt="Video attachment component" width="424"></figure>
 
 ## Accepted mediatypes
 

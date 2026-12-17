@@ -278,15 +278,36 @@ export async function captureElement(page, target, outRelPath, {
  */
 export async function captureUnion(page, targets, outRelPath, {
   padding = 14,
+  paddingTop = null,
+  paddingRight = null,
+  paddingBottom = null,
+  paddingLeft = null,
   scale = 2,
   quality = 92,
   lossless = false,
   keepPng = false,
 } = {}) {
+  const pTop = paddingTop ?? padding;
+  const pRight = paddingRight ?? padding;
+  const pBottom = paddingBottom ?? padding;
+  const pLeft = paddingLeft ?? padding;
+
+  // Expand viewport height to fit full document height (up to 4000px) so all targets
+  // can be measured in a single pass with zero mid-loop scrolling.
+  const vp = page.viewportSize() || { width: 1440, height: 900 };
+  const docHeight = await page.evaluate(() => Math.max(
+    document.documentElement.scrollHeight,
+    document.body ? document.body.scrollHeight : 0,
+  ));
+  if (docHeight > vp.height) {
+    await page.setViewportSize({ width: vp.width, height: Math.min(Math.max(vp.height, docHeight + 40), 4000) });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(150);
+  }
+
   const boxes = [];
   for (const t of targets) {
     const loc = typeof t === 'string' ? page.locator(t).first() : t;
-    await loc.scrollIntoViewIfNeeded();
     const b = await loc.boundingBox();
     if (b) boxes.push(b);
   }
@@ -298,16 +319,16 @@ export async function captureUnion(page, targets, outRelPath, {
   const maxX = Math.max(...boxes.map((b) => b.x + b.width));
   const maxY = Math.max(...boxes.map((b) => b.y + b.height));
 
-  const vp = page.viewportSize() || { width: 1440, height: 900 };
-  if (maxY + padding + 20 > vp.height) {
-    await page.setViewportSize({ width: vp.width, height: Math.ceil(maxY + padding + 20) });
+  const vp2 = page.viewportSize() || vp;
+  if (maxY + pBottom + 20 > vp2.height) {
+    await page.setViewportSize({ width: vp2.width, height: Math.ceil(maxY + pBottom + 20) });
     await page.waitForTimeout(150);
   }
-  const vp2 = page.viewportSize() || vp;
-  const x = Math.max(0, Math.floor(minX - padding));
-  const y = Math.max(0, Math.floor(minY - padding));
-  const width = Math.min(Math.ceil(maxX - minX + padding * 2), vp2.width - x);
-  const height = Math.min(Math.ceil(maxY - minY + padding * 2), vp2.height - y);
+  const vp3 = page.viewportSize() || vp2;
+  const x = Math.max(0, Math.floor(minX - pLeft));
+  const y = Math.max(0, Math.floor(minY - pTop));
+  const width = Math.min(Math.ceil(maxX - minX + pLeft + pRight), vp3.width - x);
+  const height = Math.min(Math.ceil(maxY - minY + pTop + pBottom), vp3.height - y);
 
   const tmpPng = makeTmpPng(outRelPath);
   await page.screenshot({ path: tmpPng, clip: { x, y, width, height }, animations: 'disabled' });

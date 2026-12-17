@@ -33,23 +33,23 @@ A menu is available to perform operations on or around a line. Not all operation
 * Remove Line
   * When allowed, remove the current repetition.
 
-<figure><img src="images/xbl-grid-menu.png" alt="Repeated grid menu" width="382"></figure>
+<figure><img src="../images/control-grid-menu.webp" alt="Repeated grid menu" width="192"></figure>
 
 #### Single-line
 
-![Full appearance / single-line](images/xbl-grid-full-single-line.png)
+![Full appearance / single-line](../images/control-grid-full-single.webp)
 
 #### Multi-line
 
-![Full appearance / multi-line](images/xbl-grid-full-multi-line.png)
+![Full appearance / multi-line](../images/control-grid-full-multi.webp)
 
 ### Minimal repeat appearance
 
 \[SINCE Orbeon Forms 2016.1]
 
-![Minimal appearance / single-line](images/xbl-grid-minimal-single-line.png)
+![Minimal appearance / single-line](../images/control-grid-minimal-single.webp)
 
-![Minimal appearance / multi-line](images/xbl-grid-minimal-multi-line.png)
+![Minimal appearance / multi-line](../images/control-grid-minimal-multi.webp)
 
 ## Basic usage
 

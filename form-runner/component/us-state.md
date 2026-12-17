@@ -4,7 +4,7 @@
 
 The `fr:us-state` component allows you to select one of the 50 US states (plus Puerto Rico and the District of Columbia).
 
-![](images/xbl-us-state.png)
+<figure><img src="../images/control-us-state.webp" alt="US State selector" width="292"></figure>
 
 ## Usage
 

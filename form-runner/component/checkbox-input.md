@@ -8,11 +8,11 @@
 
 The `fr:checkbox-input` component displays a single checkbox and by default stores a value of `true` when selected and `false` when deselected.
 
-<figure><img src="images/xbl-checkbox-input.png" alt="" width="133"><figcaption></figcaption></figure>
+<figure><img src="../images/control-checkbox-input.webp" alt="Single Checkbox" width="215"></figure>
 
 _NOTE: It differs from the (deprecated in Orbeon Forms 2016.1) Boolean Input field (obtained by binding an `xf:input` to a field of `xs:boolean` type) in that the Checkbox Input displays the label right next to the checkbox._
 
-![Appearance](images/xbl-checkbox-input-and-boolean-input.png)
+<figure><img src="../images/control-checkbox-and-boolean.webp" alt="Appearance" width="633"></figure>
 
 ## Basic usage
 

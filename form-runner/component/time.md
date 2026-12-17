@@ -15,7 +15,7 @@ The time is a local time, which does not contain a timezone, and stored in the d
 
 ## Appearance
 
-![Regular appearance](images/xbl-time-controls.png)
+<figure><img src="../images/control-time-controls.webp" alt="Regular appearance" width="581"></figure>
 
 ![Readonly modes appearance](images/xbl-time-controls-readonly.png)
 

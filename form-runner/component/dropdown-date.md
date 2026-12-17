@@ -4,7 +4,7 @@
 
 This component allows users to select a date with 3 drop-downs, for the month, day, and year.
 
-<figure><img src="images/xbl-dropdown-date.png" alt="Dropdown date component" width="204"></figure>
+<figure><img src="../images/control-dropdown-date.webp" alt="Dropdown date component" width="292"></figure>
 
 ## Default
 

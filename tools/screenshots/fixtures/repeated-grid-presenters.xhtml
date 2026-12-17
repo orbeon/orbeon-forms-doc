@@ -1,0 +1,405 @@
+<xh:html
+    xmlns:xh="http://www.w3.org/1999/xhtml"
+    xmlns:xf="http://www.w3.org/2002/xforms"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:xi="http://www.w3.org/2001/XInclude"
+    xmlns:xxi="http://orbeon.org/oxf/xml/xinclude"
+    xmlns:xxf="http://orbeon.org/oxf/xml/xforms"
+    xmlns:map="http://www.w3.org/2005/xpath-functions/map"
+    xmlns:array="http://www.w3.org/2005/xpath-functions/array"
+    xmlns:math="http://www.w3.org/2005/xpath-functions/math"
+    xmlns:exf="http://www.exforms.org/exf/1-0"
+    xmlns:fr="http://orbeon.org/oxf/xml/form-runner"
+    xmlns:saxon="http://saxon.sf.net/"
+    xmlns:sql="http://orbeon.org/oxf/xml/sql"
+    xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:fb="http://orbeon.org/oxf/xml/form-builder">
+    <xh:head>
+        <xh:title>Conference Sessions — Repeated Grid Examples</xh:title>
+        <xf:model id="fr-form-model" xxf:expose-xpath-types="true" xxf:analysis.calculate="true">
+            <xf:instance id="fr-form-instance" xxf:exclude-result-prefixes="#all" xxf:index="id">
+                <form>
+                    <section-1>
+                        <full-single-grid>
+                            <full-single-grid-iteration>
+                                <fs-presenter>Martin Odersky</fs-presenter>
+                                <fs-topic>Scala is simple</fs-topic>
+                                <fs-datetime>2026-05-10T09:00:00</fs-datetime>
+                            </full-single-grid-iteration>
+                            <full-single-grid-iteration>
+                                <fs-presenter>Brendan Eich</fs-presenter>
+                                <fs-topic>Typed JavaScript</fs-topic>
+                                <fs-datetime>2026-05-10T10:00:00</fs-datetime>
+                            </full-single-grid-iteration>
+                        </full-single-grid>
+                        <full-multi-grid>
+                            <full-multi-grid-iteration>
+                                <fm-presenter>Martin Odersky</fm-presenter>
+                                <fm-topic>Scala is simple</fm-topic>
+                                <fm-datetime>2026-05-10T09:00:00</fm-datetime>
+                                <fm-duration>30m</fm-duration>
+                                <fm-level>beginner</fm-level>
+                                <fm-room-size>stadium</fm-room-size>
+                            </full-multi-grid-iteration>
+                            <full-multi-grid-iteration>
+                                <fm-presenter>Brendan Eich</fm-presenter>
+                                <fm-topic>Typed JavaScript</fm-topic>
+                                <fm-datetime>2026-05-10T10:00:00</fm-datetime>
+                                <fm-duration>1h</fm-duration>
+                                <fm-level>intermediate</fm-level>
+                                <fm-room-size>classroom</fm-room-size>
+                            </full-multi-grid-iteration>
+                        </full-multi-grid>
+                        <minimal-single-grid>
+                            <minimal-single-grid-iteration>
+                                <ms-presenter>Martin Odersky</ms-presenter>
+                                <ms-topic>Scala is simple</ms-topic>
+                                <ms-datetime>2026-05-10T09:00:00</ms-datetime>
+                            </minimal-single-grid-iteration>
+                            <minimal-single-grid-iteration>
+                                <ms-presenter>Brendan Eich</ms-presenter>
+                                <ms-topic>Typed JavaScript</ms-topic>
+                                <ms-datetime>2026-05-10T10:00:00</ms-datetime>
+                            </minimal-single-grid-iteration>
+                        </minimal-single-grid>
+                        <minimal-multi-grid>
+                            <minimal-multi-grid-iteration>
+                                <mm-presenter>Martin Odersky</mm-presenter>
+                                <mm-topic>Scala is simple</mm-topic>
+                                <mm-datetime>2026-05-10T09:00:00</mm-datetime>
+                                <mm-duration>30m</mm-duration>
+                                <mm-level>beginner</mm-level>
+                                <mm-room-size>stadium</mm-room-size>
+                            </minimal-multi-grid-iteration>
+                            <minimal-multi-grid-iteration>
+                                <mm-presenter>Brendan Eich</mm-presenter>
+                                <mm-topic>Typed JavaScript</mm-topic>
+                                <mm-datetime>2026-05-10T10:00:00</mm-datetime>
+                                <mm-duration>1h</mm-duration>
+                                <mm-level>intermediate</mm-level>
+                                <mm-room-size>classroom</mm-room-size>
+                            </minimal-multi-grid-iteration>
+                        </minimal-multi-grid>
+                    </section-1>
+                </form>
+            </xf:instance>
+
+            <xf:bind id="fr-form-binds" ref="instance('fr-form-instance')">
+                <xf:bind id="section-1-bind" name="section-1" ref="section-1">
+                    <xf:bind id="full-single-grid-bind" ref="full-single-grid" name="full-single-grid">
+                        <xf:bind id="full-single-grid-iteration-bind" ref="full-single-grid-iteration" name="full-single-grid-iteration">
+                            <xf:bind id="fs-presenter-bind" ref="fs-presenter" name="fs-presenter"/>
+                            <xf:bind id="fs-topic-bind" ref="fs-topic" name="fs-topic"/>
+                            <xf:bind id="fs-datetime-bind" ref="fs-datetime" name="fs-datetime" type="xf:dateTime"/>
+                        </xf:bind>
+                    </xf:bind>
+                    <xf:bind id="full-multi-grid-bind" ref="full-multi-grid" name="full-multi-grid">
+                        <xf:bind id="full-multi-grid-iteration-bind" ref="full-multi-grid-iteration" name="full-multi-grid-iteration">
+                            <xf:bind id="fm-presenter-bind" ref="fm-presenter" name="fm-presenter"/>
+                            <xf:bind id="fm-topic-bind" ref="fm-topic" name="fm-topic"/>
+                            <xf:bind id="fm-datetime-bind" ref="fm-datetime" name="fm-datetime" type="xf:dateTime"/>
+                            <xf:bind id="fm-duration-bind" ref="fm-duration" name="fm-duration"/>
+                            <xf:bind id="fm-level-bind" ref="fm-level" name="fm-level"/>
+                            <xf:bind id="fm-room-size-bind" ref="fm-room-size" name="fm-room-size"/>
+                        </xf:bind>
+                    </xf:bind>
+                    <xf:bind id="minimal-single-grid-bind" ref="minimal-single-grid" name="minimal-single-grid">
+                        <xf:bind id="minimal-single-grid-iteration-bind" ref="minimal-single-grid-iteration" name="minimal-single-grid-iteration">
+                            <xf:bind id="ms-presenter-bind" ref="ms-presenter" name="ms-presenter"/>
+                            <xf:bind id="ms-topic-bind" ref="ms-topic" name="ms-topic"/>
+                            <xf:bind id="ms-datetime-bind" ref="ms-datetime" name="ms-datetime" type="xf:dateTime"/>
+                        </xf:bind>
+                    </xf:bind>
+                    <xf:bind id="minimal-multi-grid-bind" ref="minimal-multi-grid" name="minimal-multi-grid">
+                        <xf:bind id="minimal-multi-grid-iteration-bind" ref="minimal-multi-grid-iteration" name="minimal-multi-grid-iteration">
+                            <xf:bind id="mm-presenter-bind" ref="mm-presenter" name="mm-presenter"/>
+                            <xf:bind id="mm-topic-bind" ref="mm-topic" name="mm-topic"/>
+                            <xf:bind id="mm-datetime-bind" ref="mm-datetime" name="mm-datetime" type="xf:dateTime"/>
+                            <xf:bind id="mm-duration-bind" ref="mm-duration" name="mm-duration"/>
+                            <xf:bind id="mm-level-bind" ref="mm-level" name="mm-level"/>
+                            <xf:bind id="mm-room-size-bind" ref="mm-room-size" name="mm-room-size"/>
+                        </xf:bind>
+                    </xf:bind>
+                </xf:bind>
+            </xf:bind>
+
+            <xf:instance id="fr-form-metadata" xxf:readonly="true" xxf:exclude-result-prefixes="#all">
+                <metadata>
+                    <application-name>orbeon-screenshots</application-name>
+                    <form-name>repeated-grid-presenters</form-name>
+                    <title xml:lang="en">Conference Sessions</title>
+                    <description xml:lang="en"/>
+                    <grid-tab-order>default</grid-tab-order>
+                </metadata>
+            </xf:instance>
+
+            <xf:instance id="fr-form-attachments" xxf:exclude-result-prefixes="#all">
+                <attachments/>
+            </xf:instance>
+
+            <xf:instance id="fr-form-resources" xxf:readonly="false" xxf:exclude-result-prefixes="#all">
+                <resources>
+                    <resource xml:lang="en">
+                        <section-1><label>Conference Sessions</label></section-1>
+                        <fs-presenter><label>Presenter</label><hint/></fs-presenter>
+                        <fs-topic><label>Topic</label><hint/></fs-topic>
+                        <fs-datetime><label>Suggested Date and Time</label><hint/></fs-datetime>
+                        <fm-presenter><label>Presenter</label><hint/></fm-presenter>
+                        <fm-topic><label>Topic</label><hint/></fm-topic>
+                        <fm-datetime><label>Suggested Date and Time</label><hint/></fm-datetime>
+                        <fm-duration>
+                            <label>Duration</label><hint/>
+                            <item><label>15 minutes</label><value>15m</value></item>
+                            <item><label>30 minutes</label><value>30m</value></item>
+                            <item><label>1 hour</label><value>1h</value></item>
+                        </fm-duration>
+                        <fm-level>
+                            <label>Level</label><hint/>
+                            <item><label>Beginner</label><value>beginner</value></item>
+                            <item><label>Intermediate</label><value>intermediate</value></item>
+                            <item><label>Advanced</label><value>advanced</value></item>
+                        </fm-level>
+                        <fm-room-size>
+                            <label>Room Size</label><hint/>
+                            <item><label>Intimate</label><value>intimate</value></item>
+                            <item><label>Classroom</label><value>classroom</value></item>
+                            <item><label>Stadium</label><value>stadium</value></item>
+                        </fm-room-size>
+                        <ms-presenter><label>Presenter</label><hint/></ms-presenter>
+                        <ms-topic><label>Topic</label><hint/></ms-topic>
+                        <ms-datetime><label>Suggested Date and Time</label><hint/></ms-datetime>
+                        <mm-presenter><label>Presenter</label><hint/></mm-presenter>
+                        <mm-topic><label>Topic</label><hint/></mm-topic>
+                        <mm-datetime><label>Suggested Date and Time</label><hint/></mm-datetime>
+                        <mm-duration>
+                            <label>Duration</label><hint/>
+                            <item><label>15 minutes</label><value>15m</value></item>
+                            <item><label>30 minutes</label><value>30m</value></item>
+                            <item><label>1 hour</label><value>1h</value></item>
+                        </mm-duration>
+                        <mm-level>
+                            <label>Level</label><hint/>
+                            <item><label>Beginner</label><value>beginner</value></item>
+                            <item><label>Intermediate</label><value>intermediate</value></item>
+                            <item><label>Advanced</label><value>advanced</value></item>
+                        </mm-level>
+                        <mm-room-size>
+                            <label>Room Size</label><hint/>
+                            <item><label>Intimate</label><value>intimate</value></item>
+                            <item><label>Classroom</label><value>classroom</value></item>
+                            <item><label>Stadium</label><value>stadium</value></item>
+                        </mm-room-size>
+                    </resource>
+                </resources>
+            </xf:instance>
+
+            <xf:instance id="full-single-grid-template" xxf:exclude-result-prefixes="#all" xxf:readonly="true">
+                <full-single-grid-iteration>
+                    <fs-presenter/>
+                    <fs-topic/>
+                    <fs-datetime/>
+                </full-single-grid-iteration>
+            </xf:instance>
+            <xf:instance id="full-multi-grid-template" xxf:exclude-result-prefixes="#all" xxf:readonly="true">
+                <full-multi-grid-iteration>
+                    <fm-presenter/>
+                    <fm-topic/>
+                    <fm-datetime/>
+                    <fm-duration/>
+                    <fm-level/>
+                    <fm-room-size/>
+                </full-multi-grid-iteration>
+            </xf:instance>
+            <xf:instance id="minimal-single-grid-template" xxf:exclude-result-prefixes="#all" xxf:readonly="true">
+                <minimal-single-grid-iteration>
+                    <ms-presenter/>
+                    <ms-topic/>
+                    <ms-datetime/>
+                </minimal-single-grid-iteration>
+            </xf:instance>
+            <xf:instance id="minimal-multi-grid-template" xxf:exclude-result-prefixes="#all" xxf:readonly="true">
+                <minimal-multi-grid-iteration>
+                    <mm-presenter/>
+                    <mm-topic/>
+                    <mm-datetime/>
+                    <mm-duration/>
+                    <mm-level/>
+                    <mm-room-size/>
+                </minimal-multi-grid-iteration>
+            </xf:instance>
+        </xf:model>
+    </xh:head>
+    <xh:body>
+        <fr:view>
+            <fr:body xmlns:xbl="http://www.w3.org/ns/xbl" xmlns:p="http://www.orbeon.com/oxf/pipeline" xmlns:oxf="http://www.orbeon.com/oxf/processors">
+                <fr:section id="section-1-section" bind="section-1-bind">
+                    <xf:label ref="$form-resources/section-1/label"/>
+
+                    <fr:grid id="full-single-grid-grid" bind="full-single-grid-bind" repeat="content" min="1" dnd="true" appearance="full" template="instance('full-single-grid-template')">
+                        <fr:c x="1" y="1" w="4">
+                            <xf:input id="fs-presenter-control" bind="fs-presenter-bind">
+                                <xf:label ref="$form-resources/fs-presenter/label"/>
+                                <xf:hint ref="$form-resources/fs-presenter/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c x="5" y="1" w="4">
+                            <xf:input id="fs-topic-control" bind="fs-topic-bind">
+                                <xf:label ref="$form-resources/fs-topic/label"/>
+                                <xf:hint ref="$form-resources/fs-topic/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c x="9" y="1" w="4">
+                            <fr:datetime id="fs-datetime-control" bind="fs-datetime-bind">
+                                <xf:label ref="$form-resources/fs-datetime/label"/>
+                                <xf:hint ref="$form-resources/fs-datetime/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </fr:datetime>
+                        </fr:c>
+                    </fr:grid>
+
+                    <fr:grid id="full-multi-grid-grid" bind="full-multi-grid-bind" repeat="content" min="1" dnd="true" appearance="full" template="instance('full-multi-grid-template')">
+                        <fr:c x="1" y="1" w="4">
+                            <xf:input id="fm-presenter-control" bind="fm-presenter-bind">
+                                <xf:label ref="$form-resources/fm-presenter/label"/>
+                                <xf:hint ref="$form-resources/fm-presenter/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c x="5" y="1" w="4">
+                            <xf:input id="fm-topic-control" bind="fm-topic-bind">
+                                <xf:label ref="$form-resources/fm-topic/label"/>
+                                <xf:hint ref="$form-resources/fm-topic/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c x="9" y="1" w="4">
+                            <fr:datetime id="fm-datetime-control" bind="fm-datetime-bind">
+                                <xf:label ref="$form-resources/fm-datetime/label"/>
+                                <xf:hint ref="$form-resources/fm-datetime/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </fr:datetime>
+                        </fr:c>
+                        <fr:c x="1" y="2" w="4">
+                            <xf:select1 id="fm-duration-control" appearance="full" bind="fm-duration-bind">
+                                <xf:label ref="$form-resources/fm-duration/label"/>
+                                <xf:hint ref="$form-resources/fm-duration/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                                <xf:itemset ref="$form-resources/fm-duration/item">
+                                    <xf:label ref="label"/>
+                                    <xf:value ref="value"/>
+                                </xf:itemset>
+                            </xf:select1>
+                        </fr:c>
+                        <fr:c x="5" y="2" w="4">
+                            <xf:select1 id="fm-level-control" appearance="full" bind="fm-level-bind">
+                                <xf:label ref="$form-resources/fm-level/label"/>
+                                <xf:hint ref="$form-resources/fm-level/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                                <xf:itemset ref="$form-resources/fm-level/item">
+                                    <xf:label ref="label"/>
+                                    <xf:value ref="value"/>
+                                </xf:itemset>
+                            </xf:select1>
+                        </fr:c>
+                        <fr:c x="9" y="2" w="4">
+                            <xf:select1 id="fm-room-size-control" appearance="full" bind="fm-room-size-bind">
+                                <xf:label ref="$form-resources/fm-room-size/label"/>
+                                <xf:hint ref="$form-resources/fm-room-size/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                                <xf:itemset ref="$form-resources/fm-room-size/item">
+                                    <xf:label ref="label"/>
+                                    <xf:value ref="value"/>
+                                </xf:itemset>
+                            </xf:select1>
+                        </fr:c>
+                    </fr:grid>
+
+                    <fr:grid id="minimal-single-grid-grid" bind="minimal-single-grid-bind" repeat="content" min="1" appearance="minimal" template="instance('minimal-single-grid-template')">
+                        <fr:c x="1" y="1" w="4">
+                            <xf:input id="ms-presenter-control" bind="ms-presenter-bind">
+                                <xf:label ref="$form-resources/ms-presenter/label"/>
+                                <xf:hint ref="$form-resources/ms-presenter/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c x="5" y="1" w="4">
+                            <xf:input id="ms-topic-control" bind="ms-topic-bind">
+                                <xf:label ref="$form-resources/ms-topic/label"/>
+                                <xf:hint ref="$form-resources/ms-topic/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c x="9" y="1" w="4">
+                            <fr:datetime id="ms-datetime-control" bind="ms-datetime-bind">
+                                <xf:label ref="$form-resources/ms-datetime/label"/>
+                                <xf:hint ref="$form-resources/ms-datetime/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </fr:datetime>
+                        </fr:c>
+                    </fr:grid>
+
+                    <fr:grid id="minimal-multi-grid-grid" bind="minimal-multi-grid-bind" repeat="content" min="1" appearance="minimal" template="instance('minimal-multi-grid-template')">
+                        <fr:c x="1" y="1" w="4">
+                            <xf:input id="mm-presenter-control" bind="mm-presenter-bind">
+                                <xf:label ref="$form-resources/mm-presenter/label"/>
+                                <xf:hint ref="$form-resources/mm-presenter/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c x="5" y="1" w="4">
+                            <xf:input id="mm-topic-control" bind="mm-topic-bind">
+                                <xf:label ref="$form-resources/mm-topic/label"/>
+                                <xf:hint ref="$form-resources/mm-topic/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c x="9" y="1" w="4">
+                            <fr:datetime id="mm-datetime-control" bind="mm-datetime-bind">
+                                <xf:label ref="$form-resources/mm-datetime/label"/>
+                                <xf:hint ref="$form-resources/mm-datetime/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </fr:datetime>
+                        </fr:c>
+                        <fr:c x="1" y="2" w="4">
+                            <xf:select1 id="mm-duration-control" appearance="full" bind="mm-duration-bind">
+                                <xf:label ref="$form-resources/mm-duration/label"/>
+                                <xf:hint ref="$form-resources/mm-duration/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                                <xf:itemset ref="$form-resources/mm-duration/item">
+                                    <xf:label ref="label"/>
+                                    <xf:value ref="value"/>
+                                </xf:itemset>
+                            </xf:select1>
+                        </fr:c>
+                        <fr:c x="5" y="2" w="4">
+                            <xf:select1 id="mm-level-control" appearance="full" bind="mm-level-bind">
+                                <xf:label ref="$form-resources/mm-level/label"/>
+                                <xf:hint ref="$form-resources/mm-level/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                                <xf:itemset ref="$form-resources/mm-level/item">
+                                    <xf:label ref="label"/>
+                                    <xf:value ref="value"/>
+                                </xf:itemset>
+                            </xf:select1>
+                        </fr:c>
+                        <fr:c x="9" y="2" w="4">
+                            <xf:select1 id="mm-room-size-control" appearance="full" bind="mm-room-size-bind">
+                                <xf:label ref="$form-resources/mm-room-size/label"/>
+                                <xf:hint ref="$form-resources/mm-room-size/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                                <xf:itemset ref="$form-resources/mm-room-size/item">
+                                    <xf:label ref="label"/>
+                                    <xf:value ref="value"/>
+                                </xf:itemset>
+                            </xf:select1>
+                        </fr:c>
+                    </fr:grid>
+                </fr:section>
+            </fr:body>
+        </fr:view>
+    </xh:body>
+</xh:html>

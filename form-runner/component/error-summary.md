@@ -4,7 +4,7 @@
 
 The Error Summary component is a reusable component listing the errors present on your form (or a sub-form):
 
-![](images/xbl-error-summary-errors.png)
+![Error summary](../images/control-error-summary-2026.webp)
 
 Main features:
 

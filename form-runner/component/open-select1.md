@@ -11,7 +11,7 @@ The `fr:open-select1` component presents:
 * a list of choices predefined by the form author (as radio buttons by default, or as a dropdown menu with `appearance="minimal"`)
 * and a custom choice ("Other") which the user has the option to specify instead
 
-<figure><img src="images/xbl-open-select1.png" alt="Open selection component" width="375"></figure>
+<figure><img src="../images/control-open-select1.webp" alt="Open selection component" width="420"></figure>
 
 ## Usage
 
@@ -45,9 +45,9 @@ You use `fr:open-select1` like a regular `xf:select1` control:
 
 This is the control with the `minimal` appearance:
 
-<figure><img src="images/xbl-open-select1-minimal-please-select.png" alt="Open selection component with minimal appearance in its default Please select state" width="276"><figcaption><p>Default state with no selection</p></figcaption></figure>
+<figure><img src="../images/control-open-select1-minimal-please-select.webp" alt="Open selection component with minimal appearance in its default Please select state" width="281"><figcaption><p>Default state with no selection</p></figcaption></figure>
 
-<figure><img src="images/xbl-open-select1-minimal.png" alt="Open selection component with minimal appearance and Other selected" width="276"><figcaption><p>With "Other" selected</p></figcaption></figure>
+<figure><img src="../images/control-open-select1-minimal.webp" alt="Open selection component with minimal appearance and Other selected" width="285"><figcaption><p>With "Other" selected</p></figcaption></figure>
 
 \[SINCE Orbeon Forms 2026.1]
 

@@ -8,7 +8,7 @@
 
 The `fr:video` component shows a video. Like [fr:image](image.md), `fr:video` doesn't have an associated upload control and cannot be changed by the end-user of a form.
 
-![Video component](images/xbl-video.png)
+<figure><img src="../images/control-video.webp" alt="Video component" width="420"></figure>
 
 ## Basic usage
 

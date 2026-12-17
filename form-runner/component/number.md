@@ -4,7 +4,7 @@
 
 The number component is designed to enter integer or decimal numbers. See [Currency](currency.md) for a similar component designed to enter currency amounts.
 
-<figure><img src="images/xbl-number.png" alt="Number field with unit" width="185"></figure>
+<figure><img src="../images/control-number.webp" alt="Number field with unit" width="317"></figure>
 
 ## Basic usage
 
@@ -123,7 +123,7 @@ Otherwise, the control shows the numeric pane of the regular keyboard:
 
 Here is an example with a suffix:
 
-<figure><img src="images/xbl-number.png" alt="Number field with suffix" width="185"></figure>
+<figure><img src="../images/control-number.webp" alt="Number field with suffix" width="317"></figure>
 
 ```xml
 <fr:number ref="my-number" suffix="m/s">
@@ -200,11 +200,11 @@ This is useful if you don't want to keep the full precision of decimal values in
 
 Regular controls:
 
-<figure><img src="images/xbl-number-right-aligned.png" alt="Right-aligned content" width="466"></figure>
+<figure><img src="../images/control-number-right-aligned.webp" alt="Right-aligned content" width="573"></figure>
 
 Within a repeated grid:
 
-<figure><img src="images/xbl-number-right-aligned-repeated-grid.png" alt="Right-aligned content in a repeated grid" width="726"></figure>
+![Right-aligned content in a repeated grid](../images/control-number-right-aligned-repeated-grid.webp)
 
 ## See also
 

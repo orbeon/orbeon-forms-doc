@@ -8,7 +8,7 @@
 
 This component represents a US Social Security Number (SSN).
 
-<figure><img src="images/xbl-us-ssn-edit-obscured.webp" alt="" width="220"><figcaption><p>US Social Security Number (SSN) field with obscured value</p></figcaption></figure>
+<figure><img src="../images/control-us-ssn.webp" alt="" width="296"><figcaption><p>US Social Security Number (SSN) field with obscured value</p></figcaption></figure>
 
 It allows the user to enter a Social Security Number in the format `078-05-1120`, with or without the dashes.
 
@@ -36,7 +36,7 @@ For editable modes, you can configure the field to behave in the following ways:
 | Always obscured  | Field is always hidden                                                                                                                                                      | `•••••••••`                  |
 | Reveal on demand | Field is hidden by default, but can be revealed when the user clicks a "Reveal" checkbox. Useful for verifying the value while keeping it hidden from onlookers by default. | `078-05-1120` or `•••••••••` |
 
-<figure><img src="images/xbl-us-ssn-edit-revealed.webp" alt="" width="220"><figcaption><p>US Social Security Number (SSN) field with revealed value</p></figcaption></figure>
+<figure><img src="../images/control-us-ssn-revealed.webp" alt="" width="292"><figcaption><p>US Social Security Number (SSN) field with revealed value</p></figcaption></figure>
 
 For readonly modes, such as the View and PDF modes, you can configure the field to behave in the following ways:
 

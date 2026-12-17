@@ -16,11 +16,11 @@ The `fr:section` component organizes [grids](grid.md) under a header or title. F
 
 An open, collapsible section shows a "collapse" icon at the left of the heading.
 
-![Open section](images/xbl-section-open.png)
+![Open section](../images/control-section-open.webp)
 
 The same section when closed just shows the heading.
 
-![Closed or collapsed section](images/xbl-section-closed.png)
+![Closed or collapsed section](../images/control-section-closed.webp)
 
 ### Full repeat appearance
 
@@ -42,11 +42,11 @@ A menu is available to perform operations on or around a line. Not all operation
 * Remove Line
   * When allowed, remove the current repetition.
 
-<figure><img src="images/xbl-grid-menu.png" alt="Repeated section menu" width="382"></figure>
+<figure><img src="../images/control-section-repeat-menu.webp" alt="Repeated section menu" width="192"></figure>
 
 #### Appearance
 
-![Full appearance](images/xbl-section-repeat-full.png)
+![Full appearance](../images/control-section-repeat-full.webp)
 
 ### Minimal repeat appearance
 
@@ -125,7 +125,7 @@ These attributes are supported in addition to the non-repeated mode attributes w
 
 You move, insert, and remove iterations using the left menu:
 
-![Menu](images/xbl-section-repeat-menu.png)
+<figure><img src="../images/control-section-repeat-menu.webp" alt="Menu" width="192"></figure>
 
 ## Data format
 

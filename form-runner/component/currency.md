@@ -4,7 +4,7 @@
 
 The currency component is an input field specialized to capture amounts in a particular currency.
 
-![](images/xbl-currency6.png)
+![Currency component](../images/control-currency.webp)
 
 When the input field doesn't have the focus, it shows a formatted currency, such as `1,234.00`. When the control has the focus, it shows the plain number, such as `1234` to facilitate input.
 
