@@ -17,7 +17,7 @@ The time is a local time, which does not contain a timezone, and stored in the d
 
 <figure><img src="../images/control-time-controls.webp" alt="Regular appearance" width="581"></figure>
 
-![Readonly modes appearance](images/xbl-time-controls-readonly.png)
+![Readonly modes appearance](images/xbl-time-controls-readonly.webp)
 
 ## Form Builder support
 
@@ -27,7 +27,7 @@ The Control Settings dialog features a user interface for configuring the contro
 
 [\[SINCE Orbeon Forms 2024.1.1\]](../../release-notes/orbeon-forms-2024.1.1.md) You can select in Form Builder whether the browser time form control should be used.
 
-![Configuring the time format](images/xbl-time-editor-custom-cropped.png)
+<figure><img src="images/xbl-time-settings.webp" alt="Configuring the time format" width="554"></figure>
 
 ## Smart input
 

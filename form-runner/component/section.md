@@ -52,7 +52,7 @@ A menu is available to perform operations on or around a line. Not all operation
 
 \[SINCE Orbeon Forms 2016.1]
 
-![Minimal appearance](images/xbl-section-repeat-minimal.png)
+![Minimal appearance](images/xbl-section-repeat-minimal.webp)
 
 ## Basic usage
 

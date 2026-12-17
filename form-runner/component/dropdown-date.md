@@ -32,7 +32,7 @@ Starting Orbeon Forms 2020.1, dynamic values should be written as AVTs and not p
 
 Form Builder offers an option in the "Control Settings" dialog. The following example shows how to set the first available year as the current year, and the last available year as 10 years from the current year.
 
-<figure><img src="images/xbl-dropdown-date-years.png" alt="Start year and End year value templates" width="488"></figure>
+<figure><img src="images/xbl-dropdown-date-years.webp" alt="Start year and End year value templates" width="554"></figure>
 
 ### Until Orbeon Forms 2019.2
 

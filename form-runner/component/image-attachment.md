@@ -84,7 +84,7 @@ The following matching properties allow setting global defaults. For example:
 
 When used in Form Builder, the following custom settings for image transformation are available:
 
-<figure><img src="images/custom-settings-image-attachment.png" alt="Custom settings" width="488"></figure>
+<figure><img src="images/xbl-image-attachment-settings.webp" alt="Custom settings" width="554"></figure>
 
 ## See also
 

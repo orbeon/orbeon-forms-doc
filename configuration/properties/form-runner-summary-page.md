@@ -45,7 +45,7 @@ Number of rows shown in the Summary page.
 
 By default, the Summary page shows Created and Modified columns:
 
-![Created and Last Modified](../../form-runner/images/summary-created-last-modified.png)
+<figure><img src="../../form-runner/images/fr-summary-sorting.webp" alt="Created and Last Modified" width="720"></figure>
 
 You can remove either one of those columns by setting the appropriate property value to `false`.
 

@@ -1,0 +1,106 @@
+<xh:html xmlns:xh="http://www.w3.org/1999/xhtml"
+         xmlns:xf="http://www.w3.org/2002/xforms"
+         xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns:ev="http://www.w3.org/2001/xml-events"
+         xmlns:xi="http://www.w3.org/2001/XInclude"
+         xmlns:xxi="http://orbeon.org/oxf/xml/xinclude"
+         xmlns:xxf="http://orbeon.org/oxf/xml/xforms"
+         xmlns:exf="http://www.exforms.org/exf/1-0"
+         xmlns:fr="http://orbeon.org/oxf/xml/form-runner"
+         xmlns:saxon="http://saxon.sf.net/"
+         xmlns:sql="http://orbeon.org/oxf/xml/sql"
+         xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+         xmlns:fb="http://orbeon.org/oxf/xml/form-builder">
+    <xh:head>
+        <xh:title>Minimal Repeated Section</xh:title>
+        <xf:model id="fr-form-model" xxf:expose-xpath-types="true" xxf:analysis.calculate="true">
+            <xf:instance id="fr-form-instance" xxf:exclude-result-prefixes="#all" xxf:index="id">
+                <form>
+                    <cast-section>
+                        <cast-section-iteration>
+                            <character>Rey</character>
+                            <actor>Daisy Ridley</actor>
+                        </cast-section-iteration>
+                        <cast-section-iteration>
+                            <character>Maz</character>
+                            <actor>Lupita Nyong'o</actor>
+                        </cast-section-iteration>
+                    </cast-section>
+                </form>
+            </xf:instance>
+            <xf:bind id="fr-form-binds" ref="instance('fr-form-instance')">
+                <xf:bind id="cast-section-bind" name="cast-section" ref="cast-section">
+                    <xf:bind id="cast-section-iteration-bind" ref="cast-section-iteration" name="cast-section-iteration">
+                        <xf:bind id="character-bind" name="character" ref="character"/>
+                        <xf:bind id="actor-bind" name="actor" ref="actor"/>
+                    </xf:bind>
+                </xf:bind>
+            </xf:bind>
+            <xf:instance id="fr-form-metadata" xxf:readonly="true" xxf:exclude-result-prefixes="#all">
+                <metadata>
+                    <application-name>orbeon-screenshots</application-name>
+                    <form-name>minimal-repeated-section</form-name>
+                    <title xml:lang="en">Minimal Repeated Section</title>
+                    <description xml:lang="en"/>
+                    <grid-migration-version>1</grid-migration-version>
+                </metadata>
+            </xf:instance>
+            <xf:instance id="fr-form-attachments" xxf:exclude-result-prefixes="#all">
+                <attachments/>
+            </xf:instance>
+            <xf:instance xxf:readonly="true" id="fr-form-resources" xxf:exclude-result-prefixes="#all">
+                <resources>
+                    <resource xml:lang="en">
+                        <cast-section>
+                            <label>Cast</label>
+                        </cast-section>
+                        <character>
+                            <label>Character</label>
+                            <hint/>
+                        </character>
+                        <actor>
+                            <label>Actor</label>
+                            <hint/>
+                        </actor>
+                    </resource>
+                </resources>
+            </xf:instance>
+            <xf:instance xxf:readonly="true" xxf:exclude-result-prefixes="#all" id="cast-section-template">
+                <cast-section-iteration>
+                    <character/>
+                    <actor/>
+                </cast-section-iteration>
+            </xf:instance>
+        </xf:model>
+    </xh:head>
+    <xh:body>
+        <fr:view>
+            <fr:body xmlns:xbl="http://www.w3.org/ns/xbl"
+                     xmlns:p="http://www.orbeon.com/oxf/pipeline"
+                     xmlns:oxf="http://www.orbeon.com/oxf/processors">
+                <fr:section id="cast-section-section" bind="cast-section-bind" repeat="content" min="1"
+                            template="instance('cast-section-template')" apply-defaults="true"
+                            appearance="minimal">
+                    <xf:label ref="$form-resources/cast-section/label"/>
+                    <fr:grid id="cast-grid" columns="12">
+                        <fr:c y="1" x="1" w="6">
+                            <xf:input id="character-control" bind="character-bind">
+                                <xf:label ref="$form-resources/character/label"/>
+                                <xf:hint ref="$form-resources/character/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c y="1" x="7" w="6">
+                            <xf:input id="actor-control" bind="actor-bind">
+                                <xf:label ref="$form-resources/actor/label"/>
+                                <xf:hint ref="$form-resources/actor/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                    </fr:grid>
+                </fr:section>
+            </fr:body>
+        </fr:view>
+    </xh:body>
+</xh:html>

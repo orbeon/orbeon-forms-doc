@@ -14,7 +14,7 @@ This control supports all the features of a regular control, including:
 
 However, it doesn't show in the form at runtime. At design-time, the control shows as a box with an icon so that the form author knows that a hidden control is in use.
 
-<figure><img src="images/xbl-hidden.png" alt="Hidden field in Form Builder" width="485"></figure>
+<figure><img src="images/xbl-hidden.webp" alt="Hidden field in Form Builder" width="444"></figure>
 
 This is useful in the following cases:
 

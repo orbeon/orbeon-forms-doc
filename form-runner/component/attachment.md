@@ -73,7 +73,7 @@ By default, the user can download back the attached files. In some cases, this i
 
 Form Builder offers an option in the "Control Settings" dialog.
 
-<figure><img src="images/xbl-attachment-control-settings.png" alt=""><figcaption><p>Allow download option</p></figcaption></figure>
+<figure><img src="images/xbl-attachment-control-settings.webp" alt="Allow download option" width="554"><figcaption><p>Allow download option</p></figcaption></figure>
 
 <figure><img src="../images/control-attachment-multiple.webp" alt="" width="420"><figcaption><p>With download allowed</p></figcaption></figure>
 

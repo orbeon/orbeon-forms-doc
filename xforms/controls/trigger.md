@@ -70,7 +70,7 @@ When the trigger has the `full` appearance, the following additional appearances
 * `xxf:small` (SINCE Orbeon Forms 2016.3)
 * `xxf:large` (SINCE Orbeon Forms 2016.3)
 
-<figure><img src="../images/xforms-buttons-appearances.png" alt="" width="150"></figure>
+![Button appearances](../images/xforms-buttons-appearances.webp)
 
 These appearances are mutually exclusive. They match corresponding [Bootstrap button classes](https://getbootstrap.com/docs/5.1/components/buttons/).
 

@@ -195,7 +195,7 @@ In most cases you'll want to use this action in conjunction with [`navigate`](ac
 
 Show a confirmation dialog. If the user selects "No", the current process is aborted. If the user selects "Yes", the current process is resumed.
 
-![Confirmation dialog](../../images/confirm.png)
+<figure><img src="../../component/images/xbl-alert-dialog.webp" alt="Confirmation dialog" width="647"></figure>
 
 * parameters
   * `message`: message to show (is an XPath value template)

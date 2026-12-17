@@ -22,13 +22,13 @@ Typically, you'll want to use the Static Dropdown for cases where the number of 
 
 If users need to select more than one choice from a list loaded from a service, use the [Dynamic Multiselect](#dynamic-multiselect), which you'll find in the Toolbox just below the Dynamic Dropdown.
 
-<figure><img src="images/dynamic-data-dropdown-components.png" alt="" width="193"><figcaption><p>Static Dropdown and Dynamic Dropdown in the Toolbox</p></figcaption></figure>
+<figure><img src="../../form-builder/images/fb-toolbox-selection-controls.webp" alt="Static Dropdown and Dynamic Dropdown in the Toolbox" width="215"><figcaption><p>Static Dropdown and Dynamic Dropdown in the Toolbox</p></figcaption></figure>
 
 ### With vs. without search
 
 You can choose to have each one of your Static or Dynamic Dropdowns show as a regular dropdown native to the browser, or as a dropdown with search. You make that choice in the Control Settings dialog, as highlighted in the screenshot below.
 
-<figure><img src="images/dynamic-data-dropdown-with-without-search.png" alt="" width="987"><figcaption><p>Choosing between a regular dropdown and a dropdown with search</p></figcaption></figure>
+<figure><img src="images/xbl-dynamic-dropdown-appearance.webp" alt="Choosing between a regular dropdown and a dropdown with search" width="554"><figcaption><p>Choosing between a regular dropdown and a dropdown with search</p></figcaption></figure>
 
 The dropdown "with search" doesn't use the native browser dropdown, but instead uses a dropdown implemented in JavaScript that allows users to search for the choice they want to select by typing part of the label, which is typically useful when the list of choices can be pretty long, and it is thus hard for users to visually just pick one of the choices offered when the dropdown opens.
 
@@ -86,7 +86,7 @@ You specify how to extract the necessary information to populate the dropdown th
 * The "Label XPath expression" is relative to a given choice as returned by the first expression, and must return the label shown to users in the dropdown. In our example, this will point to the `name` element.
 * The "Value XPath expression" is similar to the "Label XPath expression" but points to the value stored in the data when users make a selection.
 
-<figure><img src="images/dynamic-data-dropdown-exact.png" alt="" width="492"><figcaption><p>Extracting choices with XPath in Control Settings</p></figcaption></figure>
+<figure><img src="images/xbl-dynamic-dropdown-settings.webp" alt="Extracting choices with XPath in Edit Choices"><figcaption><p>Extracting choices with XPath in Edit Choices</p></figcaption></figure>
 
 ### Services performing the search
 
@@ -98,7 +98,7 @@ In most cases, it will be simpler to have your service return all the possible v
 
 With this, Orbeon Forms will automatically call your service repeatedly as users type in the field, this to retrieve a new list of possible choices, and update the dropdown.
 
-<figure><img src="images/dynamic-data-dropdown-service-search.png" alt="" width="487"><figcaption><p>Service performing search</p></figcaption></figure>
+<figure><img src="images/xbl-dynamic-dropdown-service-search.webp" alt="Service performing search"><figcaption><p>Service performing search</p></figcaption></figure>
 
 ### Paging
 
@@ -108,7 +108,7 @@ Services that implement their own search can also implement paging. This is usef
 * Add a request parameter `{$fr-search-page}` to the URL. The first time the service is called, the value will be `1`. If users scroll down in the dropdown, and reach the bottom, they will see a message informing them that more results will be loaded, and your service will be called with the parameter set to 2, and so on.
 * At some point, users might reach the last page, as your service doesn't have more choices to list for the given search string. You'll want to include some information in your response as to whether the last page has been reached, and provide an XPath expression under "Is last page XPath expression" returning `true` when on the last page.
 
-<figure><img src="images/dynamic-data-dropdown-service-paging.png" alt="" width="488"><figcaption><p>Service performing search</p></figcaption></figure>
+<figure><img src="images/xbl-dynamic-dropdown-service-paging.webp" alt="Service supporting paging"><figcaption><p>Service supporting paging</p></figcaption></figure>
 
 ### Open selection
 
@@ -118,7 +118,7 @@ You can mark a dynamic search dropdown as _open_ in cases where you want users t
 
 In the Control Settings dialog box, open selection can be disabled (using the No radio button, which is the default), enabled (using the Yes radio button), or conditionally enabled (using the Formula radio button). When set to Yes or Formula, the Label and Value formulas must be the same; therefore, the Label formula input field is disabled and its value is automatically set to the Value formula.
 
-<figure><img src="images/dynamic-data-dropdown-open.png" alt="" width="488"><figcaption><p>Open selection inside the Control Settings</p></figcaption></figure>
+<figure><img src="images/xbl-dynamic-dropdown-open.webp" alt="Open selection inside Control Settings" width="560"><figcaption><p>Open selection inside the Control Settings</p></figcaption></figure>
 
 ### Auto-select unique choice
 

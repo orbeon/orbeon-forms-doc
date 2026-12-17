@@ -10,7 +10,7 @@
 
 By default, the input control is rendered as a regular single-line input field:
 
-![](../images/xforms-input-simple.png)
+<figure><img src="../images/xforms-input-simple.webp" alt="Text input field" width="454"></figure>
 
 _Examples of input fields_
 
@@ -126,9 +126,9 @@ The way the XForms input control is rendered on the page depends on the type of 
 
 _NOTE: The Boolean input is deprecated. Use the `fr:checkbox-input` component instead._
 
-![Date picker](../images/xforms-datepicker-simple.png)
+<figure><img src="../images/xforms-datepicker-simple.webp" alt="Date picker" width="280"></figure>
 
-![Date and time input variations](../images/xforms-input-dates-times.png)
+![Date and time input variations](../images/xforms-input-dates-times.webp)
 
 ## date, time, and dateTime types
 

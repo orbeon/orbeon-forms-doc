@@ -65,7 +65,7 @@ In addition to controls, the toolbox has other features which you can enable or 
 
 By default, the Publish dialog proposes, upon successful publication of a form definition, shortcuts to navigate to the published form's New or Summary pages.
 
-![Publish dialog](../../form-builder/images/publish-confirmation.png)
+<figure><img src="../../form-builder/images/fb-publish-confirmation.webp" alt="Publish dialog" width="571"></figure>
 
 This property allows specifying which of these actions are available:
 

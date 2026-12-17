@@ -86,7 +86,7 @@ For other pages (Summary, Form Builder Forms, Published Forms, Forms Admin, and 
     value="dark"/>
 ```
 
-![Dark color scheme](../images/dark-color-scheme.png)
+![Dark color scheme](../../form-runner/images/detail-page-dark-2026.webp)
 
 See also:
 

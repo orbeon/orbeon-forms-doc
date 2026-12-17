@@ -10,7 +10,7 @@ Most forms are filled out for a given purpose, and then submitted. When the init
 
 As a form author, you can mark a form as _singleton_ in Form Builder by opening the _Form Settings_ dialog, and clicking on the _Singleton form_ checkbox.
 
-![Form Options](../../form-builder/form-settings/form-options.png)
+![Form Options](../../form-builder/images/fb-form-settings-options.webp)
 
 ### Properties
 

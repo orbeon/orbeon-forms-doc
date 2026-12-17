@@ -441,7 +441,7 @@ The following property controls whether `tabindex="0"` is added to control group
 
 By default, YUI date picker shows as follows:
 
-![Default date picker](../../xforms/images/xforms-datepicker-simple.png)
+<figure><img src="../../xforms/images/xforms-datepicker-simple.webp" alt="Default date picker" width="280"></figure>
 
 You can set the `oxf.xforms.datepicker.two-months` property to `true`, and the date picker will show two months at a time:
 
