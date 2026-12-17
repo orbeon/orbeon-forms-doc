@@ -21,7 +21,7 @@ In addition, for _new form definitions_, the "Automatic Calculations Dependencie
 
 _NOTE: Existing form definitions which do not have the `xxf:analysis.calculate="true"` attribute set in the form definition source are not automatically upgraded to enable automatic calculations dependencies. You must enable dependencies explicitly in the "Form Settings" dialog._
 
-![Form Options](../../form-builder/form-settings/formulas.png)
+![Form Settings Formulas tab](../../form-builder/images/fb-form-settings-formulas.webp)
 
 _NOTE: Prior to Orbeon Forms 2022.1.1, this setting was under the "Form Settings" dialog's "Form Options" tab._
 
@@ -39,7 +39,7 @@ See [Renaming of controls and formulas](../../form-builder/formulas.md#renaming-
 
 Consider the following grid, where the Row Total appears on each line item row:
 
-![Grid with calculations](../images/calculations-dependencies-grid.png)
+![Grid with calculations](../images/fr-calculations-dependencies-grid.webp)
 
 Each Row Total is expressed with the following calculated value formula:
 

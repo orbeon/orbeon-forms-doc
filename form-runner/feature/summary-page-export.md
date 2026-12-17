@@ -31,7 +31,7 @@ In order to enable the feature, you need to add the `excel-export-with-search` t
 </property>
 ```
 
-![Form data and Excel export button on the Summary page](../images/summary-excel-export.png)
+![Form data and Excel export button on the Summary page](../images/fr-summary-excel-export.webp)
 
 ### Options
 
@@ -50,7 +50,7 @@ Upon activating the button, a dialog opens which allows you to specify options f
   * If selected, the document id is included in the Excel document as the first column
   * If deselected, the document id is not included in the Excel document
 
-![Excel export options dialog](../images/fr-summary-excel-export-dialog.png)
+<figure><img src="../images/fr-summary-excel-export-dialog.webp" alt="Excel export options dialog" width="647"></figure>
 
 ### Exported data
 

@@ -16,7 +16,7 @@ A PDF template must include Acrobat form fields. You can create these with Acrob
 
 You attach one or more PDF templates to a form definition in Form Builder using the "PDF Templates" button in the "Advanced" tab of the toolbox.
 
-<figure><img src="../../form-builder/images/pdf-templates-dialog.png" alt="" width="702"><figcaption><p>PDF Templates Dialog</p></figcaption></figure>
+<figure><img src="../../form-builder/images/fb-pdf-templates-dialog.webp" alt="PDF Templates Dialog" width="731"><figcaption><p>PDF Templates Dialog</p></figcaption></figure>
 
 \[SINCE Orbeon Forms 2018.1]
 
@@ -70,7 +70,7 @@ or, for a control in a nested repeated section or grid:
 
 etc.
 
-![Name of the PDF field in the Control Settings dialog](../../form-builder/images/control-settings.png)
+![Name of the PDF field in the Control Settings dialog](../../form-builder/images/fb-control-settings-basic.webp)
 
 [\[SINCE Orbeon Forms 2024.1.2\]](../../release-notes/orbeon-forms-2024.1.2.md)
 

@@ -16,7 +16,7 @@ This feature allows you to specify that a user can access form data with readonl
 
 This feature is not enabled by default. To enable it for a given form, you must set form permissions that include at least one "Require token" permission ("Read" or "Update"), either from Form Builder or using global permission configuration properties.
 
-<figure><img src="../images/dialog-permissions-token.png" alt="" width="612"><figcaption><p>Form Builder Permissions</p></figcaption></figure>
+<figure><img src="../images/fr-dialog-permissions-token.webp" alt="Form Builder Permissions" width="731"><figcaption><p>Form Builder Permissions</p></figcaption></figure>
 
 Here is an example of configuration property:
 

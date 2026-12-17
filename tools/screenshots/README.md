@@ -70,3 +70,4 @@ node lib/markdown-check.mjs
 - `recipes/08-refresh-components.mjs` — 2026.1 theme refresh for pre-existing Form Runner component docs (`form-runner/images/`)
 - `recipes/09-refresh-form-builder-core.mjs` — 2026.1 theme refresh for core Form Builder workspace, settings dialogs, and editors (`form-builder/images/`)
 - `recipes/10-refresh-form-builder-advanced.mjs` — 2026.1 theme refresh for specialized Form Builder dialogs, services, actions, PDF test, density, and toolbox groups (`form-builder/images/`, `form-builder/form-settings/`)
+- `recipes/11-refresh-form-runner-features.mjs` — 2026.1 theme refresh for Form Runner Summary, Forms Admin, Zip Export/Purge, Wizard, Responsive Design, Calculations, PDF Templates, Permissions, and Login (`form-runner/images/`, `form-builder/images/`)

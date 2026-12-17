@@ -41,7 +41,7 @@ The Form Runner Summary page shows, for a given published form, the list of acce
 
 It is possible to sort the data by clicking on the column headers. The sort order is indicated by an arrow next to the column name. Clicking multiple times on the same header will toggle between ascending and descending order.
 
-![Sorting](../images/summary-sorting.png)
+<figure><img src="../images/fr-summary-sorting.webp" alt="Sorting" width="720"></figure>
 
 Limitations:
 
@@ -81,7 +81,7 @@ The created by, modified by, and workflow stage search fields contain distinct v
 
 For dynamic dropdowns, the original service used to populate the dropdown is not called again, but distinct values from accessible data are listed. This is also done in the bulk edit area if dynamic dropdowns are present.
 
-![Search Options](../images/summary-bookshelf-search.png)
+![Search Options](../images/fr-summary-bookshelf-search.webp)
 
 You specify which fields appear in the search options area when editing the form definition, using the [Control Settings dialog](../../form-builder/control-settings.md).
 

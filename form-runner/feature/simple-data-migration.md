@@ -57,7 +57,7 @@ The possible tokens are:
 * **Disabled:** `disabled`
 * **Raise an error:** `error`
 
-![Form Options](../../form-builder/form-settings/form-options.png)
+![Form Options](../../form-builder/images/fb-form-settings-options.webp)
 
 ## Moving controls
 

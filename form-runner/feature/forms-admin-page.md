@@ -49,11 +49,11 @@ Administrators can select forms in two ways:
 * by using the checkboxes next to the form
 * by using the _Select_ menu to automatically select all forms matching a certain condition
 
-<figure><img src="../images/home-select-menu.png" alt="Select Menu" width="216"></figure>
+<figure><img src="../images/fr-admin-select-menu.webp" alt="Select Menu" width="274"></figure>
 
 The operations listed in the Operation menu are then available depending on the current selection:
 
-<figure><img src="../images/home-operation-menu.png" alt="Operation Menu" width="217"></figure>
+<figure><img src="../images/fr-admin-operation-menu.webp" alt="Operation Menu" width="288"></figure>
 
 ## Controlling form definitions availability
 
@@ -64,7 +64,7 @@ The operations listed in the Operation menu are then available depending on the 
 
 Initially, when publishing a form definition with Form Builder, the form definition is made available, unless you choose the option "Make published form available" to "No".
 
-![](../../form-builder/images/publish-version-next.png)
+<figure><img src="../../form-builder/images/fb-publish-dialog.webp" alt="Publish dialog" width="571"></figure>
 
 \[SINCE Orbeon Forms 2020.1]
 
@@ -220,7 +220,7 @@ Depending on how much data you have, the reindexing operation can take a while, 
 
 When signed in with global (`*/*`) Forms Admin permissions (`oxf.fr.forms-admin.roles` with unrestricted scope, or `app="*" form="*"` in `form-builder-permissions.xml`), the Forms Admin page shows a **Reindex** button:
 
-![Reindex button](../images/home-reindex-button.png)
+<figure><img src="../images/fr-admin-reindex-button.webp" alt="Reindex button" width="497"></figure>
 
 After you click it, and confirm you want to go ahead, if this is indeed what you want to do (see above paragraph for more information about what happens during reindexing), the Forms Admin page shows the reindexing status:
 

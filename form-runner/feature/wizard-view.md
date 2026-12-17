@@ -41,7 +41,7 @@ You can enable or disable the wizard view for a specific form definition directl
 * **Yes:** enable the wizard view no matter what the property specifies
 * **No:** disable the wizard view no matter what the property specifies
 
-![Wizard tab of the Form Settings dialog](../../form-builder/form-settings/wizard.png)
+![Wizard tab of the Form Settings dialog](../../form-builder/images/fb-form-settings-wizard.webp)
 
 The same tab has the other wizard settings. See [Form Settings](../../form-builder/form-settings.md#wizard).
 
@@ -107,7 +107,7 @@ Setting the value to `true` is still supported for backward compatibility.
 
 You can see in the following picture that the sections in the table of contents which have not yet been visited are grayed out:
 
-![Wizard validated mode](../images/wizard-validated.png)
+![Wizard validated mode](../images/fr-wizard-validated.webp)
 
 ### Strict mode
 
@@ -139,7 +139,7 @@ The following property allows specifying which buttons are presented _inside_ th
     value="wizard-prev wizard-next"/>
 ```
 
-![](../images/wizard-buttons.png)
+![Wizard navigation buttons](../images/fr-wizard-buttons.webp)
 
 ## Table of contents position
 
@@ -227,7 +227,7 @@ When using the `separate` table of contents position (see above), the wizard aut
 * **Errors:** the user has visited the section and some fields have been filled but contain errors.
 * **Complete:** the user has visited the section and all the required fields for the section have been filled.
 
-<figure><img src="../images/wizard-status.png" alt="Wizard validated mode" width="580"></figure>
+<figure><img src="../images/fr-wizard-status.webp" alt="Wizard section status badges" width="248"></figure>
 
 [SINCE Orbeon Forms 2022.1]
 
@@ -348,11 +348,11 @@ To enable this, go to the relevant [section repeat settings](../../form-builder/
 * Uncheck "Allow the user to add, remove, or move repetitions"
 * Check "Show one repetition at a time in the wizard"
 
-![Repeated Content Configuration](../../form-builder/images/container-settings-repeated-content-one-repetition.png)
+![Repeated Content Configuration](../../form-builder/images/fb-repeat-settings.webp)
 
 In addition, each repetition can have an individual [repetition label](../../form-builder/section-settings.md#dynamic-iteration-label).
 
-![](../../form-builder/images/section-settings-repetition-label.png)
+![Section Settings Repetition Label tab](../../form-builder/images/fb-section-settings-repetition-label.webp)
 
 ## Disabling full update
 

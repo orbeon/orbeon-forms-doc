@@ -10,7 +10,7 @@ Owner-based and group-based permissions are useful when you want users to only s
 
 To use this feature for a form, in Form Builder, when editing a form, open the _Permissions_ dialog, and check boxes on the _Owner_ and _Group member_ lines as appropriate for your situation.
 
-![The Permissions dialog](../../form-builder/images/permissions-dialog.png)
+<figure><img src="../../form-builder/images/fb-permissions-dialog.webp" alt="The Permissions dialog" width="731"></figure>
 
 ## Configuration
 

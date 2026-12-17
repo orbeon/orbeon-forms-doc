@@ -44,7 +44,7 @@ _NOTE: Orbeon Forms does not provide an out of the box system to create and mana
 
 Form Runner comes with a simple default login page which can be used with container-based authentication.
 
-![Default login page](../images/login-page.png)
+![Default login page](../images/fr-login-page.webp)
 
 ## See also
 
