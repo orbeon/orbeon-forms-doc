@@ -147,7 +147,7 @@ List of emails are space- or comma-separated.
 
 In the examples above, only raw email addresses are shown. Multiple addresses must be separated by commas.
 
-[SINCE Orbeon Forms 2021.4]
+[\[SINCE Orbeon Forms 2021.1.4\]](../../release-notes/orbeon-forms-2021.1.4.md)
 
 The configuration properties can now contain a name, following the standard syntax:
 
