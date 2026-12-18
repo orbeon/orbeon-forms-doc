@@ -50,7 +50,7 @@ The `query` element is the most complex element. It is used for full-text and st
 
 The first `<query>` element is used for free text search: its attributes, if any, are ignored, and its text content, if present, is taken to be the text of the search. The result details to return are still determined by the subsequent `<query>` elements with summary-field set to `true`. See below for more information about the response format. The exact semantic of the full-text search is implementation-dependent.
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md)
 
 The `<query>` element used for full-text search is no longer necessarily the first element. Instead, it is the first element that doesn't specify a `path` attribute. Similarly, `<query>` elements used for structured search are those with a `path` attribute. This means that it is no longer required to have an empty `<query>` element at the beginning. 
 
@@ -60,7 +60,7 @@ When building a structured search query, Form Runner first looks at all controls
 
 For each such control found, a `<query>` element is added to the request, with the following attributes and text value:
 
-As of Orbeon Forms 2020.1:
+As of [Orbeon Forms 2020.1](../../../release-notes/orbeon-forms-2020.1.md):
 
 | XML Node            | Required | Function                                                                      |
 |---------------------|----------|-------------------------------------------------------------------------------|
@@ -87,7 +87,7 @@ Historical attributes, which were informative only:
 
 ### Match types
 
-[SINCE Orbeon Forms 2020.1] for relational databases
+[\[SINCE Orbeon Forms 2020.1\]](../../../release-notes/orbeon-forms-2020.1.md) for relational databases
  
 The `match` attribute can have the following values:
 
@@ -151,7 +151,7 @@ If the persistence layer is able to run XPath expressions (as eXist or other XML
 
 ## Returning all indexed controls
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md)
 
 You can return all the form's indexed controls, even if they don't have any matching `<query>` element, by specifying `return-all-indexed-fields="true"` on the root element of the query:
 
@@ -322,9 +322,9 @@ And in `new` mode, zero or more documents can be returned:
 
 ## Operations
 
-[SINCE Orbeon Forms 2019.1] The `<operations>` element is used to tell the implementation of the persistence API which documents to return with respect to operations the user can perform. 
+[\[SINCE Orbeon Forms 2019.1\]](../../../release-notes/orbeon-forms-2019.1.md) The `<operations>` element is used to tell the implementation of the persistence API which documents to return with respect to operations the user can perform. 
 
-- When the element isn't present, or before Orbeon Forms 2019.1 (when it wasn't supported), the search API returns any document the user can either read, update, or delete.
+- When the element isn't present, or before [Orbeon Forms 2019.1](../../../release-notes/orbeon-forms-2019.1.md) (when it wasn't supported), the search API returns any document the user can either read, update, or delete.
 - When specified, the element must take the form `<operations any-of="update delete"/>`, where the value of the `any-of` attribute is a space-separated list of one or more operations. In this example, the search API will only return documents the user can either update or delete, but not documents the user can only read.
 
 ## Versioning
@@ -332,7 +332,7 @@ And in `new` mode, zero or more documents can be returned:
 - [SINCE Orbeon Forms 2018.2] If the implementation of the persistence API supports form versioning, the `Orbeon-Form-Definition-Version` request header tells which version of the form definition is requested. Possible values are:
     - missing: indicates the latest published version
     - a specific version number (must be a positive integer): to indicate that the form definition with that version must be searched
-    - `all`: [SINCE Orbeon Forms 2020.1 and 2019.2.3] to do a search across all versions of the form definition, which used to be what was done until Orbeon Forms 2018.1; while this can lead to unexpected results (see below), callers of the API who relied on this behavior might find this backward compatible mode useful; if you are interested in this in the context of the Summary page, see the [`oxf.fr.summary.show-version-selector.*.*` property](/configuration/properties/form-runner-summary-page.md#versioning).
+    - `all`: \[SINCE [Orbeon Forms 2020.1](../../../release-notes/orbeon-forms-2020.1.md) and [2019.2.3](../../../release-notes/orbeon-forms-2019.2.3.md)\] to do a search across all versions of the form definition, which used to be what was done until Orbeon Forms 2018.1; while this can lead to unexpected results (see below), callers of the API who relied on this behavior might find this backward compatible mode useful; if you are interested in this in the context of the Summary page, see the [`oxf.fr.summary.show-version-selector.*.*` property](/configuration/properties/form-runner-summary-page.md#versioning).
 - [UNTIL Orbeon Forms 2018.1] The search is done across all versions of the form definition. This can lead to unexpected results as different form definition versions may not have the same controls.
 
 ## Query response
@@ -395,16 +395,16 @@ For each of the documents found, a `<document>` element is returned with the fol
 - `operations`
     - a space separated subset of the following tokens: `read`, `write`, `update`, and `delete`, whichever operations the user is allowed to perform; also see [Supporting permissions in your persistence API implementation](https://blog.orbeon.com/2013/10/supporting-permissions-in-your.html)
 - `created-by`
-    - [SINCE Orbeon Forms 2021.1] 
+    - [\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md) 
     - username of the user who created the data, or missing if there is no user information
 - `created-by-groupname`
-    - [SINCE Orbeon Forms 2021.1] 
+    - [\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md) 
     - group name of the user who created the data, or missing if there is no user information
 - `last-modified-by`
-    - [SINCE Orbeon Forms 2021.1] 
+    - [\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md) 
     - username of the user who last modified the data, or missing if there is no user information
 - `workflow-stage`
-    - [SINCE Orbeon Forms 2020.1]
+    - [\[SINCE Orbeon Forms 2020.1\]](../../../release-notes/orbeon-forms-2020.1.md)
     - name of the workflow stage associated with the data, or missing if there is no stage information
 
 ### Detail elements
@@ -425,7 +425,7 @@ Each document contains one `<detail>` element in the order determined by the `<q
 </document>
 ```
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md)
 
 All elements contain a `path` attribute that identifies the control.
 
@@ -443,7 +443,7 @@ All elements contain a `path` attribute that identifies the control.
 </document>
 ```
 
-Prior to Orbeon Forms 2022.1, the controls had to be identified by position.
+Prior to [Orbeon Forms 2022.1](../../../release-notes/orbeon-forms-2022.1.md), the controls had to be identified by position.
 
 When `return-all-indexed-fields="true"` is specified in the search query, all indexed controls are returned as separate `<detail>` elements, and not only the controls specified in the search query with `<query>`, if any.
 

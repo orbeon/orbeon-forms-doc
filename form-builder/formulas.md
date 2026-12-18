@@ -80,7 +80,7 @@ You can use the variable notation in the following formulas in the Control Setti
 * Visibility
 * Read-Only
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../release-notes/orbeon-forms-2022.1.md)
 
 You can also use the variable notation in the following formulas:
 
@@ -143,11 +143,11 @@ TODO: Is this the same as using `fr:control-string-value('$price', false())`, or
 
 ## Renaming of controls and formulas
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 When a control or section or grid is renamed, dependent formulas which use the variable notation `$foo` (where `foo` is the control name) are automatically updated.
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../release-notes/orbeon-forms-2022.1.md)
 
 In addition, other references which use the variable notation `$foo` where `foo` is the control name, are automatically updated, including:
 
@@ -215,7 +215,7 @@ In the Section/Grid Settings dialog, formulas are used to specify the following 
 * **Read-Only:** Specifies whether the section or grid is read-only (not editable). This can be either "Yes", "No" (default), or an XPath formula, in which case the section or grid is editable only if the formula evaluates to `false()`.
 * **Clear Hidden Values:** [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Specifies whether values of controls inside this section or grid are immediately cleared when hidden ("Use default", "Yes", or "No"). See [Clearing values of hidden controls](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls) for details.
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 In the Form Settings dialog, an XPath expression can be used to specify whether the entire form is read-only (not editable).
 

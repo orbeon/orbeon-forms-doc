@@ -41,7 +41,7 @@ These constructors are in the `http://www.w3.org/2001/XMLSchema` namespace, usua
 
 ### Math functions
 
-[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 This version doesn't yet support XPath 3.0, but it supports a subset of XPath 3.0 math functions. These functions are in the `http://www.w3.org/2005/xpath-functions/math` namespace, which maps to the `math` prefix:
 
@@ -60,7 +60,7 @@ For more information, see [Trigonometric and exponential functions](https://www.
 
 ### environment-variable()
 
-[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 This function returns the value of the specified environment variable, or an empty sequence if the variable is not defined, starts with `ORBEON_CRYPTO_`, or cannot be read due to Java security restrictions:
 
@@ -72,7 +72,7 @@ environment-variable('SERVICE_HOST')
   - In Form Runner user forms, `environment-variable()` is disallowed by default via [Allowed XPath functions](../../configuration/properties/form-runner-allowed-functions.md). For API keys and credentials, prefer defining an encrypted secret and retrieving it with [`fr:secret()`](extension-form-runner.md#frsecret) (see [Encrypted configuration secrets and root key rotation](../../configuration/advanced/secrets.md)). To allow `environment-variable()` in a specific form, add `+fn:environment-variable` to [`oxf.fr.detail.formula.allowed-functions.<app>.<form>`](../../configuration/properties/form-runner-allowed-functions.md) — no global `oxf.xpath.environment-variable.enabled` property is required.
   - In `properties-local.xml` attribute value templates (where supported), XPL pipelines, XSLT stylesheets, and unrestricted standalone XForms, `environment-variable()` is available by default.
   - Environment variables starting with `ORBEON_CRYPTO_` are always blocked and return an empty sequence.
-- **Up to Orbeon Forms 2025.1:** `environment-variable()` required setting the (now deprecated) [`oxf.xpath.environment-variable.enabled`](../../configuration/properties/general.md#oxf.xpath.environment-variable.enabled) property to `true`.
+- **Up to [Orbeon Forms 2025.1](../../release-notes/orbeon-forms-2025.1.md):** `environment-variable()` required setting the (now deprecated) [`oxf.xpath.environment-variable.enabled`](../../configuration/properties/general.md#oxf.xpath.environment-variable.enabled) property to `true`.
 
 ## XForms functions
 

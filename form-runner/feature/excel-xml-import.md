@@ -171,7 +171,7 @@ When you import, the only part that matters is the `<form-data>` section of the 
 
 ## Handling dates and times
 
-\[SINCE Orbeon Forms 2019.2]
+[\[SINCE Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
 
 Cells that contain values formatted as date/time, date, or time in the Excel spreadsheet are automatically converted to their respective ISO formats before being stored as form data.
 

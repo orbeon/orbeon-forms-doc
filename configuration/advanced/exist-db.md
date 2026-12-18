@@ -2,7 +2,7 @@
 
 ## Deprecation
 
-[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 Using the eXist database with Orbeon Forms is deprecated. We recommend using one of the supported [relational databases](/form-runner/persistence/relational-db.md) for production.
 

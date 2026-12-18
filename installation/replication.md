@@ -48,16 +48,16 @@ When to use the Infinispan configuration:
 
 - Infinispan is better suited for traditional on-premises deployments where servers are on the same network and can use multicast for automatic peer discovery.
 - Your servers can communicate via multicast (IP multicast address and port).
-- You're using Orbeon Forms 2025.1 or newer.
+- You're using [Orbeon Forms 2025.1](../release-notes/orbeon-forms-2025.1.md) or newer.
 
 When to use the Redis configuration:
 
 - You're deploying in cloud environments where multicast is typically not available.
 - You have Redis available as a managed service (common in cloud platforms).
 - You need a simpler configuration with fewer components to manage.
-- You're using Orbeon Forms 2024.1.2 or newer.
+- You're using [Orbeon Forms 2024.1.2](../release-notes/orbeon-forms-2024.1.2.md) or newer.
 
-When to use the Ehcache configuration (deprecated as of Orbeon Forms 2025.1):
+When to use the Ehcache configuration (deprecated as of [Orbeon Forms 2025.1](../release-notes/orbeon-forms-2025.1.md)):
 
 - Ehcache is better suited for traditional on-premises deployments where servers are on the same network and can use multicast for automatic peer discovery.
 - Your servers can communicate via multicast (IP multicast address and port).
@@ -122,7 +122,7 @@ This setup is best for cloud deployments where instances of Orbeon Forms typical
 
 ### Ehcache configuration
 
-[DEPRECATED AS OF Orbeon Forms 2025.1]
+[\[DEPRECATED AS OF Orbeon Forms 2025.1\]](../release-notes/orbeon-forms-2025.1.md)
 
 In addition to [enabling replication](#enabling-replication), the Orbeon Forms `ehcache.xml` must be modified to include replication settings, which are turned off by default. This is similar to Tomcat session replication. To modify this file, extract it from the `WEB-INF/lib/orbeon-core.jar`, and copy it in the `WEB-INF/resources/config` directory. You can then modify the `ehcache.xml` in that directory, and your updated version will take precedence over the built-in version of that file found inside `orbeon-core.jar`.
 

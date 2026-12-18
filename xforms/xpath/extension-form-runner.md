@@ -70,7 +70,7 @@ means that this function will not find form control values that are:
 - in a different section template, if called from a section template
 - at the top level, if called from a section template
 
-[SINCE Orbeon Forms 2021.1.3]
+[\[SINCE Orbeon Forms 2021.1.3\]](../../release-notes/orbeon-forms-2021.1.3.md)
 
 ```xpath
 fr:control-string-value(
@@ -118,7 +118,7 @@ For indexes in the array where it is not possible to return a typed value, the e
 
 *NOTE: The reason this returns an XPath array and not an XPath sequence is that this lets the caller know which values are the empty sequence. This wouldn't be possible with an XPath sequence.* 
 
-[SINCE Orbeon Forms 2021.1.3]
+[\[SINCE Orbeon Forms 2021.1.3\]](../../release-notes/orbeon-forms-2021.1.3.md)
 
 ```xpath
 fr:control-typed-value(
@@ -145,7 +145,7 @@ Return the creation date of the current form data *as of the last read from the 
 
 ### fr:workflow-stage-value()
 
-[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 ```xpath
 fr:workflow-stage-value() as xs:string?
@@ -199,7 +199,7 @@ Return the form's title for the current form language.
 
 ### fr:form-runner-link()
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 ```xpath
 fr:form-runner-link(
@@ -238,7 +238,7 @@ Return the form definition's current version. By default, when versioning is not
 
 ### fr:is-background()
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 ```xpath
 fr:is-background() as xs:boolean
@@ -250,7 +250,7 @@ See also [Run form in the background API](/form-runner/api/other/run-form-backgr
 
 ### fr:is-browser-environment()
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 ```xpath
 fr:is-browser-environment() as xs:boolean
@@ -258,7 +258,7 @@ fr:is-browser-environment() as xs:boolean
 
 Returns whether the form runtime is running entirely in a browser environment.
 
-As of Orbeon Forms 2021.1, this returns:
+As of [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md), this returns:
 
 - `true()`: when the form runs in offline mode (for example using the "Test Offline" Form Builder button) 
 - `false()`: in all other cases
@@ -275,7 +275,7 @@ This function is particularly useful for XBL components.
 
 ### fr:is-embedded()
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 ```xpath
 fr:is-embedded() as xs:boolean
@@ -286,11 +286,11 @@ Returns whether the form is running in embedded mode. This includes embedding wi
 - the [Form Runner Java embedding API](/form-runner/link-embed/java-api.md)
 - the [Form Runner JavaScript Embedding API](/form-runner/link-embed/javascript-api.md)
 - the [Form Runner Liferay Proxy Portlet](/form-runner/link-embed/liferay-proxy-portlet.md)
-- the Offline mode [EXPERIMENTAL SINCE Orbeon Forms 2021.1]
+- the Offline mode [\[EXPERIMENTAL SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 This can, for example, be used to show and hide buttons or form sections only when the form is embedded.
 
-[SINCE Orbeon Forms 2021.1.4 and 2022.1]
+\[SINCE [Orbeon Forms 2021.1.4](../../release-notes/orbeon-forms-2021.1.4.md) and [2022.1](../../release-notes/orbeon-forms-2022.1.md)\]
 
 The function supports an optional parameter:
 
@@ -371,7 +371,7 @@ Return the Form Runner [mode](/form-builder/formulas-examples.md#modes).
 
 ### fr:is-draft()
 
-[SINCE Orbeon Forms 2020.1.6]
+[\[SINCE Orbeon Forms 2020.1.6\]](../../release-notes/orbeon-forms-2020.1.6.md)
 
 ```xpath
 fr:is-draft() as xs:boolean
@@ -482,7 +482,7 @@ When called outside a process context, the function fails.
 
 ### fr:pdf-template-name()
 
-[SINCE Orbeon Forms 2025.1.3]
+[\[SINCE Orbeon Forms 2025.1.3\]](../../release-notes/orbeon-forms-2025.1.3.md)
 
 ```xpath
 fr:pdf-template-name() as xs:string?
@@ -541,7 +541,7 @@ _NOTE: The Form Runner metadata instance is maintained by Form Builder. We do no
 
 The resulting value is always evaluated as an AVT.
 
-[SINCE Orbeon Forms 2022.1.1]
+[\[SINCE Orbeon Forms 2022.1.1\]](../../release-notes/orbeon-forms-2022.1.1.md)
 
 The function can take an optional second parameter, which is the id of a component control in scope.
 
@@ -647,7 +647,7 @@ Whether the currently-shown wizard page is the last relevant page. For instance,
 
  ### fr:wizard-toc-position()
 
-\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), Orbeon Forms 2025.1.3\]
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), [Orbeon Forms 2025.1.3](../../release-notes/orbeon-forms-2025.1.3.md)\]
 
 ```xpath
 fr:wizard-toc-position() as xs:string?
@@ -662,7 +662,7 @@ Returns the wizard table of contents position:
 
 ### fr:is-wizard-separate-toc()
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 ```xpath
 fr:is-wizard-separate-toc() as xs:boolean
@@ -682,7 +682,7 @@ Whether the wizard's table of contents is currently visible. When the table of c
 
 ### fr:wizard-current-page-name()
 
-[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 ```xpath
 fr:wizard-current-page-name() as xs:string?

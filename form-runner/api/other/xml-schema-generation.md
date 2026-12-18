@@ -29,8 +29,8 @@ If the persistence layer on which your form is published supports versioning, by
 
 The [XML form data format](/form-runner/data-format/form-data.md) used in the database, and by the various Orbeon Forms APIs, is typically always the same, irrespective of the Orbeon Forms version you are on. This format is referred to as the *4.0.0 format*.
 
-- Because of this [UNTIL Orbeon Forms 2020.1], the schema API always produced a schema for data in the 4.0.0 format.
-- Should you want this API to produce a schema corresponding to another format, [SINCE Orbeon Forms 2021.1], you can specify the format you want through the `data-format-version` request parameter. The accepted values are:
+- Because of this [\[UNTIL Orbeon Forms 2020.1\]](../../../release-notes/orbeon-forms-2020.1.md), the schema API always produced a schema for data in the 4.0.0 format.
+- Should you want this API to produce a schema corresponding to another format, [\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md), you can specify the format you want through the `data-format-version` request parameter. The accepted values are:
     - `4.0.0` (this is equivalent to not having a `data-format-version` request parameter but allows you to be explicit)
     - `4.8.0`
     - `2019.1.0`

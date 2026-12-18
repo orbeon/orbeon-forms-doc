@@ -14,7 +14,7 @@ xxf:json-to-xml($json as xs:string?) as document-node()?
 - If the parameter is omitted, the context item is converted to a string using the `string()` function.
 - The function returns an empty sequence in the following cases:
     - The parameter is an empty sequence.
-    - [SINCE Orbeon Forms 2024.1, 2023.1.5, 2022.1.8, 2021.1.11] The parameter, or the context item if the parameter is omitted, cannot be parsed as JSON. In earlier versions, this case would raise an error instead of returning an empty sequence.
+    - \[SINCE [Orbeon Forms 2024.1](../../release-notes/orbeon-forms-2024.1.md), [2023.1.5](../../release-notes/orbeon-forms-2023.1.5.md), [2022.1.8](../../release-notes/orbeon-forms-2022.1.8.md), [2021.1.11](../../release-notes/orbeon-forms-2021.1.11.md)\] The parameter, or the context item if the parameter is omitted, cannot be parsed as JSON. In earlier versions, this case would raise an error instead of returning an empty sequence.
 
 ## xxf:xml-to-json()
 

@@ -94,10 +94,10 @@ When using HTTPS, you might want Orbeon Forms to authenticate itself by presenti
 
 - `oxf.http.ssl.keystore.uri`
     - Specifies the URI of the keystore file.
-    - The URI can use the `file:` or [SINCE Orbeon Forms 2021.1] `oxf:` protocol.
+    - The URI can use the `file:` or [\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md) `oxf:` protocol.
     - Relationship to the truststore:
-        - [SINCE Orbeon Forms 2021.1] Whether this property is specified or not, the server certificate is verified using the default truststore, which you override by setting the `javax.net.ssl.trustStore` property (more on this in the [JSSE Reference Guide](https://docs.oracle.com/en/java/javase/11/security/java-secure-socket-extension-jsse-reference-guide.html)).
-        - [UNTIL Orbeon Forms 2020.1] If you specify a keystore, it is also used as a truststore. This is the case even if connecting to a server whose key is signed by a recognized certificate authority (CA), which means that you need to add the certificate of the CA who signed the key of the server you want to connect to the keystore.  
+        - [\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md) Whether this property is specified or not, the server certificate is verified using the default truststore, which you override by setting the `javax.net.ssl.trustStore` property (more on this in the [JSSE Reference Guide](https://docs.oracle.com/en/java/javase/11/security/java-secure-socket-extension-jsse-reference-guide.html)).
+        - [\[UNTIL Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md) If you specify a keystore, it is also used as a truststore. This is the case even if connecting to a server whose key is signed by a recognized certificate authority (CA), which means that you need to add the certificate of the CA who signed the key of the server you want to connect to the keystore.  
         - If this property is blank, the default JSSE algorithm to find a truststore applies.
 - `oxf.http.ssl.keystore.password`
     - Specifies the password needed to access the keystore file.
@@ -105,7 +105,7 @@ When using HTTPS, you might want Orbeon Forms to authenticate itself by presenti
 You might also want to:
 
 - For Orbeon Forms to accept incoming connections using the same certificate, set up your servlet container, on Tomcat in the `server.xml` on the `<Connector>` used for HTTPS, to point to the same keystore.
-- [SINCE Orbeon Forms 2021.1] Set the `oxf.http.ssl.keystore.*` system property to point to a truststore that contains the certificate of the certificate authority who signed the certificate of the server you want to connect to. 
+- [\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md) Set the `oxf.http.ssl.keystore.*` system property to point to a truststore that contains the certificate of the certificate authority who signed the certificate of the server you want to connect to. 
 
 ## Headers forwarding
 
@@ -258,7 +258,7 @@ _NOTE: These two headers are computed values and it is only possible to override
 
 ## Expired and idle connections
 
-[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 Since the HTTP client uses connection pooling, some connections can become stale, which can cause errors at inopportune times. Enabling expired and idle connections checking can help reduce this issue.
 

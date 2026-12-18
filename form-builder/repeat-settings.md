@@ -17,7 +17,7 @@ Select this checkbox to enable repeated content. This enables a series of detail
 
 ## Allow the user to add, remove, or move repetitions
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 By default, the form user is allowed to add, remove, or move repetitions. To disable this behavior, deselect the "Allow the user to add, remove, or move repetitions" option. When the checkbox is deselected, the user does not have direct access to buttons, icons or menus to change repetitions.
 
@@ -33,7 +33,7 @@ Deselecting this option makes sense in particular when the number of repetitions
 
 ## Show repetition number
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
 
 For grids only, selecting this option automatically shows a row number at the beginning of each grid repetition.
 
@@ -63,7 +63,7 @@ See also [Freezing rows in repeated grids or sections](https://blog.orbeon.com/2
 
 ## Simplified appearance
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 When selected, this enables a simplified appearance for a repeated grid or section.
 
@@ -79,7 +79,7 @@ When enabled, the simplified (or "minimal") appearance features:
 * no ability to reorder rows
 * simple buttons/icons to add/remove rows
 
-Before Orbeon Forms 2019.1, the simplified appearance was available but only controllable via a property. See [Appearance of repeated grids](../configuration/properties/form-runner.md#appearance-of-repeated-grids) and [Appearance of repeated sections](../configuration/properties/form-runner.md#appearance-of-repeated-sections).
+Before [Orbeon Forms 2019.1](../release-notes/orbeon-forms-2019.1.md), the simplified appearance was available but only controllable via a property. See [Appearance of repeated grids](../configuration/properties/form-runner.md#appearance-of-repeated-grids) and [Appearance of repeated sections](../configuration/properties/form-runner.md#appearance-of-repeated-sections).
 
 ## Initial value formulas
 
@@ -116,7 +116,7 @@ While, with the option disabled on the grid, adding a new iteration of _Repeated
 
 ## Show one repetition at a time in the wizard
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 This option can be selected only when the "Allow the user to add, remove, or move repetitions" option is deselected.
 

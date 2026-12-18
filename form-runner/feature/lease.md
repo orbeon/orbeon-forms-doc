@@ -12,11 +12,11 @@ When the Lease feature is enabled, Form Runner prevents multiple users from conc
 
 ![Message showing the user owns the lease](../images/fr-lease-own.webp)
 
-If a second user, let's call her Marge, opens the same form instance for editing while Homer has a lease, Marge will be told she can't edit this form right now, as Homer has a lease. She can click on the first button to try to acquire the lease again, or \[SINCE Orbeon Forms 2020.1] on the second to view data in read-only mode.
+If a second user, let's call her Marge, opens the same form instance for editing while Homer has a lease, Marge will be told she can't edit this form right now, as Homer has a lease. She can click on the first button to try to acquire the lease again, or [\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md) on the second to view data in read-only mode.
 
 ![Message showing another user owns the lease](../images/fr-lease-other.webp)
 
-The lease given to Homer will end either because it expires without being renewed, or because Homer clicked on a button to explicitly relinquish the lease. At this point, Homer can click on the first button to try to acquire the lease again, or \[SINCE Orbeon Forms 2020.1] on the second to view the data in read-only mode. \[SINCE Orbeon Forms 2021.1.5 and 2022.1] As the "Show in read-only mode" button does a page navigation, and as page navigations aren't supported by the JavaScript or Java embedding API, that button is hidden in those cases. You can override this behavior through the `oxf.fr.detail.button.lease.show-in-view-mode.visible.*.*` property.
+The lease given to Homer will end either because it expires without being renewed, or because Homer clicked on a button to explicitly relinquish the lease. At this point, Homer can click on the first button to try to acquire the lease again, or [\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md) on the second to view the data in read-only mode. \[SINCE [Orbeon Forms 2021.1.5](../../release-notes/orbeon-forms-2021.1.5.md) and [2022.1](../../release-notes/orbeon-forms-2022.1.md)\] As the "Show in read-only mode" button does a page navigation, and as page navigations aren't supported by the JavaScript or Java embedding API, that button is hidden in those cases. You can override this behavior through the `oxf.fr.detail.button.lease.show-in-view-mode.visible.*.*` property.
 
 ![Message showing the user relinquished the lease](../images/fr-lease-relinquished.webp)
 

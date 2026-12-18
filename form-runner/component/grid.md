@@ -28,7 +28,7 @@ A menu is available to perform operations on or around a line. Not all operation
 * Move Down
   * When allowed, move the current repetition one level below.
 * Clear Line
-  * \[SINCE Orbeon Forms 2019.2]
+  * [\[SINCE Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
   * Clear or reset all the values in the current repetition.
 * Remove Line
   * When allowed, remove the current repetition.
@@ -188,7 +188,7 @@ Attributes:
     * context of the iteration item
   * if the constraint returns `false()`, the current row cannot be removed
 * `clear-constraint`
-  * \[SINCE Orbeon Forms 2022.1]
+  * [\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
   * optional XPath expression
   * evaluation context
     * context of the iteration item

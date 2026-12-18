@@ -77,7 +77,7 @@ An internal `infinispan.xml` configuration file is used. Here are the default co
 
 You can update that configuration by placing your own `infinispan.xml` file in the `WEB-INF/resources/config` directory of your web app. This is rarely needed, except for enabling [replication](replication.md).
 
-As of Orbeon Forms 2025.1, Ehcache 2.x support is still included in the Orbeon Forms web app for backward compatibility, but it is deprecated and support for it will be removed in a future release. We recommend migrating to a JCache provider such as Infinispan.
+As of [Orbeon Forms 2025.1](../release-notes/orbeon-forms-2025.1.md), Ehcache 2.x support is still included in the Orbeon Forms web app for backward compatibility, but it is deprecated and support for it will be removed in a future release. We recommend migrating to a JCache provider such as Infinispan.
 
 ### Orbeon Forms 2024.1 and earlier: Ehcache 2.x configuration
 

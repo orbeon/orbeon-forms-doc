@@ -3,7 +3,7 @@
 ## Availability
 
 * Sections and repeated grids: \[SINCE Orbeon Forms 3.8 or earlier].
-* Non-repeated grids: \[SINCE Orbeon Forms 2019.1].
+* Non-repeated grids: [\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md).
 
 ## Basic settings and formulas
 
@@ -17,7 +17,7 @@ Each section or grid has a _name_ or identifier, which determines how data is re
 
 A section or grid name can be changed, provided it doesn't collide with another control name (an error will show otherwise).
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 See [Renaming of controls and formulas](formulas.md#renaming-of-controls-and-formulas).
 

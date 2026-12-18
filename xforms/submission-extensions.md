@@ -495,7 +495,7 @@ Example:
 
 ## Receiving binary content
 
-[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 The extension `replace="xxf:binary"` attribute allows storing the content of a response in binary form.
 
@@ -546,7 +546,7 @@ When passing properties to a submission with `replace="all"`, custom event prope
     method="{event('method')}"/>
 ```
 
-Since Orbeon Forms 2023.1, this is now supported and event properties can be used to influence submission attributes.
+Since [Orbeon Forms 2023.1](../release-notes/orbeon-forms-2023.1.md), this is now supported and event properties can be used to influence submission attributes.
 
 ## Local submissions (deprecated)
 

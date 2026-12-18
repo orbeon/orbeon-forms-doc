@@ -105,7 +105,7 @@ error-message(resource = "database-warning", appearance = "ephemeral")
 
 ### HTML formatting
 
-[SINCE Orbeon Forms 2023.1] Both `success-message` and `error-message` support formatted HTML content by setting `html = "true"`:
+[\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md) Both `success-message` and `error-message` support formatted HTML content by setting `html = "true"`:
 
 ```
 success-message(message = "Changes saved to <b>Production</b>.", html = "true")

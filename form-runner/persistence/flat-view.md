@@ -31,14 +31,14 @@ For instance, if using Oracle, you set:
 
 ### View name
 
-When you enable this property, upon publishing a form, the persistence layer creates a view specific to that form. The name of the view is based on the app name, form name, and [SINCE Orbeon Forms 2021.1] form version. It has the form:
+When you enable this property, upon publishing a form, the persistence layer creates a view specific to that form. The name of the view is based on the app name, form name, and [\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md) form version. It has the form:
 
 ```
 [SINCE Orbeon Forms 2021.1] orbeon_f_#{app}_#{form}_#{form_version}
 [UP TO Orbeon Forms 2020.1] orbeon_f_#{app}_#{form}
 ```
  
-For instance, on Orbeon Forms 2021.1 and newer, if your app is `hr`, your form is `expense`, and you are publishing version 2 of that form, then the view is named `orbeon_f_hr_expense_2`. If upon publishing, there is already a view with that name, the persistence layer deletes it before recreating a new view.
+For instance, on [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md) and newer, if your app is `hr`, your form is `expense`, and you are publishing version 2 of that form, then the view is named `orbeon_f_hr_expense_2`. If upon publishing, there is already a view with that name, the persistence layer deletes it before recreating a new view.
 
 [\[SINCE Orbeon Forms 2024.1\]](/release-notes/orbeon-forms-2024.1.md) One extra view will be created for each repeated section and grid, if any. In that case, the view name will be suffixed with the name of the repeated section or grid.
 
@@ -81,7 +81,7 @@ As databases limit the length of column names, the persistence layer truncates t
 
 By default, the column names are generated using the control names only, unless they are located in a section template, in which case they will be prefixed with the name of the template section.
 
-To get the previous behavior (Orbeon Forms 2023.1 and earlier), where the names of all enclosing sections/grids are included in the column names, the following property can be changed from `false` to `true`:
+To get the previous behavior ([Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md) and earlier), where the names of all enclosing sections/grids are included in the column names, the following property can be changed from `false` to `true`:
 
 ```xml
 <property
@@ -92,7 +92,7 @@ To get the previous behavior (Orbeon Forms 2023.1 and earlier), where the names 
 
 This property doesn't affect column names in views for repeated sections and grids. In those views, the names of enclosing sections/grids are never included in the column names.
 
-In previous versions, column names were always truncated to 30 characters. With Orbeon Forms 2024.1 and newer, they are now truncated to a number of characters which depends on the database used. Those limits are defined in properties, which can be overridden if needed:
+In previous versions, column names were always truncated to 30 characters. With [Orbeon Forms 2024.1](../../release-notes/orbeon-forms-2024.1.md) and newer, they are now truncated to a number of characters which depends on the database used. Those limits are defined in properties, which can be overridden if needed:
 
 ```xml
 <property

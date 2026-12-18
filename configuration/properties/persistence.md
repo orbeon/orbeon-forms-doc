@@ -20,7 +20,7 @@ This allows you for example to store certain form definitions on disk, while sto
 
 Orbeon Forms 4.0 introduces a level of indirection in the persistence layer configuration: you map the parameters *app*, *form*, and *form definition or data* to a _provider_, and then map that provider to its REST persistence API. This is configured via properties starting with `oxf.fr.persistence.provider`.
 
-By default, SQLite (SINCE Orbeon Forms 2023.1, previously eXist) is configured for all apps and forms, including form definitions and form data. This is done by associating the `sqlite` provider:
+By default, SQLite (SINCE [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md), previously eXist) is configured for all apps and forms, including form definitions and form data. This is done by associating the `sqlite` provider:
 
 ```xml
 <property
@@ -188,7 +188,7 @@ Allowed values:
 
 - `4.0.0`
 - `4.8.0`
-- `2019.1.0` [SINCE Orbeon Forms 2019.1]
+- `2019.1.0` [\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 The values must match exactly.
 
@@ -207,7 +207,7 @@ _NOTE: Since Orbeon Forms 2017.1, the `oxf.fr.detail.new.service.enable` propert
 
 ### <a name="property_escape-non-ascii-characters"></a> `escape-non-ascii-characters` property
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 We recommend you set up your database to store text as Unicode, to avoid potential problems when users enter non-ASCII characters, like accents, characters from non-Latin languages, or even emojis. In cases when this isn't possible, you can set the following property to `true`, to instruct Orbeon Forms to escape all non-ASCII characters in form data before they are sent to the database.
 

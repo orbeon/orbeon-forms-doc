@@ -187,7 +187,7 @@ Example:
 
 ### Multiple attachments
 
-[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 Controls that support multiple attachments contain nested `<_/>` (anonymous) elements, as follows:
 
@@ -251,7 +251,7 @@ With Form Builder, the form author can provide a custom name for the nested iter
 
 ### Introduction
 
-With Orbeon Forms 2019.1, the 2019.1 data format is introduced. It changes the way non-repeated grids are represented to be in line with the format for non-repeated sections, repeated grids and repeated sections.
+With [Orbeon Forms 2019.1](../../release-notes/orbeon-forms-2019.1.md), the 2019.1 data format is introduced. It changes the way non-repeated grids are represented to be in line with the format for non-repeated sections, repeated grids and repeated sections.
 
 - The default external data format remains 4.0.0 unless explicitly changed via configuration.
 - The 2019.1.0 format is the new *internal data format*. There is no option to change the version of the internal data format.
@@ -292,7 +292,7 @@ In the following example, the `<details-grid>` and `<review-grid>` elements are 
 
 If in your form you have fields marked to be encrypted at rest, an attribute is added on the element corresponding to those fields, as follows:
 
-- Since Orbeon Forms 2019.1
+- Since [Orbeon Forms 2019.1](../../release-notes/orbeon-forms-2019.1.md)
     - `fr:attachment-encrypted="true"` for attachment fields
     - `fr:value-encrypted="true"` for other fields
 - Up to Orbeon Forms 2018.2

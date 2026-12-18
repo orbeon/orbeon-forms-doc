@@ -61,7 +61,7 @@ The possible tokens are:
 
 ## Moving controls
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 With this enhancement, the updated form definition can now move (without renaming) form controls as long as they remain within the same nesting of repeated content. For example:
 

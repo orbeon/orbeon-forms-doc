@@ -206,7 +206,7 @@ For more information, see the [documentation](../form-runner/advanced/buttons-an
 
 Orbeon Forms now standardizes on SHA-256.
 
-Note that this was also backported to Orbeon Forms 2022.1.3 and newer.
+Note that this was also backported to [Orbeon Forms 2022.1.3](orbeon-forms-2022.1.3.md) and newer.
 
 See the [documentation](../configuration/properties/general.md#oxf.crypto.hash-algorithm).
 

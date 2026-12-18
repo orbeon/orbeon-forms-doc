@@ -33,11 +33,11 @@ In such cases, the user is already authorized and authenticated (or may be anony
 
 ## Providing user information
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 Until Orbeon Forms 2021.1.x included, it was not possible to easily pass user information when calling service APIs. It was only possible by using a workaround, such as deploying another instance of Orbeon Forms configured to use header-based authentication, separately from the rest of the application. In some cases, if you were using header-based authentication, this might work as well.
 
-With Orbeon Forms 2022.1 and newer, you can pass user information using Orbeon Forms HTTP headers:
+With [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md) and newer, you can pass user information using Orbeon Forms HTTP headers:
 
 - If using individual headers
     - `Orbeon-Username`
@@ -48,7 +48,7 @@ With Orbeon Forms 2022.1 and newer, you can pass user information using Orbeon F
 
 These headers work as described in [Header-driven method](/form-runner/access-control/users.md#header-driven-method).
 
-*COMPATIBILITY NOTE: If, with earlier versions of Orbeon Forms, you were calling service APIs and passing headers, they had to match the headers configured with the header-driven method. Starting Orbeon Forms 2022.1, the headers can only be the `Orbeon-*` headers as specified above.*
+*COMPATIBILITY NOTE: If, with earlier versions of Orbeon Forms, you were calling service APIs and passing headers, they had to match the headers configured with the header-driven method. Starting [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md), the headers can only be the `Orbeon-*` headers as specified above.*
 
 ## See also
 

@@ -2,7 +2,7 @@
 
 ## Availability
 
-- [SINCE Orbeon Forms 2024.1]
+- [\[SINCE Orbeon Forms 2024.1\]](../release-notes/orbeon-forms-2024.1.md)
 - This is an [Orbeon Forms PE](https://www.orbeon.com/download) feature.
 
 ## Overview

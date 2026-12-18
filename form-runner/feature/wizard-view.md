@@ -229,7 +229,7 @@ When using the `separate` table of contents position (see above), the wizard aut
 
 <figure><img src="../images/fr-wizard-status.webp" alt="Wizard section status badges" width="248"></figure>
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 By default, the status of each section is not shown in the regular (`left`) wizard table of contents. Setting the `section-status` property to `true` allows changing this default:
 
@@ -339,7 +339,7 @@ When `none`:
 
 By default, top-level repeated sections appear as a single entry in the table of contents. The section's repeated content appears within the section, each repetition on top of the other, as is the case when the wizard is not used.
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 It is now possible to make each iteration of a top-level repeated section that is the target of [synchronized repeated content](../../form-builder/synchronize-repeated-content.md) appear as a separate entry in the table of contents. The benefit of this is that, if the repeated section content is large, then less content appears on screen at the same time. This is better for usability and for performance.
 
@@ -356,7 +356,7 @@ In addition, each repetition can have an individual [repetition label](../../for
 
 ## Disabling full update
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 On the browser, by default, only the HTML for the page of the wizard currently being displayed is present in the DOM. When users switch from page A to page B, the HTML for page B is loaded and replaces in the DOM the HTML for page A. This makes the initial load of the form faster, as the HTML for just a single page is loaded, and the browser can then process the form more efficiently, having to deal with a much smaller DOM.
 
@@ -399,7 +399,7 @@ When using paged repeated sections, the repetition index (1-based) is appended a
 
 If the requested page is non-existent or not accessible (for example, a non-available page in validated modes, or an out-of-bounds repetition index), the wizard displays the first available page as if the parameter had not been provided.
 
-\[SINCE Orbeon Forms 2025.1.1\]
+[\[SINCE Orbeon Forms 2025.1.1\]](../../release-notes/orbeon-forms-2025.1.1.md)
 
 The `update-url-param` property controls whether the wizard updates the `fr-wizard-page` URL parameter as users navigate between pages. It defaults to `true`.
 

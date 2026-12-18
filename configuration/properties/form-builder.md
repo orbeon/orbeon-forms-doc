@@ -55,7 +55,7 @@ In addition to controls, the toolbox has other features which you can enable or 
 <property as="xs:boolean" name="oxf.fb.menu.actions"                 value="true"/>
 ```
 
-* \[SINCE Orbeon Forms 2022.1 and 2021.1.6] `oxf.fb.menu.permissions.owner-group` allows you, by setting the value of the property to `false`, to disable the two lines in the permissions dialog related to owner and group permissions. This is useful if you're always using a custom implementation of the persistence API that doesn't support owner and group permissions and you prefer to hide those options from form authors to avoid possible confusions.
+* \[SINCE [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md) and [2021.1.6](../../release-notes/orbeon-forms-2021.1.6.md)\] `oxf.fb.menu.permissions.owner-group` allows you, by setting the value of the property to `false`, to disable the two lines in the permissions dialog related to owner and group permissions. This is useful if you're always using a custom implementation of the persistence API that doesn't support owner and group permissions and you prefer to hide those options from form authors to avoid possible confusions.
 
 ## Publish dialog
 
@@ -78,7 +78,7 @@ This property allows specifying which of these actions are available:
 
 ### The Version dropdown
 
-\[SINCE Orbeon Forms 2022.1, 2021.1.3]
+\[SINCE [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md), [2021.1.3](../../release-notes/orbeon-forms-2021.1.3.md)\]
 
 When versioning is supported, you can use the following property to control the behavior of the Version dropdown. If versioning isn't supported, this property has no effect. Also, the property has no effect if no version of this form has ever been published: in that case, version 1 will be published. The property can be set to:
 
@@ -108,7 +108,7 @@ Use this property to change the default maximum number of grid columns form auth
 
 ## Pages in the new form wizard
 
-[SINCE Orbeon Forms 2025.1.2]
+[\[SINCE Orbeon Forms 2025.1.2\]](../../release-notes/orbeon-forms-2025.1.2.md)
 
 ```xml
 <property
@@ -131,7 +131,7 @@ This property lists, as a space-separated list of tokens, which of these pages t
 
 ## Form title and description requirements
 
-[SINCE Orbeon Forms 2025.1.3]
+[\[SINCE Orbeon Forms 2025.1.3\]](../../release-notes/orbeon-forms-2025.1.3.md)
 
 ```xml
 <property

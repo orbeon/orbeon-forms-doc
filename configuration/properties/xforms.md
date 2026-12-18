@@ -381,8 +381,8 @@ By default, LHHA elements are represented as follows:
 * `<xf:hint>` uses the HTML `<span>` element
 * `<xf:help>` uses the HTML `<span>` element
 * `<xf:alert>`
-  * \[SINCE Orbeon Forms 2022.1] Use the HTML `<button>` element; this is done so users can tab to the help icon, making it accessible to the keyboard to users who predominantly use a keyboard, either by choice or because they have difficulties using a pointing device.
-  * \[UP TO Orbeon Forms 2021.1] Use the HTML `<span>` element, and in Orbeon Forms 2021.1.2 and subsequent point releases, you can manually change the value of this property to `button` to make the help icon accessible with the keyboard.
+  * [\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md) Use the HTML `<button>` element; this is done so users can tab to the help icon, making it accessible to the keyboard to users who predominantly use a keyboard, either by choice or because they have difficulties using a pointing device.
+  * [\[UP TO Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md) Use the HTML `<span>` element, and in [Orbeon Forms 2021.1.2](../../release-notes/orbeon-forms-2021.1.2.md) and subsequent point releases, you can manually change the value of this property to `button` to make the help icon accessible with the keyboard.
 
 You can configure the following properties in your `properties-local.xml` to change the default configuration.
 
@@ -435,7 +435,7 @@ The following property controls whether `tabindex="0"` is added to control group
 ```
 
 * [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md): Defaults to `false`. When tabbing through a form, focus moves directly to the first (or checked) radio button, first checkbox, or first focusable control inside the group, matching standard web UI and accessibility best practices.
-* \[UP TO Orbeon Forms 2025.1\]: Defaults to `true`, so tabbing first focuses the group wrapper before moving to the controls inside it.
+* [\[UP TO Orbeon Forms 2025.1\]](../../release-notes/orbeon-forms-2025.1.md): Defaults to `true`, so tabbing first focuses the group wrapper before moving to the controls inside it.
 
 ### Two months view
 
@@ -669,7 +669,7 @@ _NOTE: Starting with [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026
 
 ### For xf:input
 
-_NOTE: With Orbeon Forms 2022.1, there is no longer support for binding `<xf:input>` to `xs:date`, `xs:time`, and `xs:dateTime` types. Instead, you should use the `<fr:date>`, `<fr:time>`, and `<fr:datetime>` controls._
+_NOTE: With [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md), there is no longer support for binding `<xf:input>` to `xs:date`, `xs:time`, and `xs:dateTime` types. Instead, you should use the `<fr:date>`, `<fr:time>`, and `<fr:datetime>` controls._
 
 When an `<xf:input>` is bound to a node and that node has a type, the type influences the formatting of the value. For instance, if the node has a type `xs:date`, instead of being shown as "2009-03-11", the value might be shown as "Wednesday March 11, 2009".
 
@@ -714,7 +714,7 @@ To change to a European style days-first format for the date and a 24-hour time,
 
 ## Email address validation
 
-\[SINCE Orbeon Forms 2025.1.4, 2026.1]
+\[SINCE Orbeon Forms 2025.1.4, [2026.1](../../release-notes/orbeon-forms-2026.1.md)\]
 
 By default, the `xf:email` type (used by the Email field) validates the local part (before the `@`) and the domain part using built-in rules based on the XForms and Internet standards. You can configure additional regular expressions to enforce stricter validation on either part, or on both parts, using the following properties:
 
@@ -808,7 +808,7 @@ You can set the following property to a regexp. When set to a non-empty value, i
 
 ### Maximum request size
 
-\[SINCE Orbeon Forms 2025.1.3]
+[\[SINCE Orbeon Forms 2025.1.3\]](../../release-notes/orbeon-forms-2025.1.3.md)
 
 The following property sets the maximum size in bytes of the body of an Ajax request sent to `/xforms-server`. The default is `10000000` (10 MB). A value of `-1` disables the limit. Requests that exceed the limit are rejected with HTTP status code 413 (Payload Too Large).
 

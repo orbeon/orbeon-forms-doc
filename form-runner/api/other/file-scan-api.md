@@ -12,7 +12,7 @@ _NOTE: At this time Orbeon doesn't provide integrations with specific virus scan
 
 ### Availability
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md)
 
 This is an Orbeon Forms PE feature.
 

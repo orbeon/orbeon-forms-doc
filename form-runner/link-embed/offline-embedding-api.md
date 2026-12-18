@@ -2,9 +2,9 @@
 
 ## Availability
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
-As of Orbeon Forms 2023.1 this feature is considered in "beta" status.
+As of [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md) this feature is considered in "beta" status.
 
 ## Introduction
 
@@ -15,7 +15,7 @@ feature.
 
 ## Uses
 
-As of Orbeon Forms 2023.1:
+As of [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md):
 
 - The Form Runner offline embedding API is mainly relevant for users who want to embed Orbeon Forms in another
   application, typically a web view within a mobile app.
@@ -161,8 +161,8 @@ This class has two methods:
 
 - `submit()`
     - synchronous call
-    - only method supported until Orbeon Forms 2023.1
-    - deprecated as of Orbeon Forms 2023.1
+    - only method supported until [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md)
+    - deprecated as of [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md)
 - `submitAsync()`
     - [\[SINCE Orbeon Forms 2023.1\]](/release-notes/orbeon-forms-2023.1.md)
     - asynchronous call

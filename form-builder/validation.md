@@ -77,7 +77,7 @@ Built-in types include:
   * Integer: positive or negative integer decimal number
   * Double-precision floating-point
     * \[UNTIL Orbeon Forms 4.10]
-    * \[SINCE Orbeon Forms 2021.1] (again, see below)
+    * [\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md) (again, see below)
 * Date and Time Types
   * Date: date stored in ISO format
   * Time: time stored in ISO format
@@ -197,7 +197,7 @@ for $d in fr:dataset('my-excluded-dates')/date return xs:date($d)
   * applies to Single and Multiple File Attachments controls only
   * the constraint fails if the attachment size is larger than the specified size
 * "Maximum Aggregate Attachment Size"
-  * SINCE Orbeon Forms 2024.1
+  * SINCE [Orbeon Forms 2024.1](../release-notes/orbeon-forms-2024.1.md)
   * applies to Multiple File Attachments controls only
   * the constraint fails if the attachment size is larger than the remaining allowed size for the control
 * "Maximum Number of Files per Control"

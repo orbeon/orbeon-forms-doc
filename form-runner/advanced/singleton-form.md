@@ -14,7 +14,7 @@ As a form author, you can mark a form as _singleton_ in Form Builder by opening 
 
 ### Properties
 
-\[SINCE Orbeon Forms 2025.1.1\]
+[\[SINCE Orbeon Forms 2025.1.1\]](../../release-notes/orbeon-forms-2025.1.1.md)
 
 You can use the following property to enable the singleton behavior for forms that have the *Singleton Form* setting set to *Use property* in the *Form Settings* dialog.
 
@@ -44,7 +44,7 @@ When accessing the *new* page of a singleton form, the behavior depends on how m
 - 1: if the user can access exactly one record, they are redirected to the *edit* page for that form.
 - 2 or more: a warning message (shown below) informs the user that no additional records can be created. A button allows them to navigate to the *summary* page, where they can select a record to edit.
 
-\[SINCE Orbeon Forms 2024.1.3] Database checks now prevent a user who already has access to form data from creating additional data, protecting singleton forms against adversarial attempts to create multiple entries. This improvement is available on all supported databases except Oracle.
+[\[SINCE Orbeon Forms 2024.1.3\]](../../release-notes/orbeon-forms-2024.1.3.md) Database checks now prevent a user who already has access to form data from creating additional data, protecting singleton forms against adversarial attempts to create multiple entries. This improvement is available on all supported databases except Oracle.
 
 \[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), 2025.1.1, 2024.1.5\] The above count doesn't take into account any autosaved documents that might exist for the current form. Moreover, if the user stays on the _new_ page (case 0 above), then [autosave](../../form-runner/persistence/autosave.md) is disabled.
 

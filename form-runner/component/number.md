@@ -55,7 +55,7 @@ These are also available at the form level:
   * SINCE Orbeon Forms 2016.1
   * overrides the HTML `pattern` attribute
 * `field-align`: determines the alignment of the value in the field
-  * SINCE Orbeon Forms 2022.1.1
+  * SINCE [Orbeon Forms 2022.1.1](../../release-notes/orbeon-forms-2022.1.1.md)
   * `left` (default): align content to the left
   * `right`: align content to the right
 
@@ -196,7 +196,7 @@ This is useful if you don't want to keep the full precision of decimal values in
 
 ### Right-aligned content
 
-\[SINCE Orbeon Forms 2022.1.1]
+[\[SINCE Orbeon Forms 2022.1.1\]](../../release-notes/orbeon-forms-2022.1.1.md)
 
 Regular controls:
 

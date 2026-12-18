@@ -66,7 +66,7 @@ For more, see [Template syntax](template-syntax.md).
 
 ### Dynamic iteration label
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 For sections with repeated content, the "Repetition Label" tab allows you to set a label that applies to individual repetitions. Typically, this label will use a template so that values from the repeated content can be used.
 
@@ -76,7 +76,7 @@ When using the [Wizard view](../form-runner/feature/wizard-view.md), repetition 
 
 ### Custom "Add Repetition" label
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../release-notes/orbeon-forms-2022.1.md)
 
 For sections with repeated content, the "Add Repetition Label" tab allows you to set a label that applies to the button used to add repetitions.
 

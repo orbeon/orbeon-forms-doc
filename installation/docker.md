@@ -2,7 +2,7 @@
 
 ## Availability
 
-- [SINCE Orbeon Forms 2023.1.3, 2024.1]
+- \[SINCE [Orbeon Forms 2023.1.3](../release-notes/orbeon-forms-2023.1.3.md), [2024.1](../release-notes/orbeon-forms-2024.1.md)\]
 - This is an [Orbeon Forms PE](https://www.orbeon.com/download) feature.
 
 ## Docker images
@@ -292,7 +292,7 @@ docker create \
 
 ### WildFly version and custom `standalone.xml`
 
-\[SINCE Orbeon Forms 2025.1.3, 2024.1.6, 2023.1.9]
+\[SINCE [Orbeon Forms 2025.1.3](../release-notes/orbeon-forms-2025.1.3.md), [2024.1.6](../release-notes/orbeon-forms-2024.1.6.md), [2023.1.9](../release-notes/orbeon-forms-2023.1.9.md)\]
 
 The `-wildfly` images use WildFly 42. Earlier images used WildFly 39 or older. WildFly 42 fixes a number of security vulnerabilities, but it doesn't start with a `standalone.xml` file created for an older version of WildFly.
 

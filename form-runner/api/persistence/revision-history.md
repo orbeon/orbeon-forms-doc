@@ -211,7 +211,7 @@ The following elements and attributes are returned:
 
 ## Revision Diff API
 
-[SINCE Orbeon Forms 2025.1]
+[\[SINCE Orbeon Forms 2025.1\]](../../../release-notes/orbeon-forms-2025.1.md)
 
 ### Service endpoint
 

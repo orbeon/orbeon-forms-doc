@@ -48,7 +48,7 @@ This is the meaning of the fields of the dialog:
 * **Run condition**
   * **Always**: Run the action independently from the form mode.
   * **In "new" mode only**: Run the action only in creation mode, that is when the user creates new data, as opposed to editing, viewing, emailing, or generating a PDF.
-  * **When formula evaluates to true**: \[SINCE Orbeon Forms 2021.1] Allows you to enter your own condition using XPath, which, if it evaluates to `false`, will prevent the service from running (see [video](https://www.youtube.com/watch?v=_3mIk0OS6G8&)).
+  * **When formula evaluates to true**: [\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md) Allows you to enter your own condition using XPath, which, if it evaluates to `false`, will prevent the service from running (see [video](https://www.youtube.com/watch?v=_3mIk0OS6G8&)).
 * **Run action when**
   * Specifies a phrase built of the following parts:
     * "the control"
@@ -89,8 +89,8 @@ Each row instructs the action to take a value and pass it to the service, and yo
   * You provide a formula, which must point to an element or attribute node of the request body defined in the HTTP service under "XML Request Body".
 * With HTTP services doing a GET or DELETE:
   * The HTTP Service Editor [allows you to define URL parameters](http-services.md#url-parameters) when using the `GET` and `DELETE` HTTP methods.
-  * \[SINCE Orbeon Forms 2022.1] The dropdown under "Destination" lists the URL parameter names you have defined in the HTTP Service Editor, allowing you to select the parameter you want to set.
-  *   \[UNTIL Orbeon Forms 2021.1] The HTTP Service Editor implicitly creates an XML document representing these parameters, as in the example below. The Actions Editor doesn't yet support specifying URL parameters directly by name; instead, you need to enter a formula under "Set Service Request Values", like `//userId` or `//userName`.
+  * [\[SINCE Orbeon Forms 2022.1\]](../release-notes/orbeon-forms-2022.1.md) The dropdown under "Destination" lists the URL parameter names you have defined in the HTTP Service Editor, allowing you to select the parameter you want to set.
+  *   [\[UNTIL Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md) The HTTP Service Editor implicitly creates an XML document representing these parameters, as in the example below. The Actions Editor doesn't yet support specifying URL parameters directly by name; instead, you need to enter a formula under "Set Service Request Values", like `//userId` or `//userName`.
 
       ```xml
       <params>
@@ -119,7 +119,7 @@ Parameters:
 
 ### Passing a value from a formula
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
 
 Select "Formula" in the first dropdown.
 

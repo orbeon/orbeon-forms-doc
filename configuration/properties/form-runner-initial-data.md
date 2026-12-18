@@ -38,7 +38,7 @@ Use the authorization mechanism for services (see [Authorization of pages and se
 
 If `data-format-version=edge` is *not* specified, then the data `POST`ed is assumed to be in 4.0.0 format.
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 When `POST`ing data as described above, the data can now be incomplete. Say the 4.0.0 format of your form data is:
 
@@ -75,7 +75,7 @@ All other elements are automatically added.
 
 _NOTE: If the `POST`ed data contains extra XML elements in no namespace that are not supported by the form, an error is returned. However, extra XML elements in a custom namespace are allowed._
 
-_Compatibility: If the data posted contains extra elements in no namespace, those elements were ignored prior to Orbeon Forms 2022.1. With Orbeon Forms 2022.1 and newer, their presence causes an error._
+_Compatibility: If the data posted contains extra elements in no namespace, those elements were ignored prior to [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md). With [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md) and newer, their presence causes an error._
 
 ## Initial data from service
 
@@ -103,7 +103,7 @@ The service must either:
 - return an empty body, in which case no error is produced (see also issue [\#3935](https://github.com/orbeon/orbeon-forms/issues/3935))
 - return an error HTTP response or malformed XML response, in which case an error is produced and the form doesn't initialize
 
-[SINCE Orbeon Forms 2025.1.3]
+[\[SINCE Orbeon Forms 2025.1.3\]](../../release-notes/orbeon-forms-2025.1.3.md)
 
 As with [data `POST`ed to the page](#initial-data-posted-to-the-page), the XML data returned by the service can be incomplete. Missing elements are automatically added based on the form definition, so the service only needs to return the elements and values it wants to provide.
 

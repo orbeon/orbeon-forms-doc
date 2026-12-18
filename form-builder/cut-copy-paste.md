@@ -39,7 +39,7 @@ When a control is pasted, if the control name of the clipboard control is curren
 
 ## Keyboard shortcuts
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 You can use keyboard shortcuts to cut, copy and paste.
 
@@ -47,11 +47,11 @@ See [Keyboard shortcuts](keyboard-shortcuts.md#cut-copy-and-paste) for details.
 
 ## Copying and pasting between forms
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
-Before Orbeon Forms 2020.1, the cut, copy, and paste operations were restricted to the currently running instance of Form Builder and did not apply between different Form Builder windows or tabs, or between edition sessions of a same form.
+Before [Orbeon Forms 2020.1](../release-notes/orbeon-forms-2020.1.md), the cut, copy, and paste operations were restricted to the currently running instance of Form Builder and did not apply between different Form Builder windows or tabs, or between edition sessions of a same form.
 
-With Orbeon Forms 2020.1, these operations are shared between forms belonging to the same user session. For example, the following scenarios work:
+With [Orbeon Forms 2020.1](../release-notes/orbeon-forms-2020.1.md), these operations are shared between forms belonging to the same user session. For example, the following scenarios work:
 
 1. You can copy an item, go back to the Form Builder Summary page, reopen the same form or open a different form, and paste the item just copied.
 2. You can open several forms with Form Builder in different tabs or windows of the same browser (and the same browser user), and copy/paste items between these forms.

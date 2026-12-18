@@ -10,9 +10,9 @@ This new, still experimental feature allows you to inspect formulas. You access 
 
 ## Availability
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
 
-This feature is considered experimental with Orbeon Forms 2021.1, but only because it is still fairly basic! However, it is still useful, and we hope to improve it in newer versions of Orbeon Forms.
+This feature is considered experimental with [Orbeon Forms 2021.1](../release-notes/orbeon-forms-2021.1.md), but only because it is still fairly basic! However, it is still useful, and we hope to improve it in newer versions of Orbeon Forms.
 
 ## Usage
 

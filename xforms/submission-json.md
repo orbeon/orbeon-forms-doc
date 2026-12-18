@@ -96,7 +96,7 @@ Here is a link to [more examples](https://github.com/orbeon/orbeon-forms/blob/ma
 
 ### Seeing the converted XML
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 The Form Builder HTTP Service dialog supports viewing JSON responses translated into XML.
 

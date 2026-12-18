@@ -4,7 +4,7 @@
 
 - UNTIL Orbeon Forms 2018.2
     - `keypress`
-- SINCE Orbeon Forms 2019.1
+- SINCE [Orbeon Forms 2019.1](../release-notes/orbeon-forms-2019.1.md)
     - `keypress`, `keydown` and `keyup`
     
 ## Rationale 
@@ -48,14 +48,14 @@ You specify what key stroke(s) you want to listen to with the following two attr
 - `xxf:text`:
     - mandatory for `keypress`, `keydown` and `keyup` handlers
     - the key you want to listen to
-    - SINCE Orbeon Forms 2019.1
+    - SINCE [Orbeon Forms 2019.1](../release-notes/orbeon-forms-2019.1.md)
         - special keys are supported: `backspace`, `tab`, `enter`, `return`, `capslock`, `esc`, `escape`, `space`, `pageup`, `pagedown`, `end`, `home`, `left`, `up`, `right`, `down`, `ins`, `del`, `plus`
 - `xxf:modifiers`
     - optional
     - space-separated list of key modifiers that need to be pressed in addition to the key
     - UNTIL Orbeon Forms 2018.2
         - values can be `Control`, `Shift`, and `Alt`
-    - SINCE Orbeon Forms 2019.1
+    - SINCE [Orbeon Forms 2019.1](../release-notes/orbeon-forms-2019.1.md)
         - values are no longer case-sensitive, but lowercase is recommended
         - `shift`, `ctrl` (`control` is supported for backward compatibility), `alt`/`option`, `meta`/`command`
         

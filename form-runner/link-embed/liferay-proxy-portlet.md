@@ -315,7 +315,7 @@ When this is enabled, the following portal URL parameters are propagated to Orbe
 
 ### Disabling short namespaces
 
-\[SINCE Orbeon Forms 2019.2]
+[\[SINCE Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
 
 Short namespaces are no longer supported and therefore entirely disabled.
 

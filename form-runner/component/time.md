@@ -93,7 +93,7 @@ When doing so, the time format is determined by the browser based on the user's 
 
 ### Output format
 
-\[SINCE Orbeon Forms 2022.1.1\]
+[\[SINCE Orbeon Forms 2022.1.1\]](../../release-notes/orbeon-forms-2022.1.1.md)
 
 The Time component adds an `output-format` parameter. This parameter can be used to override the global property at the control level, the form level, or via properties-local.xml with the following new property:
 
@@ -132,7 +132,7 @@ The format is a "picture string". These are examples of values supported:
 
 By default, the `output-format` parameter is not set, and the global `oxf.xforms.format.input.time` property is used for backward compatibility.
 
-\[BEFORE Orbeon Forms 2022.1.1\]
+[\[BEFORE Orbeon Forms 2022.1.1\]](../../release-notes/orbeon-forms-2022.1.1.md)
 
 The `oxf.xforms.format.input.time` global property configures the default output format for all instances of the Time component. The default value is:
 
@@ -194,7 +194,7 @@ The default value is:
 </property>
 ```
 
-\[SINCE Orbeon Forms 2022.1.1]
+[\[SINCE Orbeon Forms 2022.1.1\]](../../release-notes/orbeon-forms-2022.1.1.md)
 
 The Time component uses the `output-format` parameter to format the time in readonly modes, including `view` and `pdf`.
 
@@ -208,7 +208,7 @@ This means that the `oxf.xforms.format.output.time` property is no longer used i
 
 Prior to that, Form Builder was using `<xf:input>` bound to an `xs:time` type.
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 There is no more support for `<xf:input>` bound to an `xs:time` type. Use this component directly instead.
 

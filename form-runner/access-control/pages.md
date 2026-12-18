@@ -88,7 +88,7 @@ How `oxf.fr.forms-admin.roles` interacts with `form-builder-permissions.xml`:
      * If `form-builder-permissions.xml` has **no** `<role>` elements (the default `<roles/>`, typical on Form Runner production servers), users matching `oxf.fr.forms-admin.roles` receive full `*/*` access across all applications and forms (including global **Reindex** and **Reload Properties**).
      * If `form-builder-permissions.xml` **does** define `<role>` elements, `form-builder-permissions.xml` filters which `app` and `form` names the `oxf.fr.forms-admin.roles` user can administer on `/fr/admin` (users matching `<role ... app="*" form="*"/>` receive `*/*` including global **Reindex**; users matching only scoped `<role>` entries see only those `app`/`form` definitions without global **Reindex**; users matching no `<role>` in a non-empty `form-builder-permissions.xml` receive `403 Forbidden`).
 2. **When `oxf.fr.forms-admin.roles` is omitted or blank (2025.1 backward-compatible default)**:
-   * `/fr/admin` uses `form-builder-permissions.xml` exactly as in Orbeon Forms 2025.1 and earlier: empty `<roles/>` denies `/fr/admin` (`403`), scoped `<role>` entries grant scoped `/fr/admin` without global **Reindex**, and `<role ... app="*" form="*"/>` grants full `*/*` `/fr/admin` access including global **Reindex**.
+   * `/fr/admin` uses `form-builder-permissions.xml` exactly as in [Orbeon Forms 2025.1](../../release-notes/orbeon-forms-2025.1.md) and earlier: empty `<roles/>` denies `/fr/admin` (`403`), scoped `<role>` entries grant scoped `/fr/admin` without global **Reindex**, and `<role ... app="*" form="*"/>` grants full `*/*` `/fr/admin` access including global **Reindex**.
 
 ### Analyst (`oxf.fr.analytics.roles.*.*`)
 

@@ -13,9 +13,9 @@ When investigating issues, you often need to look at what goes "over the wire", 
 ### On the server
 
 * [XForms logging](../../configuration/advanced/xforms-logging.md)
-* \[SINCE Orbeon Forms 2020.1.6]
+* [\[SINCE Orbeon Forms 2020.1.6\]](../../release-notes/orbeon-forms-2020.1.6.md)
   * [Orbeon Forms `HttpLoggingFilter`](monitoring-http-requests.md#orbeon-forms-httploggingfilter)
-* \[UNTIL Orbeon Forms 2020.1.5]
+* [\[UNTIL Orbeon Forms 2020.1.5\]](../../release-notes/orbeon-forms-2020.1.5.md)
   * [Request Dumper Filter](monitoring-http-requests.md#request-dumper-filter)
   * [Tomcat Request Dumper Valve](monitoring-http-requests.md#tomcat-request-dumper-valve)
 
@@ -38,7 +38,7 @@ Next WireShark will show you all the HTTP traffic that goes through the machine 
 
 ## Orbeon Forms `HttpLoggingFilter`
 
-\[SINCE Orbeon Forms 2021.1, 2020.1.6] To enable, add the following to your `web.xml`, before all the other filters.
+\[SINCE [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md), [2020.1.6](../../release-notes/orbeon-forms-2020.1.6.md)\] To enable, add the following to your `web.xml`, before all the other filters.
 
 ```xml
 <filter>
@@ -52,7 +52,7 @@ Next WireShark will show you all the HTTP traffic that goes through the machine 
 </filter-mapping>
 ```
 
-[\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md) If you are using Orbeon Forms 2023.1 or newer, and are running a servlet container that uses the Jakarta Servlet API (e.g. Tomcat 10+, WildFly 27+), you need to use the `org.orbeon.oxf.servlet.JakartaHttpLoggingFilter` servlet filter class instead of `org.orbeon.oxf.servlet.HttpLoggingFilter`.
+[\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md) If you are using [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md) or newer, and are running a servlet container that uses the Jakarta Servlet API (e.g. Tomcat 10+, WildFly 27+), you need to use the `org.orbeon.oxf.servlet.JakartaHttpLoggingFilter` servlet filter class instead of `org.orbeon.oxf.servlet.HttpLoggingFilter`.
 
 ## Request Dumper Filter
 

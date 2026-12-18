@@ -149,7 +149,7 @@ then success-message("save-progress-success")
 recover error-message("database-error")
 ```
 
-_NOTE: Prior to Orbeon Forms 2021.1, use the `save-draft-success` message name instead of `save-progress-success`._
+_NOTE: Prior to [Orbeon Forms 2021.1](../../../release-notes/orbeon-forms-2021.1.md), use the `save-draft-success` message name instead of `save-progress-success`._
 
 Validating and sending data to a service looks like this:
 

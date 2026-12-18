@@ -23,7 +23,7 @@ These properties allow specifying fonts to embed in PDF files. You do this with 
     value="Roboto"/>
 ```
 
-Then you indicate where the TTF file for the name you chose is located on disk, using either one of the following two properties. Use the first [SINCE Orbeon Forms 2019.2] if you want to place your font inside the Orbeon Forms `WEB-INF/resources` directory, or use the second if you want to place it somewhere else, referring to the file using an absolute path.
+Then you indicate where the TTF file for the name you chose is located on disk, using either one of the following two properties. Use the first [\[SINCE Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md) if you want to place your font inside the Orbeon Forms `WEB-INF/resources` directory, or use the second if you want to place it somewhere else, referring to the file using an absolute path.
 
 ```xml
 <property
@@ -53,7 +53,7 @@ To change the main font, you must map your TTF file to the `Helvetica Neue` fami
 
 ### New default font
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 Orbeon Forms now includes the [Inter font](https://rsms.me/inter/) by default. This provides more characters out of the box (see [Language support](https://rsms.me/inter/#languages)).
 
@@ -88,7 +88,7 @@ U+FEFF characters (zero width no-break space, byte order mark) are removed from 
 
 ## Accessibility and PDF/A support
 
-[SINCE Orbeon Forms 2022.1.5 and 2023.1]
+\[SINCE [Orbeon Forms 2022.1.5](../../release-notes/orbeon-forms-2022.1.5.md) and [2023.1](../../release-notes/orbeon-forms-2023.1.md)\]
 
 The following properties allow enabling accessibility and PDF/A support:
 
@@ -117,9 +117,9 @@ The following properties allow enabling accessibility and PDF/A support:
 
 ### PDF/A conformance
 
-[SINCE Orbeon Forms 2025.1.3]
+[\[SINCE Orbeon Forms 2025.1.3\]](../../release-notes/orbeon-forms-2025.1.3.md)
 
-With one of the levels above, the automatic PDF is a PDF/A file. Orbeon Forms tests this with the [veraPDF](https://verapdf.org/) validator, for the eight levels. Before Orbeon Forms 2025.1.3, the output didn't pass validation.
+With one of the levels above, the automatic PDF is a PDF/A file. Orbeon Forms tests this with the [veraPDF](https://verapdf.org/) validator, for the eight levels. Before [Orbeon Forms 2025.1.3](../../release-notes/orbeon-forms-2025.1.3.md), the output didn't pass validation.
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 

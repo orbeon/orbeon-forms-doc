@@ -84,7 +84,7 @@ For detail on the process names and more, see [Running processes upon page load
 
 ### Returning form data
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md)
 
 This must first be enabled with the following property:
 
@@ -115,7 +115,7 @@ By default, the data is returned in the 4.0.0 data format. You can override this
 
 - `data-format-version`
     - `edge`: send the data in the latest internal format
-    - `2019.1.0`: send the data in the Orbeon Forms 2019.1-compatible format
+    - `2019.1.0`: send the data in the [Orbeon Forms 2019.1](../../../release-notes/orbeon-forms-2019.1.md)-compatible format
     - `4.8.0`: send the data in the Orbeon Forms 4.8-compatible format
     - `4.0.0`: send the data in the Orbeon Forms 4.0-compatible format (the default)
 
@@ -129,13 +129,13 @@ The `prune-metadata` parameter can be used to control production of metadata:
 
 ### Testing whether the form is running in the background
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md)
 
 See the [`fr:is-background()`](/xforms/xpath/extension-form-runner.md#fr-is-background) function.
 
 ### Disabling formula evaluation
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md)
 
 The following URL parameters, passed to the service, allow disabling the evaluation of some categories of formulas when the form runs:
 

@@ -16,9 +16,9 @@ This page is also accessible directly from the [Landing page](landing-page.md).
 
 ## Availability and compatibility
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
-Until Orbeon Forms 2021.1, this page was combined with the [Published Forms page](published-forms-page.md) under the name [Home page](home-page.md) and accessible at the path `/fr/`. Starting with Orbeon Forms 2022.1, the Home page is replaced with separate Published Forms and Forms Admin pages at paths `/fr/forms` and `/fr/admin`. The `/fr/` path now reaches the [Landing page](landing-page.md).
+Until [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md), this page was combined with the [Published Forms page](published-forms-page.md) under the name [Home page](home-page.md) and accessible at the path `/fr/`. Starting with [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md), the Home page is replaced with separate Published Forms and Forms Admin pages at paths `/fr/forms` and `/fr/admin`. The `/fr/` path now reaches the [Landing page](landing-page.md).
 
 ## Permissions
 
@@ -66,13 +66,13 @@ Initially, when publishing a form definition with Form Builder, the form definit
 
 <figure><img src="../../form-builder/images/fb-publish-dialog.webp" alt="Publish dialog" width="571"></figure>
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 Making a form definition available or unavailable also takes into account the _version_ of the form definition(s) selected.
 
 ## Deleting published form definitions
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 * **Delete local forms:** delete a locally-published form definition.
 * **Delete remote forms:** delete a remotely-published form definition.
@@ -97,7 +97,7 @@ Important notes:
 
 This operation, for each selected form definition:
 
-1. Reads the latest version (or the selected version \[SINCE Orbeon Forms 2020.1]) of the published form definition, whether it is marked available or unavailable.
+1. Reads the latest version (or the selected version [\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)) of the published form definition, whether it is marked available or unavailable.
 2. Loads published section templates used by the form definition if needed:
    * With 2020.1 and earlier: loads the _latest_ versions of the published section templates that are associated with that form definition.
    * With 2021.1 and newer: loads the _specific versions_ of the published section templates that are associated with that form definition.
@@ -197,7 +197,7 @@ To re-encrypt all the data for certain forms, from the Forms Admin page:
 
 ## Reloading resources
 
-\[SINCE Orbeon Forms 2019.2]
+[\[SINCE Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
 
 Because Orbeon Forms caches form resources, if you override resources with the [`oxf.fr.resource` properties](../../configuration/properties/form-runner.md#overriding-resources), those resources are not updated until the server restarts.
 

@@ -1,6 +1,6 @@
 # Static and dynamic dropdown component
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 ## Possible combinations
 
@@ -122,7 +122,7 @@ In the Control Settings dialog box, open selection can be disabled (using the No
 
 ### Auto-select unique choice
 
-\[SINCE Orbeon Forms 2023.1.1, 2024.1]
+\[SINCE [Orbeon Forms 2023.1.1](../../release-notes/orbeon-forms-2023.1.1.md), [2024.1](../../release-notes/orbeon-forms-2024.1.md)\]
 
 In certain scenarios, the list of choices offered by the dropdown may depend on values entered by users through other controls in the form. You might encounter situations where this list includes only one item. In such cases, it may seem redundant to require users to select that single item, as it is their only choice. Therefore, you might want to enable the 'Auto-select unique choice' option, as shown below.
 
@@ -164,7 +164,7 @@ You can specify a minimum input length, in characters, before a dropdown with se
     value="2"/>
 ```
 
-\[SINCE Orbeon Forms 2023.1.1]
+[\[SINCE Orbeon Forms 2023.1.1\]](../../release-notes/orbeon-forms-2023.1.1.md)
 
 ```xml
 <property 

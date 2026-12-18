@@ -186,7 +186,7 @@ Log4j 1.x (`WEB-INF/resources/config/log4j.xml`):
 
 ## Logging HTTP headers
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../release-notes/orbeon-forms-2022.1.md)
 
 You can set the following property to ask Orbeon Forms to add all HTTP headers to the [Log4j Thread Context](https://logging.apache.org/log4j/2.x/manual/thread-context.html).
 
@@ -207,7 +207,7 @@ When this property is set, you can then log specific headers using the `%X{}` sy
 
 As more work is getting done on the client (web browser), Orbeon Forms has added logging abilities there as well. In general, Orbeon Forms doesn't log much except in case of error, and then it logs to the JavaScript console, which is usually not consulted by the end-user.
 
-As of Orbeon Forms 2021.1, Orbeon Forms uses [Log4s](https://github.com/Log4s/log4s) and [Scribe](https://github.com/outr/scribe) to log on the client. However, the logging configuration is currently not customizable by the user.  
+As of [Orbeon Forms 2021.1](../release-notes/orbeon-forms-2021.1.md), Orbeon Forms uses [Log4s](https://github.com/Log4s/log4s) and [Scribe](https://github.com/outr/scribe) to log on the client. However, the logging configuration is currently not customizable by the user.  
 
 ## See also 
 

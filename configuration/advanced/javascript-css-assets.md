@@ -25,7 +25,7 @@ Default:
 
 ## Combined asset resources
 
-Starting with Orbeon Forms 2020.1, disabling combined resources is deprecated. Disabling combined resources already doesn't work when embedding forms, whether with the [Java embedding API](../../form-runner/link-embed/java-api.md), the [JavaScript embedding API](../../form-runner/link-embed/javascript-api.md), or the [Liferay proxy portlet](../../form-runner/link-embed/liferay-proxy-portlet.md), and future versions of Orbeon Forms are likely to completely drop the support for non-combined resources.
+Starting with [Orbeon Forms 2020.1](../../release-notes/orbeon-forms-2020.1.md), disabling combined resources is deprecated. Disabling combined resources already doesn't work when embedding forms, whether with the [Java embedding API](../../form-runner/link-embed/java-api.md), the [JavaScript embedding API](../../form-runner/link-embed/javascript-api.md), or the [Liferay proxy portlet](../../form-runner/link-embed/liferay-proxy-portlet.md), and future versions of Orbeon Forms are likely to completely drop the support for non-combined resources.
 
 ### Rationale
 
@@ -185,7 +185,7 @@ Minimal versions:
 - are enabled when `"min"` is set to `true` and
 - assume that an asset named `file.min.css` is the minimal version for `file.css`.
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 The `"xbl"` key allows specifying a JSON array of XBL components, indicated by direct name (QName), whose assets must also be included.
 
@@ -193,7 +193,7 @@ This capability renders the `oxf.xforms.resources.baseline` property deprecated.
 
 #### Excluding assets
 
-[DEPRECATED SINCE Orbeon Forms 2019.2]
+[\[DEPRECATED SINCE Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
 
 The `oxf.xforms.assets.baseline.excludes` property can be used to exclude assets.
 
@@ -207,7 +207,7 @@ This property is deprecated. Use `oxf.xforms.assets.baseline.updates` instead.
 
 #### Updating assets
 
-[SINCE Orbeon Forms 2019.2]
+[\[SINCE Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
 
 The `oxf.xforms.assets.baseline.updates` property can be used to exclude and add assets.
 
@@ -221,7 +221,7 @@ xxf:assets.baseline.updates="-/ops/javascript/scalajs/orbeon-xforms.js +/apps/fr
 
 #### Baseline of XBL components assets
 
-[DEPRECATED SINCE Orbeon Forms 2021.1]
+[\[DEPRECATED SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 The baseline of resources is configured as follows:
 
@@ -234,11 +234,11 @@ The baseline of resources is configured as follows:
 
 The value consists of a list of qualified names referring to XBL components. Resources for the components specified are always included in every page, whether the component is used by the page or not.
 
-Starting with Orbeon Forms 2021.1, use `oxf.xforms.assets.baseline` instead.
+Starting with [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md), use `oxf.xforms.assets.baseline` instead.
 
 #### Disk caching of combined resources
 
-[UNTIL Orbeon Forms 2019.1]
+[\[UNTIL Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 In addition, you can enable caching on disk of combined resources with:
 
@@ -257,7 +257,7 @@ WEB-INF/resources/xforms-server/
 
 One benefit of this mechanism is that it allows making such combined files to be served by an Apache front-end.
 
-*NOTE: This property is removed with Orbeon Forms 2019.2. HTTP reverse proxies can cache resources without having access to a file on disk, which makes this feature obsolete.*
+*NOTE: This property is removed with [Orbeon Forms 2019.2](../../release-notes/orbeon-forms-2019.2.md). HTTP reverse proxies can cache resources without having access to a file on disk, which makes this feature obsolete.*
 
 ## Versioned asset resources
 
@@ -430,7 +430,7 @@ _NOTE: We recommend restarting Orbeon Forms after changing the `oxf.resources.ve
 
 ### With Orbeon Forms 2019.1
 
-With Orbeon Forms 2019.1, this feature is removed from Orbeon Forms and the `oxf.xforms.resources.javascript-at-bottom` property doesn't have any effect.
+With [Orbeon Forms 2019.1](../../release-notes/orbeon-forms-2019.1.md), this feature is removed from Orbeon Forms and the `oxf.xforms.resources.javascript-at-bottom` property doesn't have any effect.
 
 ### With Orbeon Forms 2018.1 and 2018.2
 

@@ -41,7 +41,7 @@ You can also enable a captcha in `properties-local.xml`. For example:
     value="reCAPTCHA"/>
 ```
 
-The property name changed in Orbeon Forms 2020.1 with the introduction of additional captcha-related properties (see below). The old property name, without the `component` part, is still supported, but deprecated. Allowed values are:
+The property name changed in [Orbeon Forms 2020.1](../../release-notes/orbeon-forms-2020.1.md) with the introduction of additional captcha-related properties (see below). The old property name, without the `component` part, is still supported, but deprecated. Allowed values are:
 
 * Blank or empty string: no captcha is added to your form (default).
 * `fr:recaptcha`:
@@ -68,7 +68,7 @@ If using reCAPTCHA or Friendly Captcha, you also need to configure public and pr
 
 #### Supported versions
 
-Orbeon Forms supports reCAPTCHA v2 since Orbeon Forms 2018.1 and 2017.2.2, and reCAPTCHA v3 since Orbeon Forms 2024.1. Google [stopped supporting reCAPTCHA v1](https://developers.google.com/recaptcha/docs/faq#what-happens-to-recaptcha-v1) used by earlier versions of Orbeon Forms after March 31, 2018. Hence, if you're using reCAPTCHA on an older version of Orbeon Forms, you'll want to upgrade to a newer version which supports reCAPTCHA v2 or v3.
+Orbeon Forms supports reCAPTCHA v2 since Orbeon Forms 2018.1 and 2017.2.2, and reCAPTCHA v3 since [Orbeon Forms 2024.1](../../release-notes/orbeon-forms-2024.1.md). Google [stopped supporting reCAPTCHA v1](https://developers.google.com/recaptcha/docs/faq#what-happens-to-recaptcha-v1) used by earlier versions of Orbeon Forms after March 31, 2018. Hence, if you're using reCAPTCHA on an older version of Orbeon Forms, you'll want to upgrade to a newer version which supports reCAPTCHA v2 or v3.
 
 #### Usage
 
@@ -300,7 +300,7 @@ The private key is set with:
 
 The private key remains on the Orbeon Forms server and is sent server-side to the Friendly Captcha API endpoint to verify the captcha. It is never exposed to the end-user.
 
-As of Orbeon Forms 2023.1.4, Orbeon Forms uses version 0.9.16 of the Friendly Captcha widget. You can change the URL to the widget script with the following property:
+As of [Orbeon Forms 2023.1.4](../../release-notes/orbeon-forms-2023.1.4.md), Orbeon Forms uses version 0.9.16 of the Friendly Captcha widget. You can change the URL to the widget script with the following property:
 
 ```xml
 <property

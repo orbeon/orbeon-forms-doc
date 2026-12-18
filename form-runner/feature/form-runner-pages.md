@@ -9,21 +9,21 @@ Form Runner provides several pages to interact with forms and data. This page pr
 The Landing page is the main entry point to Form Runner. It provides quick access to published forms, Form Builder, and administrative pages.
 
 - **Documentation**: [Landing page](landing-page.md)
-- **Availability**: Since Orbeon Forms 2022.1.
+- **Availability**: Since [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md).
 
 ## Published Forms page
 
 The Published Forms page lists all the published forms that are available to the current user.
 
 - **Documentation**: [Published Forms page](published-forms-page.md)
-- **Availability**: Since Orbeon Forms 2022.1.
+- **Availability**: Since [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md).
 
 ## Forms Admin page
 
 The Forms Admin page (`/fr/admin`) allows administrators and form authors to manage published forms, including making them available or unavailable, upgrading them, and deleting them.
 
 - **Documentation**: [Forms Admin page](forms-admin-page.md)
-- **Availability**: Since Orbeon Forms 2022.1.
+- **Availability**: Since [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md).
 
 ## Configuration, Admin Console, and Analytics pages
 
@@ -41,10 +41,10 @@ Orbeon Forms also provides built-in administrative and operational pages:
 
 ## Home page
 
-The Home page was the main entry point to Form Runner until Orbeon Forms 2021.1. It has been replaced by the Landing page, Published Forms page, and Forms Admin page.
+The Home page was the main entry point to Form Runner until [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md). It has been replaced by the Landing page, Published Forms page, and Forms Admin page.
 
 - **Documentation**: [Home page](home-page.md)
-- **Availability**: Until Orbeon Forms 2021.1.
+- **Availability**: Until [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md).
 
 ## Summary page
 

@@ -20,7 +20,7 @@ General settings allow you to set the following form definition metadata:
 
 ![General Settings](images/fb-form-settings-general.webp)
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 The description can optionally use rich text.
 
@@ -103,7 +103,7 @@ See also the [blog post](https://blog.orbeon.com/2019/03/form-level-and-control-
 ![Appearance](images/fb-form-settings-appearance.webp)
 
 * Browser page layout
-  * \[SINCE Orbeon Forms 2019.2]
+  * [\[SINCE Orbeon Forms 2019.2\]](../release-notes/orbeon-forms-2019.2.md)
   * Use property: use the [`oxf.fr.detail.html-page-layout` property](../configuration/properties/form-runner-detail-page.md#html-page-layout)
   * Fixed width: the form sections and grids take a fixed and predefined width of approximately 940px for large displays (the layout becomes responsive for smaller display sizes).
   * Fluid width: the form sections and grids take the entire web browser's viewport size.
@@ -185,7 +185,7 @@ See also the [blog post](https://blog.orbeon.com/2019/11/new-layout-choices-for-
 
 ## PDF
 
-\[SINCE Orbeon Forms 2019.2]
+[\[SINCE Orbeon Forms 2019.2\]](../release-notes/orbeon-forms-2019.2.md)
 
 ![PDF](images/fb-form-settings-pdf.webp)
 
@@ -206,7 +206,7 @@ See also the [blog post](https://blog.orbeon.com/2019/11/new-layout-choices-for-
 ![Formulas](images/fb-form-settings-formulas.webp)
 
 * Calculations in Read-Only Modes (Review, PDF)
-  * \[SINCE Orbeon Forms 2021.1]
+  * [\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
   * Use property: use the [`oxf.fr.detail.readonly.disable-calculate` property](../configuration/properties/form-runner-detail-page.md#calculations-in-readonly-modes)
     * the property defaults to `false`, which means that Calculated Value formulas run in readonly modes
   * Enable: Calculated Value formulas run in readonly modes.
@@ -219,7 +219,7 @@ See also the [blog post](https://blog.orbeon.com/2019/11/new-layout-choices-for-
   * No: keep values of hidden controls, grids, and sections in this form.
   * This setting can be overridden per section or grid in [Section and Grid Settings](container-settings.md#formulas), or per control in [Control Settings](control-settings.md#formulas).
 * Read-Only
-  * \[SINCE Orbeon Forms 2020.1]
+  * [\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
   * Boolean expression specifying whether the entire form is read-only (not editable).
   * If this field is left blank, then the form is editable.
   * Otherwise, it is editable only if the result of the Boolean expression is `false()`.

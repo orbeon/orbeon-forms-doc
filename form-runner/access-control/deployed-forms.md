@@ -57,7 +57,7 @@ Permissions for the _Owner_ and _Group members_ can be set independently – If 
 
 ### The _List_ permission
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 The _List_ permission allows specifying that the user can list form data on the Form Runner Summary page. If a user navigates to the Summary page of a form and the _List_ permission is not granted to the user, the Summary page responds with an "Unauthorized" error.
 
@@ -71,7 +71,7 @@ Forms created and edited with earlier versions of Orbeon Forms that have the _Re
 
 ### Introduction
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 You can configure permissions per app, as well as globally. This is particularly useful when you have a large number of forms, and want to configure permissions for all of them at once. Per-app and global permissions are currently set using configuration properties in `properties-local.xml`.
 
@@ -183,7 +183,7 @@ On the Form Runner Published Forms page, all the forms on which the current user
 ### Summary page
 
 * Access is completely denied if the current user can't perform any of the _Read_, _Update_, or _Delete_ operations.
-  * \[SINCE Orbeon Forms 2022.1] Access is also completely denied if the user doesn't have the _List_ permission.
+  * [\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md) Access is also completely denied if the user doesn't have the _List_ permission.
 * The _Delete_ button is disabled if the current user can't perform the _Delete_ operation.
 * The _review_ and _pdf_ buttons are disabled if the current user can't perform the _Read_ operation.
 * Clicking in a row of the table will open the form in _Edit_ mode if the current user can perform the _Update_ operation, in _View_ mode if they can perform the _Read_ operation, and do nothing otherwise.

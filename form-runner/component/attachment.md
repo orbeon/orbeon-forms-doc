@@ -35,7 +35,7 @@ Otherwise, any mediatype is allowed.
 
 ## Support for multiple files
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 The `multiple="true"` attribute enables support for multiple files:
 
@@ -45,18 +45,18 @@ The `multiple="true"` attribute enables support for multiple files:
 
 ## Drag and drop of files
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 On supported browsers, you can drag and drop files from other applications (typically an operating system file explorer) to the drop area instead of selecting files with the file selector button.
 
-As of Orbeon Forms 2020.1 the following browsers are known not to support drag and drop and the drop area is hidden:
+As of [Orbeon Forms 2020.1](../../release-notes/orbeon-forms-2020.1.md) the following browsers are known not to support drag and drop and the drop area is hidden:
 
-* IE11 (not supported starting Orbeon Forms 2022.1)
+* IE11 (not supported starting [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md))
 * Safari on iOS/iPadOS
 
 ## Disallowing attachment download
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 By default, the user can download back the attached files. In some cases, this is not desirable. The `allow-download="false"` attribute allows disabling downloads.
 
@@ -85,7 +85,7 @@ Web browsers determine a mediatype (AKA content type or MIME type) for uploaded 
 
 In all cases, the mediatype provided by the browser cannot be trusted and is indicative only. You can use the [file scan API](../api/other/file-scan-api.md) to reject files that do not satisfy the indicated mediatype.
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 When the browser does not provide a mediatype, or provides a generic mediatype such as `application/octet-stream`, Orbeon Forms uses the file extension, when present, to guess a mediatype.
 

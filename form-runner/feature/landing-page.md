@@ -2,7 +2,7 @@
 
 ## Availability
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 ## Introduction
 

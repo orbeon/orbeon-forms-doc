@@ -59,7 +59,7 @@ You don't have to use the following, but in case you care, the Orbeon Forms deve
 
 ### GitHub token
 
-Starting with Orbeon Forms 2021.1, some packages are hosted by [GitHub Packages](https://github.com/features/packages). Unfortunately, as of May 2022, there is no way to enable downloading these packages fully anonymously via tools like Maven or sbt. There is now a [multi-year thread on GitHub about this](https://github.community/t/download-from-github-package-registry-without-authentication/14407/146).
+Starting with [Orbeon Forms 2021.1](../release-notes/orbeon-forms-2021.1.md), some packages are hosted by [GitHub Packages](https://github.com/features/packages). Unfortunately, as of May 2022, there is no way to enable downloading these packages fully anonymously via tools like Maven or sbt. There is now a [multi-year thread on GitHub about this](https://github.community/t/download-from-github-package-registry-without-authentication/14407/146).
 
 This means that until that is addressed, or until we move to another host for packages, a GitHub token is needed to build Orbeon Forms.
 

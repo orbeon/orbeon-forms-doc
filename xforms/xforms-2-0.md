@@ -51,7 +51,7 @@ XForms 2.0 features added with Orbeon Forms 2017.1:
 
 ## Orbeon Forms 2019.1
 
-XForms 2.0 features added with Orbeon Forms 2019.1:
+XForms 2.0 features added with [Orbeon Forms 2019.1](../release-notes/orbeon-forms-2019.1.md):
 
 - `target` on `<xf:load>`
     - This deprecates the `xxf:target` attribute.
@@ -72,7 +72,7 @@ XForms 2.0 features added with Orbeon Forms 2019.1:
 
 ### Features
 
-XForms 2.0 features added with Orbeon Forms 2020.1:
+XForms 2.0 features added with [Orbeon Forms 2020.1](../release-notes/orbeon-forms-2020.1.md):
 
 - `xf:copy`
     - Orbeon Forms implements XForms 2.0 enhancements to `xf:copy` including support for:

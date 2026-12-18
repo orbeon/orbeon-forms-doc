@@ -28,7 +28,7 @@ If a control name is not explicitly specified, Form Builder assigns a default na
 
 A control name can be changed, provided it doesn't collide with another control name (an error will show otherwise).
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 See [Renaming of controls and formulas](formulas.md#renaming-of-controls-and-formulas).
 
@@ -42,7 +42,7 @@ The following options are available:
   * When this option is not selected, it is not possible to index or encrypt control data (see below).
   * See also: [Non-persisted control values](https://www.orbeon.com/2026/03/non-persisted-control-values)
 * **Index control:**
-  * SINCE Orbeon Forms 2021.1
+  * SINCE [Orbeon Forms 2021.1](../release-notes/orbeon-forms-2021.1.md)
   * Index the value of this control even if it's not shown or searchable from the Summary page, or bulk editable. This makes the control accessible from the [search API](../form-runner/api/persistence/search.md).
 * **Show on Summary page:**
   * When selected, the control value is visible as a Summary page column and searchable.
@@ -120,7 +120,7 @@ _NOTE: SINCE Orbeon Forms 2018.2, these options are in a separate list._
   * When selected, the control is used to determine an email sender ("From:") when the form data is sent by email.
   * Only _one_ "From:" email address is used, specifically the first non-blank address selected in the form. If no such address is found the `oxf.fr.email.from` property is used.
 * **Email reply-to:**
-  * SINCE Orbeon Forms 2020.1
+  * SINCE [Orbeon Forms 2020.1](../release-notes/orbeon-forms-2020.1.md)
   * When selected, the control is used to determine a reply-to address ("Reply-To:") when the form data is sent by email.
   * Only _one_ "Reply-To:" email address is used, specifically the first non-blank address selected in the form. If no such address is found the `oxf.fr.email.reply-to` property is used.
 * **Exclude from email body:**
@@ -135,7 +135,7 @@ _NOTE: SINCE Orbeon Forms 2018.2, these options are in a separate list._
   * When selected, the control value is used as part of the subject of the email when the form data is sent by email.
   * If more than one non-blank value is found, they are all included in the email subject, comma-separated.
 
-\[SINCE Orbeon Forms 2021.1.4]
+[\[SINCE Orbeon Forms 2021.1.4\]](../release-notes/orbeon-forms-2021.1.4.md)
 
 Email addresses can now contain a name, following the standard syntax:
 
@@ -221,13 +221,13 @@ The following controls have custom settings:
 * Dropdown
 * Dropdown with Search
 * [File Attachment](../form-runner/component/attachment.md#disallowing-attachment-download)
-* [Image Attachment](../form-runner/component/image-attachment.md#form-builder-customer-settings) \[SINCE Orbeon Forms 2022.1]
+* [Image Attachment](../form-runner/component/image-attachment.md#form-builder-customer-settings) [\[SINCE Orbeon Forms 2022.1\]](../release-notes/orbeon-forms-2022.1.md)
 
 See also [Control metadata for the Control Settings dialog](metadata.md#control-metadata-for-the-control-settings-dialog)
 
 #### Automatic PDF options
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
 
 When producing a PDF file, single-selection controls like the "Static Dropdown" normally just output the selected value. However, in some cases, it is useful for the user to see all the available options.
 
@@ -290,7 +290,7 @@ The "Clear Value When Hidden" setting controls whether this control's value is i
 
 ### Explanatory Text
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 For the Explanatory Text control only, you can modify the text in this location, including making the text dynamic using templates as is the case for the Label, Hint and Help Message.
 

@@ -2,7 +2,7 @@
 
 ## Compatibility
 
-Until Orbeon Forms 2021.1, the Home page was a combination of the [Published Forms page](published-forms-page.md) and the [Forms Admin page](forms-admin-page.md) and accessible at the path `/fr/`. Starting with Orbeon Forms 2022.1, the Home page is replaced with separate Published Forms and Forms Admin pages at paths `/fr/forms` and `/fr/admin`. The `/fr/` path now reaches the [Landing page](landing-page.md).
+Until [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md), the Home page was a combination of the [Published Forms page](published-forms-page.md) and the [Forms Admin page](forms-admin-page.md) and accessible at the path `/fr/`. Starting with [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md), the Home page is replaced with separate Published Forms and Forms Admin pages at paths `/fr/forms` and `/fr/admin`. The `/fr/` path now reaches the [Landing page](landing-page.md).
 
 If you are using a version of Orbeon Forms prior to 2022.1, you access the combined Home page at `/fr/`, and whether that page functions as the [Published Forms page](published-forms-page.md) or the [Forms Admin page](forms-admin-page.md) depends on whether you have admin permissions.
 
@@ -10,7 +10,7 @@ If you are using a version of Orbeon Forms prior to 2022.1, you access the combi
 
 [SINCE Orbeon Forms 4.3]
 
-[UNTIL Orbeon Forms 2021.1]
+[\[UNTIL Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 If the user doesn't have any permissions set via `form-builder-permissions.xml`, as [documented here](/form-runner/access-control/editing-forms.md#form-builder-permissions), a simple user view is presented:
 

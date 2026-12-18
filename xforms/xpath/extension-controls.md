@@ -699,7 +699,7 @@ The `xxf:value()` function returns the value for one or more controls. If a cont
 
 _NOTE: You must be careful when using this function as a control's value might be out of date. Keep in mind that control values are updated during refresh._
 
-[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 ```xpath
 xxf:value(
@@ -724,7 +724,7 @@ The two-argument function adds the `$follow-indexes` argument.
 
 ## xxf:formatted-value()
 
-[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 ```xpath
 xxf:formatted-value(

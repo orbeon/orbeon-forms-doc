@@ -38,7 +38,7 @@ You can also run a sub-process directly by name:
 
 Complete the top-level process right away and return a success value.
 
-*The `terminate-with-success` action replaces the `success` action since Orbeon Forms 2024.1.*
+*The `terminate-with-success` action replaces the `success` action since [Orbeon Forms 2024.1](../../../release-notes/orbeon-forms-2024.1.md).*
 
 
 ### `terminate-with-failure`
@@ -47,7 +47,7 @@ Complete the top-level process right away and return a success value.
 
 Complete the top-level process right away and return a failure value.
 
-*The `terminate-with-failure` action replaces the `failure` action since Orbeon Forms 2024.1.*
+*The `terminate-with-failure` action replaces the `failure` action since [Orbeon Forms 2024.1](../../../release-notes/orbeon-forms-2024.1.md).*
 
 ### `success`
 
@@ -55,7 +55,7 @@ Complete the top-level process right away and return a failure value.
 
 Complete the top-level process right away and return a success value.
 
-*The `success` action name is deprecated. Use `terminate-with-success` instead since Orbeon Forms 2024.1.*
+*The `success` action name is deprecated. Use `terminate-with-success` instead since [Orbeon Forms 2024.1](../../../release-notes/orbeon-forms-2024.1.md).*
 
 ### `failure`
 
@@ -65,7 +65,7 @@ Complete the top-level process right away and return a success value.
 
 Complete the top-level process right away and return a failure value.
 
-*The `failure` action name is deprecated. Use `terminate-with-failure` instead since Orbeon Forms 2024.1.*
+*The `failure` action name is deprecated. Use `terminate-with-failure` instead since [Orbeon Forms 2024.1](../../../release-notes/orbeon-forms-2024.1.md).*
 
 ## Continuing a process
 
@@ -75,7 +75,7 @@ Complete the top-level process right away and return a failure value.
 
 Don't do anything and return a success value.
 
-*The `continue-with-success` action replaces the `nop` action since Orbeon Forms 2024.1.*
+*The `continue-with-success` action replaces the `nop` action since [Orbeon Forms 2024.1](../../../release-notes/orbeon-forms-2024.1.md).*
 
 ### `continue-with-failure`
 
@@ -91,7 +91,7 @@ Don't do anything and return a failure value.
 
 Don't do anything and return a success value.
 
-*The `nop` action name is deprecated. Use `continue-with-success` instead since Orbeon Forms 2024.1.*
+*The `nop` action name is deprecated. Use `continue-with-success` instead since [Orbeon Forms 2024.1](../../../release-notes/orbeon-forms-2024.1.md).*
 
 ## Suspending and resuming a process
 
@@ -107,7 +107,7 @@ Suspend the current process. The continuation of the process is associated with 
 
 Resume the process previously suspended with `suspend`.
 
-*The `resume-with-success` action replaces the `resume` action since Orbeon Forms 2024.1.*
+*The `resume-with-success` action replaces the `resume` action since [Orbeon Forms 2024.1](../../../release-notes/orbeon-forms-2024.1.md).*
 
 ### `resume-with-failure`
 
@@ -129,4 +129,4 @@ Abort the process previously suspended with `suspend`. This clears the informati
 
 Resume the process previously suspended with `suspend`.
 
-*The `resume` action is deprecated. Use `resume-with-success` instead since Orbeon Forms 2024.1.*
+*The `resume` action is deprecated. Use `resume-with-success` instead since [Orbeon Forms 2024.1](../../../release-notes/orbeon-forms-2024.1.md).*

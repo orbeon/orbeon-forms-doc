@@ -10,7 +10,7 @@ _NOTE: This is a Community Edition (CE) security release built from the `2025.1-
 
 ## Security updates
 
-**This release includes important security updates. We strongly recommend that all Orbeon Forms 2025.1 CE users upgrade to Orbeon Forms 2025.1.1 CE as soon as possible.** See the [Compatibility and upgrade notes](#compatibility-and-upgrade-notes) and the full list of fixes under [Issues addressed](#issues-addressed) below.
+**This release includes important security updates. We strongly recommend that all [Orbeon Forms 2025.1 CE](orbeon-forms-2025.1.md) users upgrade to Orbeon Forms 2025.1.1 CE as soon as possible.** See the [Compatibility and upgrade notes](#compatibility-and-upgrade-notes) and the full list of fixes under [Issues addressed](#issues-addressed) below.
 
 ## Compatibility and upgrade notes
 

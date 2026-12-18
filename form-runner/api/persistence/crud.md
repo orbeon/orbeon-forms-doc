@@ -30,8 +30,8 @@ Where:
 * \[SINCE Orbeon Forms 4.5] The `Orbeon-Operations` response header lists the operations that the user can perform on the data (see [Supporting permissions in your persistence API implementation](https://blog.orbeon.com/2013/10/supporting-permissions-in-your.html)).
 * If the implementation of the persistence API supports form versioning:
   * \[SINCE Orbeon Forms 4.5] If the request is for a form definition, the `Orbeon-Form-Definition-Version` request header tells which version of the form definition is requested.
-  * \[SINCE Orbeon Forms 2023.1] If the request is for form data, the `Orbeon-Form-Definition-Version` response header indicates which version of the form definition was used to create the relevant form data.
-* \[SINCE Orbeon Forms 2023.1] The built-in implementation of the persistence API supports the HEAD method. Form Runner uses HEAD instead of GET as an optimization when it doesn't need the response body. Implementations of the CRUD API must handle HEAD requests similarly to GET requests, but return an empty body.
+  * [\[SINCE Orbeon Forms 2023.1\]](../../../release-notes/orbeon-forms-2023.1.md) If the request is for form data, the `Orbeon-Form-Definition-Version` response header indicates which version of the form definition was used to create the relevant form data.
+* [\[SINCE Orbeon Forms 2023.1\]](../../../release-notes/orbeon-forms-2023.1.md) The built-in implementation of the persistence API supports the HEAD method. Form Runner uses HEAD instead of GET as an optimization when it doesn't need the response body. Implementations of the CRUD API must handle HEAD requests similarly to GET requests, but return an empty body.
 
 ### PUT
 
@@ -89,7 +89,7 @@ the persistence layer returns a `400` "Bad Request" HTTP status code.
 
 ## Migrating a form definition for integration purposes
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md)
 
 Some Orbeon Forms integrators retrieve form definitions using the CRUD API to analyze them and, for example, to perform operations on the data with the knowledge of the form structure acquired from those form definitions.
 
@@ -129,7 +129,7 @@ More specifically, the form definition read from the database is transformed as 
 
 Other aspects of the form definition, including names of form controls and various attributes, are left unchanged.
 
-For example, if the form definition has been published with Orbeon Forms 2020.1, instance data might look like this:
+For example, if the form definition has been published with [Orbeon Forms 2020.1](../../../release-notes/orbeon-forms-2020.1.md), instance data might look like this:
 
 ```xml
 <xf:instance id="fr-form-instance">
@@ -351,7 +351,7 @@ Note that in the case of attachments, the XML data contains attributes indicatin
 
 ### Encrypted attachments
 
-\[SINCE Orbeon Forms 2019.1] Implementations of the persistence API don't need to do anything special to handle encrypted attachments, and they can just save the data they received and serve the data they saved. Conversely, consumers of the persistence API will always receive decrypted data when issuing a `GET` request and aren't expected to do the encryption themselves when issuing a `PUT` request. This ensures that the persistence API is as simple as possible to both implementers and users of the persistence API.
+[\[SINCE Orbeon Forms 2019.1\]](../../../release-notes/orbeon-forms-2019.1.md) Implementations of the persistence API don't need to do anything special to handle encrypted attachments, and they can just save the data they received and serve the data they saved. Conversely, consumers of the persistence API will always receive decrypted data when issuing a `GET` request and aren't expected to do the encryption themselves when issuing a `PUT` request. This ensures that the persistence API is as simple as possible to both implementers and users of the persistence API.
 
 For this to work, a component we call the _persistence proxy_ sits between consumers and implementations of the API. It is the persistence proxy that takes care of encrypting and decrypting attachments as necessary. However, for the persistence proxy to be able to do this, as a consumer of the API:
 

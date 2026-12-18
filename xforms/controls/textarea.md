@@ -107,7 +107,7 @@ When using the attribute `mediatype="text/html"`, the HTML area will clean up th
 * **Avoiding a "tag soup"** – The HTML received from the browser can be grossly invalid, and contain foreign elements, in particular when pasting text copied from another application (e.g. Microsoft Word) into the editor. If kept as-is, the "HTML" you capture this way is then harder to process.
 * **Security** – If you don't clean up the HTML, and if your application sometimes shows HTML entered by one user to another user, your application can pose a security threat. A malicious user "M" can insert in the HTML some JavaScript that exploits a security bug in a given browser. When a victim "V" loads a page that displays the HTML added by "M", that HTML (with the script it contains) runs and can potentially compromise "V"'s computer.
 
-\[SINCE Orbeon Forms 2024.1]
+[\[SINCE Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md)
 
 * the HTML is parsed
 * only allowed elements are preserved
@@ -123,7 +123,7 @@ th, tr, u, ul
 
 The list of allowed elements is currently not configurable.
 
-\[UNTIL Orbeon Forms 2023.1]
+[\[UNTIL Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md)
 
 The cleanup is performed in two stages:
 

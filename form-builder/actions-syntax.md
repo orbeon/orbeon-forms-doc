@@ -18,8 +18,8 @@ In addition to the features available through the [Simple Actions dialog](action
 * Run actions _without_ calling services.
 * Clear repeated grid or repeated section repetitions.
 * Add repeated grid or repeated section repetitions.
-* _Repeatedly run_ parts of an action. \[SINCE Orbeon Forms 2019.1]
-* _Conditionally run_ parts of an action. \[SINCE Orbeon Forms 2019.1]
+* _Repeatedly run_ parts of an action. [\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
+* _Conditionally run_ parts of an action. [\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 ## Updating the form definition
 
@@ -120,7 +120,7 @@ An action looks like this:
 
 ### Iterating over data
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 #### Basic usage
 
@@ -159,7 +159,7 @@ In the following example, each repetition adds a row to the grid, calls a servic
 
 #### Nesting of iterations
 
-\[SINCE Orbeon Forms 2019.2]
+[\[SINCE Orbeon Forms 2019.2\]](../release-notes/orbeon-forms-2019.2.md)
 
 Calls to `<fr:data-iterate>` can be nested. This allows, for example, filling nested repeated sections and/or grids with the result of a service call that returns hierarchical data.
 
@@ -186,7 +186,7 @@ Example:
 
 ### Conditions
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 ```xml
 <fr:if condition="...boolean expression...">
@@ -526,7 +526,7 @@ With `my-repeated-grid` nested within `my-repeated-section`:
 | `at`              | No        | space-delimited position tokens: `start`, `end`, or a positive integer           | missing leading tokens default to `end`                                                              |
 | `apply-defaults ` | No        | whether to apply initial value formulas when adding iterations: `true` or `false` | if missing, use the repeated section or grid's "Apply initial value formulas when adding iterations" |
 
-`apply-defaults` is [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)/\[SINCE Orbeon Forms 2025.1.1\]/\[SINCE Orbeon Forms 2024.1.5\]/\[SINCE Orbeon Forms 2023.1.9\].
+`apply-defaults` is [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)/[\[SINCE Orbeon Forms 2025.1.1\]](../release-notes/orbeon-forms-2025.1.1.md)/[\[SINCE Orbeon Forms 2024.1.5\]](../release-notes/orbeon-forms-2024.1.5.md)/[\[SINCE Orbeon Forms 2023.1.9\]](../release-notes/orbeon-forms-2023.1.9.md).
 
 This action starts by identifying a single repeated grid or section with the `repeat` attribute. If the repeated grid or section is at the top-level, there is only one possible match. If the repeated grid or section is _nested_ within one or more repeated sections, then a single repetition of the ancestor repeated sections is determined using the optional `at` attribute.
 
@@ -643,7 +643,7 @@ With `my-repeated-grid` nested within `my-repeated-section`:
 
 ### Clearing the value of a control
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 ```xml
 <fr:control-clear/>
@@ -675,7 +675,7 @@ Example:
 | `control` | Yes       | control name                                                           |                                         |
 | `items`   | Yes       | XPath expression returning one XPath item for each choice              |                                         |
 | `label`   | Yes       | relative XPath expression returning the label for the current choice   |                                         |
-| `hint`    | No        | relative XPath expression returning the hint for the current choice    | \[SINCE Orbeon Forms 2020.1]            |
+| `hint`    | No        | relative XPath expression returning the hint for the current choice    | [\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)            |
 | `value`   | Yes       | relative XPath expression returning the value for the current choice   |                                         |
 | `at`      | No        | space-delimited position tokens: `start`, `end`, or a positive integer | missing leading tokens default to `end` |
 
@@ -701,7 +701,7 @@ This action takes the latest service result and saves it to the dataset specifie
 
 ### Clearing a dataset
 
-\[SINCE Orbeon Forms 2022.1.2]
+[\[SINCE Orbeon Forms 2022.1.2\]](../release-notes/orbeon-forms-2022.1.2.md)
 
 ```xml
 <fr:dataset-clear
@@ -721,7 +721,7 @@ This action clears the content of the dataset with the given name. Specifically,
 
 ### Calling a process
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 ```xml
 <fr:process-call
@@ -736,7 +736,7 @@ This action clears the content of the dataset with the given name. Specifically,
 
 ### Navigating to a page or URL
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 ```xml
 <fr:navigate
@@ -750,7 +750,7 @@ This action clears the content of the dataset with the given name. Specifically,
 
 ### Setting the value of an attachment control
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 ```xml
 <fr:control-setattachment
@@ -783,7 +783,7 @@ See also the following actions:
 
 ### Setting the filename of an attachment control
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 ```xml
 <fr:control-setfilename
@@ -811,7 +811,7 @@ This supports the following controls:
 
 ### Setting the mediatype of an attachment control
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 ```xml
 <fr:control-setmediatype
@@ -871,7 +871,7 @@ Note that the `<fr:control-setattachment>` action automatically sets a size.
 
 ### Setting the focus on a form control
 
-\[SINCE Orbeon Forms 2022.1.2]
+[\[SINCE Orbeon Forms 2022.1.2\]](../release-notes/orbeon-forms-2022.1.2.md)
 
 ```xml
 <fr:control-setfocus
@@ -891,7 +891,7 @@ This action allows setting the focus on a form control. Example:
 
 ### Marking a form control visited or unvisited
 
-\[SINCE Orbeon Forms 2022.1.2]
+[\[SINCE Orbeon Forms 2022.1.2\]](../release-notes/orbeon-forms-2022.1.2.md)
 
 ```xml
 <fr:control-setvisited
@@ -918,7 +918,7 @@ When working with actions, some form controls can benefit from having their "vis
 
 ### Alert for debugging
 
-\[SINCE Orbeon Forms 2022.1, 2021.1.2, 2020.1.7] The `<fr:alert>` action is intended to be used for debugging, allowing you to get some visibility on the value of intermediary results, or more generally the value of any expression at a given point.
+\[SINCE [Orbeon Forms 2022.1](../release-notes/orbeon-forms-2022.1.md), [2021.1.2](../release-notes/orbeon-forms-2021.1.2.md), 2020.1.7\] The `<fr:alert>` action is intended to be used for debugging, allowing you to get some visibility on the value of intermediary results, or more generally the value of any expression at a given point.
 
 The value of the `message` attribute uses the [AVT syntax](../xforms/attribute-value-templates.md), so the example below would show a dialog with the message "The answer is 42".
 
@@ -1003,7 +1003,7 @@ The default is `false`.
 
 With Orbeon Forms 2018.2, errors when running services are silently ignored and the action continues.
 
-With Orbeon Forms 2019.1, errors:
+With [Orbeon Forms 2019.1](../release-notes/orbeon-forms-2019.1.md), errors:
 
 1. cause the entire action to stop.
 2. run the `oxf.fr.detail.process.action-service-error` process
@@ -1026,7 +1026,7 @@ The context item used for XPath evaluations is set as follows:
 * Within an `<fr:data-iterate>`, and until a service response is available, it is the current iteration item.
 * After a service call, whether at the top-level or within an `<fr:data-iterate>`, it is the root element of the preceding action response.
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 You can explicitly set the XPath evaluation context to the current iteration item within an `<fr:data-iterate>` with the `expression-context` attribute set to `current-iteration`.
 

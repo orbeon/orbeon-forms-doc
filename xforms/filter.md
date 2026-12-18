@@ -67,7 +67,7 @@ The filter parameter `oxf.xforms.renderer.default-encoding` allows you to specif
 
 [\[SINCE Orbeon Forms 2023.1\]](/release-notes/orbeon-forms-2023.1.md)
 
-If you are using Orbeon Forms 2023.1 or newer, and are running a servlet container that uses the Jakarta Servlet API (e.g. Tomcat 10+, WildFly 27+), you need to use the `org.orbeon.oxf.servlet.JakartaOrbeonXFormsFilter` servlet filter class instead of `org.orbeon.oxf.servlet.OrbeonXFormsFilter`.
+If you are using [Orbeon Forms 2023.1](../release-notes/orbeon-forms-2023.1.md) or newer, and are running a servlet container that uses the Jakarta Servlet API (e.g. Tomcat 10+, WildFly 27+), you need to use the `org.orbeon.oxf.servlet.JakartaOrbeonXFormsFilter` servlet filter class instead of `org.orbeon.oxf.servlet.OrbeonXFormsFilter`.
 
 _Limitation: Currently you cannot deploy your application in the default servlet context (i.e. the empty context)._
 

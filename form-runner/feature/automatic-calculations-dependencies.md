@@ -23,7 +23,7 @@ _NOTE: Existing form definitions which do not have the `xxf:analysis.calculate="
 
 ![Form Settings Formulas tab](../../form-builder/images/fb-form-settings-formulas.webp)
 
-_NOTE: Prior to Orbeon Forms 2022.1.1, this setting was under the "Form Settings" dialog's "Form Options" tab._
+_NOTE: Prior to [Orbeon Forms 2022.1.1](../../release-notes/orbeon-forms-2022.1.1.md), this setting was under the "Form Settings" dialog's "Form Options" tab._
 
 \[SINCE Orbeon Forms 4.10]
 
@@ -31,7 +31,7 @@ The feature was available for the first time with Orbeon Forms 4.10, but without
 
 ## Renaming of controls and formulas
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 See [Renaming of controls and formulas](../../form-builder/formulas.md#renaming-of-controls-and-formulas).
 

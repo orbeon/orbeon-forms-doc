@@ -26,7 +26,7 @@ It features the following elements:
   * \[SINCE Orbeon Forms 2018.2]
   * this is disabled by default
 * The link to the Landing page
-  * \[SINCE Orbeon Forms 2022.1]
+  * [\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
   * this is enabled by default
 * The Revision History button
   * [\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md)
@@ -107,7 +107,7 @@ See [Login & Logout](../access-control/login-logout.md) for details.
 
 ### Landing page link
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 This link points to the Landing page. It is enabled by default, but you can disable it globally by setting the following property to `false`:
 

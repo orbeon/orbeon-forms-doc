@@ -1,6 +1,6 @@
 # Time window form settings
 
-\[SINCE Orbeon Forms 2023.1] \[Orbeon Forms PE only]
+[\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md) \[Orbeon Forms PE only]
 
 <figure><img src="../images/fb-form-settings-time-window.webp" alt="Time Window tab of the Form Settings dialog"><figcaption><p>Time Window tab of the Form Settings dialog</p></figcaption></figure>
 

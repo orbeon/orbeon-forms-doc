@@ -81,7 +81,7 @@ In addition to the configuration at the container level, at the Orbeon Forms lev
 
 ### OIDC with WildFly
 
-\[SINCE Orbeon Forms 2024.1.2]
+[\[SINCE Orbeon Forms 2024.1.2\]](../../release-notes/orbeon-forms-2024.1.2.md)
 
 WildFly provides native support for OpenID Connect (OIDC) using the `<auth-method>OIDC</auth-method>` authentication method. WildFly exposes a proprietary `OidcSecurityContext` as a servlet request attribute. This object contains the OIDC access token, which includes the roles as OIDC claims. If Orbeon Forms detects the WildFly-provided `OidcSecurityContext`, it extracts the access token to determine the user's roles, which are then used for further processing, without needing to list them in the `oxf.fr.authentication.container.roles` property.
 
@@ -126,8 +126,8 @@ The following should help you choose whether to use individual headers or a sing
 
 ### When to set the headers
 
-* \[SINCE Orbeon Forms 2020.1] You should provide the headers with every request made to Orbeon Forms for which you want the user to be authenticated, including Ajax requests. If you set the authentication headers for some requests, and then stop passing them, Orbeon Forms will assume the user has logged out, and clear the user's session. You can get the behavior implemented until Orbeon Forms 2019.2 (described below), by setting the `oxf.fr.authentication.header.sticky` property to `true`.
-* \[UNTIL Orbeon Forms 2019.2] When you provide information about the user through headers, Orbeon Forms stores that information in the session. So for any subsequent request in the same session, you don't need to provide the headers anymore, and in fact even if you do they will be ignored.
+* [\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md) You should provide the headers with every request made to Orbeon Forms for which you want the user to be authenticated, including Ajax requests. If you set the authentication headers for some requests, and then stop passing them, Orbeon Forms will assume the user has logged out, and clear the user's session. You can get the behavior implemented until [Orbeon Forms 2019.2](../../release-notes/orbeon-forms-2019.2.md) (described below), by setting the `oxf.fr.authentication.header.sticky` property to `true`.
+* [\[UNTIL Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md) When you provide information about the user through headers, Orbeon Forms stores that information in the session. So for any subsequent request in the same session, you don't need to provide the headers anymore, and in fact even if you do they will be ignored.
 
 ```xml
 <property

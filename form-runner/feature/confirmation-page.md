@@ -27,7 +27,7 @@ The "Confirmation Page Settings" dialog allows you to create multiple templates,
 * If at least one template which corresponds to the current language exists, the first such template is used, following the order in which they are defined in the form.
 * The first remaining template is used, following the order in which they are defined in the form.
 
-**NOTE: As of Orbeon Forms 2025.1, unlike with email templates, it is not possible to choose a template by name.**
+**NOTE: As of [Orbeon Forms 2025.1](../../release-notes/orbeon-forms-2025.1.md), unlike with email templates, it is not possible to choose a template by name.**
 
 Templates can specify a title and a message body.
 

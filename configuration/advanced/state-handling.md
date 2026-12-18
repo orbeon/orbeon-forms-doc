@@ -140,7 +140,7 @@ Behind the scenes, Orbeon Forms synchronizes multiple Orbeon Forms tabs or windo
 
 ## Browser navigation (back and forward) handling
 
-\[DEPRECATED SINCE Orbeon Forms 2021.1]
+[\[DEPRECATED SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 ### Deprecation
 
@@ -150,7 +150,7 @@ As of late 2021, the way web browsers handle history confirms this interpretatio
 
 One of the purposes of the `xxf:revisit-handling="reload"` setting described below was to prevent the possibility that a user could navigate back, see again data that was entered into a form, and resubmit it. Forcing a reload of the page upon browser back alleviated that issue, as the form would then be cleared. However, this also goes against the more accepted philosophy of navigation in history described above.
 
-Since Orbeon Forms 2020.1, we recommend instead using workflow features to help with this. When saving or submitting form data:
+Since [Orbeon Forms 2020.1](../../release-notes/orbeon-forms-2020.1.md), we recommend instead using workflow features to help with this. When saving or submitting form data:
 
 1. Set the workflow stage to a value such as `saved` or `submitted`.
 2. In the form definition, set the global "Read-only" formula to mark the form as read only when it is in `saved` or `submitted` stage.

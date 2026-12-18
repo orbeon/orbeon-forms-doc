@@ -379,7 +379,7 @@ Optionally, you can pass the URL parameter `all-versions`:
 
 #### Returning all form definitions
 
-[SINCE Orbeon Forms 2019.1, 2018.2.1, 2018.1.4, 2017.2.3]
+\[SINCE [Orbeon Forms 2019.1](../../../release-notes/orbeon-forms-2019.1.md), 2018.2.1, [2018.1.4](../../../release-notes/orbeon-forms-2018.1.4.md), 2017.2.3\]
 
 Optionally, you can pass the URL parameter `all-forms`:
 
@@ -388,7 +388,7 @@ Optionally, you can pass the URL parameter `all-forms`:
 - when omitted or set to `false` (which was the behavior before `all-forms` was supported)
     - Only forms to which the user has "access" are returned.
     - If the user has access as per `form-builder-permissions.xml`, then all form definitions are returned.
-        - [SINCE Orbeon Forms 2022.1], this logic is ignored if `ignore-admin-permissions` is set to `true`.
+        - [\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md), this logic is ignored if `ignore-admin-permissions` is set to `true`.
     - Otherwise:
         - `library` form definitions are excluded 
         - forms which have permissions defined and for which the user has no permissions at all are excluded
@@ -396,7 +396,7 @@ Optionally, you can pass the URL parameter `all-forms`:
 
 #### Filtering by date
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md)
 
 Optionally, you can pass the URL parameter `modified-since`:
 
@@ -411,7 +411,7 @@ For example:
 
 #### Ignoring admin permissions
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md)
 
 Optionally, you can pass the URL parameter `ignore-admin-permissions`:
 

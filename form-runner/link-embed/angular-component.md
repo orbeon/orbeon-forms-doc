@@ -2,7 +2,7 @@
 
 ## Availability
 
-- [SINCE Orbeon Forms 2022.1.6, 2023.1.1]
+- \[SINCE [Orbeon Forms 2022.1.6](../../release-notes/orbeon-forms-2022.1.6.md), [2023.1.1](../../release-notes/orbeon-forms-2023.1.1.md)\]
 - This is an [Orbeon Forms PE](https://www.orbeon.com/download) feature.
 - The Angular component is available from [the npm package registry](https://www.npmjs.com/package/@orbeon/angular).
 

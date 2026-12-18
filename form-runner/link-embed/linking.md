@@ -162,7 +162,7 @@ The following table lists the most common status codes you might encounter when 
 | 403         | The user is not authorized to access the requested page. Or, with Orbeon Forms versions prior to 2022.1.5, this can also be returned if the application server session has expired.            |
 | 404         | The requested page was not found. This is typically the case when you request a page that doesn't exist, for example if you use an incorrect path or refer to a non-existing form.            |
 | 413         | The request was too large. This can happen when the user uploads a file that is too large.                                                                                                    |
-| 440         | From Orbeon Forms 2022.1.5 and newer. The application server session has expired. This can happen after periods of inactivity on the user's part.                                           |
+| 440         | From [Orbeon Forms 2022.1.5](../../release-notes/orbeon-forms-2022.1.5.md) and newer. The application server session has expired. This can happen after periods of inactivity on the user's part.                                           |
 | 500         | An error occurred on the server. Check the Orbeon log files for details of the error.                                                                                                         |
 | 503         | Service unavailable. This is only returned by Orbeon Forms for an XHR request that is a retry, if the original request is still running. The operation will likely be retried.                |
 
@@ -195,7 +195,7 @@ However, more status codes can be returned for service requests than for pages. 
 | 409         | There is a conflict with the current state of the resource. This is only used when checking form definition versions.                                                              |
 | 410         | The resource is gone. This is only used when reading from the database and we know that the resource has been deleted.                                                             |
 | 423         | The resource is locked. This is only used by the Lease feature.                                                                                                                    |
-| 440         | From Orbeon Forms 2022.1.5 and newer. The application server session has expired. This can happen after periods of inactivity on the user's part.                                |
+| 440         | From [Orbeon Forms 2022.1.5](../../release-notes/orbeon-forms-2022.1.5.md) and newer. The application server session has expired. This can happen after periods of inactivity on the user's part.                                |
 | 500         | An error occurred on the server. Check the Orbeon log files for details of the error.                                                                                              |
 
 ## Generating links automatically

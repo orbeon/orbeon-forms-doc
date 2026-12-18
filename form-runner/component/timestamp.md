@@ -85,7 +85,7 @@ The timezone formats are the following:
 
 The format described above allows placing the date or time first, and choosing the middle separator.
 
-As of Orbeon Forms 2025.1.1, there is no UI to specify the date format, but the `output-format` attribute on the `<fr:timestamp>` component allows overriding the default format on a per-component basis.
+As of [Orbeon Forms 2025.1.1](../../release-notes/orbeon-forms-2025.1.1.md), there is no UI to specify the date format, but the `output-format` attribute on the `<fr:timestamp>` component allows overriding the default format on a per-component basis.
 
 ### Field width
 

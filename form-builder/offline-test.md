@@ -2,7 +2,7 @@
 
 ## Availability
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
 
 ## Rationale
 
@@ -13,7 +13,7 @@ Since its inception, Orbeon Forms has had a hybrid architecture for forms:
 
 This architecture has benefits, such as protecting the confidentiality of internal data that never leaves the server.
 
-This is still the case with Orbeon Forms 2021.1, however we made lots of internal changes to support running Form Runner in a pure JavaScript environment, and we sometimes refer to this mode as the "Offline mode", even though it doesn't always imply being offline. This should, however, in the future, allow running forms entirely offline, as well as embedded within mobile apps.
+This is still the case with [Orbeon Forms 2021.1](../release-notes/orbeon-forms-2021.1.md), however we made lots of internal changes to support running Form Runner in a pure JavaScript environment, and we sometimes refer to this mode as the "Offline mode", even though it doesn't always imply being offline. This should, however, in the future, allow running forms entirely offline, as well as embedded within mobile apps.
 
 For API details, see [Form Runner offline embedding API](../form-runner/link-embed/offline-embedding-api.md).
 
@@ -30,7 +30,7 @@ When you do this:
 
 From the user's perspective, this works almost exactly like the "Test" button which has always been present in Form Builder.
 
-As of Orbeon Forms 2023.1, there are limitations, including the following:
+As of [Orbeon Forms 2023.1](../release-notes/orbeon-forms-2023.1.md), there are limitations, including the following:
 
 * The APIs to compile and embed forms are not fully documented.
 * Some controls are not fully supported, including the Formatted Text Area as well as attachment controls.

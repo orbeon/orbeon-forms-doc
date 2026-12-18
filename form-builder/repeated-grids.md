@@ -44,7 +44,7 @@ _NOTE: Since Orbeon Forms 4.8, these settings (correctly) apply to the entire gr
 
 ![Basic Settings and Formulas](images/fb-grid-settings-basic.webp)
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 These settings also apply to non-repeated grids.
 

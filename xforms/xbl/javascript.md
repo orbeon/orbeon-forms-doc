@@ -34,7 +34,7 @@ To include a companion JavaScript file, use the `<xbl:script>` element directly 
 
 ### With Orbeon Forms 2022.1.1 and newer 
 
-[SINCE Orbeon Forms 2022.1.1]
+[\[SINCE Orbeon Forms 2022.1.1\]](../../release-notes/orbeon-forms-2022.1.1.md)
 
 The first parameter to `declareCompanion()` must match the component's binding name, for example:
 
@@ -45,7 +45,7 @@ The first parameter to `declareCompanion()` must match the component's binding n
     - pass `foo|bar`
     - you place the JavaScript file under `/xbl/foo/bar/bar.js`
 
-The second parameter to `declareCompanion()` can either be a JavaScript object that acts as the *prototype* for the companion class, or (and this is new with Orbeon Forms 2022.1.1) it can also be a [JavaScript *class*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) instead of a prototype. Note that this must not be an *instance* of the class (so don't use `new`), but the class itself. For example:
+The second parameter to `declareCompanion()` can either be a JavaScript object that acts as the *prototype* for the companion class, or (and this is new with [Orbeon Forms 2022.1.1](../../release-notes/orbeon-forms-2022.1.1.md)) it can also be a [JavaScript *class*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) instead of a prototype. Note that this must not be an *instance* of the class (so don't use `new`), but the class itself. For example:
 
 ```javascript
 (function() {
@@ -159,10 +159,10 @@ The second parameter to `declareCompanion()` is a JavaScript object that acts as
 
 ### With Orbeon Forms 4.10 and earlier
 
-[DEPRECATED SINCE Orbeon Forms 2022.1]
-[REMOVED IN Orbeon Forms 2025.1]
+[\[DEPRECATED SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
+[\[REMOVED IN Orbeon Forms 2025.1\]](../../release-notes/orbeon-forms-2025.1.md)
 
-In the JavaScript file corresponding to your component, you declared a companion class using `declareClass()`. This approach, along with the `instance()` static method, was removed in Orbeon Forms 2025.1 and no longer works:
+In the JavaScript file corresponding to your component, you declared a companion class using `declareClass()`. This approach, along with the `instance()` static method, was removed in [Orbeon Forms 2025.1](../../release-notes/orbeon-forms-2025.1.md) and no longer works:
 
 ```javascript
 (function() {
@@ -208,14 +208,14 @@ Whether you use the `declareCompanion()` method or the `declareClass()` method, 
 - adds a `container` property
     - This points to the outermost container HTML element associated with the component.
     - In your JavaScript code, you can refer to `this.container` to retrieve this element.
-    - [SINCE Orbeon Forms 2022.1.1] We recommend you use a JavaScript class's constructor instead, which is directly passed that container element. 
+    - [\[SINCE Orbeon Forms 2022.1.1\]](../../release-notes/orbeon-forms-2022.1.1.md) We recommend you use a JavaScript class's constructor instead, which is directly passed that container element. 
 - adds or overrides (if present) the `init()` and `destroy()` methods
     - This provides finer internal control over these lifecycle methods.
     - The overridden methods call your own `init()` and `destroy()` methods if present.
     - In general, you don't have to worry about this. However, you shouldn't call `init()` and `destroy()` yourself in any case. 
 - adds a static `instance()` factory method to the class
-    - [SINCE Orbeon Forms 2022.1.1] This was present for backward compatibility only. Use `instanceForControl()` instead.
-    - [SINCE Orbeon Forms 2025.1] This backward compatibility was removed.
+    - [\[SINCE Orbeon Forms 2022.1.1\]](../../release-notes/orbeon-forms-2022.1.1.md) This was present for backward compatibility only. Use `instanceForControl()` instead.
+    - [\[SINCE Orbeon Forms 2025.1\]](../../release-notes/orbeon-forms-2025.1.md) This backward compatibility was removed.
 
 For example, if you know you have an input field with the class `acme-my-input` inside your component, you get the HTML element corresponding to that input with the following jQuery:
 
@@ -260,8 +260,8 @@ Note that a component can be created on the server, and receive the `xforms-enab
 
 ### With Orbeon Forms 4.10 and earlier
 
-[DEPRECATED SINCE Orbeon Forms 2022.1]
-[REMOVED IN Orbeon Forms 2025.1]
+[\[DEPRECATED SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
+[\[REMOVED IN Orbeon Forms 2025.1\]](../../release-notes/orbeon-forms-2025.1.md)
 
 With Orbeon Forms 4.10 and earlier, you obtained the class using the JavaScript namespaces you declared alongside the class, and directly called the `instance()` factory function:
 
@@ -313,7 +313,7 @@ The XForms engine calls this method:
 	```
     This allows the XForms engine to know when it is safe to call `xformsGetValue()` after a new value has been set.
 
-[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 In addition to a jQuery deferred object (with a `done()` method), you can also return a JavaScript `Promise` object (with a `then()` method). The latter is the recommended way since JavaScript promises are implemented natively by all major browsers (except IE 11, but Orbeon Forms includes a polyfill for IE 11). 
 
@@ -328,7 +328,7 @@ The XForms engine calls this method when:
 
 ### External value serialization/deserialization
 
-[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 By default, the external value exchanged with the client is identical to the storage value of the component.
 
@@ -411,7 +411,7 @@ It is *not* called just after the control is initialized.
 
 ## Read-only parameters
 
-[UNTIL Orbeon Forms 2021.1]
+[\[UNTIL Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 So your JavaScript can access the current value of parameters and be notified when their value changes, include the `oxf:/oxf/xslt/utils/xbl.xsl` XSL file, and call the `xxbl:parameter()` function for each parameter, as in:
 

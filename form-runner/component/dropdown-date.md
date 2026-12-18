@@ -28,7 +28,7 @@ For backward compatibility, a value can be an XPath expression, as follows:
 * The value is evaluated as an AVT. If the result is castable as an integer, the value is used as an integer.
 * The value is evaluated as an XPath expression.
 
-Starting Orbeon Forms 2020.1, dynamic values should be written as AVTs and not plain XPath expressions.
+Starting [Orbeon Forms 2020.1](../../release-notes/orbeon-forms-2020.1.md), dynamic values should be written as AVTs and not plain XPath expressions.
 
 Form Builder offers an option in the "Control Settings" dialog. The following example shows how to set the first available year as the current year, and the last available year as 10 years from the current year.
 

@@ -62,7 +62,7 @@ But Orbeon Forms is able to produce that header as well, whether just for testin
 </context-param>
 ```
 
-With Orbeon Forms 2022.1 and earlier, the entry is an `<init-param>` of the `orbeon-form-runner-auth-servlet-filter` filter instead:
+With [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md) and earlier, the entry is an `<init-param>` of the `orbeon-form-runner-auth-servlet-filter` filter instead:
 
 ```xml
 <init-param>

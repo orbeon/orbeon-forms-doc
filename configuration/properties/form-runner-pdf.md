@@ -40,7 +40,7 @@ Example:
 
 If the form contains a `customer-id` field, the PDF filename will be the value of that field followed by `.pdf`. If the field is blank, the default, random id filename is used, as if the property had not been specified.
 
-[SINCE Orbeon Forms 2022.1 and 2021.1.5]
+\[SINCE [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md) and [2021.1.5](../../release-notes/orbeon-forms-2021.1.5.md)\]
 
 The property has the following default:
 
@@ -96,7 +96,7 @@ a[href] {
 
 ## Avoiding fields being cut across pages
 
-[SINCE Orbeon Forms 2020.1.5] When a field can be partially, but not entirely, shown at the bottom of a page, instead of showing part of the field on one page and part on the other page ("cutting" the field), it is often better to move that field along with its label to the next page. However, in some cases, when the field contains a lot of text, moving the whole field to the next page means that the "previous page" ends up with a lot of blank space, which is a suboptimal use of the page, and can even be confusing.
+[\[SINCE Orbeon Forms 2020.1.5\]](../../release-notes/orbeon-forms-2020.1.5.md) When a field can be partially, but not entirely, shown at the bottom of a page, instead of showing part of the field on one page and part on the other page ("cutting" the field), it is often better to move that field along with its label to the next page. However, in some cases, when the field contains a lot of text, moving the whole field to the next page means that the "previous page" ends up with a lot of blank space, which is a suboptimal use of the page, and can even be confusing.
 
 So Orbeon Forms implements the following heuristic in cases where the whole field can't fit on the current page: if the field's content is "short", the whole field is pushed to the next page, and if the content is "longer" the field is "cut", with part of the field on one page, and part on the next page. The threshold separating what is considered to be "short" and "longer" is defined with the following property, in the number of characters, and the default value is 512.
 
@@ -145,7 +145,7 @@ The PDF button is always enabled, allowing users to generate a PDF for the curre
 
 ## Automatic PDF page size and orientation
 
-[SINCE Orbeon Forms 2019.2]
+[\[SINCE Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
 
 Available page orientations:
 
@@ -176,7 +176,7 @@ These can also be configured for a particular form in Form Builder's Form Settin
 
 ### Calculations in readonly modes
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 See the [`oxf.fr.detail.readonly.disable-calculate` property](form-runner-detail-page.md#calculations-in-readonly-modes).
 

@@ -14,9 +14,9 @@ This page is also accessible directly from the [Landing page](landing-page.md).
 
 ## Availability and compatibility
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
-Until Orbeon Forms 2021.1, this page was combined with the [Forms Admin page](forms-admin-page.md) under the name [Home page](home-page.md) and accessible at the path `/fr/`. Starting with Orbeon Forms 2022.1, the Home page is replaced with separate Published Forms and Forms Admin pages at paths `/fr/forms` and `/fr/admin`. The `/fr/` path now reaches the [Landing page](landing-page.md).
+Until [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md), this page was combined with the [Forms Admin page](forms-admin-page.md) under the name [Home page](home-page.md) and accessible at the path `/fr/`. Starting with [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md), the Home page is replaced with separate Published Forms and Forms Admin pages at paths `/fr/forms` and `/fr/admin`. The `/fr/` path now reaches the [Landing page](landing-page.md).
 
 ## Permissions
 
@@ -28,7 +28,7 @@ The page shows a table with the following data:
 
 * Each line shows only forms that are _published and available_.
 * For each form, the app name, form name and title in the current language are shown.
-* The form version is also shown. \[SINCE Orbeon Forms 2020.1]
+* The form version is also shown. [\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 * You can navigate to the form's Summary, New or View page, depending on permissions, by clicking on a line.
 * Forms are sorted by last modification time.
 * Libraries are never shown in this view.

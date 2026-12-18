@@ -40,7 +40,7 @@ When deploying the form, section templates appear like regular editable sections
 
 ![Section templates in Form Runner](../form-runner/images/fr-section-template.webp)
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
 
 In Form Builder, the inserted section templates show, at the top, the following information:
 
@@ -86,13 +86,13 @@ Actions involving controls in a given section are automatically included with th
 
 ### Cross-section actions
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
 
 When editing a library form, you can define actions involving controls present in more than one section. For example, you can define an action that sets the value of a control in one section based on the value of a control in another section, and that is triggered by the activation of a button that is in a third section.
 
 However, when using sections from the library in a form, nothing prevents you from only including one of the sections. What should then happen with cross-section actions?
 
-With Orbeon Forms 2021.1, there is limited support for this kind of scenario. For each section template:
+With [Orbeon Forms 2021.1](../release-notes/orbeon-forms-2021.1.md), there is limited support for this kind of scenario. For each section template:
 
 1. Orbeon Forms gathers actions that:
    * can update at least one control of the current section (for example with "Set control value" result)
@@ -108,7 +108,7 @@ Limitations:
 * In general, an action can update controls in multiple sections. If that's the case, then that action will be included in all sections that include the controls that are updated by the action. This means that the action and associated service can run more than once.
 * If a section template includes cross-section actions, and the related sections are all included in the destination form, they will be automatically connected. If a section is missing, however, then the behavior might be unexpected. It is up to the form author to ensure that the resulting form includes the required section templates.
 
-\[SINCE Orbeon Forms 2022.1.2]
+[\[SINCE Orbeon Forms 2022.1.2\]](../release-notes/orbeon-forms-2022.1.2.md)
 
 Actions and related listeners using the [Action Syntax](/form-builder/actions-syntax.md) are also included in section templates.
 
@@ -135,7 +135,7 @@ Note that when you publish your form, the section templates _currently_ loaded i
 
 ## Versioning of section templates
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 When [versioning](../form-runner/feature/versioning.md) is available:
 

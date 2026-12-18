@@ -62,7 +62,7 @@ The page you do the embedding from must:
 </filter-mapping>
 ```
 
-[\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md) If you are using Orbeon Forms 2023.1 or newer, and are running a servlet container that uses the Jakarta Servlet API (e.g. Tomcat 10+, WildFly 27+), you need to use the `org.orbeon.oxf.fr.embedding.servlet.JakartaServletFilter` servlet filter class instead of `org.orbeon.oxf.fr.embedding.servlet.ServletFilter`.
+[\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md) If you are using [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md) or newer, and are running a servlet container that uses the Jakarta Servlet API (e.g. Tomcat 10+, WildFly 27+), you need to use the `org.orbeon.oxf.fr.embedding.servlet.JakartaServletFilter` servlet filter class instead of `org.orbeon.oxf.fr.embedding.servlet.ServletFilter`.
 
 And here is an example of embedding a form from a JSP page:
 
@@ -119,7 +119,7 @@ You can pass information about the current user to Orbeon Forms through headers.
         name="oxf.fr.authentication.method"
         value="header"/>
     ```
-2.  \[SINCE Orbeon Forms 2020.1] You need to enable [sticky authentication headers](../access-control/users.md#when-to-set-the-headers), adding:
+2.  [\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md) You need to enable [sticky authentication headers](../access-control/users.md#when-to-set-the-headers), adding:
 
     ```xml
     <property

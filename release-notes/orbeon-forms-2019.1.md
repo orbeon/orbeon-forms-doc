@@ -54,7 +54,7 @@ Since Orbeon Forms 2018.2, "Calculated Value" fields show as gray fields by defa
 This version makes further improvements to this change of appearance, as many users use "Calculated Value" fields not just as calculated values, but as a way to output text in various circumstances. We added:
 
 * an option to allow choosing "Calculated Value" fields with a border ("full") or without a border ("minimal"). This change is also available with [Orbeon Forms 2018.2.3](https://blog.orbeon.com/2019/05/orbeon-forms-201823-pe.html).
-* a global setting to allow changing the default across the board. By default, the global setting is configured to follow backward compatibility. This change has been made available to Orbeon Forms 2018.2.4. Forms use the following default:
+* a global setting to allow changing the default across the board. By default, the global setting is configured to follow backward compatibility. This change has been made available to [Orbeon Forms 2018.2.4](orbeon-forms-2018.2.4.md). Forms use the following default:
   * _Prior to_ Orbeon Forms 2018.2: "minimal" appearance.
   * _Starting with_ Orbeon Forms 2018.2: "full" appearance.
 

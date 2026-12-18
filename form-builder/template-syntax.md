@@ -13,7 +13,7 @@ Templates apply to:
   * Label
   * Hint
   * Help Message
-  * Explanatory Text \[SINCE Orbeon Forms 2019.1]
+  * Explanatory Text [\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 ## Templates
 
@@ -40,7 +40,7 @@ The following options are available for each template parameter:
   * **All Control Values:** the value of all form controls.
     * This is only available for the email body.
     * This is experimental as of Orbeon Forms 2018.1.
-  * **Links** \[SINCE Orbeon Forms 2020.1]
+  * **Links** [\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
     * Links are available for the following:
       * Email Body
       * Label
@@ -66,7 +66,7 @@ A template may omit references to any or all template parameters.
 
 ## Links
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 Links are intended to point to some Orbeon Forms pages or resources (namely, the PDF file). The end user might see such links in explanatory text and email bodies, in particular.
 

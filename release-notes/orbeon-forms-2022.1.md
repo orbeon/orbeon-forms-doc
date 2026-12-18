@@ -298,7 +298,7 @@ With this release, Form Runner now automatically migrates forms at runtime to us
 Specifically, with plain XForms:
 
 * `xf:input` fields bound to an `xs:date`, `xs:time`, or `xs:dateTime` node don't work and show plain input fields instead.
-* `fr:date`, which worked outside of Form Runner with Orbeon Forms 2021.1, currently doesn't work.
+* `fr:date`, which worked outside of Form Runner with [Orbeon Forms 2021.1](orbeon-forms-2021.1.md), currently doesn't work.
 
 We plan to add support for the new date picker in plain XForms in a future point release. If you are using plain XForms and not Form Builder/Form Runner, we don't recommend upgrading until backward compatibility is added.
 
@@ -340,7 +340,7 @@ Although we do not recommend it, it is possible to change the default back to HT
 
 ### "Show in email subject" no longer supported
 
-The ability to mark a field as "Show in email subject", as highlighted in the screenshot below, taken from Orbeon Forms 2021.1, is no longer supported. Instead, you can specify what the subject of the email should be in the Email Settings dialog, and use template parameters to add the value of fields to the subject of the email.
+The ability to mark a field as "Show in email subject", as highlighted in the screenshot below, taken from [Orbeon Forms 2021.1](orbeon-forms-2021.1.md), is no longer supported. Instead, you can specify what the subject of the email should be in the Email Settings dialog, and use template parameters to add the value of fields to the subject of the email.
 
 ![Show in email subject from Orbeon Forms 2021.1](images/email-show-in-email-subject.png)
 

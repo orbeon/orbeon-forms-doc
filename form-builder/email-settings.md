@@ -3,7 +3,7 @@
 ## Availability
 
 * \[SINCE Orbeon Forms 2018.1] Email Settings dialog in the Form Builder enabling form authors to configure an email template for the current form.
-* \[SINCE Orbeon Forms 2022.1] Enhanced Email Settings dialog, with support for multiple email templates, as shown in the screenshots below.
+* [\[SINCE Orbeon Forms 2022.1\]](../release-notes/orbeon-forms-2022.1.md) Enhanced Email Settings dialog, with support for multiple email templates, as shown in the screenshots below.
 * This is an Orbeon Forms PE feature.
 
 ## Purpose
@@ -12,7 +12,7 @@ The dialog allows you to configure the content of emails sent by Orbeon Forms. Y
 
 ## Multiple email templates
 
-\[SINCE Orbeon Forms 2022.1] You can have as many email templates per form as you'd like. This enables you to create different templates, for various languages, or have a template to inform users their data has been received and another template to email the person who needs to process the data. Additionally, if your form is used to implement a workflow, you can have different templates: for example, to notify a user that their request has been accepted or rejected. This opens up numerous possibilities for implementing workflows with Orbeon Forms.
+[\[SINCE Orbeon Forms 2022.1\]](../release-notes/orbeon-forms-2022.1.md) You can have as many email templates per form as you'd like. This enables you to create different templates, for various languages, or have a template to inform users their data has been received and another template to email the person who needs to process the data. Additionally, if your form is used to implement a workflow, you can have different templates: for example, to notify a user that their request has been accepted or rejected. This opens up numerous possibilities for implementing workflows with Orbeon Forms.
 
 ![Email Settings dialog](images/fb-email-settings-dialog.webp)
 

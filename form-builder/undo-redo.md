@@ -18,7 +18,7 @@ You can undo most operations which change important aspects of the form:
 
 ## Keyboard shortcuts
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 You can use keyboard shortcuts to undo and redo operations.
 

@@ -49,7 +49,7 @@ The "Reload Toolbox" icon or button reloads all the components in the toolbox. A
 * The [section templates](section-templates.md) libraries update.
 * [Section templates](section-templates.md) used in your form also update to their latest published version.
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 * The list of all available (published) _versions_ of section templates is updated.
 * The currently-selected versions of section templates, if still available, are updated to reflect their latest published version.
@@ -88,7 +88,7 @@ Pressing this button inserts a new repeated grid into the form. The grid is inse
 
 See also [Repeated grids](repeated-grids.md).
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 You can also switch a regular grid to be repeated. See [Repeat settings](repeat-settings.md).
 
@@ -124,7 +124,7 @@ To add a control to your form, simply click on the control. The following insert
 
 Once a form control is inserted into the form, you can drag it to a different grid cell in the form: simply click on the arrow icon that shows when you hover over the grid cell, and drag it to the new location.
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../release-notes/orbeon-forms-2022.1.md)
 
 You can also drag a control directly from the toolbox to a grid cell in the form.
 
@@ -219,7 +219,7 @@ _NOTE: The "Scrollable List" control is deprecated since Orbeon Forms 2016.1 and
 | Name                          | Description                                                                                                                                                                                                                                                                        |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Single File Attachment**    | <p>- file which can be attached to the form at design time or at runtime<br>- the file can also be replaced or downloaded once attached</p>                                                                                                                                        |
-| **Multiple File Attachments** | <p>- [SINCE Orbeon Forms 2020.1]<br>- files which can be attached to the form at design time or at runtime<br>- the files can also be replaced or downloaded once attached</p>                                                                                                     |
+| **Multiple File Attachments** | <p>- [\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)<br>- files which can be attached to the form at design time or at runtime<br>- the files can also be replaced or downloaded once attached</p>                                                                                                     |
 | **Image Attachment**          | <p>- image which can be attached to the form at design time or at runtime<br>- the image can also be changed at runtime once attached</p>                                                                                                                                          |
 | **Image**                     | <p>- image attached to the form at design time<br>- it is not possible to change the image at runtime</p>                                                                                                                                                                          |
 | **Image Annotation**          | <p>- image which can be attached to the form at design time or at runtime<br>- the image can then be annotated with graphic objects<br>- see also the <a href="https://blog.orbeon.com/2013/08/new-image-annotation-control.html">blog post</a><br>- SINCE Orbeon Forms 2016.3</p> |

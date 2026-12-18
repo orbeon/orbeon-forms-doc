@@ -257,7 +257,7 @@ In this example, the handler will catch events that happen not only in the curre
 
 This is an advanced feature and should be used wisely. It is used in Orbeon Forms by the error summary (`fr:error-summary`) and by Form Builder.
 
-[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 `xxf:phantom="true"` handlers can be placed within repeats. This was not previously allowed.
 

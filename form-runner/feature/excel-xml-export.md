@@ -32,7 +32,7 @@ You can export using an "Excel Export" or "XML Export" button from the following
 
 ### Exporting from the Form Builder Detail page
 
-With Form Builder, the Excel Export button is available by default. You can control its availability with the following property, by adding the `excel-export` button token. We show here the default value of this property for Orbeon Forms 2023.1:
+With Form Builder, the Excel Export button is available by default. You can control its availability with the following property, by adding the `excel-export` button token. We show here the default value of this property for [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md):
 
 ```xml
 <property as="xs:string"  name="oxf.fr.detail.buttons.orbeon.builder">
@@ -140,7 +140,7 @@ Multiple-selection controls require entering the values as a space-separated lis
 
 ### Limitations
 
-As available in Orbeon Forms 2021.1, the new Excel export feature has the following limitations:
+As available in [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md), the new Excel export feature has the following limitations:
 
 * The 24-column mode is not supported.
 * Dynamic lists of choices (for example dynamic dropdowns) are not supported.

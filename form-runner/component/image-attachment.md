@@ -34,7 +34,7 @@ This component dispatches the following events following the enclosed upload con
 
 ## Image transformation
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 The component can transform the uploaded image. The following attributes control the transformation:
 

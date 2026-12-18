@@ -25,7 +25,7 @@ With the built-in relational provider, some features are not available for all d
 
 ## Older database support
 
-Support for the eXist database was deprecated since Orbeon Forms 2019.1 and removed since Orbeon Forms 2023.1.
+Support for the eXist database was deprecated since [Orbeon Forms 2019.1](../../release-notes/orbeon-forms-2019.1.md) and removed since [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md).
 
 ## See also 
 

@@ -116,7 +116,7 @@ See also [the `oxf.fr.detail.warn-when-data-unsafe` property](../../../configura
 
 ## set-workflow-stage
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../../release-notes/orbeon-forms-2020.1.md)
 
 * parameters
   * `name`: the new workflow stage (is an XPath value template)
@@ -137,11 +137,11 @@ Navigate to an external page via client-side `GET`.
   * `property`: specifies a property containing the URL to navigate to
   * by default, try to guess based on the parameter
   * `target`
-    * SINCE Orbeon Forms 2019.1
+    * SINCE [Orbeon Forms 2019.1](../../../release-notes/orbeon-forms-2019.1.md)
     * where to display the location
     * `_self|_blank` or name of the browsing context
   * `show-progress`
-    * \[SINCE Orbeon Forms 2022.1]
+    * [\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md)
     * Boolean indicating whether to keep the loading indicator while the navigation is in progress
     * Optional, if missing defaults to `false`
     * Can be an XPath Value Template
@@ -181,7 +181,7 @@ In most cases you'll want to use this action in conjunction with [`navigate`](ac
     * `message`: message to show (is an XPath value template)
     * `html`: [\[SINCE Orbeon Forms 2023.1\]](../../../release-notes/orbeon-forms-2023.1.md) `"true"` if the message is HTML (default is `"false"`)
     * `resource`: resource key pointing to the message
-    * `appearance`: \[SINCE Orbeon Forms 2021.1] This parameter is optional. If present, the value must be either `dialog` or `ephemeral`. If missing, `dialog` is implied.
+    * `appearance`: [\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md) This parameter is optional. If present, the value must be either `dialog` or `ephemeral`. If missing, `dialog` is implied.
       * `dialog`: the message is shown in a modal dialog
       * `ephemeral`: the message is shown as an ephemeral notification
 
@@ -271,7 +271,7 @@ Depending on the value of the parameter, it generates a view of the current form
   * With Chrome, IE, and Edge the PDF or TIFF will show in a new window.
   * With Safari and Firefox the PDF or TIFF will show in the current window.
 
-\[SINCE Orbeon Forms 2021.1.3]
+[\[SINCE Orbeon Forms 2021.1.3\]](../../../release-notes/orbeon-forms-2021.1.3.md)
 
 Two new formats are supported:
 
@@ -407,7 +407,7 @@ This action changes the mode of the current page. For more information, see the 
 
 ### `edit-to-new`
 
-\[SINCE Orbeon Forms 2023.1.4]
+[\[SINCE Orbeon Forms 2023.1.4\]](../../../release-notes/orbeon-forms-2023.1.4.md)
 
 * If possible, switch the Detail page's URL from `edit` mode to `new` mode.
 * This also creates a fresh document id.
@@ -419,7 +419,7 @@ This action changes the mode of the current page. For more information, see the 
 
 * `captcha`:
   * [\[SINCE Orbeon Forms 2024.1\]](../../../release-notes/orbeon-forms-2024.1.md) This action is no longer needed, and running it has no effect.
-  * \[UNTIL Orbeon Forms 2023.1] Trigger the captcha.
+  * [\[UNTIL Orbeon Forms 2023.1\]](../../../release-notes/orbeon-forms-2023.1.md) Trigger the captcha.
 * `collapse-all`: Collapse all sections (when not using the wizard view).
 * `expand-all`: Expand all sections (when not using the wizard view).
 * `expand-invalid`: \[SINCE Orbeon Forms 2018.1] This action expands all the sections that contain an error. Out-of-the-box, this action is used by the `require-valid` process, in turn called when validating data, say before save, so users can see all the sections that contain an error.

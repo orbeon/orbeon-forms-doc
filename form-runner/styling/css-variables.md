@@ -103,7 +103,7 @@ Between the values of a theme and those of its bases, at the same step, the valu
 
 The built-in themes and the CSS produced for the properties of a theme implement this order with [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), declared in this order: `orbeon-theme`, `orbeon-properties`, `orbeon-theme-variants`, and `orbeon-properties-variants`. [Custom CSS files](css.md#adding-your-own-css-files) are not in a layer, so they take precedence over CSS in layers.
 
-If the CSS file of the theme doesn't put its values in the `orbeon-theme` layer, for example a CSS file of your own made from the `theme.less` of Orbeon Forms 2025.1, Orbeon Forms writes the values of the theme outside of any layer, so that they still apply. It does the same if it can't read the CSS file, for example because another site serves it. The order above is then not guaranteed.
+If the CSS file of the theme doesn't put its values in the `orbeon-theme` layer, for example a CSS file of your own made from the `theme.less` of [Orbeon Forms 2025.1](../../release-notes/orbeon-forms-2025.1.md), Orbeon Forms writes the values of the theme outside of any layer, so that they still apply. It does the same if it can't read the CSS file, for example because another site serves it. The order above is then not guaranteed.
 
 To get the order above, make your CSS file from the `theme.less` of a built-in theme of [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), which uses the layers.
 

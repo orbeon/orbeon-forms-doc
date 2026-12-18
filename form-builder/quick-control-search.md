@@ -2,7 +2,7 @@
 
 ## Availability
 
-* Quick control search: \[SINCE Orbeon Forms 2021.1\]
+* Quick control search: [\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
 * Quick-insert command palette & empty-cell `+` picker: [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
 ## Rationale

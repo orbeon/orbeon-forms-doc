@@ -8,18 +8,18 @@ The `email` action sends an email with optionally XML form data, attachments, an
 
 ## Parameters
 
-- [SINCE Orbeon Forms 2022.1] `template`: Optional name of the email template to use.
+- [\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md) `template`: Optional name of the email template to use.
 - PDF parameters (when a rendered PDF version of the form is attached to the email):
     - `use-pdf-template`: whether to use a PDF template, if the form has any. Defaults to `true`.
-    - [DEPRECATED SINCE Orbeon Forms 2025.1.3] `pdf-template-name`: name of the PDF template to use. Use `pdf-template-names` instead.
-    - [SINCE Orbeon Forms 2025.1.3] `pdf-template-names`: space-separated list of PDF template names. One PDF is attached for each name, in the order given. See [Multiple PDF attachments](#multiple-pdf-attachments) below.
+    - [\[DEPRECATED SINCE Orbeon Forms 2025.1.3\]](../../../release-notes/orbeon-forms-2025.1.3.md) `pdf-template-name`: name of the PDF template to use. Use `pdf-template-names` instead.
+    - [\[SINCE Orbeon Forms 2025.1.3\]](../../../release-notes/orbeon-forms-2025.1.3.md) `pdf-template-names`: space-separated list of PDF template names. One PDF is attached for each name, in the order given. See [Multiple PDF attachments](#multiple-pdf-attachments) below.
     - `pdf-template-lang`: language of the PDF template to use.
 - [\[SINCE Orbeon Forms 2023.1\]](/release-notes/orbeon-forms-2023.1.md) `data-format-version`: The data format version for the XML data, if included as email attachment.
   - `4.0.0`: the default (which matches the backward compatibility format of the data, as stored in the database)
   - `4.8.0`
   - `2019.1.0`
 - [\[SINCE Orbeon Forms 2023.1\]](/release-notes/orbeon-forms-2023.1.md) `match`: The behavior to use when multiple templates are found. Can be `first` (default) or `all`. If `all`, then all matching templates are used (i.e. one email per template is sent). If `first`, then only the first matching template is used.
-- [SINCE Orbeon Forms 2024.1.1] `s3-store`: If `true`, email attachments are stored in an S3 bucket in addition to being sent via email. If `false` or absent, attachments are only sent via email. See [S3 storage](/form-runner/feature/s3.md) for more information about how to use this feature.
+- [\[SINCE Orbeon Forms 2024.1.1\]](../../../release-notes/orbeon-forms-2024.1.1.md) `s3-store`: If `true`, email attachments are stored in an S3 bucket in addition to being sent via email. If `false` or absent, attachments are only sent via email. See [S3 storage](/form-runner/feature/s3.md) for more information about how to use this feature.
 - `lang`: Optional language override for email template selection. If not provided, the current form language is used.
 
 ## Configuration properties
@@ -40,7 +40,7 @@ When an email is sent, the following algorithm is used to determine what templat
 
 ## Multiple PDF attachments
 
-[SINCE Orbeon Forms 2025.1.3]
+[\[SINCE Orbeon Forms 2025.1.3\]](../../../release-notes/orbeon-forms-2025.1.3.md)
 
 When a form has several PDF templates, the `pdf-template-names` parameter attaches several PDFs to the same email, one per template name. Names are separated by spaces, and the PDFs are attached in the order given:
 

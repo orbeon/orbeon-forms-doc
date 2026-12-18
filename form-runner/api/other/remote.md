@@ -2,7 +2,7 @@
 
 ## Availability
 
-[SINCE Orbeon Forms 2025.1]
+[\[SINCE Orbeon Forms 2025.1\]](../../../release-notes/orbeon-forms-2025.1.md)
 
 This is an Orbeon Forms PE feature.
 

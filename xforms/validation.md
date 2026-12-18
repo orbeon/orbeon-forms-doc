@@ -300,7 +300,7 @@ This type checks that the value is well-formed XML:
 
 Note that this checks the string value of the node, which means that the node must contain _escaped_ XML.
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 The `xxf:XML` capitalization is supported and preferred, for consistency with `xxf:XPath2ValueTemplate`.
 
@@ -318,7 +318,7 @@ This type checks that the value is well-formed XPath 2.0. Any variable used by t
 
 _NOTE: In both these cases, Orbeon Forms checks for the required MIP: if it evaluates to `false()` and the value is the empty string, then the instance data node is considered valid. This is contrary to XForms 1.1 but follows XForms 2.0._
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 The `xxf:XPath2` capitalization is supported and preferred, for consistency with `xxf:XPath2ValueTemplate`.
 
@@ -328,7 +328,7 @@ The `xxf:XPath2` capitalization is supported and preferred, for consistency with
 
 ### xxf:XPath2ValueTemplate type
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 This type checks that the value is a well-formed XPath 2.0 value template. Any variable used by the expression is assumed to be in scope:
 

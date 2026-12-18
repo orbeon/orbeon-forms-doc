@@ -49,7 +49,7 @@ With Orbeon Forms 2018.2.2 and earlier, with some versions of WildFly, a `jboss-
 </jboss-deployment-structure>
 ```
 
-Orbeon Forms 2018.2.3 and later, as well as Orbeon Forms 2019.1, already include this descriptor.
+Orbeon Forms 2018.2.3 and later, as well as [Orbeon Forms 2019.1](../release-notes/orbeon-forms-2019.1.md), already include this descriptor.
 
 ## Set up a JDBC datasource
 

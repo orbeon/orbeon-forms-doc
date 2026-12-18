@@ -33,7 +33,7 @@ The following buttons are predefined and associated with the processes of the sa
 
 In fact all buttons except the `pdf` and `tiff` buttons can do the same tasks if they are configured appropriately! But by default the buttons above are preconfigured to do different tasks, for convenience.
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md)
 
 The `save-draft` button is replaced by `save-progress`. The button label is also renamed to say "Save Progress" instead of "Save Draft" by default. The reason for this renaming is that it reflects the intention better, and reduces confusion with the word "draft" also used for autosave drafts.
 
@@ -41,7 +41,7 @@ The `save-draft` button remains for backward compatibility. By default, it calls
 
 We recommend that you review whether you have customized the `save-draft` process and/or button resources in your `properties-local.xml` and update them to the new name as needed.
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md)
 
 The `wizard-toc` button is included automatically by default when the wizard is configured with a separate table of contents.
 

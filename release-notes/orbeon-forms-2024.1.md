@@ -111,7 +111,7 @@ For more, see also the [Variable completion in formulas](https://www.orbeon.com/
 
 ### Landing page improvements
 
-The Orbeon Forms Landing page, introduced with Orbeon Forms 2022.1, now allows you to show cards showing the latest data for specific forms that you configure. This gives you quick access to your important data.
+The Orbeon Forms Landing page, introduced with [Orbeon Forms 2022.1](orbeon-forms-2022.1.md), now allows you to show cards showing the latest data for specific forms that you configure. This gives you quick access to your important data.
 
 <figure><img src="../form-runner/images/landing-form-data-card.png" alt=""><figcaption><p>Landing page with cards</p></figcaption></figure>
 
@@ -159,7 +159,7 @@ Previously, a [Lease](../form-runner/feature/lease.md) was only supported for pu
 
 ### Keyboard shortcuts
 
-With Orbeon Forms 2023.1.3, we had already added a number of keyboard shortcuts in Form Builder (see [the "Improved Keyboard Shortcuts" blog post](https://www.orbeon.com/2024/07/keyboard-shortcuts)).
+With [Orbeon Forms 2023.1.3](orbeon-forms-2023.1.3.md), we had already added a number of keyboard shortcuts in Form Builder (see [the "Improved Keyboard Shortcuts" blog post](https://www.orbeon.com/2024/07/keyboard-shortcuts)).
 
 With this release, we have added more keyboard shortcuts, including shortcuts to enter specific form controls. This can greatly accelerate how power users create forms.
 

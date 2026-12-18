@@ -2,7 +2,7 @@
 
 ## Availability
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
 
 ## How to test PDF production
 

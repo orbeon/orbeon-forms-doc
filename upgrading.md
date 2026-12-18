@@ -24,7 +24,7 @@ Finally, let us know if you have any question or encounter any issue while upgra
 
 ### Maintenance updates
 
-Orbeon Forms maintenance updates, for example Orbeon Forms 2024.1.1 or 2023.1.7, contain important bug-fixes but typically no new major features (in some rare cases, minor features can be introduced). We recommend you install the latest maintenance release for the version of Orbeon Forms you are using. 
+Orbeon Forms maintenance updates, for example [Orbeon Forms 2024.1.1](release-notes/orbeon-forms-2024.1.1.md) or 2023.1.7, contain important bug-fixes but typically no new major features (in some rare cases, minor features can be introduced). We recommend you install the latest maintenance release for the version of Orbeon Forms you are using. 
 
 ### Major releases
 
@@ -32,14 +32,14 @@ Major releases contain new features and bug-fixes. In some cases, bug-fixes cann
 
 The only sure way to keep up to date is to eventually update to a newer major version of Orbeon Forms. We acknowledge that upgrading, while it should always be smooth, comes with some risks, as with any software upgrade.
 
-You can reduce that risk by *not upgrading* to the first published major release, and wait until a later dot release. For example, if you are using Orbeon Forms 2023.1.7, instead of immediately upgrading to Orbeon Forms 2024.1, wait until Orbeon Forms 2024.1.1 or 2024.1.2 is available.  
+You can reduce that risk by *not upgrading* to the first published major release, and wait until a later dot release. For example, if you are using [Orbeon Forms 2023.1.7](release-notes/orbeon-forms-2023.1.7.md), instead of immediately upgrading to [Orbeon Forms 2024.1](release-notes/orbeon-forms-2024.1.md), wait until [Orbeon Forms 2024.1.1](release-notes/orbeon-forms-2024.1.1.md) or 2024.1.2 is available.  
 
 ## Where do bug-fixes go?
 
 The way we handle fixes, generally, is as follows:
 
-- All new fixes go into the branch for the next major version of Orbeon Forms (for example, Orbeon Forms 2025.1).
-- Most fixes (as opposed to new features) go into the previous major version of Orbeon Forms as well (for example Orbeon Forms 2024.1), and are released as a dot release at a later time (for example Orbeon Forms 2024.1.3).
+- All new fixes go into the branch for the next major version of Orbeon Forms (for example, [Orbeon Forms 2025.1](release-notes/orbeon-forms-2025.1.md)).
+- Most fixes (as opposed to new features) go into the previous major version of Orbeon Forms as well (for example [Orbeon Forms 2024.1](release-notes/orbeon-forms-2024.1.md)), and are released as a dot release at a later time (for example [Orbeon Forms 2024.1.3](release-notes/orbeon-forms-2024.1.3.md)).
 - Some important fixes are backported to earlier versions of Orbeon Forms (for example 2022.1.x) at Orbeon's discretion.
 - For Gold support customers, we backport certain features to customer branches on demand. But the more time passes between versions, the harder and riskier it becomes to backport fixes. This is because the codebase is more likely to change over time.
 

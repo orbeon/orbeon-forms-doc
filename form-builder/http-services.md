@@ -24,7 +24,7 @@ The "Definition" tab allows you to set the basic service parameters:
 
 * **Service Name**
   * This is the name of the service, as seen by Form Builder. Must start with a letter, and may not contain spaces.
-  * \[SINCE Orbeon Forms 2020.1] The service can be renamed, and actions that use the service are automatically updated.
+  * [\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md) The service can be renamed, and actions that use the service are automatically updated.
 * **Resource URL**
   * `HTTP` or `HTTPS` URL to which the service must be called.
   *   The value is an XPath Value Template, which means that the URL can be dynamic. For example, with Orbeon Forms 2018.1's `fr:control-string-value()` function:
@@ -119,7 +119,7 @@ Make sure to select `HTML Form` in the `Serialization` dropdown, otherwise the U
 The "Advanced" tab allows you to set advanced service parameters:
 
 * **Service Response has Binary Content**
-  * \[SINCE Orbeon Forms 2020.1]
+  * [\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
   * Check this if you know that the service returns binary content, such as an image. This is necessary if the [`<fr:control-setattachment>`](actions-syntax.md#setting-the-value-of-an-attachment-control) action makes use of the response.
 * **HTTP Authentication**
   * Whether to use HTTP Basic authentication.
@@ -152,7 +152,7 @@ This helps you troubleshoot the service call.
 
 ### XML view of JSON responses
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
 
 When the service response is in JSON format, you can view the JSON response _translated into XML_ following [XForms 2.0](https://www.w3.org/community/xformsusers/wiki/XForms_2.0#External_JSON_values).
 
@@ -170,7 +170,7 @@ Once your service is defined, the "Save" button saves it to the form. You can co
 
 You can delete a saved service using the "Remove" button.
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 Orbeon Forms warns you if there are existing actions that refer to the service.
 

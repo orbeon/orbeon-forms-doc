@@ -24,7 +24,7 @@ You use the date component like a regular input field, for example:
 
 ### Week start day
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 The `week-start-day` parameter allows you to specify the first day of the week:
 
@@ -42,7 +42,7 @@ This is unspecified by default:
 
 ### Output format
 
-\[SINCE Orbeon Forms 2023.1.4]
+[\[SINCE Orbeon Forms 2023.1.4\]](../../release-notes/orbeon-forms-2023.1.4.md)
 
 The Date component adds an `output-format` parameter. This parameter can be used to override the global property at the control level, the form level, or via `properties-local.xml` with the following property:
 
@@ -98,7 +98,7 @@ See also the [native time picker](time.md#native-time-picker).
 
 ### Today's highlight
 
-\[UNTIL Orbeon Forms 2024.1], today's date was not highlighted in the datepicker. [\[SINCE Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md), today's date is highlighted by default. You can disable this behavior by setting the following property.
+[\[UNTIL Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md), today's date was not highlighted in the datepicker. [\[SINCE Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md), today's date is highlighted by default. You can disable this behavior by setting the following property.
 
 ```xml
 <property 

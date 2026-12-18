@@ -29,7 +29,7 @@ The persistence proxy is responsible for:
 * passing the request to the persistence provider
 * handling the response from the persistence provider
 
-SINCE Orbeon Forms 2023.1, the persistence proxy is also responsible for most of the logic for:
+SINCE [Orbeon Forms 2023.1](../../../release-notes/orbeon-forms-2023.1.md), the persistence proxy is also responsible for most of the logic for:
 
 * versioning
 * permission checks
@@ -51,11 +51,11 @@ Orbeon Forms ships (or shipped) with the following built-in persistence provider
     * `db2`: DB2
     * `sqlite`: SQLite
 * eXist XML database
-  * Support for eXist is deprecated since Orbeon Forms 2019.1 and removed with Orbeon Forms 2023.1. Therefore, this provider is not discussed further in this document.
+  * Support for eXist is deprecated since [Orbeon Forms 2019.1](../../../release-notes/orbeon-forms-2019.1.md) and removed with [Orbeon Forms 2023.1](../../../release-notes/orbeon-forms-2023.1.md). Therefore, this provider is not discussed further in this document.
 
 ### Custom persistence providers
 
-Before Orbeon Forms 2023.1, it was already possible to implement your own persistence implementation. However, it was difficult to implement some features, including:
+Before [Orbeon Forms 2023.1](../../../release-notes/orbeon-forms-2023.1.md), it was already possible to implement your own persistence implementation. However, it was difficult to implement some features, including:
 
 * versioning
 * permission checks
@@ -125,7 +125,7 @@ There is one case where handling of drafts is different. Consider the following 
 
 For these reasons, a `PUT` or `DELETE` of `data` or `draft` XML (but not attachments) must start by force-deleting (that is deleting without leaving a trace of the data in the database) any draft data XML and attachments associated with the given document id, in the database or store handled by the provider. This logic is implemented by the built-in relational provider.
 
-_NOTE: As of Orbeon Forms 2023.1.4, the provider is expected to implement this logic. This may change in later versions of Orbeon Forms, where the persistence proxy may handle this logic and issue the force-delete with a separate call on the provider. This would be less efficient for the provider, but easier to implement._
+_NOTE: As of [Orbeon Forms 2023.1.4](../../../release-notes/orbeon-forms-2023.1.4.md), the provider is expected to implement this logic. This may change in later versions of Orbeon Forms, where the persistence proxy may handle this logic and issue the force-delete with a separate call on the provider. This would be less efficient for the provider, but easier to implement._
 
 #### Revisions
 
@@ -142,7 +142,7 @@ This doesn't apply to:
 * attachments
 * draft form data
 
-_NOTE: Nothing prevents applying revision history to form data attachments. However, as of Orbeon Forms 2023.1.4, this is not a requirement of persistence providers, as attachments are `PUT` only once by Form Runner._
+_NOTE: Nothing prevents applying revision history to form data attachments. However, as of [Orbeon Forms 2023.1.4](../../../release-notes/orbeon-forms-2023.1.4.md), this is not a requirement of persistence providers, as attachments are `PUT` only once by Form Runner._
 
 This means that, when doing a `PUT` or `DELETE` of form data, the provider must keep older revisions of that data. The built-in relational provider uses a last modification date (`last_modified_time`) to identify revisions. It also uses a separate table (`orbeon_i_current`) which identifies the current data to improve performance.
 
@@ -191,14 +191,14 @@ In addition, a `GET`/`HEAD` request should support the `last-modified-time` URL 
   * if the persistence provider doesn't support versioning, it can ignore this value
     * in such a case, the proxy will pass `1` as the version number
 * `Orbeon-Created-Existing`
-  * \[SINCE Orbeon Forms 2023.1.4]
+  * [\[SINCE Orbeon Forms 2023.1.4\]](../../../release-notes/orbeon-forms-2023.1.4.md)
   * millisecond-resolution ISO format date/time with the data's created date, if we are updating an existing resource
   * for example: `2024-07-17T21:52:11.611Z`
   * for `PUT`/`DELETE` requests
   * if present, the provider should use this to set the resource's original creation date/time
   * this value is obtained by the persistence proxy by calling `HEAD` or `GET` on the provider before calling `PUT` or `DELETE`
 * `Orbeon-Username-Existing`
-  * \[SINCE Orbeon Forms 2023.1.4]
+  * [\[SINCE Orbeon Forms 2023.1.4\]](../../../release-notes/orbeon-forms-2023.1.4.md)
   * for example: `hsimpson`
   * can be blank or missing
   * original username of the user who created the data, if we are updating an existing resource
@@ -206,7 +206,7 @@ In addition, a `GET`/`HEAD` request should support the `last-modified-time` URL 
   * if present, the provider should use this to set the resource's original creation username
   * this value is obtained by the persistence proxy by calling `HEAD` or `GET` on the provider before calling `PUT` or `DELETE`
 * `Orbeon-Group-Existing`
-  * \[SINCE Orbeon Forms 2023.1.4]
+  * [\[SINCE Orbeon Forms 2023.1.4\]](../../../release-notes/orbeon-forms-2023.1.4.md)
   * for example: `orbeon-user`
   * can be blank or missing
   * original group of the user who created the data, if we are updating an existing resource

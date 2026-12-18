@@ -57,7 +57,7 @@ For an example, see [Adding support for a value](tutorial.md#adding-support-for-
 
 ### Formatted value
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 When the `value` mode is present, the component also has an associated _formatted value_. By default, this formatted value is based on the datatype of the bound item. Like `xf:output`, the following properties are used to format the value:
 
@@ -147,7 +147,7 @@ The value of the attribute must be the id of a nested XForms control or a nested
 
 For examples, see [some of the Orbeon Forms XBL components](https://github.com/orbeon/orbeon-forms/tree/master/form-runner/jvm/src/main/resources/xbl/orbeon).
 
-\[SINCE Orbeon Forms 2019.1]
+[\[SINCE Orbeon Forms 2019.1\]](../../release-notes/orbeon-forms-2019.1.md)
 
 You can now specify custom label, hint, help and alerts individually using `-` and `+` prefixes and the LHHA name as suffix. For example to remove the custom alert and keep its standard handling:
 

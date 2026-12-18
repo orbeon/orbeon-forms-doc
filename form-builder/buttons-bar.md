@@ -39,7 +39,7 @@ By default, the bar includes the following buttons:
 * **"Save"**:
   * Save, but don't publish, the in-progress form definition
 
-The buttons are configurable with the `oxf.fr.detail.buttons.orbeon.builder` property. The default value is, for Orbeon Forms 2023.1 PE:
+The buttons are configurable with the `oxf.fr.detail.buttons.orbeon.builder` property. The default value is, for [Orbeon Forms 2023.1 PE](../release-notes/orbeon-forms-2023.1.md):
 
 ```xml
 <property as="xs:string" name="oxf.fr.detail.buttons.orbeon.builder">

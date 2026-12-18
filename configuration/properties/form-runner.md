@@ -137,7 +137,7 @@ For more details, see [Language selection at runtime](/form-runner/feature/local
 
 ## Timezone
 
-[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)
 
 The Summary and Home pages display timestamps showing the created and last modified dates of forms and data.
 
@@ -159,7 +159,7 @@ You can configure an explicit timezone to display these timestamps:
 
 If the property is blank (the default), the Java environment's default timezone is used.
 
-[UNTIL Orbeon Forms 2020.1]
+[\[UNTIL Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 The Java environment's default timezone is used.
 
@@ -201,11 +201,11 @@ The property value is a JSON array containing one or more server configuration o
 
 Each remote server object supports the following fields:
 
-- `name` (optional): [SINCE Orbeon Forms 2025.1] A unique identifier for the remote server, used by the API. If not specified, the server can only be accessed through the UI.
+- `name` (optional): [\[SINCE Orbeon Forms 2025.1\]](../../release-notes/orbeon-forms-2025.1.md) A unique identifier for the remote server, used by the API. If not specified, the server can only be accessed through the UI.
 - `label` (required): A human-readable label displayed in the Forms Admin page UI.
 - `url` (required): The base URL of the remote Orbeon Forms instance (without trailing slash)
-- `ui-access` (optional): [SINCE Orbeon Forms 2025.1] Whether the server is accessible from the Forms Admin page UI. Defaults to `true`.
-- `api-access` (optional): [SINCE Orbeon Forms 2025.1] Whether the server is accessible via the Remote server APIs. Defaults to `false`.
+- `ui-access` (optional): [\[SINCE Orbeon Forms 2025.1\]](../../release-notes/orbeon-forms-2025.1.md) Whether the server is accessible from the Forms Admin page UI. Defaults to `true`.
+- `api-access` (optional): [\[SINCE Orbeon Forms 2025.1\]](../../release-notes/orbeon-forms-2025.1.md) Whether the server is accessible via the Remote server APIs. Defaults to `false`.
 
 ### Authentication on the remote server
 
@@ -255,7 +255,7 @@ Whether to show the Orbeon Forms version at the bottom.
 
 With this property, you can set the default logo URI. This logo appears on the Summary, Detail and Home pages for a given form. You can omit (or comment out) this property or set its value to the empty string if you don't want a default logo at all.
 
-[SINCE Orbeon Forms 2024.1.1] When the URI ends with `.svg`, Orbeon Forms generates markup that implements a fallback strategy - it first attempts to load the SVG version, then automatically falls back to a PNG version (using the same path but with `.png` extension) if SVG is not supported by the renderer. In practice, this means browsers will display the SVG version, while PDF generation will use the PNG version.
+[\[SINCE Orbeon Forms 2024.1.1\]](../../release-notes/orbeon-forms-2024.1.1.md) When the URI ends with `.svg`, Orbeon Forms generates markup that implements a fallback strategy - it first attempts to load the SVG version, then automatically falls back to a PNG version (using the same path but with `.png` extension) if SVG is not supported by the renderer. In practice, this means browsers will display the SVG version, while PDF generation will use the PNG version.
 
 ```xml
 <property as="xs:anyURI"  name="oxf.fr.default-logo.uri.*.*">
@@ -413,7 +413,7 @@ After setting these properties, make sure to restart your application server, as
 
 ### Resources for XBL components
 
-\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), Orbeon Forms 2025.1.3\]
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), [Orbeon Forms 2025.1.3](../../release-notes/orbeon-forms-2025.1.3.md)\]
 
 Form Runner components implemented using XBL (such as [Attachment](/form-runner/component/attachment.md) or [Content Filter](/form-runner/component/content-filter.md)) sometimes define localizable resources. You can override these resources using properties.
 
@@ -589,7 +589,7 @@ By default, grids in your forms are rendered using the modern [CSS grid layout](
 
 #### Older versions (before Orbeon Forms 2022.1)
 
-Before Orbeon Forms 2022.1, grids were rendered using HTML tables by default. This was because older browsers, in particular IE11, provided only limited support for CSS grids. Starting with Orbeon Forms 2020.1.7 and 2021.1.1, anticipating the drop of IE11 support, you could opt in to use CSS grid layout by setting the following property. For more details on grid rendering in different versions, see the [Grids CSS documentation](/form-runner/styling/grids.md).
+Before [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md), grids were rendered using HTML tables by default. This was because older browsers, in particular IE11, provided only limited support for CSS grids. Starting with Orbeon Forms 2020.1.7 and 2021.1.1, anticipating the drop of IE11 support, you could opt in to use CSS grid layout by setting the following property. For more details on grid rendering in different versions, see the [Grids CSS documentation](/form-runner/styling/grids.md).
 
 ```xml
 <property

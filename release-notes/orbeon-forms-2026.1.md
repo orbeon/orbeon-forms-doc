@@ -394,7 +394,7 @@ A dedicated web **[Configuration page](../configuration/configuration-ui.md)** l
 
 ### Relational database upgrade
 
-Between Orbeon Forms 2025.1 and 2026.1, you need to upgrade the database schema. For details, see [Relational database schema](../form-runner/persistence/relational-db-schema.md).
+Between [Orbeon Forms 2025.1](orbeon-forms-2025.1.md) and 2026.1, you need to upgrade the database schema. For details, see [Relational database schema](../form-runner/persistence/relational-db-schema.md).
 
 In addition, for existing multilingual forms in Form Builder to show language-specific titles and descriptions on the Form Builder Summary page and in the New Form template picker ([#8192](https://github.com/orbeon/orbeon-forms/issues/8192)), reindex Form Builder data (either via the [reindexing service](../form-runner/api/persistence/reindexing.md) for `orbeon/builder` version `1`, or via a full reindex).
 

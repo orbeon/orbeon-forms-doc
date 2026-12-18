@@ -2,7 +2,7 @@
 
 ## Availability
 
-* \[SINCE Orbeon Forms 2020.1]
+* [\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 * The Form Runner JavaScript Embedding API is a PE feature.
 
 ## Rationale
@@ -42,7 +42,7 @@ If your users are authenticated, you'll probably also want Orbeon Forms to know 
 
 ### Option 2: Cross-origin
 
-\[SINCE Orbeon Forms 2022.1.5]
+[\[SINCE Orbeon Forms 2022.1.5\]](../../release-notes/orbeon-forms-2022.1.5.md)
 
 #### Cross-origin deployment
 
@@ -57,7 +57,7 @@ For the Orbeon Forms server to respond with the appropriate CORS headers, and to
    * If your container implements the Servlet 5.0 API (or later), like Tomcat 10 (and later):
      * Use [`urlrewritefilter-5.1.3.jar`](https://repo1.maven.org/maven2/org/tuckey/urlrewritefilter/5.1.3/urlrewritefilter-5.1.3.jar).
      * Using version 4.x of the UrlRewriteFilter will result in the error `java.lang.NoClassDefFoundError: javax/servlet/Filter` because it is designed for containers that implement the Servlet 4.0 API (or earlier).
-     * Orbeon Forms has supported such containers since Orbeon Forms 2023.1.
+     * Orbeon Forms has supported such containers since [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md).
 2.  Edit the `WEB-INF/web.xml` to add the following `<filter>` and `<filter-mapping>`.
 
     ```xml
@@ -139,9 +139,9 @@ ORBEON.fr.API.embedForm(
 | headers     | Yes               | [Headers](https://developer.mozilla.org/en-US/docs/Web/API/Headers) | `new Headers({ 'Foo': 'bar' })` | Additional HTTP headers; see point 2 below                    |
 
 1. The `documentId` parameter is mandatory for modes other than `new`, and must be `undefined` when the mode is `new`. For `new`, if you don't need to pass any of the parameters after `documentId`, you can just omit the `documentId` and all subsequent parameters in your call to `ORBEON.fr.API.embedForm()`; otherwise, you must explicitly pass `undefined` as the value of `documentId`.
-2. The `headers` parameter is supported \[SINCE Orbeon Forms 2021.1.1]. You can also access the value of such headers in the form you're embedding with the function [`xxf:get-request-header()`](../../xforms/xpath/extension-http.md#xxfget-request-header).
+2. The `headers` parameter is supported [\[SINCE Orbeon Forms 2021.1.1\]](../../release-notes/orbeon-forms-2021.1.1.md). You can also access the value of such headers in the form you're embedding with the function [`xxf:get-request-header()`](../../xforms/xpath/extension-http.md#xxfget-request-header).
 
-\[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
 `embedForm()` returns a JavaScript `Promise` object. This allows you to know when the embedding has succeeded or failed. For example:
 
@@ -183,7 +183,7 @@ ORBEON.fr.API.destroyForm(container);
 
 If you want to replace a form A shown in a given container by another form B, you can just do so by calling `ORBEON.fr.API.embedForm()` a second time for form B, and don't need to explicitly first call `destroyForm()`.
 
-\[SINCE Orbeon Forms 2022.1] Like `embedForm()`, `destroyForm()` returns a JavaScript `Promise` object. See the above section about `embedForm()` for more information about how to use the returned `Promise`.
+[\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md) Like `embedForm()`, `destroyForm()` returns a JavaScript `Promise` object. See the above section about `embedForm()` for more information about how to use the returned `Promise`.
 
 ## HTML example
 

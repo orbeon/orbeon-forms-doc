@@ -89,7 +89,7 @@ These workflow stages appear in:
 - visibility and readonly conditions for form sections and buttons
 - processes, which can test on the current stage and update the stage as needed
 
-_NOTE: As of Orbeon Forms 2025.1, there is no central location for the workflow stages. Processes just use them._ 
+_NOTE: As of [Orbeon Forms 2025.1](../../release-notes/orbeon-forms-2025.1.md), there is no central location for the workflow stages. Processes just use them._ 
 
 ### 3. Roles and conditions
 

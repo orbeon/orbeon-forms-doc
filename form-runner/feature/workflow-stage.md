@@ -2,7 +2,7 @@
 
 ## Availability
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../../release-notes/orbeon-forms-2020.1.md)
 
 ## Introduction
 

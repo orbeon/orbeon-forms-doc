@@ -50,7 +50,7 @@ The following parameters can be used:
 - <a name="send_parameter_content"></a>`content`:
     - `xml` to send the XML data (default)
     - `metadata` to send form metadata, see [details](#sending-form-metadata) [SINCE Orbeon Forms 4.7]
-    - `attachments` to send form data attachments [SINCE Orbeon Forms 2022.1]
+    - `attachments` to send form data attachments [\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md)
     - `pdf` to send the PDF binary, see [details](#sending-a-pdf-binary) [SINCE Orbeon Forms 2016.2]
     - `tiff` to send the TIFF binary, see [details](#sending-a-tiff-binary) [SINCE Orbeon Forms 2016.2]
     - `pdf-url` to send the PDF URL, see [details](#sending-a-pdf-url)
@@ -58,7 +58,7 @@ The following parameters can be used:
 
 - <a name="send_parameter_data-format-version"></a>`data-format-version` [SINCE Orbeon Forms 4.8]:
     - `edge`: send the data in the latest internal format
-    - `2019.1.0`: send the data in the Orbeon Forms 2019.1-compatible format [SINCE Orbeon Forms 2019.1]
+    - `2019.1.0`: send the data in the [Orbeon Forms 2019.1](../../../release-notes/orbeon-forms-2019.1.md)-compatible format [\[SINCE Orbeon Forms 2019.1\]](../../../release-notes/orbeon-forms-2019.1.md)
     - `4.8.0`: send the data in the Orbeon Forms 4.8-compatible format
     - `4.0.0`: send the data in the Orbeon Forms 4.0-compatible format (the default)
 - <a name="send_parameter_parameters"></a>`parameters`: name of parameters sent to the service end point, in addition to the
@@ -119,7 +119,7 @@ The following parameters can be used:
     
 - <a name="send_parameter_headers"></a>`headers`:
 
-    [SINCE Orbeon Forms 2019.2]
+    [\[SINCE Orbeon Forms 2019.2\]](../../../release-notes/orbeon-forms-2019.2.md)
 
     - specifies one or more custom HTTP headers to add to the HTTP request
     - a single header has the usual HTTP format:
@@ -236,7 +236,7 @@ The full URL is composed of:
     - `noscript`: whether the noscript mode was in use [SINCE Orbeon Forms 4.6]
         - *NOTE: Starting with Orbeon Forms 2018.1, this always returns `false`.*
     - `process`: unique process id for the currently running process [SINCE Orbeon Forms 4.7]
-    - `workflow-stage`: the current workflow stage associated with the data, as returned by the [`fr:workflow-stage-value()`](/xforms/xpath/extension-form-runner.md#fr-workflow-stage-value) function [SINCE Orbeon Forms 2021.1]
+    - `workflow-stage`: the current workflow stage associated with the data, as returned by the [`fr:workflow-stage-value()`](/xforms/xpath/extension-form-runner.md#fr-workflow-stage-value) function [\[SINCE Orbeon Forms 2021.1\]](../../../release-notes/orbeon-forms-2021.1.md)
 
 Example:
 
@@ -353,7 +353,7 @@ Here is an example of `send` process which sends XML data to a service, followed
 
 ## Sending attachments and multiple items
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md)
 
 You can send multiple items in a single `send` request. In this case, the items are sent using a multipart request (with a `Content-Type: multipart/related` header). This allows the recipient of the request to access all the items without performing multiple requests.
 

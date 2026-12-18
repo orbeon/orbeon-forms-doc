@@ -118,16 +118,16 @@ This property is used to create a private key used for encryption. You must chan
   value="CHANGE THIS PASSWORD"/>
 ```
 
-As of Orbeon Forms 2021.1, this property is used for:
+As of [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md), this property is used for:
 
-* [Field-level encryption](../../form-builder/field-level-encryption.md) *(until Orbeon Forms 2022.1; since Orbeon Forms 2023.1, [`oxf.fr.field-encryption.password`](../../form-builder/field-level-encryption.md) is used instead)*
+* [Field-level encryption](../../form-builder/field-level-encryption.md) *(until [Orbeon Forms 2022.1](../../release-notes/orbeon-forms-2022.1.md); since [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md), [`oxf.fr.field-encryption.password`](../../form-builder/field-level-encryption.md) is used instead)*
 * [Orbeon Forms version encryption](../advanced/javascript-css-assets.md#oxf.xforms.resources.encode-version) for cached assets URLs
   * if `oxf.xforms.resources.encode-version` is `true`, which is the default
 * [Upload events encryption](https://github.com/orbeon/orbeon-forms/issues/4624)
 * [Hashes for the `metadata` format](../../form-runner/advanced/buttons-and-processes/actions-form-runner-send.md#sending-form-metadata)
 * Hashing internal upload URLs to protect against tampering
 * Form data encryption for the ["Test PDF"](../../form-builder/pdf-test.md) feature
-  * SINCE Orbeon Forms 2021.1
+  * SINCE [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md)
 * The [XForms `hmac()` function](https://www.w3.org/TR/xforms11/#fn-hmac)
 * Fallback root key for [encrypted database configuration secrets](../advanced/secrets.md) when [`oxf.crypto.root.key`](#oxf.crypto.root.key) is not set
   * [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
@@ -250,8 +250,8 @@ Higher strength encryption is usually not enabled by default in the JVM. See [Ja
 
 This property specifies the default hash algorithm. The default is:
 
-* Until Orbeon Forms 2022.1.2: `SHA1`
-* Since Orbeon Forms 2022.1.3 and 2023.1: `SHA-256`
+* Until [Orbeon Forms 2022.1.2](../../release-notes/orbeon-forms-2022.1.2.md): `SHA1`
+* Since [Orbeon Forms 2022.1.3](../../release-notes/orbeon-forms-2022.1.3.md) and 2023.1: `SHA-256`
 
 ```xml
 <property
@@ -379,7 +379,7 @@ Default:
 
 ### Caching
 
-[\[SINCE Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md) The `oxf.http.service.cache-headers` property is new in Orbeon Forms 2024.1. The `oxf.http.page.cache-headers` property existed previously but was not publicly documented.
+[\[SINCE Orbeon Forms 2024.1\]](../../release-notes/orbeon-forms-2024.1.md) The `oxf.http.service.cache-headers` property is new in [Orbeon Forms 2024.1](../../release-notes/orbeon-forms-2024.1.md). The `oxf.http.page.cache-headers` property existed previously but was not publicly documented.
 
 Orbeon Forms allows you to control the value of the `Cache-Control` HTTP caching header it sets in HTTP responses. For pages, i.e. the HTML sent to the browsers for your forms, the default value allows browsers to cache the page but requires the browser to revalidate the cached content with the server. For services, like APIs provided by Form Runner, caching is disabled. You can change these defaults with the following properties.
 
@@ -552,7 +552,7 @@ This property can easily be commented out for deployment, or placed in `properti
 
 ### Test recipient
 
-Configure a test recipient email address for all email processors. This global property when specified overrides all the other SMTP recipient configurations for all email processors. \[SINCE Orbeon Forms 2024.1.1] If this property is specified, CC and BCC recipients are also ignored.
+Configure a test recipient email address for all email processors. This global property when specified overrides all the other SMTP recipient configurations for all email processors. [\[SINCE Orbeon Forms 2024.1.1\]](../../release-notes/orbeon-forms-2024.1.1.md) If this property is specified, CC and BCC recipients are also ignored.
 
 ```xml
 <property
@@ -579,7 +579,7 @@ _NOTE: You don't usually need to modify this property and the default location f
 
 ### oxf.log4j2-config
 
-\[SINCE Orbeon Forms 2021.1, 2020.1.6, 2019.2.4, 2019.1.2, 2018.2.5, 2018.1.4]
+\[SINCE [Orbeon Forms 2021.1](../../release-notes/orbeon-forms-2021.1.md), [2020.1.6](../../release-notes/orbeon-forms-2020.1.6.md), [2019.2.4](../../release-notes/orbeon-forms-2019.2.4.md), [2019.1.2](../../release-notes/orbeon-forms-2019.1.2.md), [2018.2.5](../../release-notes/orbeon-forms-2018.2.5.md), [2018.1.4](../../release-notes/orbeon-forms-2018.1.4.md)\]
 
 |                             |                                                          |
 | --------------------------- | -------------------------------------------------------- |

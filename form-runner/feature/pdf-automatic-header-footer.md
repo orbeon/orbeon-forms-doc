@@ -11,7 +11,7 @@ By default, Form Runner produces automatic PDF files with the following header a
 
 <figure><img src="../images/pdf-header-footer.png" alt="" width="75%"><figcaption><p>PDF output with header and footer</p></figcaption></figure>
 
-Starting Orbeon Forms 2023.1, headers and footers are entirely configurable, and you can control exactly what is shown in all six header or footer positions:
+Starting [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md), headers and footers are entirely configurable, and you can control exactly what is shown in all six header or footer positions:
 
 * Header left
 * Header center

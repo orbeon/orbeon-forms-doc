@@ -338,7 +338,7 @@ ORBEON.xforms.Document.setValue(
 )
 ```
 
-NOTE: For dropdowns created with Form Builder, the API does not provide direct support as of Orbeon Forms 2019.1. You can do it with the following JavaScript:
+NOTE: For dropdowns created with Form Builder, the API does not provide direct support as of [Orbeon Forms 2019.1](../../../release-notes/orbeon-forms-2019.1.md). You can do it with the following JavaScript:
 
 ```javascript
 ORBEON.xforms.Document.setValue(
@@ -355,7 +355,7 @@ Prefer using first the `getForm()` function, and then, on the object returned, t
 
 ## Telling whether the form data is safe
 
-[SINCE Orbeon Forms 2019.2]
+[\[SINCE Orbeon Forms 2019.2\]](../../../release-notes/orbeon-forms-2019.2.md)
 
 ```javascript
 ORBEON.fr.API.isFormDataSafe(
@@ -458,7 +458,7 @@ type PageChangeEvent = {
 
 ### Listening for Error Summary navigation
 
-[SINCE Orbeon Forms 2022.1]
+[\[SINCE Orbeon Forms 2022.1\]](../../../release-notes/orbeon-forms-2022.1.md)
 
 For analytics purposes, it can be useful to capture when the user is interacting with the Error Summary.
 

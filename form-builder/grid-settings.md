@@ -12,7 +12,7 @@ See [Section and grid settings](container-settings.md).
 
 ### Number of Grid Columns
 
-\[SINCE Orbeon Forms 2020.1]
+[\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)
 
 Orbeon Forms introduced a [12-column layout](form-area.md#the-12-column-layout) with Orbeon Forms 2017.2.
 
@@ -28,7 +28,7 @@ When going from 12 to 24 columns, the grid cells positions and widths are adjust
 
 ### Number of Grid Rows
 
-\[SINCE Orbeon Forms 2021.1]
+[\[SINCE Orbeon Forms 2021.1\]](../release-notes/orbeon-forms-2021.1.md)
 
 The dialog shows the current number of grid rows. This is the "static" number of grid rows, independently of the number of grid repetitions in the case of repeated grids.
 

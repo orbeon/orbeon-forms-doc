@@ -37,7 +37,7 @@ A menu is available to perform operations on or around a line. Not all operation
 * Move Down
   * When allowed, move the current repetition one level below.
 * Clear Line
-  * \[SINCE Orbeon Forms 2019.2]
+  * [\[SINCE Orbeon Forms 2019.2\]](../../release-notes/orbeon-forms-2019.2.md)
   * Clear or reset all the values in the current repetition.&#x20;
 * Remove Line
   * When allowed, remove the current repetition.

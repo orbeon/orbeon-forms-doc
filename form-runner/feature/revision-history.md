@@ -8,7 +8,7 @@
 
 Each time Form Runner saves data to the database, it saves a new _revision_ of the data. Each revision of the data has an associated timestamp.
 
-Until Orbeon Forms 2023.1, the revision history was only accessible through the database, for [auditing purposes](../persistence/auditing.md), or for restoring an older version manually. Starting with Orbeon Forms 2023.1, Form Runner provides a user interface to access the revision history of a given form data.
+Until [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md), the revision history was only accessible through the database, for [auditing purposes](../persistence/auditing.md), or for restoring an older version manually. Starting with [Orbeon Forms 2023.1](../../release-notes/orbeon-forms-2023.1.md), Form Runner provides a user interface to access the revision history of a given form data.
 
 Note that this feature is distinct from [form definition versioning](versioning.md), which regards the versioning of published form definitions.
 
