@@ -24,16 +24,16 @@ Enable Form Runner MCP either in the [Configuration page](../configuration/confi
 ```xml
 <property
     as="xs:boolean"
-    name="oxf.fr.mcp.enable"
+    name="oxf.fr.mcp.runner.enable"
     value="true"/>
 <property
     as="xs:boolean"
-    name="oxf.fr.mcp.token.enable"
+    name="oxf.fr.mcp.runner.token.enable"
     value="true"/>
 <property
     as="xs:integer"
     name="oxf.fr.mcp.token.validity"
-    value="525600"/>
+    value="10080"/>
 <property
     as="xs:string"
     name="oxf.fr.mcp.token.password"
@@ -44,10 +44,10 @@ Enable Form Runner MCP either in the [Configuration page](../configuration/confi
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `oxf.fr.mcp.enable` | `xs:boolean` | `false` | Enables the `/fr/mcp/runner` MCP server endpoint. |
-| `oxf.fr.mcp.token.enable` | `xs:boolean` | `true` | Enables signed bearer token authentication for Form Runner MCP. |
-| `oxf.fr.mcp.token.validity` | `xs:integer` | `525600` | Default token validity duration in minutes (default: 1 year). |
-| `oxf.fr.mcp.token.password` | `xs:string` | `""` | Secret used to sign and verify MCP tokens. Managed as an encrypted secret in the Configuration page. Changing it revokes previously issued tokens. |
+| `oxf.fr.mcp.runner.enable` | `xs:boolean` | `false` | Enables the `/fr/mcp/runner` MCP server endpoint. |
+| `oxf.fr.mcp.runner.token.enable` | `xs:boolean` | `true` | Requires signed bearer token authentication for Form Runner MCP. |
+| `oxf.fr.mcp.token.validity` | `xs:integer` | `10080` | Shared MCP token validity duration in minutes across Form Builder MCP and Form Runner MCP (default: 1 week). |
+| `oxf.fr.mcp.token.password` | `xs:string` | `""` | Shared secret used to sign and verify MCP tokens across Form Builder MCP and Form Runner MCP. Managed as an encrypted secret in the Configuration page. Changing it revokes previously issued tokens. |
 
 ## Available tools
 

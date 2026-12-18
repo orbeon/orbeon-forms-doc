@@ -158,13 +158,13 @@ Form Builder includes advanced features in its toolbox that allow forms to inter
   - Do not set `"api-access": true` unless you explicitly use the programmatic [Remote server APIs](../../form-runner/api/other/remote.md) and protect them via the authorizer service.
 - [ ] **Prevent accidental outbound emails during form testing:** Configure [`test-smtp-host`](../properties/general.md#test-smtp-host) and [`test-to`](../properties/general.md#test-recipient) for the `oxf:email` processor in `properties-local.xml` so that testing forms in Form Builder redirects all emails to a safe test address or sandbox SMTP server.
 
-### Harden the Form Builder MCP server (if enabled)
+### Harden MCP servers (if enabled)
 
-- [ ] **Harden MCP tokens when enabled:** If you enable [Form Builder MCP](../../form-builder/mcp.md) (`oxf.fb.mcp.enable` set to `true`):
-  - Set `oxf.fb.mcp.token.password` to a strong, unique secret.
-  - Set a reasonable token expiration in `oxf.fb.mcp.token.validity` (in minutes).
-  - Issue **Read-only** tokens when an AI agent only needs to inspect forms, and reserve **Read/Write** tokens for trusted authoring sessions.
-  - Rotate `oxf.fb.mcp.token.password` immediately if you need to revoke issued MCP tokens.
+- [ ] **Harden MCP tokens when enabled:** If you enable [Form Builder MCP](../../form-builder/mcp.md) (`oxf.fr.mcp.builder.enable` set to `true`) or [Form Runner MCP](../../form-runner/mcp.md) (`oxf.fr.mcp.runner.enable` set to `true`):
+  - Set `oxf.fr.mcp.token.password` to a strong, unique secret (preferably stored encrypted via the [Configuration page](../configuration-ui.md)).
+  - Set a reasonable token expiration in `oxf.fr.mcp.token.validity` (in minutes; default `10080` / 1 week).
+  - Issue **Read-only** tokens when an AI agent only needs to inspect forms or form data, and reserve **Read/Write** tokens for trusted sessions.
+  - Rotate `oxf.fr.mcp.token.password` immediately if you need to revoke issued MCP tokens.
 
 ---
 
@@ -186,7 +186,7 @@ Orbeon Forms ships with the following security settings enabled out of the box. 
 - [ ] **Keep the XPath function restrictions enabled:** Keep the default [Allowed XPath functions](../properties/form-runner-allowed-functions.md) policy active so disallowed functions (such as `fn:doc`, `fn:environment-variable`, `xxf:instance`, `xxf:call-xpl`, session/request attribute accessors, and `java:*` reflection calls) are blocked in Form Builder at design time and in Form Runner at runtime. Do not disable restrictions globally with `-* *`; if a legacy form requires a restricted function, allow only that specific function for that specific form via `oxf.fr.detail.formula.allowed-functions.<app>.<form>`.
 - [ ] **Keep built-in HTML sanitization enabled:** Leave HTML sanitization at its default configuration so HTML in control labels, hints, help messages, Rich Text controls, and Explanatory Text controls is sanitized automatically. See [Security](security.md#html-sanitization).
 - [ ] **Keep selection control value encoding enabled:** Leave [`oxf.xforms.encrypt-item-values`](../properties/xforms.md#xforms-items-encoding) set to `true` (the default) so item values in dropdowns, radio buttons, and checkboxes are encoded before being sent to the browser.
-- [ ] **Keep the Form Builder MCP server disabled unless needed:** Leave `oxf.fb.mcp.enable` set to `false` (the default) if you do not connect AI agents to [Form Builder MCP](../../form-builder/mcp.md).
+- [ ] **Keep MCP servers disabled unless needed:** Leave `oxf.fr.mcp.builder.enable` and `oxf.fr.mcp.runner.enable` set to `false` (the default) if you do not connect external AI agents to [Form Builder MCP](../../form-builder/mcp.md) or [Form Runner MCP](../../form-runner/mcp.md).
 
 ---
 

@@ -57,7 +57,7 @@ Standard Settings are grouped into logical categories, several of which launch r
 | **S3 Storage** | Named [S3 storage](../form-runner/feature/s3.md) configurations and encrypted access credentials. |
 | **Form Builder** | Form Builder defaults, toolbox, New Form wizard steps, and Advanced tab items. |
 | **AI Assistant** | Server-side [AI Assistant](../form-builder/ai-assistant.md) proxy endpoints, models, rate/token limits, and encrypted API keys. |
-| **MCP** | [Form Builder MCP](../form-builder/mcp.md) and [Form Runner MCP](../form-runner/mcp.md) server enablement, token validity, and encrypted signing passwords. |
+| **MCP** | [Form Builder MCP](../form-builder/mcp.md) and [Form Runner MCP](../form-runner/mcp.md) server enablement, shared token validity, and encrypted signing password. |
 | **Input & Output Formats** | Date, time, number, and currency formatting defaults. |
 | **Authentication & Security** | Permissions (visual Permissions editor), remote servers (Visual/JSON editor), and security settings. |
 | **Encryption & Secrets** | Root key status and rotation, operational keys (`oxf.fr.field-encryption.password`, `oxf.fr.access-token.password`), and user-defined [`fr:secret()`](advanced/secrets.md) credentials. |
@@ -66,7 +66,7 @@ Standard Settings are grouped into logical categories, several of which launch r
 
 ## Encrypted secrets
 
-Sensitive credentials—including S3 access keys, SMTP passwords, Captcha private keys, AI Assistant API keys, MCP token passwords, and user-defined integration secrets—are managed through write-only secret dialogs under **Encryption & Secrets** and their respective service categories. Secrets are encrypted at rest with a root key (`oxf.crypto.root.key`) and never returned in plaintext to the browser.
+Sensitive credentials—including S3 access keys, SMTP passwords, Captcha private keys, AI Assistant API keys, the MCP token password, and user-defined integration secrets—are managed through write-only secret dialogs under **Encryption & Secrets** and their respective service categories. Secrets are encrypted at rest with a root key (`oxf.crypto.root.key`) and never returned in plaintext to the browser.
 
 For full details, see [Encrypted configuration secrets and root key rotation](advanced/secrets.md).
 

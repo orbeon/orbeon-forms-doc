@@ -41,26 +41,41 @@ To use the MCP server:
 
 ### Orbeon Forms
 
-[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) You can configure these settings directly in the [Configuration page](../configuration/configuration-ui.md) under **MCP** so that `oxf.fb.mcp.token.password` is stored as an [encrypted secret](../configuration/advanced/secrets.md). Alternatively, set the following three properties in your `properties-local.xml`:
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) You can configure these settings directly in the [Configuration page](../configuration/configuration-ui.md) under **MCP** so that `oxf.fr.mcp.token.password` is stored as an [encrypted secret](../configuration/advanced/secrets.md). Alternatively, set the following properties in your `properties-local.xml`:
 
-1. The first enables the MCP server (it is disabled by default).
-2. The second sets the password used to sign the token. You need to set the value of this property to a secure password. Should you, in the future, want to revoke all tokens issued, simply change this password.
-3. The third sets the token validity to one year (the duration is in minutes).
+1. `oxf.fr.mcp.builder.enable` enables the Form Builder MCP server at `/fr/mcp/builder` (disabled by default).
+2. `oxf.fr.mcp.token.password` sets the shared password used to sign and verify MCP tokens (across Form Builder MCP and [Form Runner MCP](../form-runner/mcp.md)). Set this to a strong secret; changing it revokes all previously issued MCP tokens.
+3. `oxf.fr.mcp.token.validity` sets the token validity duration in minutes (default: `10080`, i.e. 1 week).
 
 ```xml
-<property 
-    as="xs:boolean" 
-    name="oxf.fb.mcp.enable" 
+<property
+    as="xs:boolean"
+    name="oxf.fr.mcp.builder.enable"
     value="true"/>
-<property 
-    as="xs:string"  
-    name="oxf.fb.mcp.token.password" 
-    value=""/>
-<property 
-    as="xs:integer" 
-    name="oxf.fb.mcp.token.validity" 
-    value="525600"/>
+<property
+    as="xs:string"
+    name="oxf.fr.mcp.token.password"
+    value="YOUR_STRONG_SECRET"/>
+<property
+    as="xs:integer"
+    name="oxf.fr.mcp.token.validity"
+    value="10080"/>
 ```
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `oxf.fr.mcp.builder.enable` | `xs:boolean` | `false` | Enables the `/fr/mcp/builder` MCP server endpoint. |
+| `oxf.fr.mcp.builder.token.enable` | `xs:boolean` | `true` | Requires signed bearer token authentication for Form Builder MCP. |
+| `oxf.fr.mcp.token.validity` | `xs:integer` | `10080` | Shared MCP token validity duration in minutes (default: 1 week). |
+| `oxf.fr.mcp.token.password` | `xs:string` | `""` | Shared secret used to sign and verify MCP tokens. Managed as an encrypted secret in the Configuration page. Changing it revokes previously issued tokens. |
+
+{% hint style="info" %}
+**Upgrading from Orbeon Forms 2025.1.2 or 2025.1.3:** In Orbeon Forms 2025.1.2 and 2025.1.3, Form Builder MCP used `oxf.fb.mcp.enable`, `oxf.fb.mcp.token.enable`, `oxf.fb.mcp.token.validity` (which defaulted to `525600` minutes / 1 year), and `oxf.fb.mcp.token.password`. Those properties remain supported as deprecated aliases in Orbeon Forms 2026.1:
+
+* Existing `oxf.fb.mcp.*` entries in `properties-local.xml` continue to work without changes, and tokens already issued with your `oxf.fb.mcp.token.password` remain valid until they expire.
+* If both a deprecated `oxf.fb.mcp.*` property and its new `oxf.fr.mcp.*` counterpart are configured, the new `oxf.fr.mcp.*` property takes precedence. Note that if you did not explicitly set `oxf.fb.mcp.token.validity` in `properties-local.xml`, newly generated tokens now default to `10080` minutes (1 week) instead of 1 year.
+* In the [Configuration page](../configuration/configuration-ui.md) (**MCP** → **MCP Tokens**), an existing `oxf.fb.mcp.token.password` in `properties-local.xml` can be imported directly into an encrypted `oxf.fr.mcp.token.password` database secret via **Import to Database** without invalidating existing tokens.
+{% endhint %}
 
 Once you have those properties in place, you can generate a token. Open any form in Form Builder and click on the key icon that shows at the top right of the page to reveal the token dialog. If you'd like your agent to be able to create and edit forms, in the dropdown choose "Read/Write", then click on the button to the right of the token to copy its value. 
 

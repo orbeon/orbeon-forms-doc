@@ -451,6 +451,14 @@ The [`oxf.xpath.environment-variable.enabled`](../configuration/properties/gener
 
 The `oxf.xforms.xbl.fr.wizard.separate-toc` property and `<wizard-separate-toc>` form metadata element are deprecated in favor of `oxf.xforms.xbl.fr.wizard.toc.position` and `<wizard-toc-position>`. Existing configurations using `separate-toc` continue to be supported.
 
+### Form Builder MCP properties deprecation and default token validity
+
+With the addition of [Form Runner MCP](../form-runner/mcp.md), MCP configuration properties are reorganized under `oxf.fr.mcp.*` with shared token settings (`oxf.fr.mcp.token.password` and `oxf.fr.mcp.token.validity`) and per-server endpoint settings (`oxf.fr.mcp.builder.enable`, `oxf.fr.mcp.builder.token.enable`, `oxf.fr.mcp.runner.enable`, and `oxf.fr.mcp.runner.token.enable`):
+
+* The [Form Builder MCP](../form-builder/mcp.md) properties introduced in Orbeon Forms 2025.1.2 (`oxf.fb.mcp.enable`, `oxf.fb.mcp.token.enable`, `oxf.fb.mcp.token.validity`, and `oxf.fb.mcp.token.password`) remain supported as deprecated aliases, and previously issued tokens remain valid until expiration.
+* If both a deprecated `oxf.fb.mcp.*` property and its new `oxf.fr.mcp.*` counterpart are set, the `oxf.fr.mcp.*` property takes precedence.
+* The default MCP token validity duration is shortened from 1 year (`525600` minutes) to 1 week (`10080` minutes). If you explicitly set `oxf.fb.mcp.token.validity` in `properties-local.xml` (and did not set `oxf.fr.mcp.token.validity`), your configured validity continues to apply.
+
 ### Cookie forwarding and session cookie name
 
 In previous versions, Orbeon Forms assumed by convention that the first cookie listed in the `oxf.http.forward-cookies` property was the session cookie name. If that cookie was not found in the incoming request or did not match the session, Orbeon Forms synthesized a cookie using the session ID. This could inadvertently overwrite a custom cookie's value with the session ID.
