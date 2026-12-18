@@ -6,9 +6,15 @@
 
 ## Overview
 
-The `fr:markdown` component provides a lightweight Markdown editor with **Write** and **Preview** tabs, allowing form authors and end users to compose structured text (headings, lists, emphasis, links, code blocks) cleanly without a full HTML rich text editor.
+The `fr:markdown` component provides a lightweight Markdown editor with **Write** and **Preview** tabs, allowing form authors and end users to compose structured text (headings, lists, tables, emphasis, links, blockquotes, code blocks) cleanly without a full HTML rich text editor.
 
-![Markdown Text Area component](../images/control-markdown.webp)
+In **Write** mode:
+
+![Markdown Text Area component in Write mode](../images/control-markdown.webp)
+
+In **Preview** mode (showing the formatted content):
+
+![Markdown Text Area component in Preview mode](../images/control-markdown-preview.webp)
 
 Key features:
 

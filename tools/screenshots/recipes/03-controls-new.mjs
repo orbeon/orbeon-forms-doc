@@ -39,6 +39,18 @@ function ctrlShot(id, selector, output, {
 export const shots = [
   // Text & structured inputs
   ctrlShot('ctrl-markdown', '[id$="markdown-control"]', 'form-runner/images/control-markdown.webp', { section: 'Text Controls' }),
+  ctrlShot('ctrl-markdown-preview', '[id$="markdown-control"]', 'form-runner/images/control-markdown-preview.webp', {
+    section: 'Text Controls',
+    async before(page, loc) {
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+      const previewTab = loc.locator('button, [role="tab"]').filter({ hasText: /^Preview$/i }).first();
+      await previewTab.click();
+      await page.waitForTimeout(350);
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(150);
+    },
+  }),
   ctrlShot('ctrl-masked-input', '[id$="masked-input-control"]', 'form-runner/images/control-masked-input.webp', { section: 'Text Controls' }),
   ctrlShot('ctrl-code-input', '[id$="code-input-control"]', 'form-runner/images/control-code-input.webp', { section: 'Text Controls' }),
   ctrlShot('ctrl-tags-input', '[id$="tags-control"]', 'form-runner/images/control-tags-input.webp', { section: 'Text Controls' }),
