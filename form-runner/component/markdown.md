@@ -19,6 +19,7 @@ In **Preview** mode (showing the formatted content):
 Key features:
 
 * **Write and Preview tabs**: Switch seamlessly between editing raw Markdown and previewing the rendered output, with an option to default to **Preview** mode.
+* **Formatted output in View and PDF modes**: In read-only modes (including Form Runner View mode and automatic PDF output), the Markdown text is automatically displayed as formatted content rather than raw Markdown.
 * **Auto-growing editor**: The text area expands automatically to fit its content.
 * **Smart URL pasting**: Pasting a URL over selected text automatically wraps it as a Markdown link.
 * **Automatic list continuation**: Pressing Enter inside a bulleted or numbered list automatically starts the next list item.
