@@ -4,6 +4,8 @@
 
 Orbeon Form Builder is a visual form designer which allows you to build and deploy forms in minutes right from your web browser.
 
+![Orbeon Form Builder](images/fb-workspace-2026.webp)
+
 A few key Form Builder features:
 
 * **100% web-based.** Form Builder does not require installing any software on the user's computer: all that is needed is a recent web browser such as Firefox, Safari, Google Chrome or Microsoft Edge.

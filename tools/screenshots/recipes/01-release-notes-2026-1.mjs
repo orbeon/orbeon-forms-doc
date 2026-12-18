@@ -59,8 +59,20 @@ export const shots = [
     id: 'rn-form-builder-workspace',
     group: 'release-notes',
     output: 'release-notes/images/2026.1/form-builder-workspace.webp',
-    async run({ page, baseUrl, output, scale, keepPng }) {
-      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1100 });
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1200 });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+      const firstCell = page.locator('.fb-main-inner .fr-grid-td:has(.xforms-control)').first();
+      if (await firstCell.count()) {
+        await firstCell.click();
+        await waitForAjax(page, 400);
+      }
       return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
     },
   },
@@ -68,8 +80,20 @@ export const shots = [
     id: 'rn-form-builder-dark',
     group: 'release-notes',
     output: 'release-notes/images/2026.1/form-builder-dark.webp',
-    async run({ page, baseUrl, output, scale, keepPng }) {
-      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'dark', extraWaitMs: 1100 });
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'dark', extraWaitMs: 1200 });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+      const firstCell = page.locator('.fb-main-inner .fr-grid-td:has(.xforms-control)').first();
+      if (await firstCell.count()) {
+        await firstCell.click();
+        await waitForAjax(page, 400);
+      }
       return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
     },
   },

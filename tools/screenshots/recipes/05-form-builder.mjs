@@ -23,8 +23,15 @@ export const shots = [
     id: 'fb-workspace-2026',
     group: 'form-builder',
     output: 'form-builder/images/fb-workspace-2026.webp',
-    async run({ page, baseUrl, output, scale, keepPng }) {
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
       await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1200 });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
       // Click a control cell so the top mini-toolbar is active
       const firstCell = page.locator('.fb-main-inner .fr-grid-td:has(.xforms-control)').first();
       if (await firstCell.count()) {
@@ -38,8 +45,20 @@ export const shots = [
     id: 'fb-workspace-dark',
     group: 'form-builder',
     output: 'form-builder/images/fb-workspace-dark.webp',
-    async run({ page, baseUrl, output, scale, keepPng }) {
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
       await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'dark', extraWaitMs: 1200 });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+      const firstCell = page.locator('.fb-main-inner .fr-grid-td:has(.xforms-control)').first();
+      if (await firstCell.count()) {
+        await firstCell.click();
+        await waitForAjax(page, 400);
+      }
       return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
     },
   },
