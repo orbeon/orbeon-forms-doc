@@ -13,7 +13,7 @@
 
 These actions are specific to Form Runner. They allow you to validate, save and send data, in particular.
 
-[\[SINCE Orbeon Forms 2026.1\]](../../../release-notes/orbeon-forms-2026.1.md) Processes can be configured visually using the [Form Builder Process Editor](../../../form-builder/process-editor.md) or the [Configuration page](../../../configuration/configuration-ui.md), support a retry mechanism with backoff, and log richer contextual diagnostics when an action fails.
+[\[SINCE Orbeon Forms 2026.1\]](../../../release-notes/orbeon-forms-2026.1.md) Processes can be configured visually using the [Form Builder Process Editor](../../../form-builder/process-editor.md) or the [Configuration page](../../../configuration/configuration-ui.md), and log richer contextual diagnostics when an action fails.
 
 ## validate
 
