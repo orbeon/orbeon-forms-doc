@@ -8,7 +8,7 @@
 
 The toolbox shows familiar undo and redo icons.
 
-<figure><img src="images/fb-cut-copy-paste-undo.webp" alt="Undo and redo icons" width="241"></figure>
+<figure><img src="images/fb-cut-copy-paste-undo.webp" alt="Undo and redo icons" width="227"></figure>
 
 ## Using undo and redo
 

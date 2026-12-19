@@ -235,13 +235,52 @@ export const shots = [
     group: 'refresh-form-builder-core',
     sessionKey: 'fb-refresh-expense',
     output: 'form-builder/images/fb-cut-copy-paste-undo.webp',
-    async run({ page, baseUrl, output, scale, keepPng }) {
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
       await ensureExpenseFb(page, baseUrl);
       await openToolboxTab(page, 'Controls');
+
+      // Enable Paste, Undo, and Redo so all icons in the toolbar are active
+      const firstCell = page.locator('.fb-main-inner .fr-grid-td:has(.xforms-control)').first();
+      await firstCell.click({ position: { x: 14, y: 12 }, force: true });
+      await waitForAjax(page, 300);
+
+      const copyBtn = page.locator('button[title*="Copy"]:visible').first();
+      if (await copyBtn.count()) {
+        await copyBtn.click();
+        await waitForAjax(page, 300);
+      }
+
+      const newSectionBtn = page.locator('.fb-toolbox button:visible').filter({ hasText: /New Section/i }).first();
+      if (await newSectionBtn.count()) {
+        await newSectionBtn.click();
+        await waitForAjax(page, 500);
+        await newSectionBtn.click();
+        await waitForAjax(page, 500);
+      }
+
+      const undoBtn = page.locator('button[title*="Undo"]:visible').first();
+      if (await undoBtn.count()) {
+        await undoBtn.click();
+        await waitForAjax(page, 500);
+      }
+
+      // Re-select a populated control so Cut/Copy/Paste remain active too
+      await firstCell.scrollIntoViewIfNeeded();
+      await firstCell.click({ position: { x: 14, y: 12 }, force: true });
+      await waitForAjax(page, 300);
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(200);
+
       const cutBtn = page.locator('button[title*="Cut"]:visible').first();
       const toolbar = cutBtn.locator('xpath=ancestor::*[contains(@class,"fb-tools") or contains(@class,"fb-edit") or contains(@class,"btn-toolbar")][1]');
       const target = (await toolbar.count()) ? toolbar : cutBtn.locator('xpath=..');
-      return captureElement(page, target, output, { padding: 10, scale, keepPng });
+      return captureElement(page, target, output, { padding: 3, scale, keepPng });
     },
   },
 
