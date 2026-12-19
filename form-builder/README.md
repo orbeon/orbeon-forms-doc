@@ -13,10 +13,10 @@ A few key Form Builder features:
 * **Rich data validation and controls.** Form Builder supports common datatypes for validation and user interface controls, as well as attachments and pictures. It also lets you import your own XML Schema and use the imported types.
 * **Easy HTML and PDF output.** The forms you build with Form Builder automatically produce nice-looking HTML and PDF output.
 * **Full internationalization.** With Form Builder, any form is easily designed in multiple languages, including labels, help, and error messages.
-* **Expert mode with XForms.** For experts, Form Builder lets your form talk to the outside world with its built-in Web Services editor, and advanced form authors can provide their own XForms markup.
-* **Accessible forms.** Forms produced use either Ajax or a more accessible mode without script.
+* **AI Assistant and MCP support.** Author and update forms in natural language using the built-in [AI Assistant](ai-assistant.md), or connect external AI agents and tools via the [Form Builder MCP](mcp.md) server.
+* **Accessible forms.** Form Builder produces [accessible forms](../form-runner/feature/accessibility.md) designed to work with keyboard navigation and assistive technologies.
 * **Built-in runtime environment.** With a single click, your form is deployed into the Form Runner runtime environment and users can start filling-out data.
-* **Services and actions.** Build simple services and actions right from the editor without writing code.
+* **Services, actions, and processes.** Build [HTTP services](http-services.md), [actions](actions.md), and [processes](process-editor.md) right from the editor without writing code.
 
 ## Prerequisite knowledge
 
