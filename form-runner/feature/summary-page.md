@@ -131,6 +131,8 @@ See [Summary page buttons and processes](../advanced/buttons-and-processes/summa
 
 When you open a document from the Summary page, the active search criteria, sort order, form version, and drafts filter are passed to the Detail page so you can step directly to the previous or next matching document from the Detail page navigation bar. Clicking the **Summary** button from the Detail page passes the search criteria and position back, restoring your filters, sort order, and page on the Summary page. See [Search navigation](navbar.md#search-navigation) for details and configuration.
 
+![Navigating between search results in the Form Runner navigation bar](../images/navbar-search-navigation.webp)
+
 ## See also
 
 * [Published Forms page](published-forms-page.md)

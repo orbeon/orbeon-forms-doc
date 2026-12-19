@@ -394,4 +394,33 @@ export const shots = [
       return capturePage(page, output, { width: 1280, height: 430, scale, keepPng });
     },
   },
+  {
+    id: 'fr-navbar-search-navigation',
+    group: 'form-runner',
+    output: 'form-runner/images/navbar-search-navigation.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, '/fr/orbeon-demos/bookshelf/summary', {
+        scheme: 'light',
+        viewport: { width: 1280, height: 900 },
+        extraWaitMs: 900,
+      });
+      // Open the 2nd row ("Divine Comedy") so both Previous (<) and Next (>) controls are enabled
+      const secondRowLink = page.locator('a, td').filter({ hasText: /^Divine Comedy$/ }).first();
+      await secondRowLink.waitFor({ state: 'visible', timeout: 15000 });
+      await secondRowLink.click();
+      await page.waitForURL(/\/bookshelf\/(edit|view)\//, { timeout: 25000 });
+      await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+      await waitForAjax(page, 1000);
+      await page.addStyleTag({
+        content: `
+          .fr-xforms-inspector, .xbl-fr-xforms-inspector,
+          .fr-buttons, .fr-ai-chat-toggle { display: none !important; }
+        `,
+      });
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(300);
+      return capturePage(page, output, { width: 1280, height: 520, scale, keepPng });
+    },
+  },
 ];

@@ -64,9 +64,9 @@ For more details on dark mode and runtime color scheme resolution, see [Dark mod
 
 When you open a document from the [Summary page](summary-page.md) (by clicking a row or using the Review button), the active search criteria (free-text search, structured control and metadata filters, sort order, form version, and drafts filter) are passed to the Detail page via the `fr-search` and `fr-search-pos` URL query parameters.
 
-The navigation bar then displays Previous / Next controls along with the current position and total count of matching documents (for example `< 9 / 13 >`):
+The navigation bar then displays First / Previous / Next / Last controls along with the current position and total count of matching documents (for example `2 / 24`):
 
-<figure><img src="../images/navbar-search-navigation.webp" alt="Search navigation in the Form Runner navigation bar" width="640"></figure>
+![Search navigation in the Form Runner navigation bar](../images/navbar-search-navigation.webp)
 
 * Clicking **Previous** or **Next** re-runs the search to account for concurrent changes and navigates directly to the adjacent matching document.
 * If the current document no longer matches the search (for example, after editing a filtered field or changing its workflow stage), the last-known position is used so you can still step cleanly to the next or previous remaining matching document.
