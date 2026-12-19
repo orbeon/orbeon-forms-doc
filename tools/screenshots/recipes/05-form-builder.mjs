@@ -9,6 +9,7 @@ const CELL_ALIGNMENT_FIXTURE = path.resolve(__dirname, '../fixtures/cell-alignme
 const EXPENSE_FB = '/fr/orbeon/builder/edit/9de81c414b44318ef24b08acc6554a75c8282013';
 const SERVICES_FB = '/fr/orbeon/builder/edit/bf27fe61cf153db2c9fd41d57fdd66aed527d7b7';
 const SELECTION_FB = '/fr/orbeon/builder/edit/7d9e4f2a1b8c6e3d5a0f9b2c4e6d8a1f3b5c7d9e';
+const BUILDING_PERMIT_FB = '/fr/orbeon/builder/edit/73dfe9ffc8fe0356846ab6a7d1a400b99812fd72';
 
 async function openAdvancedButton(page, labelRegex) {
   const advTab = page
@@ -632,6 +633,45 @@ export const shots = [
       });
 
       return fbRes;
+    },
+  },
+  {
+    id: 'fb-outline-view',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-outline-view.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, BUILDING_PERMIT_FB, {
+        scheme: 'light',
+        viewport: { width: 1440, height: 900 },
+        extraWaitMs: 1400,
+      });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      // Ensure the Outline panel is open
+      const outlinePanel = page.locator('.fb-outline').first();
+      if (await outlinePanel.evaluate((el) => el.classList.contains('fb-outline-hidden'))) {
+        await page.locator('.fb-toggle-outline-button button, .fb-toggle-outline-button').first().click();
+        await waitForAjax(page, 500);
+      }
+
+      // Click a control inside a nested section/grid so active section + grid highlight shows clearly
+      const firstCell = page.locator('.fb-main-inner .fr-grid-td:has(.xforms-control)').first();
+      if (await firstCell.count()) {
+        await firstCell.click();
+        await waitForAjax(page, 500);
+      }
+
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(250);
+
+      // Capture the right side of the workspace: canvas + Outline panel + right tool rail
+      return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
     },
   },
 ];

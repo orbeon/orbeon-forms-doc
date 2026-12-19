@@ -76,7 +76,7 @@ Orbeon Forms 2026.1 brings one of the largest usability upgrades to Form Builder
 - **Drag-and-drop for grids, sections, and grid rows**: Reorder grids, sections, and individual grid rows directly by dragging and dropping with refreshed drag handles, unified left row/cell icon bars positioned outside cells to match runtime widths, and visual source/target drop indicators, plus smooth expand/collapse animations for sections ([doc](../form-builder/form-editor.md#workspace-highlights-in-2026.1)).
 - **Cell alignment & horizontal control labels**: Align cell content vertically (top/middle/bottom) and horizontally, and configure horizontal control labels aligned beside fields ([doc](../form-builder/container-settings.md)).
 - **In-place form title editing**: Edit the form title directly on the Form Builder canvas without opening Form Settings ([doc](../form-builder/form-editor.md#workspace-highlights-in-2026.1)).
-- **Outline view & single-section focus mode**: A Google Docs–style outline panel on the right displays sections and grids for rapid navigation in large forms, alongside right tool-rail toggles for the toolbar, cell badges, and single-section focus mode ([doc](../form-builder/form-editor.md#workspace-highlights-in-2026.1)).
+- **Outline view & single-section focus mode**: A collapsible outline panel on the right displays sections, nested subsections, section templates, and grids for rapid navigation and drag-and-drop reorganization in large forms, alongside right tool-rail toggles for the AI Assistant, Outline, toolbar, and cell badges ([doc](../form-builder/form-editor.md#outline-view)).
 - **Reorganized Controls Toolbox & control switching**: A cleaner 10-group organization for the expanded control library ([doc](../form-builder/toolbox.md)), moving Actions and Services lists into dedicated dialogs, and switching a control to a compatible control type in place via a searchable dropdown in Control Settings ([doc](../form-builder/control-settings.md)).
 
 ![Form Builder workspace with top mini-toolbar, formula badges, and Outline view](images/2026.1/form-builder-workspace.webp)
@@ -264,7 +264,7 @@ Orbeon Forms 2026.1 adds over twenty-five new and significantly upgraded form co
 
 - **Previous/Next navigation through Summary search results**: When opening a record from the Summary page, navigate directly to the previous or next matching record from the Detail page navbar — and return to the Summary page with your search criteria and page preserved ([doc](../form-runner/feature/navbar.md#search-navigation)).
 
-<figure><img src="../form-runner/images/navbar-search-navigation.webp" alt="Detail page search navigation" width="640"></figure>
+![Detail page search navigation](../form-runner/images/navbar-search-navigation.webp)
 
 - **Drag-and-drop row reordering in repeated grids**: Reorder rows in repeated grids intuitively by dragging and dropping with a clear horizontal drop target indicator ([doc](../form-builder/repeated-grids.md)).
 
