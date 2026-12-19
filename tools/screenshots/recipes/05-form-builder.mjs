@@ -393,4 +393,143 @@ export const shots = [
       return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
     },
   },
+  {
+    id: 'fb-ai-assistant',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-ai-assistant.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      let postTurn = 0;
+      await page.route('**/fr/service/builder/ai/chat**', async (route) => {
+        const req = route.request();
+        if (req.method() === 'GET') {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              enabled: true,
+              model: 'gemini-3.8-flash',
+              maxToolTurns: 25,
+            }),
+          });
+          return;
+        }
+        postTurn += 1;
+        if (postTurn === 1) {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              choices: [
+                {
+                  message: {
+                    role: 'assistant',
+                    content: null,
+                    tool_calls: [
+                      {
+                        id: 'call_fb_structure',
+                        type: 'function',
+                        function: {
+                          name: 'form_get_structure',
+                          arguments: '{}',
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            }),
+          });
+        } else if (postTurn === 2) {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              choices: [
+                {
+                  message: {
+                    role: 'assistant',
+                    content: null,
+                    tool_calls: [
+                      {
+                        id: 'call_fb_insert_control',
+                        type: 'function',
+                        function: {
+                          name: 'control_insert',
+                          arguments: JSON.stringify({
+                            grid_name: 'trip-header-grid',
+                            control_details: {
+                              name: 'cost-center-code',
+                              label: { values: { en: 'Cost Center Code' } },
+                              required: true,
+                              elementName: {
+                                uri: 'http://www.w3.org/2002/xforms',
+                                localName: 'input',
+                              },
+                            },
+                          }),
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            }),
+          });
+        } else {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              choices: [
+                {
+                  message: {
+                    role: 'assistant',
+                    content:
+                      'I inspected the form structure and added a required **Cost Center Code** (`cost-center-code`) text field to the **Employee & Trip Details** section (`trip-header-grid`).\n\n' +
+                      'Let me know if you would also like to add a hint, a validation formula, or translations for the other form languages.',
+                  },
+                },
+              ],
+            }),
+          });
+        }
+      });
+
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1400 });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      // Open the Form Builder AI Assistant drawer from the right tool rail
+      const toggleBtn = page.locator('button.fb-ai-chat-toggle').first();
+      await toggleBtn.waitFor({ state: 'visible', timeout: 15000 });
+      await toggleBtn.click();
+
+      const chatInput = page.locator('aside.fb-ai-chat-drawer deep-chat #text-input');
+      await chatInput.waitFor({ state: 'visible', timeout: 20000 });
+      await page.waitForTimeout(500);
+
+      await chatInput.click();
+      await page.keyboard.type(
+        'Add a required "Cost Center Code" text field to the Employee & Trip Details section.',
+        { delay: 2 }
+      );
+      await page.keyboard.press('Enter');
+
+      await page.locator('aside.fb-ai-chat-drawer deep-chat').getByText(/Tools used:/i).waitFor({
+        state: 'visible',
+        timeout: 20000,
+      });
+      await waitForAjax(page, 1000);
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(300);
+
+      return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
+    },
+  },
 ];

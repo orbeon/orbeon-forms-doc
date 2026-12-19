@@ -154,7 +154,9 @@ A standalone **Form Runner MCP server** endpoint lets AI agents and automated wo
 - **Form Runner AI Assistant**: An optional in-page assistant drawer in Form Runner helps end users inspect, navigate, and fill out live forms via WebMCP ([doc](../form-runner/feature/ai-assistant.md)).
 - **Hardened server-side AI proxy**: Both assistants run through a shared, rate-limited server-side AI proxy with encrypted provider credentials managed from the [Configuration page](../configuration/configuration-ui.md).
 
-![AI Assistant configuration in the Configuration page](../configuration/images/configuration-ui-ai-assistant.webp)
+![Form Runner AI Assistant filling out a live form](../form-runner/images/fr-ai-assistant.webp)
+
+![Form Builder AI Assistant adding a control to a form](../form-builder/images/fb-ai-assistant.webp)
 
 ---
 

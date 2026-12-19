@@ -12,6 +12,8 @@ The **Form Builder AI Assistant** is an in-page, dockable chat drawer built dire
 
 Because the assistant operates through the same structured Form Builder tools as [Form Builder MCP](mcp.md), changes integrate cleanly with Form Builder's undo/redo history and form validation rules.
 
+![Form Builder AI Assistant adding a control to a form](images/fb-ai-assistant.webp)
+
 ## Using the AI Assistant
 
 1. Open any form in Form Builder (once the AI proxy is enabled by an administrator).

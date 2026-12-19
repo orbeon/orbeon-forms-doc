@@ -209,4 +209,150 @@ export const shots = [
       return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
     },
   },
+  {
+    id: 'fr-ai-assistant',
+    group: 'form-runner',
+    output: 'form-runner/images/fr-ai-assistant.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      let postTurn = 0;
+      await page.route('**/fr/service/ai/chat**', async (route) => {
+        const req = route.request();
+        if (req.method() === 'GET') {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              enabled: true,
+              model: 'gemini-3.8-flash',
+              maxToolTurns: 25,
+            }),
+          });
+          return;
+        }
+        postTurn += 1;
+        if (postTurn === 1) {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              choices: [
+                {
+                  message: {
+                    role: 'assistant',
+                    content: null,
+                    tool_calls: [
+                      {
+                        id: 'call_update_trip',
+                        type: 'function',
+                        function: {
+                          name: 'data_update',
+                          arguments: JSON.stringify({
+                            updates: [
+                              { control: 'employee-name', value: 'Elena Rostova' },
+                              { control: 'department', value: 'engineering' },
+                              { control: 'trip-purpose', value: 'Q4 Customer Workshop in Zurich' },
+                              { control: 'destination-country', value: 'CH' },
+                              { control: 'trip-dates', value: '2026-10-12/2026-10-16' },
+                              { control: 'reimbursement-currency', value: 'USD' },
+                              { control: 'expense-date', value: '2026-10-12', iterations: [1] },
+                              { control: 'expense-category', value: '6210', iterations: [1] },
+                              { control: 'merchant', value: 'Swiss International Air Lines', iterations: [1] },
+                              { control: 'payment-method', value: 'corp-card', iterations: [1] },
+                              { control: 'expense-amount', value: '640.00', iterations: [1] },
+                              { control: 'business-justification', value: 'Round-trip flight for Q4 customer workshop in Zurich', iterations: [1] },
+                            ],
+                          }),
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            }),
+          });
+        } else if (postTurn === 2) {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              choices: [
+                {
+                  message: {
+                    role: 'assistant',
+                    content: null,
+                    tool_calls: [
+                      {
+                        id: 'call_validate_trip',
+                        type: 'function',
+                        function: {
+                          name: 'data_validate',
+                          arguments: '{}',
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            }),
+          });
+        } else {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              choices: [
+                {
+                  message: {
+                    role: 'assistant',
+                    content:
+                      "I've filled in your **Travel & Expense Report** for the Zurich trip:\n\n" +
+                      '- **Employee:** Elena Rostova (Platform Engineering)\n' +
+                      '- **Trip:** Q4 Customer Workshop in Zurich — Switzerland, Oct 12–16, 2026 (`USD`)\n' +
+                      '- **Expense #1:** `$640.00` — Swiss International Air Lines (*Airfare & High-Speed Rail*, Corporate Card)\n\n' +
+                      'Validation reports 2 required fields remaining at the bottom (*Policy Certification* and *Employee Digital Signature*). Would you like to add your hotel or meal receipts next?',
+                  },
+                },
+              ],
+            }),
+          });
+        }
+      });
+
+      await gotoOrbeon(page, baseUrl, '/fr/orbeon-demos/expense-report/new', {
+        scheme: 'light',
+        extraWaitMs: 1200,
+      });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      // Open the Form Runner AI Assistant drawer
+      const toggleBtn = page.locator('button.fr-ai-chat-toggle').first();
+      await toggleBtn.waitFor({ state: 'visible', timeout: 15000 });
+      await toggleBtn.click();
+
+      // Wait for <deep-chat> and its shadow-DOM text input to finish mounting
+      const chatInput = page.locator('aside.fr-ai-chat-drawer deep-chat #text-input');
+      await chatInput.waitFor({ state: 'visible', timeout: 20000 });
+      await page.waitForTimeout(500);
+
+      // Submit a realistic user prompt and let real WebMCP tools update the live form
+      await chatInput.click();
+      await page.keyboard.type(
+        'Fill out my Zurich workshop trip for Elena Rostova (Platform Engineering), Oct 12–16, 2026 in USD, and add a $640 Swiss International Air Lines flight on Oct 12 paid by corporate card.',
+        { delay: 2 }
+      );
+      await page.keyboard.press('Enter');
+
+      // Wait until the assistant's final reply renders in Deep Chat
+      await page.locator('aside.fr-ai-chat-drawer deep-chat').getByText(/Tools used:/i).waitFor({
+        state: 'visible',
+        timeout: 20000,
+      });
+      await waitForAjax(page, 800);
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(300);
+
+      return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
+    },
+  },
 ];

@@ -10,6 +10,8 @@ This is an Orbeon Forms PE feature.
 
 The **Form Runner AI Assistant** adds an optional in-page chat drawer to Form Runner Detail pages, helping end users understand, navigate, and fill out complex forms conversationally. Powered by browser **WebMCP**, the assistant can read the live form state, explain fields, jump to sections, and enter values—while strictly respecting all form visibility, read-only, itemset, and validation rules.
 
+![Form Runner AI Assistant filling out a live form](../images/fr-ai-assistant.webp)
+
 The assistant is automatically excluded from read-only view and automatic PDF rendering.
 
 ## Enabling and configuring the AI Assistant
