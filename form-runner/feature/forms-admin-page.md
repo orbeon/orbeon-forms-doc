@@ -70,6 +70,16 @@ Initially, when publishing a form definition with Form Builder, the form definit
 
 Making a form definition available or unavailable also takes into account the _version_ of the form definition(s) selected.
 
+## Pulling a published form into Form Builder
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+* **Pull into Form Builder:** pull the selected locally published form version (including unavailable versions or forms without an existing Form Builder working copy) back into Form Builder for editing.
+
+Select a single local form version, open the **Operation** menu, and click **Pull into Form Builder**. A dialog lets you review any section library warnings and choose whether to create a new copy in Form Builder or overwrite an existing working copy. This operation is available to users who are authorized in Form Builder for that application and form.
+
+For full details—including pulling from Form Builder Summary, the New Form dialog, and the Form Builder editor—see [Pulling published forms back into Form Builder](../../form-builder/publishing.md#pulling-published-forms-back-into-form-builder).
+
 ## Deleting published form definitions
 
 [\[SINCE Orbeon Forms 2021.1\]](../../release-notes/orbeon-forms-2021.1.md)

@@ -189,13 +189,11 @@ export const shots = [
     output: 'form-runner/images/fr-admin-operation-menu.webp',
     async run({ page, baseUrl, output, scale, keepPng }) {
       await ensureAdminPage(page, baseUrl);
-      // Select 2 forms so Operation items are enabled
+      // Select 1 form so both single-form operations (e.g. Pull into Form Builder) and bulk operations are enabled
       const cbs = page.locator('table input[type="checkbox"]:visible');
-      for (let i = 0; i < 2; i++) {
-        if (!(await cbs.nth(i).isChecked())) {
-          await cbs.nth(i).check();
-          await waitForAjax(page, 200);
-        }
+      if (!(await cbs.nth(0).isChecked())) {
+        await cbs.nth(0).check();
+        await waitForAjax(page, 250);
       }
       const opBtn = page.locator('button:visible').filter({ hasText: /Operation/i }).first();
       await opBtn.click();

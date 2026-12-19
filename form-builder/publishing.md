@@ -65,6 +65,64 @@ You can set an explanatory comment when publishing a new version, or update an e
 
 When overwriting an existing form version, its previous comment is pre-filled so you can review or update it before publishing. When creating a new version, a separate comment is stored for that version.
 
+## Pulling published forms back into Form Builder
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+You can pull any locally published form definition (including specific older versions and unavailable versions) back into Form Builder for editing. This is useful when:
+
+* A published form no longer has a working copy in Form Builder (for example, after transferring forms from another server via [remote push/pull](../form-runner/feature/forms-admin-page.md#remote-server-operations) or cleaning up older Form Builder drafts).
+* You want to revert a Form Builder working copy to a previously published version.
+* You want to inspect or branch off an earlier published version of a form.
+
+### Entry points
+
+You can start a pull from four places depending on where you are working:
+
+1. **Forms Admin page (`/fr/admin`)** — Select a single local published form version and choose **Operation → Pull into Form Builder**. This works even for unavailable versions or forms that have no working copy in Form Builder.
+
+   <figure><img src="../form-runner/images/fr-admin-operation-menu.webp" alt="Operation menu on the Forms Admin page showing Pull into Form Builder" width="288"></figure>
+
+2. **Form Builder Summary page (`/fr/orbeon/builder/summary`)** — Click **Pull Published…** in the toolbar:
+   * With **no rows selected**, the dialog lets you search and pick any published form and version you have permission to edit.
+   * With **one row selected**, the dialog pre-selects that form's application and form name and lets you choose which published version to pull.
+
+   <figure><img src="images/fb-pull-summary-picker.webp" alt="Pull Published Form dialog in picker mode" width="591"></figure>
+
+3. **Form Builder New Form dialog (`/fr/orbeon/builder/new`)** — Switch from **Templates** to **Published Forms** to filter published forms, choose a version, and click **Pull & Edit**. When no conflicting working copy exists and no section library warnings apply, Form Builder pulls and opens the form directly; otherwise, the Pull Published Form dialog opens so you can review the warnings or choose whether to create a copy or overwrite.
+
+   ![New Form dialog switched to Published Forms](images/fb-pull-new-form-published.webp)
+
+4. **Form Builder editor (`Toolbox → Advanced → Form`)** — Click **Pull Published Version…** while editing a form to pull a published version of the current form directly into the editor.
+
+   <figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox showing Pull Published Version" width="240"></figure>
+
+   <figure><img src="images/fb-pull-detail-dialog.webp" alt="Pull Published Form dialog opened from Form Builder with unsaved changes warning" width="591"></figure>
+
+### Choosing a destination
+
+Before pulling, Form Builder checks whether one or more working copies of the same application and form already exist in Form Builder:
+
+* **Identical copy notice**: If an existing Form Builder copy already matches the selected published version, an informational banner lets you jump straight to it via **Open existing form**.
+* **Create a new copy vs. Overwrite**: You can either **Create a new copy in Form Builder** (default from Forms Admin and when browsing all published forms) or **Overwrite** an existing working copy (default when pulling from the Form Builder editor or with a row selected on Form Builder Summary).
+* **Unsaved changes**: When overwriting the form currently open in Form Builder, the dialog warns that unsaved and unpublished changes will be discarded, replaces the saved working copy (cleaning up any stale autosave draft), and reloads the form cleanly in Form Builder.
+
+### Section templates and libraries
+
+If the published form uses [section templates](section-templates.md), Form Builder checks the required section libraries before pulling and warns you if:
+
+* A required section library is not published on this server.
+* The specific library version referenced by the form is not published (listing any versions that are available).
+* A section template used by the form is no longer present in that library version.
+* One or more section templates used by the form have changed in that library version since the form was published (in which case Form Builder will load the updated template definition).
+
+These notices are informational or advisory: you can cancel to inspect or republish the library first, or proceed with pulling the form.
+
+### What is restored and permissions
+
+* **Complete form definition and attachments**: Pulling restores the form's authoring markup, metadata, and all associated attachments (such as PDF templates, form thumbnails, custom CSS, and static images/media) into Form Builder storage, and removes publish-only artifacts (such as embedded runtime section-template bindings) so the pulled form matches the published version without showing a false **Modified** status on Form Builder Summary.
+* **Permissions**: Pulling respects [`form-builder-permissions.xml`](../form-runner/access-control/editing-forms.md). Users can only list and pull published forms for applications and forms they are authorized to edit in Form Builder, and can only overwrite existing Form Builder documents they have permission to update (and that are not locked by another user).
+
 ## See also
 
 * [Application name and form name](../form-runner/overview/terminology.md#application-name-and-form-name)

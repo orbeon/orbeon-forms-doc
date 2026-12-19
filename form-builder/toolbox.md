@@ -58,7 +58,7 @@ For more, see [Versioning of section templates](section-templates.md#versioning-
 
 ### Orbeon Forms 2017.2 and newer
 
-The "Reload Toolbox" button is located at the top of the "Advanced" tab.
+The "Reload Toolbox" button is located in the "Advanced" tab, alongside form-level tools such as Form Settings, Controls Overview, Check Form, and **Pull Published Version…** ([\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md), see [Pulling published forms back into Form Builder](publishing.md#pulling-published-forms-back-into-form-builder)).
 
 <figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox" width="240"></figure>
 

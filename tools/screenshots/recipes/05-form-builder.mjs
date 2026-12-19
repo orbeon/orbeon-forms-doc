@@ -881,4 +881,105 @@ export const shots = [
       return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
     },
   },
+  {
+    id: 'fb-pull-new-form-published',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-pull-new-form-published.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, '/fr/orbeon/builder/new', {
+        scheme: 'light',
+        viewport: { width: 1440, height: 960 },
+        extraWaitMs: 1200,
+      });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      const dlg = page.locator('dialog.fb-dialog-form-settings[open]').first();
+      await dlg.waitFor({ state: 'visible', timeout: 15000 });
+      await dlg.locator('.fb-new-source-switch-bar label').filter({ hasText: /^Published Forms$/i }).first().click();
+      await waitForAjax(page, 1200);
+
+      // Select a clean recognizable published demo form card so the version bar is visible
+      const card = dlg.locator('.fb-new-source-panel:visible .fb-template-card:visible').first();
+      await card.waitFor({ state: 'visible', timeout: 15000 });
+      await card.click();
+      await waitForAjax(page, 500);
+
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(250);
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-pull-summary-picker',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-pull-summary-picker.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, '/fr/orbeon/builder/summary', {
+        scheme: 'light',
+        viewport: { width: 1440, height: 960 },
+        extraWaitMs: 1000,
+      });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      const pullBtn = page.locator('.fr-buttons .fr-pull-published-button button:visible').first();
+      await pullBtn.waitFor({ state: 'visible', timeout: 15000 });
+      await pullBtn.click();
+      await waitForAjax(page, 1200);
+
+      const dlg = page.locator('dialog.fr-dialog-pull-published[open]').first();
+      await dlg.waitFor({ state: 'visible', timeout: 15000 });
+      await page.waitForTimeout(800);
+
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(250);
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-pull-detail-dialog',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-pull-detail-dialog.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, BUILDING_PERMIT_FB, {
+        scheme: 'light',
+        viewport: { width: 1440, height: 960 },
+        extraWaitMs: 1200,
+      });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      // Insert a section (unsaved change) so the unsaved-changes overwrite warning is shown
+      await page.locator('[id$="insert-new-section-trigger"] button:visible').first().click();
+      await waitForAjax(page, 600);
+
+      await openAdvancedButton(page, /Pull Published Version/i);
+      const dlg = page.locator('dialog.fr-dialog-pull-published[open]').first();
+      await dlg.waitFor({ state: 'visible', timeout: 15000 });
+      await page.waitForTimeout(1000);
+
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(250);
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
 ];

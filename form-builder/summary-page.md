@@ -7,6 +7,7 @@ The Form Builder Summary page is your starting point when you work with Form Bui
 * Listing and searching form definitions
 * Creating new form definitions
 * Editing existing form definitions
+* Pulling published forms back into Form Builder
 * Reviewing form definitions in read-only mode
 * Deleting form definitions
 
@@ -64,6 +65,17 @@ Tip: to clear the search and list all the form definitions again, clear all sear
 ## Creating a new form definition
 
 To create a new form definition, press the "New" button at the bottom of the page. This opens the Form Builder editor in a separate browser window or tab.
+
+## Pulling a published form
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+Click the **Pull Published…** button in the bottom toolbar to pull a locally published form version back into Form Builder:
+
+* With **no rows selected**, browse and search all locally published forms you have permission to edit.
+* With **one row selected**, pick among the published versions of that form to overwrite the selected working copy or create a new copy.
+
+See [Pulling published forms back into Form Builder](publishing.md#pulling-published-forms-back-into-form-builder) for details.
 
 ## Reviewing a form definition
 
