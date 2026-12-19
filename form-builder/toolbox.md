@@ -46,19 +46,19 @@ See also [Repeated grids](repeated-grids.md). You can also switch a regular grid
 
 [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
-The Controls Toolbox has been reorganized into **10 logical categories** to accommodate the expanded library of form controls, while Actions and Services have moved into dedicated dialogs under the **Advanced** tab. You can also search and insert any control type from anywhere on the canvas via the [Quick-Insert Command Palette](quick-control-search.md) (`⌘K`/`⌃K`) or the empty-cell `+` picker.
+The Controls Toolbox is organized into **10 logical categories**, while Actions and Services live in dedicated dialogs under the **Advanced** tab. You can also search and insert any control type from anywhere on the canvas via the [Quick-Insert Command Palette](quick-control-search.md) (`⌘K`/`⌃K`) or the empty-cell `+` picker.
 
 | Category | Built-in Controls |
 | --- | --- |
-| **Text Controls** | Input Field, Plain Text Area, [Autosize Text Area](../form-runner/component/autosize-textarea.md), [Formatted Text Area](../form-runner/component/rich-text-editor.md), [Markdown](../form-runner/component/markdown.md), Password Field, [Masked Input](../form-runner/component/masked-input.md), [Character Counter](../form-runner/component/character-counter.md), [Content Filter](../form-runner/component/content-filter.md), [Clipboard Copy](../form-runner/component/clipboard-copy.md), [Web Address (URL)](../form-runner/component/url.md), [Tags](../form-runner/component/tags-input.md), [Segmented Code Input](../form-runner/component/code-input.md) |
-| **Number Controls** | [Number](../form-runner/component/number.md), [Numeric Stepper](../form-runner/component/number-stepper.md), [Currency](../form-runner/component/currency.md), [Percentage](../form-runner/component/percentage.md), [Quantity](../form-runner/component/quantity.md), [Range Slider](../form-runner/component/range.md) |
-| **Date and Time** | [Date](../form-runner/component/date.md), [Dropdown Date](../form-runner/component/dropdown-date.md), [Fields Date](../form-runner/component/fields-date.md), [Month/Year & Year](../form-runner/component/year-and-month-year.md), [Time](../form-runner/component/time.md), [Date and Time](../form-runner/component/date-and-time.md), [Date Range](../form-runner/component/date-range.md), [Partial / Approximate Date](../form-runner/component/partial-date.md), [Duration](../form-runner/component/duration.md), [Timestamp](../form-runner/component/timestamp.md) |
-| **Selection Controls** | [Dropdown & Dynamic Dropdown](../form-runner/component/static-dynamic-dropdown.md) (native or searchable, single or multiple selection, open selection, and [suggestions from existing records](../form-runner/component/static-dynamic-dropdown.md#suggest-values-from-existing-records)), Radio Buttons (vertical/horizontal, [Segmented Buttons](../form-runner/component/segmented-buttons.md), [Choice Cards](../form-runner/component/choice-cards.md), and [with "Other"](../form-runner/component/open-select1.md)), Checkboxes (vertical/horizontal, [Scrollable Checkboxes](../form-runner/component/box-select.md), Choice Cards, and with "Other"), [Single Checkbox](../form-runner/component/checkbox-input.md), [Toggle Switch](../form-runner/component/switch-input.md), [Yes/No Answer](../form-runner/component/yesno-input.md), [Color](../form-runner/component/color.md), [Star Rating](../form-runner/component/rating.md), [Linear Scale](../form-runner/component/scale.md) |
+| **Text Controls** | Text Field, Plain Text Area, [Formatted Text Area](../form-runner/component/rich-text-editor.md), [Markdown Text Area](../form-runner/component/markdown.md), Secret Field, [Masked Input](../form-runner/component/masked-input.md), [Web Address (URL)](../form-runner/component/url.md), [Tags](../form-runner/component/tags-input.md), [Code Input](../form-runner/component/code-input.md) |
+| **Number Controls** | [Number](../form-runner/component/number.md), [Currency](../form-runner/component/currency.md), [Percentage](../form-runner/component/percentage.md), [Quantity](../form-runner/component/quantity.md), [Slider](../form-runner/component/range.md) |
+| **Date and Time** | [Date](../form-runner/component/date.md), [Dropdown Month/Year](../form-runner/component/year-and-month-year.md), [Year](../form-runner/component/year-and-month-year.md), [Time](../form-runner/component/time.md), [Date and Time](../form-runner/component/date-and-time.md), [Date Range](../form-runner/component/date-range.md), [Partial Date](../form-runner/component/partial-date.md), [Duration](../form-runner/component/duration.md), [Timestamp](../form-runner/component/timestamp.md) |
+| **Selection Controls** | [Dropdown](../form-runner/component/static-dynamic-dropdown.md), [Dynamic Dropdown](../form-runner/component/static-dynamic-dropdown.md), Radio Buttons, Checkboxes, [Single Checkbox](../form-runner/component/checkbox-input.md), [Toggle Switch](../form-runner/component/switch-input.md), [Color](../form-runner/component/color.md), [Star Rating](../form-runner/component/rating.md), [Linear Scale](../form-runner/component/scale.md) |
 | **International Controls** | Email Address, [Phone Number](../form-runner/component/phone.md), [Country](../form-runner/component/country.md), [IBAN](../form-runner/component/iban.md), [LEI](../form-runner/component/lei.md), [ISIN](../form-runner/component/isin.md) |
 | **US Controls** | [US State](../form-runner/component/us-state.md), [US SSN](../form-runner/component/us-ssn.md), [US EIN](../form-runner/component/us-ein.md) |
-| **Attachments** | [File Attachment (single & multiple)](../form-runner/component/attachment.md), [Image Attachment (single & multiple)](../form-runner/component/image-attachment.md), [Video Attachment](../form-runner/component/video-attachment.md), [Audio Attachment](../form-runner/component/audio-attachment.md), [Static Image](../form-runner/component/image.md), [Static Video](../form-runner/component/video.md), [Static Audio](../form-runner/component/audio.md), [Image Annotation](../form-runner/component/image-annotation.md) |
+| **Attachments** | [Single File Attachment](../form-runner/component/attachment.md), [Multiple File Attachments](../form-runner/component/attachment.md), [Single Image Attachment](../form-runner/component/image-attachment.md), [Multiple Image Attachments](../form-runner/component/image-attachment.md), [Video Attachment](../form-runner/component/video-attachment.md), [Audio Attachment](../form-runner/component/audio-attachment.md), [Static Image](../form-runner/component/image.md), [Static Video](../form-runner/component/video.md), [Static Audio](../form-runner/component/audio.md), [Image Annotation](../form-runner/component/image-annotation.md) |
 | **Signatures & Consent** | [Handwritten Signature](../form-runner/component/handwritten-signature.md), [Typed Signature](../form-runner/component/typed-signature.md), [Agreement Checkbox](../form-runner/component/agreement-checkbox.md) |
-| **Buttons** | Standard Button, Link Button |
+| **Buttons** | Button (standard styles and Link Button) |
 | **Utility Controls** | [Explanatory Text](../form-runner/component/explanation.md), Calculated Value, [Hyperlink](../form-runner/component/hyperlink.md), [QR Code](../form-runner/component/qr-code.md), [Barcode](../form-runner/component/barcode.md), [Hidden Field](../form-runner/component/hidden.md) |
 
 To add a control to your form, simply click on the control. The following insertion logic is implemented:
@@ -78,119 +78,165 @@ You can also drag a control directly from the toolbox to a grid cell in the form
 
 ### Text Controls
 
-<figure><img src="images/fb-toolbox-text-controls.webp" alt="Text controls" width="215"></figure>
+<figure><img src="images/fb-toolbox-text-controls.webp" alt="Text controls in Form Builder toolbox" width="215"></figure>
 
-| Name                    | Description                                    |
-| ----------------------- | ---------------------------------------------- |
-| **Input Field**         | single-line input field                        |
-| **Plain Text Area**     | multi-line plain text area                     |
-| **Formatted Text Area** | formatted text area (AKA Rich Text Editor)     |
-| **Password Field**      | input field that hides the characters you type |
-
-The controls appear like this at design time:
-
-![](images/text-controls-design-time.png)
-
-### Utility Controls
-
-<figure><img src="images/fb-toolbox-utility-controls.webp" alt="Utility controls" width="215"></figure>
-
-| Name                 | Description                                                                                                                                                                                         |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Explanatory Text** | Explanatory text which does not capture a value ([blog post](https://blog.orbeon.com/2015/04/adding-explanatory-text-to-your-forms.html))                                                           |
-| **Calculated Value** | Like most other controls, this control has a label and hint, but unlike most controls it is not used to enter a value. Instead, it just _shows_ a value, either fixed or calculated with a formula. |
-| **Hidden Field**     | This control supports most features of regular controls, but doesn't show in the form at runtime. See [Hidden field component](../form-runner/component/hidden.md).                                 |
-
-### Typed Controls
-
-<figure><img src="images/fb-toolbox-number-controls.webp" alt="Number controls" width="215"></figure>
-
-| Name                | Description                                                                                                                                                           |
-|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Number**          | number field with formatting, validation and rounding                                                                                                                 |
-| **Email Address**   | text field which validates that the content is an email address                                                                                                       |
-| **Currency**        | US dollar currency                                                                                                                                                    |
-| **Country**         | country selector, see [Country](../form-runner/component/country.md) [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)                                                                     |
-| **Phone Number**    | phone number field with country calling-code selector, formatting, and validation, see [Phone Number](../form-runner/component/phone.md) [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) |
-| **US Phone Number** | US phone number with automatic formatting                                                                                                                             |
-| **US State**        | US state selector                                                                                                                                                     |
+| Name | Description |
+| --- | --- |
+| **Text Field** | Single-line input field. Optional settings include [Character Counter](../form-runner/component/character-counter.md), [Content Filter](../form-runner/component/content-filter.md), and [Clipboard Copy](../form-runner/component/clipboard-copy.md). |
+| **Plain Text Area** | Multi-line plain text area. Optional settings include [Autosize](../form-runner/component/autosize-textarea.md), [Character Counter](../form-runner/component/character-counter.md), [Content Filter](../form-runner/component/content-filter.md), and [Clipboard Copy](../form-runner/component/clipboard-copy.md). |
+| **Formatted Text Area** | Rich text editor; see [Formatted Text Area](../form-runner/component/rich-text-editor.md). |
+| **Markdown Text Area** | Markdown editor with live preview; see [Markdown](../form-runner/component/markdown.md). |
+| **Secret Field** | Input field that masks the characters you type (for passwords or other sensitive values). |
+| **Masked Input** | Input field enforcing a custom format mask; see [Masked Input](../form-runner/component/masked-input.md). |
+| **Web Address (URL)** | Input field with URL validation and a button to open the link; see [Web Address (URL)](../form-runner/component/url.md). |
+| **Tags** | Multi-value tag input; see [Tags](../form-runner/component/tags-input.md). |
+| **Code Input** | Segmented verification or PIN code input; see [Segmented Code Input](../form-runner/component/code-input.md). |
 
 The controls appear like this at design time:
 
-![](images/typed-controls-design-time.png)
+![Text Controls at design time](images/text-controls-design-time.webp)
 
-### Date and time Controls
+### Number Controls
 
-<figure><img src="images/fb-toolbox-datetime-controls.webp" alt="Date and time controls" width="215"></figure>
+<figure><img src="images/fb-toolbox-number-controls.webp" alt="Number controls in Form Builder toolbox" width="215"></figure>
 
-| Name              | Description                                  |
-| ----------------- | -------------------------------------------- |
-| **Date**          | date field with date picker                  |
-| **Time**          | time field                                   |
-| **Date and Time** | combined date and time field                 |
-| **Dropdown Date** | date chooser which uses dropdown menus       |
-| **Fields Date**   | date chooser which uses separate text fields |
+| Name | Description |
+| --- | --- |
+| **Number** | Numeric field with formatting, validation, rounding, alignment, and optional [Numeric Stepper](../form-runner/component/number-stepper.md) appearance; see [Number](../form-runner/component/number.md). |
+| **Currency** | Currency field with prefix/suffix formatting; see [Currency](../form-runner/component/currency.md). |
+| **Percentage** | Percentage field; see [Percentage](../form-runner/component/percentage.md). |
+| **Quantity** | Numeric field paired with a unit selector and optional automatic unit conversion; see [Quantity](../form-runner/component/quantity.md). |
+| **Slider** | Range slider for selecting a numeric value within bounds; see [Range Slider](../form-runner/component/range.md). |
 
 The controls appear like this at design time:
 
-![](images/date-time-controls-design-time.png)
+![Number Controls at design time](images/number-controls-design-time.webp)
+
+### Date and Time
+
+<figure><img src="images/fb-toolbox-datetime-controls.webp" alt="Date and time controls in Form Builder toolbox" width="215"></figure>
+
+| Name | Description |
+| --- | --- |
+| **Date** | Date field with date picker, or [Dropdown Date](../form-runner/component/dropdown-date.md), [Fields Date](../form-runner/component/fields-date.md), or native browser appearances; see [Date](../form-runner/component/date.md). |
+| **Dropdown Month/Year** | Month and year selector using dropdown menus; see [Month/Year & Year](../form-runner/component/year-and-month-year.md). |
+| **Year** | Year input or dropdown selector; see [Month/Year & Year](../form-runner/component/year-and-month-year.md). |
+| **Time** | Time field (12-hour, 24-hour, with or without seconds, or native browser appearance); see [Time](../form-runner/component/time.md). |
+| **Date and Time** | Combined date and time field; see [Date and Time](../form-runner/component/date-and-time.md). |
+| **Date Range** | Start and end date range selector; see [Date Range](../form-runner/component/date-range.md). |
+| **Partial Date** | Exact, partial, or approximate date (such as month/year, year, or decade); see [Partial / Approximate Date](../form-runner/component/partial-date.md). |
+| **Duration** | Duration input (for example, hours and minutes); see [Duration](../form-runner/component/duration.md). |
+| **Timestamp** | Read-only timestamp output; see [Timestamp](../form-runner/component/timestamp.md). |
+
+The controls appear like this at design time:
+
+![Date and Time controls at design time](images/date-time-controls-design-time.webp)
 
 ### Selection Controls
 
-<figure><img src="images/fb-toolbox-selection-controls.webp" alt="Selection controls" width="215"></figure>
+<figure><img src="images/fb-toolbox-selection-controls.webp" alt="Selection controls in Form Builder toolbox" width="215"></figure>
 
-| Name                           | Selection | Description                                                  |
-| ------------------------------ | --------- | ------------------------------------------------------------ |
-| **Dropdown Menu**              | single    | dropdown menu                                                |
-| **Dropdown with "Other"**      | single    | dropdown menu with "Other" option to enter a custom option, see [Open selection component](../form-runner/component/open-select1.md) |
-| **Radio Buttons**              | single    | radio buttons                                                |
-| **Radio Buttons with "Other"** | single    | radio buttons with "Other" option to enter a custom option, see [Open selection component](../form-runner/component/open-select1.md) |
-| **Checkboxes**                 | multiple  | checkboxes                                                   |
-| **Scrollable Checkboxes**      | multiple  | scrollable checkboxes                                        |
-| **Yes/No Answer**              | single    | a simple "Yes" or "No" choice                                |
-| **Dynamic Data Dropdown**      | single    | dynamic dropdown bound to a REST service                     |
-| **Dynamic Multiselect**        | multiple  | dynamic multiple selection bound to a REST service, see [Dynamic Multiselect](../form-runner/component/static-dynamic-dropdown.md#dynamic-multiselect) [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) |
-| **Autocomplete**               | single    | autocompletion                                               |
+| Name | Selection | Description |
+| --- | --- | --- |
+| **Dropdown** | single / multiple | Static dropdown menu, native or searchable, single or multiple selection, with optional open selection ("Other") and [suggestions from existing records](../form-runner/component/static-dynamic-dropdown.md#suggest-values-from-existing-records); see [Dropdown & Dynamic Dropdown](../form-runner/component/static-dynamic-dropdown.md). |
+| **Dynamic Dropdown** | single / multiple | Dropdown populated from a REST service, with optional search (UI or service), paging, multiple selection, and open selection ("Other"); see [Dropdown & Dynamic Dropdown](../form-runner/component/static-dynamic-dropdown.md). |
+| **Radio Buttons** | single | Vertical or horizontal radio buttons, [Segmented Buttons](../form-runner/component/segmented-buttons.md), [Choice Cards](../form-runner/component/choice-cards.md), and [with "Other"](../form-runner/component/open-select1.md). |
+| **Checkboxes** | multiple | Vertical or horizontal checkboxes, [Scrollable Checkboxes](../form-runner/component/box-select.md), [Choice Cards](../form-runner/component/choice-cards.md), and with "Other". |
+| **Single Checkbox** | boolean | Captures `true` or `false` (also available with the [Yes/No Answer](../form-runner/component/yesno-input.md) appearance); see [Single Checkbox](../form-runner/component/checkbox-input.md). |
+| **Toggle Switch** | boolean | On/off toggle switch capturing `true` or `false`; see [Toggle Switch](../form-runner/component/switch-input.md). |
+| **Color** | single | Color picker; see [Color](../form-runner/component/color.md). |
+| **Star Rating** | single | Star rating selector; see [Star Rating](../form-runner/component/rating.md). |
+| **Linear Scale** | single | Numeric linear scale selector; see [Linear Scale](../form-runner/component/scale.md). |
 
 You edit the choices of most selection controls with the [Choices editor](itemset-editor.md).
 
 The controls appear like this at design time:
 
-![](images/selection-controls-design-time.png)
+![Dropdown selection controls at design time](images/selection-dropdowns-design-time.webp)
 
-### Attachment Controls
+![Single selection controls at design time](images/selection-single-design-time.webp)
 
-<figure><img src="images/fb-toolbox-attachment-controls.webp" alt="Attachment controls" width="215"></figure>
+![Multiple selection controls at design time](images/selection-multiple-design-time.webp)
 
-| Name                          | Description                                                                                                                                                                                                                                                                        |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Single File Attachment**    | <p>- file which can be attached to the form at design time or at runtime<br>- the file can also be replaced or downloaded once attached</p>                                                                                                                                        |
-| **Multiple File Attachments** | <p>- files which can be attached to the form at design time or at runtime<br>- the files can also be replaced or downloaded once attached</p>                                                                                                                                        |
-| **Image Attachment**          | <p>- image which can be attached to the form at design time or at runtime<br>- the image can also be changed at runtime once attached</p>                                                                                                                                          |
-| **Image**                     | <p>- image attached to the form at design time<br>- it is not possible to change the image at runtime</p>                                                                                                                                                                          |
-| **Image Annotation**          | <p>- image which can be attached to the form at design time or at runtime<br>- the image can then be annotated with graphic objects<br>- see also the <a href="https://blog.orbeon.com/2013/08/new-image-annotation-control.html">blog post</a></p>                                |
-| **Handwritten Signature**     | signature drawn with a mouse or touch screen                                                                                                                                                                                                                                       |
+![Boolean, rating, and color controls at design time](images/selection-boolean-design-time.webp)
+
+### International Controls
+
+<figure><img src="images/fb-toolbox-international-controls.webp" alt="International controls in Form Builder toolbox" width="215"></figure>
+
+| Name | Description |
+| --- | --- |
+| **Email Address** | Text field which validates that the content is an email address. |
+| **Phone Number** | International phone number field with country calling-code selector, formatting, and validation; see [Phone Number](../form-runner/component/phone.md). |
+| **Country** | Country selector; see [Country](../form-runner/component/country.md). |
+| **International Bank Account Number (IBAN)** | IBAN field with formatting and validation; see [IBAN](../form-runner/component/iban.md). |
+| **Legal Entity Identifier (LEI)** | LEI field with validation; see [LEI](../form-runner/component/lei.md). |
+| **International Securities Identification Number (ISIN)** | ISIN field with validation; see [ISIN](../form-runner/component/isin.md). |
 
 The controls appear like this at design time:
 
-![](images/attachment-controls-design-time.png)
+![International Controls at design time](images/international-controls-design-time.webp)
 
-Here is an example of an attachment control with multiple selection enabled:
+### US Controls
 
-<figure><img src="../form-runner/images/control-attachment-multiple.webp" alt="The attachment control with multiple selection enabled" width="420"></figure>
+<figure><img src="images/fb-toolbox-us-controls.webp" alt="US controls in Form Builder toolbox" width="215"></figure>
 
-This is the Handwritten Signature control (which of course you usually leave blank at design time):
+| Name | Description |
+| --- | --- |
+| **US State** | US state selector; see [US State](../form-runner/component/us-state.md). |
+| **US Social Security Number (SSN)** | Masked SSN input with validation and reveal option; see [US SSN](../form-runner/component/us-ssn.md). |
+| **US Employer Identification Number (EIN)** | Formatted EIN input with validation; see [US EIN](../form-runner/component/us-ein.md). |
 
-![](images/signature-design-time.png)
+The controls appear like this at design time (alongside the legacy [US Phone Number](../form-runner/component/us-phone.md) control, superseded by **Phone Number** under **International Controls**):
 
-### Button Controls
+![US Controls at design time](images/us-controls-design-time.webp)
 
-<figure><img src="images/fb-toolbox-button-controls.webp" alt="Button controls" width="215"></figure>
+### Attachments
 
-| Name            | Description                |
-| --------------- | -------------------------- |
-| **Button**      | standard button            |
-| **Link Button** | button appearing as a link |
+<figure><img src="images/fb-toolbox-attachment-controls.webp" alt="Attachment controls in Form Builder toolbox" width="215"></figure>
+
+| Name | Description |
+| --- | --- |
+| **Single File Attachment** | Single file that can be attached, replaced, or downloaded at design time or runtime; see [File Attachment](../form-runner/component/attachment.md). |
+| **Multiple File Attachments** | Multiple files that can be attached, replaced, or downloaded at design time or runtime; see [File Attachment](../form-runner/component/attachment.md). |
+| **Single Image Attachment** | Single image that can be attached and changed at design time or runtime; see [Image Attachment](../form-runner/component/image-attachment.md). |
+| **Multiple Image Attachments** | Multiple images displayed as a grid or carousel; see [Image Attachment](../form-runner/component/image-attachment.md). |
+| **Video Attachment** | Video that can be attached and played at design time or runtime; see [Video Attachment](../form-runner/component/video-attachment.md). |
+| **Audio Attachment** | Audio clip that can be attached and played at design time or runtime; see [Audio Attachment](../form-runner/component/audio-attachment.md). |
+| **Static Image** | Image attached at design time (cannot be changed at runtime); see [Static Image](../form-runner/component/image.md). |
+| **Static Video** | Video attached at design time (cannot be changed at runtime); see [Static Video](../form-runner/component/video.md). |
+| **Static Audio** | Audio attached at design time (cannot be changed at runtime); see [Static Audio](../form-runner/component/audio.md). |
+| **Image Annotation** | Image that can be annotated with graphic objects and labels; see [Image Annotation](../form-runner/component/image-annotation.md). |
+
+The controls appear like this at design time:
+
+![File attachment controls at design time](images/attachment-files-design-time.webp)
+
+![Image attachment and annotation controls at design time](images/attachment-images-design-time.webp)
+
+![Audio and video controls at design time](images/attachment-audio-video-design-time.webp)
+
+### Signatures & Consent
+
+<figure><img src="images/fb-toolbox-signatures-consent.webp" alt="Signatures and consent controls in Form Builder toolbox" width="215"></figure>
+
+| Name | Description |
+| --- | --- |
+| **Handwritten Signature** | Signature drawn with a mouse, stylus, or touch screen; see [Handwritten Signature](../form-runner/component/handwritten-signature.md). |
+| **Typed Signature** | Signature typed by the user and rendered in a script font; see [Typed Signature](../form-runner/component/typed-signature.md). |
+| **Agreement Checkbox** | Consent checkbox that must be checked when required; see [Agreement Checkbox](../form-runner/component/agreement-checkbox.md). |
+
+The controls appear like this at design time:
+
+![Signatures and Consent controls at design time](images/signatures-consent-design-time.webp)
+
+### Buttons
+
+<figure><img src="images/fb-toolbox-button-controls.webp" alt="Button controls in Form Builder toolbox" width="215"></figure>
+
+| Name | Description |
+| --- | --- |
+| **Button** | Action button available in standard styles (Standard, Primary, Inverse, Success, Danger, Warning, Info) or as a Link Button. |
 
 Buttons do not allow entering data, and by default do nothing significant, but they can be used to trigger actions with the Actions Editor.
 
@@ -198,49 +244,24 @@ _NOTE: Buttons do not appear at all in preview mode._
 
 The controls appear like this at design time:
 
-<figure><img src="images/button-controls-design-time.png" alt="" width="272"></figure>
+![Button controls at design time](images/button-controls-design-time.webp)
 
-### Choices
+### Utility Controls
 
-Choices (sometimes called options) refer to the items which are part of a selection control such as a dropdown menu or checkboxes.
+<figure><img src="images/fb-toolbox-utility-controls.webp" alt="Utility controls in Form Builder toolbox" width="215"></figure>
 
-For more, see the [Itemset Editor](itemset-editor.md).
+| Name | Description |
+| --- | --- |
+| **Explanatory Text** | Explanatory text that does not capture a value and can include template parameters; see [Explanatory Text](../form-runner/component/explanation.md). |
+| **Calculated Value** | Read-only control that displays a fixed or formula-calculated value (with optional borderless or [Clipboard Copy](../form-runner/component/clipboard-copy.md) appearance). |
+| **Hyperlink** | Clickable hyperlink bound to a URL value or formula; see [Hyperlink](../form-runner/component/hyperlink.md). |
+| **QR Code** | Dynamically generated QR code; see [QR Code](../form-runner/component/qr-code.md). |
+| **Barcode** | Dynamically generated barcode; see [Barcode](../form-runner/component/barcode.md). |
+| **Hidden Field** | Supports formulas and validations like regular controls without appearing in the form at runtime; see [Hidden Field](../form-runner/component/hidden.md). |
 
-### Data dropdown
+The controls appear like this at design time:
 
-From the perspective of people who will be filling out your form, the data dropdown works just like a regular dropdown. However, the data in the dropdown comes from a service. For instance, imagine you have a list to select a state and that you don't want to hard code the list of states in the form, either for convenience, or because the subset of selectable states is dynamic:
-
-1. Insert a data dropdown field.
-2. Click on the cogwheel to bring up a _Control Settings_ dialog, similar to the one shown to the right.
-3. In the _Resource URI_, enter the address of an HTTP service that returns the data you want to use to populate the dropdown. In most cases, the URL will look like `http://your-host/your-service`. If the address you specify starts with a `/`, it is relative to the Orbeon Forms web app, which allows you to access a service you might have implemented in Orbeon Forms with XPL. For this example, let's assume your service returns a list of states that looks like:
-
-```xml
-<states>
-    <state abbreviation="AK" name="Alaska"/>
-    <state abbreviation="AL" name="Alabama"/>
-    <state abbreviation="AR" name="Arkansas"/>
-    ...
-</states>
-```
-
-4. In the _Items_ field, enter an XPath expression that returns one node per state. In this case, it will be: `/states/state`.
-5. For each state (_item_), specify an expression relative to the node returning the label (shown to users in the dropdown) and the value (stored in the data). In this case, those expressions will be, respectively: `@name` and `@abbreviation`.
-
-If the data in the dropdown depends on a value entered by users in another form field, you can pass that value to the service as a request parameter. For instance, let's say that in addition to the _State_ dropdown, you have a _City_ dropdown where you want to list all the cities in the currently selected state. If the service is at `/xforms-sandbox/service/zip-cities` and takes a request parameter `state-abbreviation`, assuming you named your _State_ field `state`, in the _Resource URI_ enter:
-
-```
-/xforms-sandbox/service/zip-cities?state-abbreviation={$state}
-```
-
-_Limitation: you can't yet use a variable as shown in the above example, to refer to another field's value. Instead, if the control is in the same section use `{../state}`. If in a different section with name other-section, use `{../../other-section/state}`. See_ [_#431_](https://github.com/orbeon/orbeon-forms/issues/431)_._
-
-### Autocomplete
-
-The autocomplete control is a single item selection control that loads a list of suggestions from a service. It takes the same _Resource URI_, _Items_, _Label_, and _Value_ configuration parameters as the \[Data dropdown control]\[46]. You may want to pass the value of other controls to the service, but you'll always want to pass the currently typed value, as the suggestions should depend on what users typed so far. You access the currently typed value with `$fr-search-value`, as in the following example:
-
-```
-/xforms-controls/services/countries?country-name={`encode-for-uri($fr-search-value)}
-```
+![Utility Controls at design time](images/utility-controls-design-time.webp)
 
 ## Keyboard shortcuts
 

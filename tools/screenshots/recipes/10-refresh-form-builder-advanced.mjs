@@ -8,6 +8,7 @@ const SERVICES_FB = '/fr/orbeon/builder/edit/bf27fe61cf153db2c9fd41d57fdd66aed52
 const REPEATS_FB = '/fr/orbeon/builder/edit/106afc7ecef01f23b1a7a8da5d4d252585fa6701';
 const W9_FB = '/fr/orbeon/builder/edit/b9d842b71560cf9278422f88a32bfaf7419a7b01';
 const PTA_FB = '/fr/orbeon/builder/edit/21f5689171e2204b75d8e54becf0c6fa9ce8ac85';
+const CONTROLS_FB = '/fr/orbeon/builder/edit/417b8b4473f6db9e0f94b05ccb9208be';
 const POSTPROCESS_PY = path.resolve(DOC_ROOT, 'tools/screenshots/lib/postprocess.py');
 
 async function blurAndClearHover(page) {
@@ -834,7 +835,10 @@ export const shots = [
     { id: 'fb-ref-tb-number-controls', heading: 'NUMBER CONTROLS', file: 'fb-toolbox-number-controls.webp' },
     { id: 'fb-ref-tb-datetime-controls', heading: 'DATE AND TIME', file: 'fb-toolbox-datetime-controls.webp' },
     { id: 'fb-ref-tb-selection-controls', heading: 'SELECTION CONTROLS', file: 'fb-toolbox-selection-controls.webp' },
+    { id: 'fb-ref-tb-international-controls', heading: 'INTERNATIONAL CONTROLS', file: 'fb-toolbox-international-controls.webp' },
+    { id: 'fb-ref-tb-us-controls', heading: 'US CONTROLS', file: 'fb-toolbox-us-controls.webp' },
     { id: 'fb-ref-tb-attachment-controls', heading: 'ATTACHMENTS', file: 'fb-toolbox-attachment-controls.webp' },
+    { id: 'fb-ref-tb-signatures-consent', heading: 'SIGNATURES & CONSENT', file: 'fb-toolbox-signatures-consent.webp' },
     { id: 'fb-ref-tb-button-controls', heading: 'BUTTONS', file: 'fb-toolbox-button-controls.webp' },
     { id: 'fb-ref-tb-utility-controls', heading: 'UTILITY CONTROLS', file: 'fb-toolbox-utility-controls.webp' },
   ].map(({ id, heading, file }) => ({
@@ -847,9 +851,178 @@ export const shots = [
       await openToolboxTab(page, 'Controls');
       const groupEl = page.locator('.fb-toolbox .fb-tools').filter({ hasText: new RegExp(`^\\s*${heading}\\b`, 'i') }).first();
       await groupEl.scrollIntoViewIfNeeded();
+      // Center the group vertically inside its scroll container so the toolbox bottom border isn't clipped into the shot
+      await groupEl.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await page.waitForTimeout(200);
       await blurAndClearHover(page);
-      return captureElement(page, groupEl, output, { scale, keepPng, padding: 6 });
+      return captureElement(page, groupEl, output, {
+        scale,
+        keepPng,
+        paddingTop: 6,
+        paddingLeft: 6,
+        paddingRight: 6,
+        paddingBottom: 2,
+      });
+    },
+  })),
+
+  // =========================================================================
+  // 7. Design-Time Control Category Screenshots from "All form controls" (toolbox.md)
+  // =========================================================================
+  ...[
+    { id: 'fb-ref-dt-text-controls', sectionId: 'fb≡text-controls-section', file: 'text-controls-design-time.webp' },
+    { id: 'fb-ref-dt-number-controls', sectionId: 'fb≡number-controls-section', file: 'number-controls-design-time.webp' },
+    { id: 'fb-ref-dt-datetime-controls', sectionId: 'fb≡date-time-controls-section', file: 'date-time-controls-design-time.webp' },
+    {
+      id: 'fb-ref-dt-selection-dropdowns',
+      parentId: 'fb≡selection-controls-section',
+      sectionId: 'fb≡selection-controls-section≡dropdown-controls-section',
+      file: 'selection-dropdowns-design-time.webp',
+    },
+    {
+      id: 'fb-ref-dt-selection-single',
+      parentId: 'fb≡selection-controls-section',
+      sectionId: 'fb≡selection-controls-section≡single-selection-controls-section',
+      file: 'selection-single-design-time.webp',
+    },
+    {
+      id: 'fb-ref-dt-selection-multiple',
+      parentId: 'fb≡selection-controls-section',
+      sectionId: 'fb≡selection-controls-section≡multiple-selection-controls-section',
+      file: 'selection-multiple-design-time.webp',
+    },
+    {
+      id: 'fb-ref-dt-selection-boolean',
+      parentId: 'fb≡selection-controls-section',
+      sectionId: 'fb≡selection-controls-section≡boolean-rating-controls-section',
+      file: 'selection-boolean-design-time.webp',
+    },
+    { id: 'fb-ref-dt-international-controls', sectionId: 'fb≡international-controls-section', file: 'international-controls-design-time.webp' },
+    { id: 'fb-ref-dt-us-controls', sectionId: 'fb≡us-controls-section', file: 'us-controls-design-time.webp' },
+    {
+      id: 'fb-ref-dt-attachment-files',
+      parentId: 'fb≡attachment-controls-section',
+      sectionId: 'fb≡attachment-controls-section≡file-attachment-controls-section',
+      file: 'attachment-files-design-time.webp',
+    },
+    {
+      id: 'fb-ref-dt-attachment-images',
+      parentId: 'fb≡attachment-controls-section',
+      sectionId: 'fb≡attachment-controls-section≡image-attachment-controls-section',
+      file: 'attachment-images-design-time.webp',
+    },
+    {
+      id: 'fb-ref-dt-attachment-audio-video',
+      parentId: 'fb≡attachment-controls-section',
+      sectionId: 'fb≡attachment-controls-section≡audio-video-controls-section',
+      file: 'attachment-audio-video-design-time.webp',
+    },
+    { id: 'fb-ref-dt-signatures-consent', sectionId: 'fb≡signature-controls-section', file: 'signatures-consent-design-time.webp' },
+    { id: 'fb-ref-dt-button-controls', sectionId: 'fb≡buttons-section', file: 'button-controls-design-time.webp' },
+    { id: 'fb-ref-dt-utility-controls', sectionId: 'fb≡utility-controls-section', file: 'utility-controls-design-time.webp' },
+  ].map(({ id, parentId = null, sectionId, file }) => ({
+    id,
+    group: 'refresh-form-builder-advanced',
+    sessionKey: 'fb-w2b-controls-dt',
+    output: `form-builder/images/${file}`,
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await openFbForm(page, baseUrl, CONTROLS_FB, { height: 1000 });
+      await page.addStyleTag({
+        content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }',
+      });
+
+      const ensureOpen = async (secId) => {
+        const isClosed = await page.evaluate((sid) => {
+          const el = document.getElementById(sid);
+          if (!el) return false;
+          const title = el.querySelector(':scope > .fr-section-container > .fr-section-title, .fr-section-title');
+          return !!title?.querySelector('.fr-section-closed');
+        }, secId);
+        if (isClosed) {
+          await page.evaluate((sid) => {
+            const el = document.getElementById(sid);
+            el?.querySelector('.fr-section-title button.btn-link')?.click();
+          }, secId);
+          await waitForAjax(page, 600);
+        }
+      };
+
+      const ensureClosed = async (secId) => {
+        const isOpen = await page.evaluate((sid) => {
+          const el = document.getElementById(sid);
+          if (!el) return false;
+          const title = el.querySelector(':scope > .fr-section-container > .fr-section-title, .fr-section-title');
+          return !!title?.querySelector('.fr-section-open');
+        }, secId);
+        if (isOpen) {
+          await page.evaluate((sid) => {
+            const el = document.getElementById(sid);
+            el?.querySelector('.fr-section-title button.btn-link')?.click();
+          }, secId);
+          await waitForAjax(page, 400);
+        }
+      };
+
+      const topIds = [
+        'fb≡text-controls-section',
+        'fb≡number-controls-section',
+        'fb≡date-time-controls-section',
+        'fb≡selection-controls-section',
+        'fb≡international-controls-section',
+        'fb≡us-controls-section',
+        'fb≡attachment-controls-section',
+        'fb≡signature-controls-section',
+        'fb≡buttons-section',
+        'fb≡utility-controls-section',
+      ];
+      const keepTop = parentId || sectionId;
+      for (const tid of topIds) {
+        if (tid !== keepTop) await ensureClosed(tid);
+      }
+      if (parentId) {
+        await ensureOpen(parentId);
+        // Close sibling subsections so only the target subsection is open
+        const subIds = await page.evaluate((pid) => {
+          const parent = document.getElementById(pid);
+          return parent ? [...parent.querySelectorAll('.xbl-fr-section')].map((s) => s.id) : [];
+        }, parentId);
+        for (const sid of subIds) {
+          if (sid !== sectionId) await ensureClosed(sid);
+        }
+      }
+      await ensureOpen(sectionId);
+
+      // Resize viewport so .fb-main-inner fits the full section without clipping
+      const secHeight = await page.evaluate((sid) => {
+        const el = document.getElementById(sid);
+        return el ? Math.ceil(el.getBoundingClientRect().height) : 800;
+      }, sectionId);
+      const targetVpHeight = Math.max(950, secHeight + 240);
+      await page.setViewportSize({ width: 1440, height: targetVpHeight });
+      await page.waitForTimeout(250);
+
+      // Scroll target section to the top of .fb-main-inner
+      await page.evaluate((sid) => {
+        const el = document.getElementById(sid);
+        const container = document.querySelector('.fb-main-inner');
+        if (el && container) {
+          const elTop = el.getBoundingClientRect().top;
+          const cTop = container.getBoundingClientRect().top;
+          container.scrollTop += elTop - cTop - 16;
+        }
+      }, sectionId);
+      await page.waitForTimeout(250);
+      await blurAndClearHover(page);
+
+      const secLoc = page.locator(`[id="${sectionId}"]`).first();
+      return captureElement(page, secLoc, output, {
+        scale,
+        keepPng,
+        paddingTop: 4,
+        paddingLeft: 6,
+        paddingRight: 6,
+        paddingBottom: 2,
+      });
     },
   })),
 ];
