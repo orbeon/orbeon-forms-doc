@@ -16,6 +16,20 @@ _NOTE: Incorrect XPath expressions may cause the form to behave improperly, so c
 * **Clickable formula icon badges**: Controls with visibility, read-only, calculated, or validation formulas display compact icon badges directly on the Form Builder canvas; clicking a badge opens Control Settings directly to that formula.
 * **Restricted allowed functions by default**: For security, user-authored formulas run under an allow-list of safe XPath functions by default. See [Allowed XPath functions in Form Runner formulas](../configuration/properties/form-runner-allowed-functions.md).
 
+## Editing formulas
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+Formula fields in Form Builder highlight XPath syntax as you type and suggest matching form controls (showing each control's label and name) whenever you type `$`:
+
+![Editing a formula with syntax highlighting, control autocompletion, and toolbar buttons in Control Settings](images/fb-formula-editor.webp)
+
+Multi-line formula fields also provide three buttons in their top-right corner (from top to bottom):
+
+* **Expand**: Enlarges the formula editor to fill the dialog so longer, multi-line expressions are easier to read and edit. While expanded, the button changes to **Restore** (`Restore (Esc)`); click it, press `Esc`, or click outside the editor to return to its normal size.
+* **Format XPath expression**: Formats and indents the XPath expression across lines for readability. You can also press `Shift+Alt+F` (or `Cmd+Option+L` on macOS / `Ctrl+Alt+L` on Windows and Linux).
+* **Copy to clipboard**: Copies the formula to the clipboard.
+
 ## Examples of formulas
 
 See [Examples of formulas](formulas-examples.md).

@@ -791,4 +791,47 @@ export const shots = [
       return captureDialog(page, dlg, output, { scale, keepPng });
     },
   },
+  {
+    id: 'fb-formula-editor',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-formula-editor.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, {
+        scheme: 'light',
+        viewport: { width: 1440, height: 960 },
+        extraWaitMs: 1200,
+      });
+
+      const targetCell = page.locator('.fb-main-inner .fr-grid-td:has([id$="net-reimbursable-control"])').first();
+      await targetCell.waitFor({ state: 'visible', timeout: 15000 });
+      await targetCell.scrollIntoViewIfNeeded();
+      await targetCell.hover();
+      await waitForAjax(page, 350);
+
+      await page.locator('.fb-control-edit-details:visible').first().click();
+      await waitForAjax(page, 700);
+
+      const dlg = page.locator('dialog[open]').last();
+      await dlg.waitFor({ state: 'visible', timeout: 10000 });
+      const formulasTab = dlg.locator('.nav-tabs a, .nav-tabs button').filter({ hasText: /^Formulas$/i }).first();
+      await formulasTab.click();
+      await waitForAjax(page, 500);
+
+      const calc = dlg.locator('[id*="fb-calculate-control"]').first();
+      const ta = calc.locator('textarea').first();
+      await ta.click();
+      await ta.fill('max((\n  0.0,\n  $total-expenses - $corporate-card-total\n    - ');
+      await page.keyboard.type('$ca', { delay: 60 });
+      await calc.locator('text-expander ul').waitFor({ state: 'visible', timeout: 10000 });
+      await page.waitForTimeout(300);
+
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
 ];
