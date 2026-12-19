@@ -1,4 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { gotoOrbeon, capturePage, captureElement, captureDialog, waitForAjax } from '../lib/capture.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CELL_ALIGNMENT_FIXTURE = path.resolve(__dirname, '../fixtures/cell-alignment-demo.xhtml');
 
 const EXPENSE_FB = '/fr/orbeon/builder/edit/9de81c414b44318ef24b08acc6554a75c8282013';
 const SERVICES_FB = '/fr/orbeon/builder/edit/bf27fe61cf153db2c9fd41d57fdd66aed527d7b7';
@@ -530,6 +536,102 @@ export const shots = [
       await page.waitForTimeout(300);
 
       return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
+    },
+  },
+  {
+    id: 'fb-cell-alignment',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-cell-alignment.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      const xml = fs.readFileSync(CELL_ALIGNMENT_FIXTURE, 'utf8');
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, {
+        scheme: 'light',
+        viewport: { width: 1440, height: 900 },
+        extraWaitMs: 1200,
+      });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      // Load our clean Billing & Invoice Details fixture via Edit Source
+      await openAdvancedButton(page, /Edit Source/i);
+      const srcDlg = page.locator('dialog[open]').last();
+      await page.waitForTimeout(400);
+      await srcDlg.evaluate((el, content) => {
+        const cmEl = el.querySelector('.CodeMirror');
+        if (cmEl && cmEl.CodeMirror) {
+          const cm = cmEl.CodeMirror;
+          const lastLine = cm.lastLine();
+          const lastCh = cm.getLine(lastLine).length;
+          cm.replaceRange(content, { line: 0, ch: 0 }, { line: lastLine, ch: lastCh }, '+input');
+          cm.getInputField().blur();
+        }
+      }, xml);
+      await waitForAjax(page, 500);
+      await srcDlg.locator('button:visible').filter({ hasText: /^Apply$/i }).last().click();
+      await waitForAjax(page, 1200);
+
+      // Select and hover the "Verify Address" button cell (bottom-right aligned) so cell alignment icons show clearly
+      const verifyCell = page.locator('.fb-main-inner .fr-grid-td:has(button:has-text("Verify Address"))').first();
+      await verifyCell.waitFor({ state: 'visible', timeout: 15000 });
+      await verifyCell.click();
+      await waitForAjax(page, 400);
+      await verifyCell.hover();
+      await page.waitForTimeout(350);
+
+      // Hide the partially out-of-frame top-left section editor pill while keeping row and cell alignment toolbars crisp
+      await page.addStyleTag({
+        content: '.fb-section-editor-left, .fb-section-editor { display: none !important; }',
+      });
+      await page.waitForTimeout(150);
+
+      const sectionEl = page.locator('.fb-main-inner .xbl-fr-section').first();
+      const fbRes = await captureElement(page, sectionEl, output, {
+        paddingTop: 14,
+        paddingBottom: 14,
+        paddingLeft: 34,
+        paddingRight: 34,
+        scale,
+        keepPng,
+      });
+
+      // Also capture the live rendered Form Runner view via Test
+      const testBtn = page.locator('.fr-buttons button:visible').filter({ hasText: /\bTest\b/i }).first();
+      await testBtn.click();
+      await waitForAjax(page, 1200);
+      const testMenuItem = page.locator('.dropdown-menu.show a, .dropdown-menu.show button').filter({ hasText: /^Test$/i }).first();
+      if (await testMenuItem.count()) {
+        await testMenuItem.click();
+        await waitForAjax(page, 1200);
+      }
+      const testDlg = page.locator('dialog[open]').last();
+      const frame = testDlg.frameLocator('iframe').first();
+      const frSection = frame.locator('.xbl-fr-section').first();
+      await frSection.waitFor({ state: 'visible', timeout: 15000 });
+      await page.waitForTimeout(500);
+      await frame.locator('body').evaluate(() => {
+        document.activeElement?.blur?.();
+        const style = document.createElement('style');
+        style.textContent =
+          '.fr-xforms-inspector, .xbl-fr-xforms-inspector, .fr-console-server, .xbl-fr-console-server, .fr-buttons, .fr-orbeon-version, [class*="inspector"] { display: none !important; }';
+        document.head.appendChild(style);
+        // Hide any inspector/console nodes rendered below the form body
+        for (const el of document.querySelectorAll('.fr-view ~ *, .fr-body ~ *')) {
+          el.style.display = 'none';
+        }
+      });
+      await page.waitForTimeout(250);
+      await captureElement(page, frSection, 'form-builder/images/fb-cell-alignment-preview.webp', {
+        padding: 10,
+        scale,
+        keepPng,
+      });
+
+      return fbRes;
     },
   },
 ];

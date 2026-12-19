@@ -35,8 +35,14 @@ See [Control Settings](control-settings.md#custom-css-classes) for more about cu
 
 [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
-* **Vertical and horizontal cell alignment**: Align grid cell content vertically (top, middle, bottom) and horizontally directly from Grid/Cell Settings or the top mini-toolbar.
-* **Horizontal control labels**: Configure control labels to sit horizontally beside their input fields rather than stacked above them.
+* **Vertical and horizontal cell alignment**: Align grid cell content vertically (top, middle, bottom) and horizontally (left, center, right, or full width) directly from the cell's overlay toolbar in Form Builder.
+* **Horizontal control labels**: Move control labels into separate cells horizontally beside their input fields (or move them back above controls) from **Grid Settings → Control labels** (**Move all to left** / **Move all above controls**).
+
+In the example below, horizontal control labels are combined with cell alignment: labels sit in right-aligned cells beside their fields, single-line labels and the **Tax exempt** checkbox are vertically centered, the **Billing Address** label stays top-aligned with the first line of the multi-line text area, and the **Verify Address** button is aligned to the bottom-left of its cell:
+
+![Cell alignment and horizontal control labels in Form Builder](images/fb-cell-alignment.webp)
+
+![Rendered form with horizontal control labels and cell alignment in Form Runner](images/fb-cell-alignment-preview.webp)
 
 ### Formulas
 

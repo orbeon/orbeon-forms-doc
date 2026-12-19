@@ -1,0 +1,169 @@
+<xh:html
+    xmlns:xh="http://www.w3.org/1999/xhtml"
+    xmlns:xf="http://www.w3.org/2002/xforms"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:xi="http://www.w3.org/2001/XInclude"
+    xmlns:xxi="http://orbeon.org/oxf/xml/xinclude"
+    xmlns:xxf="http://orbeon.org/oxf/xml/xforms"
+    xmlns:exf="http://www.exforms.org/exf/1-0"
+    xmlns:fr="http://orbeon.org/oxf/xml/form-runner"
+    xmlns:saxon="http://saxon.sf.net/"
+    xmlns:sql="http://orbeon.org/oxf/xml/sql"
+    xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:fb="http://orbeon.org/oxf/xml/form-builder">
+    <xh:head>
+        <xh:title>Billing &amp; Invoice Details</xh:title>
+        <xf:model id="fr-form-model" xxf:expose-xpath-types="true" xxf:analysis.calculate="true">
+            <xf:instance id="fr-form-instance" xxf:exclude-result-prefixes="#all" xxf:index="id">
+                <form>
+                    <billing-section>
+                        <billing-grid>
+                            <company-name>Acme Corporation</company-name>
+                            <tax-exempt>true</tax-exempt>
+                            <billing-address>450 Market Street, Suite 800&#10;San Francisco, CA 94105&#10;United States</billing-address>
+                            <verify-address/>
+                            <payment-terms>net-30</payment-terms>
+                            <invoice-date>2026-10-15</invoice-date>
+                        </billing-grid>
+                    </billing-section>
+                </form>
+            </xf:instance>
+            <xf:bind id="fr-form-binds" ref="instance('fr-form-instance')">
+                <xf:bind id="billing-section-bind" name="billing-section" ref="billing-section">
+                    <xf:bind id="billing-grid-bind" name="billing-grid" ref="billing-grid">
+                        <xf:bind id="company-name-bind" name="company-name" ref="company-name" xxf:whitespace="trim" required="true()"/>
+                        <xf:bind id="tax-exempt-bind" name="tax-exempt" ref="tax-exempt" type="xs:boolean"/>
+                        <xf:bind id="billing-address-bind" name="billing-address" ref="billing-address" xxf:whitespace="trim" required="true()"/>
+                        <xf:bind id="verify-address-bind" name="verify-address" ref="verify-address"/>
+                        <xf:bind id="payment-terms-bind" name="payment-terms" ref="payment-terms" required="true()"/>
+                        <xf:bind id="invoice-date-bind" name="invoice-date" ref="invoice-date" type="xf:date" required="true()"/>
+                    </xf:bind>
+                </xf:bind>
+            </xf:bind>
+            <xf:instance id="fr-form-metadata" xxf:readonly="true" xxf:exclude-result-prefixes="#all">
+                <metadata>
+                    <application-name>orbeon-screenshots</application-name>
+                    <form-name>cell-alignment</form-name>
+                    <title xml:lang="en">Billing &amp; Invoice Details</title>
+                    <description xml:lang="en"/>
+                    <grid-tab-order>default</grid-tab-order>
+                </metadata>
+            </xf:instance>
+            <xf:instance id="fr-form-attachments" xxf:exclude-result-prefixes="#all">
+                <attachments/>
+            </xf:instance>
+            <xf:instance xxf:readonly="true" id="fr-form-resources" xxf:exclude-result-prefixes="#all">
+                <resources>
+                    <resource xml:lang="en">
+                        <billing-section>
+                            <label>Billing &amp; Invoice Details</label>
+                        </billing-section>
+                        <company-name>
+                            <label>Company Name</label>
+                            <hint/>
+                        </company-name>
+                        <tax-exempt>
+                            <label>Tax exempt</label>
+                            <hint/>
+                        </tax-exempt>
+                        <billing-address>
+                            <label>Billing Address</label>
+                            <hint/>
+                        </billing-address>
+                        <verify-address>
+                            <label>Verify Address</label>
+                            <hint/>
+                        </verify-address>
+                        <payment-terms>
+                            <label>Payment Terms</label>
+                            <hint/>
+                            <item>
+                                <label>Net 30</label>
+                                <value>net-30</value>
+                            </item>
+                            <item>
+                                <label>Net 60</label>
+                                <value>net-60</value>
+                            </item>
+                            <item>
+                                <label>Due on Receipt</label>
+                                <value>due-on-receipt</value>
+                            </item>
+                        </payment-terms>
+                        <invoice-date>
+                            <label>Invoice Date</label>
+                            <hint/>
+                        </invoice-date>
+                    </resource>
+                </resources>
+            </xf:instance>
+        </xf:model>
+    </xh:head>
+    <xh:body>
+        <fr:view>
+            <fr:body xmlns:p="http://www.orbeon.com/oxf/pipeline" xmlns:xbl="http://www.w3.org/ns/xbl" xmlns:oxf="http://www.orbeon.com/oxf/processors">
+                <fr:section id="billing-section-section" bind="billing-section-bind">
+                    <xf:label ref="$form-resources/billing-section/label"/>
+                    <fr:grid id="billing-grid-grid" bind="billing-grid-bind">
+                        <fr:c x="1" y="1" w="3" horizontal-align="right" vertical-align="middle">
+                            <xf:label id="company-name-label" for="company-name-control" ref="$form-resources/company-name/label"/>
+                        </fr:c>
+                        <fr:c x="4" y="1" w="6" vertical-align="middle">
+                            <xf:input id="company-name-control" bind="company-name-bind">
+                                <xf:hint ref="$form-resources/company-name/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:input>
+                        </fr:c>
+                        <fr:c x="10" y="1" w="3" horizontal-align="left" vertical-align="middle">
+                            <fr:checkbox-input id="tax-exempt-control" bind="tax-exempt-bind">
+                                <xf:label ref="$form-resources/tax-exempt/label"/>
+                                <xf:hint ref="$form-resources/tax-exempt/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </fr:checkbox-input>
+                        </fr:c>
+                        <fr:c x="1" y="2" w="3" horizontal-align="right" vertical-align="top">
+                            <xf:label id="billing-address-label" for="billing-address-control" ref="$form-resources/billing-address/label"/>
+                        </fr:c>
+                        <fr:c x="4" y="2" w="6">
+                            <xf:textarea id="billing-address-control" bind="billing-address-bind">
+                                <xf:hint ref="$form-resources/billing-address/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:textarea>
+                        </fr:c>
+                        <fr:c x="10" y="2" w="3" horizontal-align="left" vertical-align="bottom">
+                            <xf:trigger id="verify-address-control" bind="verify-address-bind">
+                                <xf:label ref="$form-resources/verify-address/label"/>
+                                <xf:hint ref="$form-resources/verify-address/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </xf:trigger>
+                        </fr:c>
+                        <fr:c x="1" y="3" w="3" horizontal-align="right" vertical-align="middle">
+                            <xf:label id="payment-terms-label" for="payment-terms-control" ref="$form-resources/payment-terms/label"/>
+                        </fr:c>
+                        <fr:c x="4" y="3" w="4" vertical-align="middle">
+                            <fr:dropdown-select1 id="payment-terms-control" bind="payment-terms-bind">
+                                <xf:hint ref="$form-resources/payment-terms/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                                <xf:itemset ref="$form-resources/payment-terms/item">
+                                    <xf:label ref="label"/>
+                                    <xf:value ref="value"/>
+                                </xf:itemset>
+                            </fr:dropdown-select1>
+                        </fr:c>
+                        <fr:c x="8" y="3" w="2" horizontal-align="right" vertical-align="middle">
+                            <xf:label id="invoice-date-label" for="invoice-date-control" ref="$form-resources/invoice-date/label"/>
+                        </fr:c>
+                        <fr:c x="10" y="3" w="3" vertical-align="middle">
+                            <fr:date id="invoice-date-control" bind="invoice-date-bind">
+                                <xf:hint ref="$form-resources/invoice-date/hint"/>
+                                <xf:alert ref="$fr-resources/detail/labels/alert"/>
+                            </fr:date>
+                        </fr:c>
+                    </fr:grid>
+                </fr:section>
+            </fr:body>
+        </fr:view>
+    </xh:body>
+</xh:html>
