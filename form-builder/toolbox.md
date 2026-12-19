@@ -5,10 +5,10 @@
 The Form Builder toolbox provides the following:
 
 * **Global icons:**
-  * Form Settings \[SINCE Orbeon Forms 2017.2]
+  * Form Settings
+  * Controls Overview
   * Cut/copy/paste
-  * Undo/redo \[SINCE Orbeon Forms 2017.2]
-  * "Reload toolbox" \[UNTIL Orbeon Forms 2017.1]
+  * Undo/redo
 * **Form structure:**
   * New Section
   * New Grid
@@ -41,32 +41,18 @@ See [Undo and redo](undo-redo.md).
 
 ## Reloading the toolbox
 
-### Function
-
-The "Reload Toolbox" icon or button reloads all the components in the toolbox. After reloading:
-
-* The list of controls in the toolbox updates to reflect changes to the [`oxf.fb.toolbox.group` properties](../configuration/properties/form-builder.md#groups-of-controls).
-* The [section templates](section-templates.md) libraries update.
-* [Section templates](section-templates.md) used in your form also update to their latest published version.
-
-[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
-
-* The list of all available (published) _versions_ of section templates is updated.
-* The currently-selected versions of section templates, if still available, are updated to reflect their latest published version.
-
-For more, see [Versioning of section templates](section-templates.md#versioning-of-section-templates).
-
-### Orbeon Forms 2017.2 and newer
-
-The "Reload Toolbox" button is located in the "Advanced" tab, alongside form-level tools such as Form Settings, Controls Overview, Check Form, and **Pull Published Version…** ([\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md), see [Pulling published forms back into Form Builder](publishing.md#pulling-published-forms-back-into-form-builder)).
+The "Reload Toolbox" button is located in the **Advanced** tab (under **Developer & Tools**), alongside other form-level tools such as Form Settings, Controls Overview, Check Form, and **Pull Published Version…** ([\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md), see [Pulling published forms back into Form Builder](publishing.md#pulling-published-forms-back-into-form-builder)).
 
 <figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox" width="240"></figure>
 
-### Orbeon Forms 2017.1 and earlier
+Clicking **Reload Toolbox** reloads all the components in the toolbox. After reloading:
 
-The "Reload Toolbox" icon is located at the top of the toolbox:
+* The list of controls in the toolbox updates to reflect changes to the [`oxf.fb.toolbox.group` properties](../configuration/properties/form-builder.md#groups-of-controls).
+* The [section templates](section-templates.md) libraries update.
+* The list of all available (published) _versions_ of section templates is updated.
+* The currently-selected versions of section templates used in your form, if still available, are updated to reflect their latest published version.
 
-<figure><img src="images/toolbox-reload.png" alt="" width="275"></figure>
+For more, see [Versioning of section templates](section-templates.md#versioning-of-section-templates).
 
 ## Form structure
 
@@ -86,11 +72,7 @@ Pressing this button inserts a new grid into the form. The grid is inserted afte
 
 Pressing this button inserts a new repeated grid into the form. The grid is inserted after the currently selected grid within the currently selected section (the section and grid containing the currently selected control).
 
-See also [Repeated grids](repeated-grids.md).
-
-[\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)
-
-You can also switch a regular grid to be repeated. See [Repeat settings](repeat-settings.md).
+See also [Repeated grids](repeated-grids.md). You can also switch a regular grid to be repeated; see [Repeat settings](repeat-settings.md).
 
 ## Form controls
 
@@ -210,8 +192,6 @@ The controls appear like this at design time:
 
 ![](images/selection-controls-design-time.png)
 
-_NOTE: The "Scrollable List" control is deprecated since Orbeon Forms 2016.1 and removed from the toolbox._
-
 ### Attachment Controls
 
 <figure><img src="images/fb-toolbox-attachment-controls.webp" alt="Attachment controls" width="215"></figure>
@@ -219,10 +199,10 @@ _NOTE: The "Scrollable List" control is deprecated since Orbeon Forms 2016.1 and
 | Name                          | Description                                                                                                                                                                                                                                                                        |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Single File Attachment**    | <p>- file which can be attached to the form at design time or at runtime<br>- the file can also be replaced or downloaded once attached</p>                                                                                                                                        |
-| **Multiple File Attachments** | <p>- [\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md)<br>- files which can be attached to the form at design time or at runtime<br>- the files can also be replaced or downloaded once attached</p>                                                                                                     |
+| **Multiple File Attachments** | <p>- files which can be attached to the form at design time or at runtime<br>- the files can also be replaced or downloaded once attached</p>                                                                                                                                        |
 | **Image Attachment**          | <p>- image which can be attached to the form at design time or at runtime<br>- the image can also be changed at runtime once attached</p>                                                                                                                                          |
 | **Image**                     | <p>- image attached to the form at design time<br>- it is not possible to change the image at runtime</p>                                                                                                                                                                          |
-| **Image Annotation**          | <p>- image which can be attached to the form at design time or at runtime<br>- the image can then be annotated with graphic objects<br>- see also the <a href="https://blog.orbeon.com/2013/08/new-image-annotation-control.html">blog post</a><br>- SINCE Orbeon Forms 2016.3</p> |
+| **Image Annotation**          | <p>- image which can be attached to the form at design time or at runtime<br>- the image can then be annotated with graphic objects<br>- see also the <a href="https://blog.orbeon.com/2013/08/new-image-annotation-control.html">blog post</a></p>                                |
 | **Handwritten Signature**     | signature drawn with a mouse or touch screen                                                                                                                                                                                                                                       |
 
 The controls appear like this at design time:
