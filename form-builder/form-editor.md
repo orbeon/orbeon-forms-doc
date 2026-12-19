@@ -51,7 +51,7 @@ Form Builder supports full **dark mode**—including the canvas, toolbox, Outlin
 
 * **Top mini-toolbar**: Adjust frequently used control and container settings directly from the top bar.
 * **Drag-and-drop for sections, grids, and grid rows**: Reorder sections, grids, and individual grid rows directly on the canvas with visual drop target indicators and unified left row/cell toolbars positioned outside cells so authoring widths match runtime widths.
-* **Outline view & single-section focus**: Jump across sections and grids from the right [Outline view](#outline-view), or click a section header's focus icon to isolate a single section while editing so surrounding sections stay out of the way.
+* **Outline view & single-section focus**: Jump across sections and grids from the right [Outline view](#outline-view), or use [single-section focus](#single-section-focus) to isolate a single section while editing so surrounding sections stay out of the way.
 * **In-place form title editing**: Edit the form title directly on the canvas without opening Form Settings.
 * **Clickable formula icon badges**: Visual badges on controls show at a glance when visibility, read-only, calculated, or validation formulas are configured; clicking a badge opens [Control Settings](control-settings.md) directly to the relevant tab and field.
 * **Smooth section expand/collapse animations**: Sections animate smoothly when collapsed or expanded.
@@ -66,9 +66,22 @@ The **Outline** panel on the right side of Form Builder displays the full hierar
 
 * **Complete container hierarchy**: Lists top-level sections, nested subsections, [section templates](section-templates.md) (puzzle-piece icon), repeated sections and grids (repeat icon), and grids along with their column × row dimensions (such as `12×2`) and container names.
 * **Active selection tracking**: Automatically highlights the section and grid containing the currently selected cell on the canvas.
-* **Click to jump**: Click any section or grid in the Outline to scroll directly to it on the canvas (and, when single-section focus mode is active, switch focus to that section).
+* **Click to jump**: Click any section or grid in the Outline to scroll directly to it on the canvas (automatically exiting [single-section focus](#single-section-focus) if the target lies outside the focused section).
 * **Drag-and-drop reorganization**: Drag sections and grids directly inside the Outline panel to reorder them or nest them into other sections, with full undo/redo support.
 * **Show or hide anytime**: Toggle the Outline panel from the right tool rail (list icon) or close it with its `×` button; your visibility preference is remembered across sessions.
+
+### Single-section focus
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+When editing a large form with many sections, **single-section focus** lets you temporarily isolate one section (top-level or nested) on the canvas so surrounding sections stay out of the way:
+
+![Form Builder with single-section focus active on the Project contact section](images/fb-section-focus.webp)
+
+* **Entering focus mode**: Hover over any section and click the crosshair icon (**Focus on Section**) in the section's left overlay toolbar. If the section is collapsed, it automatically expands and selects its first cell.
+* **What stays visible**: Only the focused section—along with its ancestor container headers and any nested subsections and grids inside it—remains visible on the canvas, and a **Focused on: `<section>`** banner appears at the top of the form area. The [Outline view](#outline-view) continues to display the full form hierarchy.
+* **Exiting focus mode**: Click **Show All Sections** in the focus banner, click the crosshair icon (**Exit Section Focus**) again, press `Escape` (when no dialog or text input is active), or jump to a section outside the focused subtree from the Outline view.
+* **Authoring aid only**: Single-section focus only affects the Form Builder editor view and does not modify your form's structure, visibility formulas, or runtime behavior.
 
 ## The top bar
 

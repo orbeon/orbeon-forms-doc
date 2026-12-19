@@ -834,4 +834,51 @@ export const shots = [
       return captureDialog(page, dlg, output, { scale, keepPng });
     },
   },
+  {
+    id: 'fb-section-focus',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-section-focus.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, BUILDING_PERMIT_FB, {
+        scheme: 'light',
+        viewport: { width: 1440, height: 900 },
+        extraWaitMs: 1400,
+      });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      // Ensure the Outline panel is open so the full form hierarchy contrasts with the isolated focused section
+      const outlinePanel = page.locator('.fb-outline').first();
+      if (await outlinePanel.evaluate((el) => el.classList.contains('fb-outline-hidden'))) {
+        await page.locator('.fb-toggle-outline-button button, .fb-toggle-outline-button').first().click();
+        await waitForAjax(page, 500);
+      }
+
+      // Hover the "Project contact" section header and click its "Focus on Section" (crosshairs) icon
+      const projectContactTitle = page
+        .locator('.fb-main-inner .xbl-fr-section .fr-section-title')
+        .filter({ hasText: /^Project contact$/i })
+        .first();
+      await projectContactTitle.scrollIntoViewIfNeeded();
+      await projectContactTitle.hover({ force: true });
+      await page.waitForTimeout(350);
+
+      const focusBtn = page.locator('.fb-section-grid-editor .fb-container-focus:visible').first();
+      await focusBtn.waitFor({ state: 'visible', timeout: 10000 });
+      await focusBtn.click();
+      await waitForAjax(page, 700);
+
+      // Verify the focus banner is visible
+      await page.locator('.fb-section-focus-banner:not(.xforms-hidden)').waitFor({ state: 'visible', timeout: 10000 });
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(250);
+
+      return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
+    },
+  },
 ];
