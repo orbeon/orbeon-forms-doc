@@ -197,8 +197,37 @@ export const shots = [
     async run({ page, baseUrl, output, scale, keepPng }) {
       await ensureExpenseFb(page, baseUrl);
       await openToolboxTab(page, 'Advanced');
-      const tb = page.locator('.fb-toolbox').first();
-      return captureElement(page, tb, output, { padding: 8, maxHeight: 820, scale, keepPng });
+      const origVp = page.viewportSize() || { width: 1440, height: 900 };
+      try {
+        // Expand viewport just enough so all Advanced tab items (including Keyboard Shortcuts) fit without scrolling
+        const extraHeight = await page.evaluate(() => {
+          const tb = document.querySelector('.fb-toolbox');
+          if (!tb) return 0;
+          let maxOverflow = 0;
+          for (const el of tb.querySelectorAll('*')) {
+            const style = getComputedStyle(el);
+            if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight) {
+              maxOverflow = Math.max(maxOverflow, el.scrollHeight - el.clientHeight);
+            }
+          }
+          return Math.ceil(maxOverflow);
+        });
+        if (extraHeight > 0) {
+          await page.setViewportSize({ width: origVp.width, height: origVp.height + extraHeight + 8 });
+          await page.waitForTimeout(200);
+        }
+        const tb = page.locator('.fb-toolbox').first();
+        return await captureElement(page, tb, output, {
+          paddingTop: 4,
+          paddingLeft: 4,
+          paddingRight: 1,
+          paddingBottom: 4,
+          scale,
+          keepPng,
+        });
+      } finally {
+        await page.setViewportSize(origVp);
+      }
     },
   },
   {

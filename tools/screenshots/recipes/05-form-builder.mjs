@@ -90,12 +90,21 @@ export const shots = [
         .filter({ hasText: /TEXT CONTROLS/i })
         .first();
       const textBox = await textGroup.boundingBox();
+      const paddingTop = 4;
       const maxHeight =
         toolboxBox && textBox
-          ? Math.round(textBox.y + textBox.height - toolboxBox.y + 12)
+          ? Math.round(textBox.y + textBox.height - toolboxBox.y + paddingTop + 12)
           : 500;
 
-      return captureElement(page, '.fb-toolbox', output, { padding: 8, maxHeight, scale, keepPng });
+      return captureElement(page, '.fb-toolbox', output, {
+        paddingTop,
+        paddingLeft: 4,
+        paddingRight: 1,
+        paddingBottom: 0,
+        maxHeight,
+        scale,
+        keepPng,
+      });
     },
   },
   {

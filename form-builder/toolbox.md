@@ -10,16 +10,9 @@ The Form Builder toolbox sits on the left side of the form editor and is organiz
   * **Form controls:** built-in form fields grouped into categories (Text, Number, Date and Time, Selection, International, US, Attachments, Signatures & Consent, Buttons, and Utility), followed by any published [section templates](section-templates.md).
 * **Advanced tab:** form-level tools organized into **Form** (Form Settings, Controls Overview, Check Form, Pull Published Version…), **Access & Workflow** (Permissions, Workflow and Permissions, Buttons, Processes), **Output & Messages** (Email Templates, Confirmation Page, PDF Templates, Messages), **Actions & Services** (Actions, HTTP Services, Database Services), and **Developer & Tools** (XML Schema, Edit Source, Reload Toolbox, Keyboard Shortcuts).
 
-<figure><img src="images/fb-toolbox-2026.webp" alt="Form Builder toolbox showing the top icon bar and the Controls tab" width="240"></figure>
+<figure><img src="images/fb-toolbox-2026.webp" alt="Form Builder toolbox showing the top icon bar and the Controls tab" width="229"></figure>
 
 Depending on your browser window height, scroll inside the toolbox to view additional control groups and tools.
-
-## Configuration of the toolbox
-
-The toolbox can be configured via:
-
-* [Properties](../configuration/properties/form-builder.md#toolbox): for selecting and ordering the components that show in the toolbox.
-* [Component metadata](metadata.md): for the component names.
 
 ## Cut, copy and paste
 
@@ -28,21 +21,6 @@ See [Cut, copy and paste](cut-copy-paste.md).
 ## Undo and redo
 
 See [Undo and redo](undo-redo.md).
-
-## Reloading the toolbox
-
-The "Reload Toolbox" button is located in the **Advanced** tab (under **Developer & Tools**), alongside other form-level tools such as Form Settings, Controls Overview, Check Form, and **Pull Published Version…** ([\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md), see [Pulling published forms back into Form Builder](publishing.md#pulling-published-forms-back-into-form-builder)).
-
-<figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox" width="240"></figure>
-
-Clicking **Reload Toolbox** reloads all the components in the toolbox. After reloading:
-
-* The list of controls in the toolbox updates to reflect changes to the [`oxf.fb.toolbox.group` properties](../configuration/properties/form-builder.md#groups-of-controls).
-* The [section templates](section-templates.md) libraries update.
-* The list of all available (published) _versions_ of section templates is updated.
-* The currently-selected versions of section templates used in your form, if still available, are updated to reflect their latest published version.
-
-For more, see [Versioning of section templates](section-templates.md#versioning-of-section-templates).
 
 ## Form structure
 
@@ -267,6 +245,28 @@ The autocomplete control is a single item selection control that loads a list of
 ## Keyboard shortcuts
 
 See [Keyboard shortcuts](keyboard-shortcuts.md).
+
+## Configuration of the toolbox
+
+The toolbox can be configured via:
+
+* [Properties](../configuration/properties/form-builder.md#toolbox): for selecting and ordering the components that show in the toolbox.
+* [Component metadata](metadata.md): for the component names.
+
+## Reloading the toolbox
+
+The "Reload Toolbox" button is located in the **Advanced** tab (under **Developer & Tools**), alongside other form-level tools such as Form Settings, Controls Overview, Check Form, and **Pull Published Version…** ([\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md), see [Pulling published forms back into Form Builder](publishing.md#pulling-published-forms-back-into-form-builder)).
+
+<figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox" width="229"></figure>
+
+Clicking **Reload Toolbox** reloads all the components in the toolbox. After reloading:
+
+* The list of controls in the toolbox updates to reflect changes to the [`oxf.fb.toolbox.group` properties](../configuration/properties/form-builder.md#groups-of-controls).
+* The [section templates](section-templates.md) libraries update.
+* The list of all available (published) _versions_ of section templates is updated.
+* The currently-selected versions of section templates used in your form, if still available, are updated to reflect their latest published version.
+
+For more, see [Versioning of section templates](section-templates.md#versioning-of-section-templates).
 
 ## See also
 

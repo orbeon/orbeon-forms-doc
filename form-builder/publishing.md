@@ -93,7 +93,7 @@ You can start a pull from four places depending on where you are working:
 
 4. **Form Builder editor (`Toolbox → Advanced → Form`)** — Click **Pull Published Version…** while editing a form to pull a published version of the current form directly into the editor.
 
-   <figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox showing Pull Published Version" width="240"></figure>
+   <figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox showing Pull Published Version" width="229"></figure>
 
    <figure><img src="images/fb-pull-detail-dialog.webp" alt="Pull Published Form dialog opened from Form Builder with unsaved changes warning" width="591"></figure>
 

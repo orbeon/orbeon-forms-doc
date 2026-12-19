@@ -12,7 +12,7 @@ The exception is anything that is documented in the Orbeon Forms documentation, 
 
 The "Edit Source" button under the "Advanced" tab in the toolbox opens the "Edit Source" dialog.
 
-<figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox" width="240"></figure>
+<figure><img src="images/fb-toolbox-advanced.webp" alt="Advanced tab in Form Builder toolbox" width="229"></figure>
 
 ## With Orbeon Forms 2017.1 and earlier
 
