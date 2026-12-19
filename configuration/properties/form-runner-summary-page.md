@@ -127,6 +127,8 @@ When a form defines a thumbnail image (configured in Form Builder under **Form S
 
 When set to `true` and the form has a thumbnail, Form Runner renders a compact split header card showing the 16:9 thumbnail alongside the form title and description above the search and results table.
 
+![Form thumbnail displayed in the Summary page header](../../form-runner/images/fr-summary-thumbnail.webp)
+
 The default is `false` for all forms (`*.*`), and `true` for the built-in `orbeon-demos.*` and `orbeon-features.*` demo forms.
 
 See also [Form thumbnail on the Detail page](form-runner-detail-page.md#form-thumbnail).

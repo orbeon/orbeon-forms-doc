@@ -376,4 +376,22 @@ export const shots = [
       return capturePage(page, output, { width: 1280, height: 430, scale, keepPng });
     },
   },
+  {
+    id: 'fr-summary-thumbnail',
+    group: 'form-runner',
+    output: 'form-runner/images/fr-summary-thumbnail.webp',
+    async run({ page, baseUrl, output, scale, keepPng }) {
+      await gotoOrbeon(page, baseUrl, '/fr/orbeon-demos/bookshelf/summary', {
+        scheme: 'light',
+        viewport: { width: 1280, height: 900 },
+        extraWaitMs: 1000,
+      });
+      await page.addStyleTag({
+        content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector, .fr-buttons { display: none !important; }',
+      });
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(250);
+      return capturePage(page, output, { width: 1280, height: 430, scale, keepPng });
+    },
+  },
 ];
