@@ -57,7 +57,7 @@ The Venn diagram below illustrates the various ways in which the features of dyn
 * The remaining areas depict the six feasible combinations of features.
 * Among those areas, caution is advised regarding #6, i.e., combining open selection with auto-selection. Consider a dropdown for a street number and a service that returns all known numbers on a given street. After the user selects a street, if the service only knows about one number on that street, that number will be auto-selected. If open selection is enabled, the user will be able to change the number, but the experience of having an unwanted number selected by default might be confusing. Therefore, it might be wise to be cautious about enabling both features simultaneously.
 
-<figure><img src="images/dynamic-data-dropdown-search-combinations.png" alt="" width="361"><figcaption><p>Different combinations of features</p></figcaption></figure>
+<figure><img src="images/dynamic-data-dropdown-search-combinations.webp" alt="Different combinations of features for dynamic dropdowns" width="440"><figcaption><p>Different combinations of features</p></figcaption></figure>
 
 ### Extracting choices from your service response
 

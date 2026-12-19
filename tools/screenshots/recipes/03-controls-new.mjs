@@ -358,4 +358,107 @@ print(f"{imgs[0].width}x{imgs[0].height}")
       };
     },
   },
+  {
+    id: 'diagram-dropdown-combinations',
+    group: 'controls-new',
+    output: 'form-runner/component/images/dynamic-data-dropdown-search-combinations.webp',
+    async run({ page, output, scale, keepPng }) {
+      const html = `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .diagram-wrap {
+    width: 432px;
+    height: 428px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+  }
+  svg text {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="diagram-wrap" id="diagram">
+  <svg width="432" height="428" viewBox="0 0 520 516" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="108%">
+        <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1a2440" flood-opacity="0.06"/>
+      </filter>
+    </defs>
+
+    <!-- Outer container representing all Searchable Dynamic Dropdown configurations -->
+    <rect x="34" y="68" width="452" height="380" rx="20" fill="#f7f8fc" stroke="#cfd5e6" stroke-width="1.5" filter="url(#cardShadow)"/>
+
+    <!-- Three overlapping feature circles (equilateral triangle of centers, side = r = 104) -->
+    <!-- A: Service performs search -->
+    <circle cx="208" cy="226" r="104" fill="#2b59c3" fill-opacity="0.09" stroke="#2b59c3" stroke-width="2"/>
+    <!-- B: Open selection -->
+    <circle cx="312" cy="226" r="104" fill="#d96b27" fill-opacity="0.08" stroke="#d96b27" stroke-width="2"/>
+    <!-- C: Auto-select unique choice -->
+    <circle cx="260" cy="316" r="104" fill="#6d52b8" fill-opacity="0.08" stroke="#6d52b8" stroke-width="2"/>
+
+    <!-- Dashed connector lines to labels -->
+    <line x1="156" y1="42" x2="176" y2="127" stroke="#2b59c3" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+    <line x1="364" y1="42" x2="344" y2="127" stroke="#d96b27" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+    <line x1="260" y1="422" x2="260" y2="470" stroke="#6d52b8" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+
+    <!-- Circle titles -->
+    <text x="148" y="31" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e3f8f">Service performs search</text>
+    <text x="372" y="31" text-anchor="middle" font-size="14.5" font-weight="600" fill="#a84e18">Open selection</text>
+    <text x="260" y="492" text-anchor="middle" font-size="14.5" font-weight="600" fill="#523a94">Auto-select unique choice</text>
+
+    <!-- Feasible region pills (1–6) -->
+    <g font-size="14" font-weight="600" text-anchor="middle" dominant-baseline="central">
+      <!-- Region 1: None -->
+      <circle cx="72" cy="106" r="14" fill="#ffffff" stroke="#b9c2d9" stroke-width="1.25"/>
+      <text x="72" y="106" fill="#2b3348">1</text>
+
+      <!-- Region 2: Service performs search only -->
+      <circle cx="164" cy="204" r="14" fill="#ffffff" fill-opacity="0.92" stroke="#2b59c3" stroke-opacity="0.45" stroke-width="1.25"/>
+      <text x="164" y="204" fill="#1e3f8f">2</text>
+
+      <!-- Region 3: Service performs search + Open selection -->
+      <circle cx="260" cy="184" r="14" fill="#ffffff" fill-opacity="0.92" stroke="#7c637a" stroke-opacity="0.45" stroke-width="1.25"/>
+      <text x="260" y="184" fill="#2b3348">3</text>
+
+      <!-- Region 4: Open selection only -->
+      <circle cx="356" cy="204" r="14" fill="#ffffff" fill-opacity="0.92" stroke="#d96b27" stroke-opacity="0.45" stroke-width="1.25"/>
+      <text x="356" y="204" fill="#a84e18">4</text>
+
+      <!-- Region 5: Auto-select unique choice only -->
+      <circle cx="260" cy="368" r="14" fill="#ffffff" fill-opacity="0.92" stroke="#6d52b8" stroke-opacity="0.45" stroke-width="1.25"/>
+      <text x="260" y="368" fill="#523a94">5</text>
+
+      <!-- Region 6: Open selection + Auto-select unique choice (caution) -->
+      <circle cx="312" cy="294" r="14" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <text x="312" y="294" fill="#92400e">6</text>
+
+      <!-- Infeasible region: Service performs search + Auto-select unique choice -->
+      <circle cx="208" cy="294" r="14" fill="#fef2f2" stroke="#dc2626" stroke-opacity="0.55" stroke-width="1.25"/>
+      <text x="208" y="293.5" fill="#b91c1c" font-size="16" font-weight="700">×</text>
+
+      <!-- Infeasible region: All three -->
+      <circle cx="260" cy="256" r="14" fill="#fef2f2" stroke="#dc2626" stroke-opacity="0.55" stroke-width="1.25"/>
+      <text x="260" y="255.5" fill="#b91c1c" font-size="16" font-weight="700">×</text>
+    </g>
+  </svg>
+</div>
+</body>
+</html>`;
+      await page.setViewportSize({ width: 600, height: 600 });
+      await page.setContent(html, { waitUntil: 'load' });
+      await page.waitForTimeout(150);
+      return captureElement(page, '#diagram', output, { padding: 4, scale, keepPng });
+    },
+  },
 ];
