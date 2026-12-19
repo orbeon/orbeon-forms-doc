@@ -27,9 +27,9 @@ Orbeon Forms 2026.1 is a landmark release spanning the entire lifecycle of a for
 
 Orbeon Forms 2026.1 introduces a new default `2026` theme with a cleaner, more contemporary visual design across Form Runner and Form Builder:
 
-- **Soft-tinted inline control alerts and refreshed Error Summary**: Validation messages stand out clearly with subtle callout styling, icons, and improved accessibility.
-- **Refined table of contents**: Both wizard and non-wizard tables of contents share a consistent visual hierarchy, including clearer subsection nesting and automatic hiding of blank-title sections.
-- **Crisper help popovers and responsive layouts**: Help popovers feature refined borders and elevation, button bars adapt more cleanly on narrow viewports, dialogs and selection trays share consistent styling (including an outline button appearance and a refreshed Not Found page), and the legacy output theme has been removed.
+- **Soft-tinted inline control alerts and refreshed Error Summary**: Validation messages stand out clearly with subtle callout styling, icons, and improved accessibility ([Error Summary doc](../form-runner/component/error-summary.md)).
+- **Refined table of contents**: Both wizard and non-wizard [tables of contents](../configuration/properties/form-runner-toc.md) share a consistent visual hierarchy, including clearer subsection nesting and automatic hiding of blank-title sections.
+- **Crisper help popovers and responsive layouts**: Help popovers feature refined borders and elevation, button bars adapt more cleanly on narrow viewports ([responsive design doc](../form-runner/feature/responsive-design.md)), dialogs and selection trays share consistent styling (including an outline button appearance and a refreshed Not Found page), and the legacy output theme has been removed.
 
 ![Refreshed inline control alerts in the 2026.1 theme](images/2026.1/alerts-error-summary.webp)
 
@@ -46,8 +46,8 @@ Building on the CSS variable foundation introduced in 2025.1, Orbeon Forms 2026.
 #### Dark mode everywhere and color scheme selector
 
 - **Navigation bar color scheme selector**: End users can switch between light, dark, and system color schemes directly from the navigation bar ([doc](../form-runner/feature/dark-mode.md)).
-- **Refined dark mode across Form Runner**: Improved contrast and styling across the Landing page, dialogs, datepicker, CodeMirror editors, and Formatted Text Area link dialogs.
-- **Dark mode in Form Builder**: Full dark mode support while authoring forms, including canvas controls, dialogs, and buttons.
+- **Refined dark mode across Form Runner**: Improved contrast and styling across the Landing page, dialogs, datepicker, CodeMirror editors, and Formatted Text Area link dialogs ([doc](../form-runner/feature/dark-mode.md)).
+- **Dark mode in Form Builder**: Full dark mode support while authoring forms, including canvas controls, dialogs, and buttons ([doc](../form-builder/form-editor.md#dark-mode-in-form-builder)).
 
 ![Form Builder in dark mode](images/2026.1/form-builder-dark.webp)
 
@@ -73,10 +73,10 @@ Orbeon Forms 2026.1 brings one of the largest usability upgrades to Form Builder
 - **Quick-insert command palette & empty-cell `+` picker**: Press `⌘K`/`⌃K` or `⌘J`/`⌃J` to quickly search and insert any control type or jump directly to an existing control in the form, or click the `+` button inside an empty grid cell to insert a control right on the canvas ([doc](../form-builder/quick-control-search.md)).
 - **Responsive and device preview in Test dialog**: Preview forms across configurable desktop, tablet, and mobile device presets (customizable via `oxf.fr.preview.devices`) with configured Form Runner buttons directly inside the Form Builder Test dialog ([doc](../form-builder/web-test.md)).
 - **Top mini-toolbar for common settings**: Frequently used control and container settings are accessible directly from a compact toolbar at the top of Form Builder without opening a modal dialog ([doc](../form-builder/form-editor.md)).
-- **Drag-and-drop for grids, sections, and grid rows**: Reorder grids, sections, and individual grid rows directly by dragging and dropping with refreshed drag handles, unified left row/cell icon bars positioned outside cells to match runtime widths, and visual source/target drop indicators, plus smooth expand/collapse animations for sections.
+- **Drag-and-drop for grids, sections, and grid rows**: Reorder grids, sections, and individual grid rows directly by dragging and dropping with refreshed drag handles, unified left row/cell icon bars positioned outside cells to match runtime widths, and visual source/target drop indicators, plus smooth expand/collapse animations for sections ([doc](../form-builder/form-editor.md#workspace-highlights-in-2026.1)).
 - **Cell alignment & horizontal control labels**: Align cell content vertically (top/middle/bottom) and horizontally, and configure horizontal control labels aligned beside fields ([doc](../form-builder/container-settings.md)).
-- **In-place form title editing**: Edit the form title directly on the Form Builder canvas without opening Form Settings.
-- **Outline view & single-section focus mode**: A Google Docs–style outline panel on the right displays sections and grids for rapid navigation in large forms, alongside right tool-rail toggles for the toolbar, cell badges, and single-section focus mode.
+- **In-place form title editing**: Edit the form title directly on the Form Builder canvas without opening Form Settings ([doc](../form-builder/form-editor.md#workspace-highlights-in-2026.1)).
+- **Outline view & single-section focus mode**: A Google Docs–style outline panel on the right displays sections and grids for rapid navigation in large forms, alongside right tool-rail toggles for the toolbar, cell badges, and single-section focus mode ([doc](../form-builder/form-editor.md#workspace-highlights-in-2026.1)).
 - **Reorganized Controls Toolbox & control switching**: A cleaner 10-group organization for the expanded control library ([doc](../form-builder/toolbox.md)), moving Actions and Services lists into dedicated dialogs, and switching a control to a compatible control type in place via a searchable dropdown in Control Settings ([doc](../form-builder/control-settings.md)).
 
 ![Form Builder workspace with top mini-toolbar, formula badges, and Outline view](images/2026.1/form-builder-workspace.webp)
@@ -84,11 +84,11 @@ Orbeon Forms 2026.1 brings one of the largest usability upgrades to Form Builder
 #### Formulas, inspection, validation, and form quality
 
 - **Formula syntax highlighting and formatting**: XPath formulas in Form Builder are syntax-highlighted and formatted with completion popups, with always-visible formula editors in the Control Settings Formulas tab ([doc](../form-builder/formulas.md)).
-- **Clickable formula icon badges on controls**: Visual badges directly on form controls show at a glance when visibility, read-only, calculated, or validation formulas are configured — and clicking a badge opens Control Settings directly to the relevant tab and field.
+- **Clickable formula icon badges on controls**: Visual badges directly on form controls show at a glance when visibility, read-only, calculated, or validation formulas are configured — and clicking a badge opens Control Settings directly to the relevant tab and field ([doc](../form-builder/formulas.md)).
 - **Clear Value When Hidden**: Configure individual controls, grids, sections, or entire forms in Form Builder to immediately clear values when they become hidden (non-relevant) ([Form Runner doc](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls), [XForms doc](../xforms/binds.md#handling-of-non-relevant-values)).
 - **Non-persisted (transient) control values**: Exclude helper or intermediate calculated controls from saved XML data ([doc](../form-builder/control-settings.md)).
 - **Controls Overview report**: Generate a structured overview of all fields in a form — names, labels, types, and hierarchy — useful for documentation, reviews, and PDF/Excel field mapping ([doc](../form-builder/controls-overview.md)).
-- **Autosave, document status icons, and oversave protection**: Form Builder supports autosave, displays document status icons in the toolbar, and protects against redundant "oversaves" by comparing canonical form hashes so unchanged forms do not create unnecessary revisions.
+- **Autosave, document status icons, and oversave protection**: Form Builder supports [autosave](../form-runner/persistence/autosave.md#form-builder-autosave), displays [document status icons](../form-builder/buttons-bar.md#document-status-icons-and-autosave) in the toolbar, and protects against redundant ["oversaves"](../form-builder/buttons-bar.md#oversave-protection) by comparing canonical form hashes so unchanged forms do not create unnecessary revisions.
 - **Improved XML Schema dialog**: A redesigned dialog makes it easier to inspect attached XML Schemas and detect orphaned types when a schema is replaced or removed ([doc](../form-builder/xml-schema-support.md)).
 
 ![Improved XML Schema dialog](../form-builder/images/xml-schema-dialog.webp)
@@ -100,7 +100,7 @@ Orbeon Forms 2026.1 brings one of the largest usability upgrades to Form Builder
   - **Edit Choices grouping & dynamic choice sources**: Organize choices into one-level collapsible groups, configure static, dataset, repeated grid/section, or XPath choice sources directly in the [Choices Editor](../form-builder/itemset-editor.md), copy and paste choices to and from Excel, and open Edit Choices via keyboard shortcut.
   - **Visual PDF header/footer editor**: Design automatic PDF headers and footers visually in Form Builder and on the Configuration page instead of writing CSS `@page` rules by hand ([doc](../form-runner/feature/pdf-automatic-header-footer.md#visual-pdf-header-and-footer-editor)).
   - Improved UI for creating and editing [section libraries](../form-builder/section-templates.md), refreshed New Form template cards, and faster lazy-mounted Control Settings and Form Settings dialog tabs.
-  - Section template names shown on hover, shorter and filtered PDF field names in Control Settings, configurable required form title/description, customizable New Form wizard steps, improved CodeMirror search UX, and `Esc` to close Form Settings and Form Preview dialogs.
+  - Section template names shown on hover, shorter and filtered PDF field names in Control Settings, [configurable required form title/description](../configuration/properties/form-builder.md#form-title-and-description-requirements), [customizable New Form wizard steps](../configuration/properties/form-builder.md#pages-in-the-new-form-wizard), improved CodeMirror search UX, and `Esc` to close Form Settings and Form Preview dialogs.
 
 ![Controls Overview report](../form-builder/images/fb-controls-overview.webp)
 
@@ -119,11 +119,11 @@ Orbeon Forms 2026.1 brings one of the largest usability upgrades to Form Builder
 
 - **More capable actions**:
   - Run actions without calling an HTTP or database service ([doc](../form-builder/actions.md)).
-  - Reuse a single service definition across multiple actions.
-  - Add, remove, or set iterations of a repeated grid or section from actions.
-  - `control-setvalue` action supports targeting controls inside named section templates.
+  - Reuse a single service definition across multiple actions ([doc](../form-builder/actions.md)).
+  - Add, remove, or set iterations of a repeated grid or section from actions ([doc](../form-builder/actions-syntax.md)).
+  - [`control-setvalue`](../form-runner/advanced/buttons-and-processes/actions-form-runner-control-setvalue.md) action supports targeting controls inside named [section templates](../form-builder/section-templates.md).
   - Support `upload-done` event and sending Base64 attachment content and metadata to services in Action Syntax ([doc](../form-builder/actions-syntax.md)).
-  - Value dependencies across section templates.
+  - Value dependencies across [section templates](../form-builder/section-templates.md).
 
 ---
 
@@ -192,7 +192,7 @@ Orbeon Forms 2026.1 adds over twenty-five new and significantly upgraded form co
 #### Selection, choice, boolean, color, and rating
 
 - **[Choice Cards](../form-runner/component/choice-cards.md) & [Segmented Buttons](../form-runner/component/segmented-buttons.md)**: Rich visual single- and multi-select controls (vertical or horizontal) for clearer, more engaging choices.
-- **Horizontal Radio Buttons & Checkboxes**: Built-in layout option for horizontal radio and checkbox groups.
+- **Horizontal Radio Buttons & Checkboxes**: Built-in horizontal layout appearance (`xxf:horizontal`) for radio buttons, checkboxes, Choice Cards, and open-selection controls ([doc](../form-builder/control-settings.md#horizontal-layout-for-selection-controls)).
 - **[Checkboxes with "Other" (`fr:open-select`)](../form-runner/component/open-select1.md#checkboxes-with-other-fr-open-select)**: Multiple-choice checkboxes paired with custom "Other" entries.
 
 ![Horizontal Radio Buttons, Segmented Buttons, and Single Choice Cards](images/2026.1/controls-single-selection.webp)
@@ -217,7 +217,7 @@ Orbeon Forms 2026.1 adds over twenty-five new and significantly upgraded form co
 - **[Partial / Approximate Date (`fr:partial-date`)](../form-runner/component/partial-date.md)**: Capture incomplete or approximate dates (year only, year and month, or full date) with optional qualifiers and intervals.
 - **[Year and Month/Year](../form-runner/component/year-and-month-year.md)**: Purpose-built controls for capturing partial dates such as graduation year or card expiration.
 - **[Duration (`fr:duration`)](../form-runner/component/duration.md)**: Structured input for ISO 8601 time durations.
-- **Configurable date format per field/form & client timezone adjustment**: Customize date ordering, separators, and padding directly per field or form ([Date doc](../form-runner/component/date.md)), adjust date/time values to the browser timezone, and format `fr:datetime` consistently in readonly modes ([Date and Time doc](../form-runner/component/date-and-time.md)).
+- **Configurable date format per field/form & consistent Date and Time readonly formatting**: Customize date ordering, separators, and padding directly per field or form ([Date doc](../form-runner/component/date.md)), format `fr:datetime` consistently in readonly modes ([Date and Time doc](../form-runner/component/date-and-time.md)), and display browser-timezone instants with [Timestamp](../form-runner/component/timestamp.md).
 
 ![Date formats, Month/Year, Year, Date Range, and Duration controls](images/2026.1/controls-date-time.webp)
 
@@ -270,17 +270,17 @@ Orbeon Forms 2026.1 adds over twenty-five new and significantly upgraded form co
 
 - **Clear Value When Hidden**: Immediately clear the values of hidden (non-relevant) controls, configurable via `oxf.fr.detail.nonrelevant.*.*`, Form/Section/Grid/Control Settings in Form Builder, and the XForms `xxf:nonrelevant` MIP ([Form Runner doc](../configuration/properties/form-runner-detail-page.md#clearing-values-of-hidden-controls), [XForms doc](../xforms/binds.md#handling-of-non-relevant-values)).
 - **Better feedback and layout options**:
-  - Optionally display the form thumbnail in Summary and Detail page headers.
-  - Horizontal control labels aligned beside fields and vertical/horizontal cell alignment.
+  - Optionally display the form thumbnail in [Summary](../configuration/properties/form-runner-summary-page.md#form-thumbnail) and [Detail](../configuration/properties/form-runner-detail-page.md#form-thumbnail) page headers (thumbnail uploaded in [Form Settings](../form-builder/form-settings.md)).
+  - Horizontal control labels aligned beside fields and vertical/horizontal cell alignment ([Container Settings doc](../form-builder/container-settings.md)).
   - Ephemeral messages stay visible even when scrolled away from the bottom of the page ([doc](../form-runner/feature/ephemeral-messages.md)).
   - The unsaved-changes status icon updates immediately on non-incremental field edits.
-  - Configure `initial-focus` directly in Form Builder.
+  - Configure `initial-focus` directly in Form Builder ([Control Settings doc](../form-builder/control-settings.md)).
 
 #### Summary and Forms pages
 
 - **Dynamic Summary page (`xxf:dynamic`)**: The [Summary page](../form-runner/feature/summary-page.md) now uses dynamic rendering so richer controls — including image thumbnails and dataset-, repeat-, XPath-, and open-selection controls — display and filter cleanly in summary columns.
-- **Configurable Summary column order**: Specify the exact display order of Summary page columns, with locked column widths that stay steady across pagination on Summary, [Published Forms](../form-runner/feature/published-forms-page.md), and [Forms Admin](../form-runner/feature/forms-admin-page.md) tables.
-- **Role-based metadata columns**: Show or hide Summary page metadata columns based on user roles.
+- **Configurable Summary column order**: Specify the exact display order of Summary page columns ([Summary Page settings doc](../form-builder/form-settings/summary-page.md#form-field-column-order)), with locked column widths that stay steady across pagination on Summary, [Published Forms](../form-runner/feature/published-forms-page.md), and [Forms Admin](../form-runner/feature/forms-admin-page.md) tables.
+- **Role-based metadata columns**: Show or hide Summary page metadata columns based on user roles ([Summary Page settings doc](../form-builder/form-settings/summary-page.md)).
 - **Faster search and cleaner URLs**: Press `/` on the Summary page to jump straight to the search field ([doc](../form-runner/feature/keyboard-shortcuts.md)), use autocomplete for Application and Form Name on the Forms and Admin pages, and enjoy cleaner URLs without redundant `?form-version=` parameters.
 
 ![Summary page with image attachment thumbnails](images/2026.1/summary-page-thumbnails.webp)
@@ -290,7 +290,7 @@ Orbeon Forms 2026.1 adds over twenty-five new and significantly upgraded form co
 - **[Wizard](../form-runner/feature/wizard-view.md)**: Option to hide the table of contents completely, automatically mark visited sections with no required fields as completed, and control whether `fr-wizard-page` updates in the URL.
 - **[Confirmation page](../form-runner/feature/confirmation-page.md) & [singleton forms](../form-runner/advanced/singleton-form.md)**: Choose which PDF template to download on the Confirmation page, and optionally display a message when data already exists for a singleton form.
 - **[Revision History](../form-runner/feature/revision-history.md)**: Track workflow stage changes, support section templates in Revision History ([API doc](../form-runner/api/persistence/revision-history.md)), and disable version history on a per-app or per-form basis.
-- **Refreshed multilingual demo forms**: Demo forms are organized in a dedicated `orbeon-demos` app with cohesive vector thumbnails, expanded sample datasets, full French localization across all demo forms and the global library, six new real-life vertical demo forms, and six new interactive feature-showcase forms.
+- **[Refreshed multilingual demo forms](../form-runner/feature/demo-forms.md)**: Demo forms are organized in dedicated `orbeon-demos` and `orbeon-features` apps with cohesive vector thumbnails, expanded sample datasets, full French localization across all demo forms and the global library, six new real-life vertical demo forms, and six new interactive feature-showcase forms.
 
 ---
 
@@ -324,7 +324,7 @@ Orbeon Forms 2026.1 introduces two built-in analytics consoles (PE):
 
 A dedicated web **[Configuration page](../configuration/configuration-ui.md)** lets administrators view and manage Orbeon Forms configuration properties directly in the browser instead of manually editing `properties-local.xml`:
 
-- **Organized categories and visual editors**: 3-pane Standard Settings with override scopes (Global, App, Form, and Profile-only overrides), including **Appearance & Theme** with the built-in **[Theme Editor](../form-runner/styling/theme-editor.md)**, a promoted **Permissions Editor**, a visual **[PDF Header/Footer Editor](../form-runner/feature/pdf-automatic-header-footer.md#visual-pdf-header-and-footer-editor)**, **[Buttons Editor](../form-builder/buttons-editor.md)**, **[Process Editor](../form-builder/process-editor.md)**, **Caches**, **S3 Storage**, **Captcha**, **Email**, **AI Assistant**, and **MCP**.
+- **Organized categories and visual editors**: 3-pane Standard Settings with override scopes (Global, App, Form, and Profile-only overrides), including **Appearance & Theme** with the built-in **[Theme Editor](../form-runner/styling/theme-editor.md)**, a promoted **[Permissions Editor](../configuration/configuration-ui.md#permissions-editor)**, a visual **[PDF Header/Footer Editor](../form-runner/feature/pdf-automatic-header-footer.md#visual-pdf-header-and-footer-editor)**, **[Buttons Editor](../form-builder/buttons-editor.md)**, **[Process Editor](../form-builder/process-editor.md)**, **Caches**, **S3 Storage**, **Captcha**, **Email**, **AI Assistant**, and **MCP**.
 - **Encrypted secrets and root key rotation**: Dedicated **Encryption & Secrets** management and write-only secret dialogs to manage field-level encryption and access token passwords, S3, Captcha, Email, AI Assistant, and MCP credentials, and user-defined integration secrets (`fr:secret()`), encrypted at rest with a root key (`oxf.crypto.root.key`) and zero-downtime root key rotation ([doc](../configuration/advanced/secrets.md)).
 
 ![Configuration page](images/2026.1/configuration-ui.webp)
@@ -333,7 +333,7 @@ A dedicated web **[Configuration page](../configuration/configuration-ui.md)** l
 
 - **Orthogonal per-page admin access control**: Built-in administrative pages (`/fr/admin`, `/fr/orbeon/configuration`, `/fr/console`, `/fr/analytics`, and `/fr/<app>/<form>/analytics`) are denied by default and governed by independent per-page role properties (`oxf.fr.configuration.roles` *(boot-only)*, `oxf.fr.console.roles`, `oxf.fr.forms-admin.roles`, and `oxf.fr.analytics.roles.*.*`) ([doc](../form-runner/access-control/pages.md)).
 - **Property profiles**: Define reusable named property profiles and apply them across forms and environments to eliminate repetitive XML configuration ([doc](../configuration/properties/property-profiles.md)).
-- **XBL resource overrides & favicon**: Override resources defined inside XBL components and customize the application favicon with `oxf.fr.favicon.uri.*.*`.
+- **XBL resource overrides & favicon**: [Override resources defined inside XBL components](../configuration/properties/form-runner.md#resources-for-xbl-components) and customize the application [favicon](../configuration/properties/form-runner.md#favicon) with `oxf.fr.favicon.uri.*.*`.
 
 ---
 
@@ -341,10 +341,10 @@ A dedicated web **[Configuration page](../configuration/configuration-ui.md)** l
 
 #### PDF and PDF/A
 
-- **Native CSS variables in PDF generation**: Upgraded OpenHTMLtoPDF with native CSS variable support, replacing static CSS preprocessing approximation.
+- **Native CSS variables in PDF generation**: Upgraded OpenHTMLtoPDF with native CSS variable support, replacing static CSS preprocessing approximation ([doc](../form-runner/feature/pdf-automatic.md#styling-with-css-variables)).
 - **Visual PDF header/footer editor**: Configure automatic PDF headers and footers visually in Form Builder and on the Configuration page instead of hand-writing CSS `@page` rules ([doc](../form-runner/feature/pdf-automatic-header-footer.md#visual-pdf-header-and-footer-editor)).
 - **Stronger PDF/A conformance**: CMYK, 16-bit, and ICC-profiled images, `U+FEFF` characters, non-Gregorian server locales, long documents in PDF/A-1a and 1b, alert icons in PDF/A-2a and 3a, color profiles, and transparency are handled cleanly for PDF/A validation, and automatic PDFs no longer contain an empty interactive AcroForm ([doc](../form-runner/feature/pdf-automatic.md#pdf-a-conformance)).
-- **Faster PDF generation & multiple PDF attachments**: Improved PDF generation performance and support for sending multiple PDFs in a single `email()` action.
+- **Faster PDF generation & multiple PDF attachments**: Improved [PDF generation performance](../form-runner/feature/pdf-automatic.md#performance) and support for sending [multiple PDFs in a single `email()` action](../form-runner/advanced/buttons-and-processes/actions-form-runner-email.md#multiple-pdf-attachments).
 
 #### Excel and data export/import
 
@@ -355,7 +355,7 @@ A dedicated web **[Configuration page](../configuration/configuration-ui.md)** l
 
 - **Amazon S3 integration**: New [`send-s3()`](../form-runner/advanced/buttons-and-processes/actions-form-runner-send-s3.md) process action to store form data directly in S3, S3 storage configuration and encrypted credentials in the Configuration page, a [migration tool](../form-runner/persistence/db-to-s3-attachment-migration.md) to move attachments from a relational database to S3, and support for non-standard regions and path-style access ([doc](../form-runner/feature/s3.md)).
 - **Email reliability**: Configurable SMTP `HELO`/`EHLO` name and timeouts, SMTP with TLS or SSL without credentials ([doc](../configuration/properties/form-runner-email.md)), Configuration page credential management, and user notification when sending an email fails.
-- **Processes & diagnostics**: New [`log()`](../form-runner/advanced/buttons-and-processes/actions-form-runner-log.md) process action, retry mechanism with backoff, clarified `success`/`failure` semantics, secret support for [`send()`](../form-runner/advanced/buttons-and-processes/actions-form-runner-send.md) headers, and richer contextual error reporting for process failures.
+- **Processes & diagnostics**: New [`log()`](../form-runner/advanced/buttons-and-processes/actions-form-runner-log.md) process action, clarified [`success`/`failure` flow-control semantics](../form-runner/advanced/buttons-and-processes/actions-core.md), secret support for [`send()`](../form-runner/advanced/buttons-and-processes/actions-form-runner-send.md) headers, and richer contextual error reporting for process failures.
 
 ---
 
@@ -368,25 +368,25 @@ A dedicated web **[Configuration page](../configuration/configuration-ui.md)** l
 - **FIPS 140-3 compliance and attachment re-encryption**: Standard JCA cryptography (`PBKDF2WithHmacSHA256` + `AES-256-GCM`), `BCFIPS` approved-only mode compatibility, `SHA256withRSA` PE license verification, in-place re-encryption of both XML fields and binary attachments, and omission of plaintext hashes for encrypted attachments ([doc](../configuration/advanced/fips.md)).
 - **Restricted XPath functions in user forms**: User-authored formulas now run with a restricted allow-list of XPath functions by default, blocking potentially dangerous or internal functions unless explicitly re-allowed ([doc](../configuration/properties/form-runner-allowed-functions.md)).
 - **Safer uploads and emails**: File extension is the source of truth for attachment validation, HTML email templates escape non-HTML values, attachment URLs are strictly validated, and header line breaks are normalized.
-- **Request, session, and deployment hardening**: Configurable Ajax request body size limit, early rejection of requests for unknown modes, Form Builder `/new` and Publish API permission checks, `list` permission enforcement for Detail navigation and Landing data cards, disabling the `orbeon/configuration` Summary page, `Orbeon-Token` enforcement for `fr-keep-form-session`, stricter authorizer URLs and Java embedding session isolation, improved internal token management and sensitive property filtering, and a dedicated PostgreSQL user in Docker images.
+- **Request, session, and deployment hardening**: [Configurable Ajax request body size limit](../configuration/properties/xforms.md#maximum-request-size), early rejection of requests for unknown modes ([doc](../configuration/advanced/security.md#request-and-session-hardening)), Form Builder `/new` and Publish API permission checks, [`list` permission enforcement](../form-runner/access-control/deployed-forms.md) for Detail navigation and Landing data cards, disabling the [`orbeon/configuration` Summary page](../form-runner/access-control/pages.md#configuration-page), [`Orbeon-Token` enforcement for `fr-keep-form-session`](../form-runner/api/other/run-form-background.md#session-handling), [absolute authorizer URLs](../xml-platform/controller/authorization-of-pages-and-services.md#authorization-service) and [Java embedding session isolation](../form-runner/link-embed/java-api.md#session-isolation-and-credential-headers), improved internal token management and sensitive property filtering, and a [dedicated PostgreSQL user in Docker images](../installation/docker.md#postgresql-users).
 
 #### Developer APIs, XPath, and embedding
 
-- **New and enhanced XPath functions**: `xxf:csv-to-xml()` and `xxf:xml-to-csv()` for working with CSV data ([doc](../xforms/xpath/extension-csv.md)), `fr:process-dateTime()`, `fr:secret()` ([doc](../xforms/xpath/extension-form-runner.md)), and non-atomizing `item()*` support for `xxf:is-blank()` and `xxf:non-blank()` ([doc](../xforms/xpath/extension-util.md)).
+- **New and enhanced XPath functions**: `xxf:csv-to-xml()` and `xxf:xml-to-csv()` for working with CSV data ([doc](../xforms/xpath/extension-csv.md)), [`fr:process-dateTime()`](../xforms/xpath/extension-form-runner.md#frprocess-datetime), [`fr:secret()`](../xforms/xpath/extension-form-runner.md#frsecret), and non-atomizing `item()*` support for `xxf:is-blank()` and `xxf:non-blank()` ([doc](../xforms/xpath/extension-util.md)).
 - **Client-side DOM lifecycle events**: New public `orbeon:event-queued`, `orbeon:updates-applied`, `orbeon:form-loaded`, and `orbeon:error` events ([doc](../xforms/client-side-javascript-api.md)).
 - **Persistence & Search APIs**: Localized indexed value support (`<lang>` and `<lang>*</lang>`) in the Search API ([doc](../form-runner/api/persistence/search.md#language)), batched filtering by application/form pairs in the Form Metadata API ([doc](../form-runner/api/persistence/forms-metadata.md#filtering-by-application-and-form-pairs)), section template support in the Revision History API ([doc](../form-runner/api/persistence/revision-history.md)), and a new persistence API for distinct application/form/version values ([doc](../form-runner/api/persistence/README.md)).
-- **Embedding & media types**: Propagate request parameters to custom modes, isolated Bootstrap JavaScript for embedded forms, Jakarta package support in the Liferay proxy portlet ([doc](../form-runner/link-embed/liferay-proxy-portlet.md)), and built-in GeoJSON (`application/geo+json`) media type support.
+- **Embedding & media types**: [Propagate request parameters to custom modes](../form-runner/feature/custom-modes.md#preserving-url-request-parameters), isolated Bootstrap JavaScript for embedded forms, Jakarta package support in the Liferay proxy portlet ([doc](../form-runner/link-embed/liferay-proxy-portlet.md)), and built-in GeoJSON (`application/geo+json`) media type support.
 - **[XForms Inspector](../form-runner/component/xforms-inspector.md)**: Open and close with `Shift-F12` and remember the previously selected model and instance.
 
 #### Offline and accessibility
 
 - **[Offline forms](../form-runner/link-embed/offline-embedding-api.md)**: 2026 theme and bundled form thumbnails in offline mode, client-side image transformations on upload, attachment downloads in new offline sessions, and `xxf:excluded-dates` support.
-- **Accessibility**: `oxf.xforms.a11y.focus-on-groups` defaults to `false` so tabbing lands directly on interactive controls inside groups ([doc](../configuration/properties/xforms.md#focus-on-control-groups)); accessible names for `xxf:dialog`, arrow-key navigation in dropdown menus, accessible labels/popovers on validation badges, WCAG AA link contrast in the 2025 theme, screen reader announcements for inline and modal loading indicators, incomplete wizard sections, and section names alongside field labels; semantic `h2`/`h3` section headings in Form Builder; and a proper `main` landmark.
+- **[Accessibility](../form-runner/feature/accessibility.md)**: `oxf.xforms.a11y.focus-on-groups` defaults to `false` so tabbing lands directly on interactive controls inside groups ([doc](../configuration/properties/xforms.md#focus-on-control-groups)); accessible names for `xxf:dialog`, arrow-key navigation in dropdown menus, accessible labels/popovers on validation badges, WCAG AA link contrast in the 2025 theme, screen reader announcements for inline and modal loading indicators, incomplete wizard sections, and section names alongside field labels; semantic `h2`/`h3` section headings in Form Builder; and a proper `main` landmark.
 
 #### Platform modernization and performance
 
-- **Modern runtime stack**: Java 17 baseline with Java 25 support, Bootstrap 5.3 upgrade, Apache HttpClient 5, Redisson 4.9.0 with Apache Fory (`ForyCodec`) for Redis replication ([doc](../installation/replication.md#redis-configuration)), Apache POI 6.0, MSV migrated to Scala, and removal of legacy YUI, Select2, `wPaint`/jQuery UI, Underscore.js, Silk and PixelMixer icons, and remaining direct jQuery usage.
-- **Memory and performance**: Lazy tab-pane mounting in `fr:tabbable` (Configuration page, Form Settings, Control Settings, and Landing Demos tab), optimized Landing page loading and relational form/search queries, compact static analysis attribute storage reducing memory footprint, faster reindexing when indexed controls haven't changed, improved `<p:choose>` pipeline caching, faster `HistoryDiff` loading, primary keys on all SQL DDL tables, and externalized Infinispan 16.2 configuration with a separate static-state store, passivated state cleanup on session destroy, and tuned cache limits.
+- **Modern runtime stack**: [Java 17 baseline with Java 25 support](../installation/README.md#java-versions), [Bootstrap 5.3 upgrade](../form-runner/styling/css.md#bootstrap), Apache HttpClient 5, Redisson 4.9.0 with Apache Fory (`ForyCodec`) for Redis replication ([doc](../installation/replication.md#redis-configuration)), Apache POI 6.0, MSV migrated to Scala, and removal of legacy YUI, Select2, `wPaint`/jQuery UI, Underscore.js, Silk and PixelMixer icons, and remaining direct jQuery usage.
+- **Memory and performance**: Lazy tab-pane mounting in `fr:tabbable` (Configuration page, Form Settings, Control Settings, and Landing Demos tab), optimized Landing page loading and relational form/search queries, [automatic relational database transaction retries with exponential backoff](../form-runner/persistence/relational-db.md#concurrency-and-automatic-transaction-retries) replacing advisory locks, compact static analysis attribute storage reducing memory footprint, faster reindexing when indexed controls haven't changed, improved `<p:choose>` pipeline caching, faster `HistoryDiff` loading, primary keys on all SQL DDL tables, and externalized [Infinispan 16.2 configuration](../installation/caches.md) with a separate static-state store, passivated state cleanup on session destroy, and tuned cache limits.
 
 ---
 
@@ -455,9 +455,17 @@ The `oxf.xforms.xbl.fr.wizard.separate-toc` property and `<wizard-separate-toc>`
 
 With the addition of [Form Runner MCP](../form-runner/mcp.md), MCP configuration properties are reorganized under `oxf.fr.mcp.*` with shared token settings (`oxf.fr.mcp.token.password` and `oxf.fr.mcp.token.validity`) and per-server endpoint settings (`oxf.fr.mcp.builder.enable`, `oxf.fr.mcp.builder.token.enable`, `oxf.fr.mcp.runner.enable`, and `oxf.fr.mcp.runner.token.enable`):
 
-* The [Form Builder MCP](../form-builder/mcp.md) properties introduced in Orbeon Forms 2025.1.2 (`oxf.fb.mcp.enable`, `oxf.fb.mcp.token.enable`, `oxf.fb.mcp.token.validity`, and `oxf.fb.mcp.token.password`) remain supported as deprecated aliases, and previously issued tokens remain valid until expiration.
+* The [Form Builder MCP](../form-builder/mcp.md) properties introduced in [Orbeon Forms 2025.1.2](orbeon-forms-2025.1.2.md) (`oxf.fb.mcp.enable`, `oxf.fb.mcp.token.enable`, `oxf.fb.mcp.token.validity`, and `oxf.fb.mcp.token.password`) remain supported as deprecated aliases, and previously issued tokens remain valid until expiration.
 * If both a deprecated `oxf.fb.mcp.*` property and its new `oxf.fr.mcp.*` counterpart are set, the `oxf.fr.mcp.*` property takes precedence.
 * The default MCP token validity duration is shortened from 1 year (`525600` minutes) to 1 week (`10080` minutes). If you explicitly set `oxf.fb.mcp.token.validity` in `properties-local.xml` (and did not set `oxf.fr.mcp.token.validity`), your configured validity continues to apply.
+
+### Authorizer URL must be absolute
+
+In previous versions, the `authorizer` property of the `oxf:page-flow` processor accepted a relative or scheme-less path (such as `/orbeon-auth`), which was resolved against the incoming request host.
+
+Starting with this release (and backported to [Orbeon Forms 2025.1.1 CE](orbeon-forms-2025.1.1-ce.md) and [Orbeon Forms 2024.1.6](orbeon-forms-2024.1.6.md)), `authorizer` strictly requires an absolute URL with a scheme (for example, `http://localhost:8080/orbeon-auth`).
+
+**Backward incompatibility:** If your configuration sets `authorizer` to a relative or scheme-less path, Orbeon Forms logs an error and denies access with HTTP `403 Forbidden`. Update the property value to a full absolute URL before upgrading. See [Authorization service](../xml-platform/controller/authorization-of-pages-and-services.md#authorization-service).
 
 ### Cookie forwarding and session cookie name
 
