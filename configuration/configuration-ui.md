@@ -87,7 +87,7 @@ For full details, see [Encrypted configuration secrets and root key rotation](ad
 
 ## Technical details
 
-* **Precedence**: Properties saved in the Configuration page are merged through the [Property Provider API](../form-runner/api/other/property-provider.md). Boot-only properties (such as `oxf.fr.configuration.roles`, `oxf.crypto.root.key`, and persistence provider configuration) are always read exclusively from `properties-local.xml`.
+* **Precedence**: Properties saved in the Configuration page are merged through the [Property Provider API](../form-runner/api/other/property-provider.md). Boot-only and security-locked properties are always read exclusively from `properties-local.xml`—see [Properties that require `properties-local.xml`](properties/README.md#properties-that-require-properties-localxml) for the complete list.
 * **Disabling the Theme Editor**: Set `oxf.fr.configuration.theme-editor.enable` to `false` in `properties-local.xml` if you want to hide the visual Theme Editor inside the Configuration page.
 * **Summary page disabled**: The `orbeon/configuration` form is a singleton operational form; its Summary page is intentionally disabled.
 

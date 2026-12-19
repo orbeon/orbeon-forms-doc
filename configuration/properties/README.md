@@ -2,17 +2,21 @@
 
 ## Overview
 
-Orbeon Forms is configured via _configuration properties_. They are set up in a file called `properties-local.xml` and stored in the Orbeon Forms WAR file as:
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+The **preferred way** to configure Orbeon Forms is through the built-in **[Configuration page](../configuration-ui.md)** (`/fr/orbeon/configuration/new`). It lets administrators search and manage standard and custom properties across global, application, form, and profile scopes with visual editors, validation, encrypted secrets, and immediate runtime updates without restarting the server. Only a small set of [boot-only and security-sensitive properties](#properties-that-require-properties-localxml) still require editing `properties-local.xml`.
+
+Orbeon Forms is configured via _configuration properties_. File-based overrides are stored in a file called `properties-local.xml` inside the Orbeon Forms WAR file at:
 
 ```
 WEB-INF/resources/config/properties-local.xml
 ```
 
-Orbeon Forms will do a certain number of things out of the box without you having to set up anything in your `properties-local.xml`. But if you want to change the default behavior (and it is likely you will want to in order to set up access control, database access, configure buttons, etc.), you will need to make changes to that file. This page describes the basics of that process.
+Orbeon Forms works out of the box with sensible defaults. When you need to customize behavior—such as setting up database access, access control, themes, or processes—use the [Configuration page](../configuration-ui.md) whenever possible, and use `properties-local.xml` for boot-only properties or deployments managed strictly through static configuration files. This page explains how configuration properties work.
 
 ## Setting and overriding properties
 
-You can change properties by editing `properties-local.xml`. That file goes in the directory `WEB-INF/resources/config`, inside the Orbeon Forms web app.
+You can change file-based properties by editing `properties-local.xml`. That file goes in the directory `WEB-INF/resources/config`, inside the Orbeon Forms web app.
 
 If that file doesn't exist yet in your installation of Orbeon Forms, you can create it by renaming or copying the file `properties-local.xml.template` into `properties-local.xml`. At this point, your `properties-local.xml` will only contain an opening `<properties>` tag and closing `</properties>` tag, and you'll want to edit it to add properties between those two tags, as in:
 
@@ -27,7 +31,21 @@ If that file doesn't exist yet in your installation of Orbeon Forms, you can cre
 
 If a property with the exact same name is defined multiple times (for example, if the same property is declared twice in `properties-local.xml`), the last definition in document order takes precedence.
 
-[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md) You can also view and manage configuration properties in the relational database through the **Configuration** web UI (`/fr/orbeon/configuration`), which overrides `properties-local.xml` at runtime and encrypts passwords and secrets at rest. See [Encrypted configuration secrets and root key rotation](../advanced/secrets.md).
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) Settings saved in the **[Configuration page](../configuration-ui.md)** (`/fr/orbeon/configuration/new`) are stored in the relational database, override `properties-local.xml` dynamically at runtime, and encrypt passwords and secrets at rest. See [Encrypted configuration secrets and root key rotation](../advanced/secrets.md).
+
+## Properties that require `properties-local.xml`
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+While most Orbeon Forms properties can be managed from the [Configuration page](../configuration-ui.md), the following **boot-only** and **security-locked** properties must be configured in `properties-local.xml` (either because they are needed before Orbeon Forms can read from the database or authenticate an administrator, or because database overrides are intentionally blocked for security):
+
+| Category | Properties | Why `properties-local.xml` is required |
+| --- | --- | --- |
+| **Cryptography & root keys** | `oxf.crypto.*` (including `oxf.crypto.password`, `oxf.crypto.root.key`, fallback keys, `oxf.crypto.fips.mode`, `oxf.crypto.check-password-strength`, `oxf.crypto.preferred-provider`, KDF settings), `oxf.password`, legacy `oxf.xforms.password` | Needed at startup to encrypt/decrypt secrets and sessions; explicitly rejected from database configuration. |
+| **Configuration page access control** | `oxf.fr.configuration.roles` (and any scoped variants) | Explicitly rejected from database configuration to prevent privilege escalation or accidental lockout. |
+| **Authentication bootstrap** | `oxf.fr.authentication.method`, `oxf.fr.authentication.container.*`, `oxf.fr.authentication.header.*` | Required so administrators can authenticate before accessing `/fr/orbeon/configuration/new`. |
+| **Database & persistence bootstrap** | `oxf.fr.persistence.provider.*.*.*`, `oxf.fr.persistence.<provider>.*` (datasource, active flags, URIs), `oxf.properties.persistence.reload-delay`, `oxf.properties.persistence.document-id` | Required before Orbeon Forms can connect to the database to load saved configuration properties. |
+| **XPath sandbox & function libraries** | `oxf.xforms.allowed-functions`, `oxf.xforms.function-library`, `oxf.xforms.xbl-support`, `oxf.fr.detail.formula.allowed-functions.private`, legacy `oxf.xpath.environment-variable.enabled` | Low-level formula sandbox and extension-function registries; explicitly rejected from database configuration. |
 
 ## Properties you must configure
 
