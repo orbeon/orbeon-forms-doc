@@ -925,7 +925,13 @@ export const shots = [
     group: 'refresh-form-builder-advanced',
     sessionKey: 'fb-w2b-controls-dt',
     output: `form-builder/images/${file}`,
-    async run({ page, baseUrl, output, scale, keepPng }) {
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
       await openFbForm(page, baseUrl, CONTROLS_FB, { height: 1000 });
       await page.addStyleTag({
         content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }',
