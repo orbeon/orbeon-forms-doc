@@ -75,7 +75,7 @@ As usual, the property can use an app name and form name (with possible wildcard
 
 By default, the `output-format` parameter is not set, and the global `oxf.xforms.format.input.date` property is used for backward compatibility.
 
-[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) You can also configure the date ordering, separator, and padding directly per control or per form in Form Builder's Control Settings and Form Settings dialogs, and optionally adjust date/time values to the browser's client timezone.
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) You can also configure the date ordering, separator, and padding directly per control or per form in Form Builder's Control Settings and Form Settings dialogs. To display a date and time adjusted to the user's browser timezone, use the [Timestamp](timestamp.md) (`fr:timestamp`) component.
 
 ### Browser date form control
 

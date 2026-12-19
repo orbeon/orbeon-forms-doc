@@ -41,6 +41,7 @@ You use `fr:open-select1` like a regular `xf:select1` control:
 
 * `appearance`
   * `full`: shows radio buttons (the default)
+  * `full xxf:horizontal`: [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) shows radio buttons in a horizontal layout (see [Horizontal layout for selection controls](../../form-builder/control-settings.md#horizontal-layout-for-selection-controls))
   * `minimal`: shows a dropdown menu
 
 This is the control with the `minimal` appearance:
@@ -70,7 +71,7 @@ The text of the custom choice entered by the user is saved directly into the dat
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
-For multiple-choice questions where users may select several predefined choices **and** enter a custom "Other" value, use the **Checkboxes with "Other"** control (`fr:open-select`, also supporting horizontal layout via `appearance="full horizontal"`).
+For multiple-choice questions where users may select several predefined choices **and** enter a custom "Other" value, use the **Checkboxes with "Other"** control (`fr:open-select`, also supporting horizontal layout via `appearance="full xxf:horizontal"`).
 
 <figure><img src="../images/control-checkboxes-with-other.webp" alt="Checkboxes with Other component" width="424"></figure>
 

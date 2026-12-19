@@ -6,7 +6,12 @@
 
 ## Introduction
 
-The Summary Page tab of the Form Settings dialog allows you to configure the visibility of form metadata columns on the [Summary page](../../form-runner/feature/summary-page.md). This provides a per-form alternative to using global [properties](../../configuration/properties/form-runner-summary-page.md), and adds the ability to restrict column visibility by user role.
+The Summary Page tab of the Form Settings dialog allows you to configure:
+
+1. The visibility and optional role restrictions of **Metadata Columns** on the [Summary page](../../form-runner/feature/summary-page.md) (as a per-form alternative to global [properties](../../configuration/properties/form-runner-summary-page.md)).
+2. The display order of **Form Fields** marked to show on the Summary page.
+
+## Metadata columns
 
 The following form metadata columns can be configured:
 
@@ -39,7 +44,47 @@ This is the same mechanism as the [role restriction in the Control Settings dial
 
 ## Interaction with properties
 
-The form-level settings in this tab take precedence over the corresponding global properties. If a metadata column is set to "Use property" (the default), the global property is used as a fallback.
+The form-level metadata column settings in this tab take precedence over the corresponding global properties. If a metadata column is set to "Use property" (the default), the global property is used as a fallback.
+
+## Form field column order
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+The **Form Fields** section lists every control in the form marked to show on the Summary page (including controls inside section templates). By default, Summary columns appear in the same order as controls appear in the form definition.
+
+To customize the column order:
+
+- **Drag and drop** any field using its grip handle to move it to a new position.
+- Use the keyboard-accessible **Move up** and **Move down** buttons on each row.
+- Click **Reset to form order** to restore the default form definition order.
+
+You can also jump directly to this tab from the [Control Settings dialog](../control-settings.md#basic-options): when **Show on Summary page** is enabled on a control, Form Builder displays its current position (`Position X of Y`) alongside a **Change order…** link.
+
+The configured order applies consistently across:
+
+- Summary page table columns
+- Summary page search filters
+- [Excel and CSV exports](../../form-runner/feature/excel-xml-export.md)
+
+### Storage format
+
+When the column order differs from the default form order, Form Builder stores a `<summary-control-columns>` element inside `<metadata>`:
+
+```xml
+<metadata>
+    ...
+    <summary-control-columns>
+        <column control="last-name"/>
+        <column control="first-name"/>
+        <column control="city" section-name="address"/>
+    </summary-control-columns>
+</metadata>
+```
+
+- `@control`: the control name.
+- `@section-name`: included only for controls inside a section template (identifying the enclosing host section).
+
+If you rename a control or host section in Form Builder, `<summary-control-columns>` is updated automatically. Any enabled Summary column not listed in `<summary-control-columns>` is appended after the listed columns in its original form order, and resetting to form order removes the `<summary-control-columns>` element.
 
 ## See also
 

@@ -700,6 +700,25 @@ Valid values are `rows` and `columns`.
 
 See also [Grid Tab Order](../../form-builder/grid-settings.md#grid-tab-order) in the Grid Settings dialog.
 
+## Form thumbnail
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+When a form defines a thumbnail image (configured in Form Builder under **Form Settings → About → Form Thumbnail**), you can optionally display it in the Detail page header with the following property:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.fr.detail.show-thumbnail.*.*"
+    value="false"/>
+```
+
+When set to `true` and the form has a thumbnail, Form Runner renders a split header card showing the 16:9 thumbnail alongside the form title and description (replacing the standard description banner). On narrow screens (`<= 600px`), the thumbnail and text stack vertically. The thumbnail header card is automatically omitted in PDF and TIFF output.
+
+The default is `false` for all forms (`*.*`), and `true` for the built-in `orbeon-demos.*` and `orbeon-features.*` demo forms.
+
+See also [Form thumbnail on the Summary page](form-runner-summary-page.md#form-thumbnail).
+
 ## PDF mode
 
 See [PDF configuration properties](form-runner-pdf.md).

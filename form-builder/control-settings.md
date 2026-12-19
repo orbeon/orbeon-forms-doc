@@ -46,6 +46,7 @@ The following options are available:
   * Index the value of this control even if it's not shown or searchable from the Summary page, or bulk editable. This makes the control accessible from the [search API](../form-runner/api/persistence/search.md).
 * **Show on Summary page:**
   * When selected, the control value is visible as a Summary page column and searchable.
+  * [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Displays the control's column position (`Position X of Y`) with a **Change order…** link that jumps directly to the [Summary Page tab](form-settings/summary-page.md#form-field-column-order) of Form Settings.
 * **Allow bulk edit:**
   * When selected, the control value can be bulk edited from the Summary page.
 * **By default, sort by this column:**
@@ -346,6 +347,23 @@ For more, see [Template syntax](template-syntax.md).
 When multiple languages are available for the form, a language selector allows selecting the language for which localizable texts are being edited (e.g. Validations and Alerts, Label, Hint, and Help Message) directly from the Control Settings dialog.
 
 ![Language selector](images/fb-control-settings-language-selector.webp)
+
+## Horizontal layout for selection controls
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+Several selection controls support a built-in **horizontal layout** directly from **Control Appearance** (in **Control Settings → Basic Settings** or the inline control toolbar **Appearance** dropdown)—replacing the older workaround of adding custom CSS classes manually:
+
+| Control | Horizontal appearance | XForms markup |
+|---|---|---|
+| Radio Buttons | Horizontal Radio Buttons | `<xf:select1 appearance="full xxf:horizontal">` |
+| Checkboxes | Horizontal Checkboxes | `<xf:select appearance="full xxf:horizontal">` |
+| Choice Cards (Single Selection) | Horizontal Choice Cards | `<xf:select1 appearance="cards xxf:horizontal">` |
+| Choice Cards (Multiple Selection) | Horizontal Choice Cards | `<xf:select appearance="cards xxf:horizontal">` |
+| Radio Buttons with "Other" | Horizontal Radio Buttons with "Other" | `<fr:open-select1 appearance="full xxf:horizontal">` |
+| Checkboxes with "Other" | Horizontal Checkboxes with "Other" | `<fr:open-select appearance="full xxf:horizontal">` |
+
+On screen, horizontal items wrap cleanly onto multiple lines when needed (and horizontal [Choice Cards](../form-runner/component/choice-cards.md) arrange into a responsive grid). In automatic PDF output (`@media print`), horizontal radio buttons, checkboxes, and open-selection controls remain laid out horizontally.
 
 ## Keyboard shortcuts
 

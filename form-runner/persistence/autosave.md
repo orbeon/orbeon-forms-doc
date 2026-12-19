@@ -25,7 +25,7 @@ The following conditions must be met for autosave to happen:
 * The persistence layer must support autosave and have the `oxf.fr.persistence.$name.autosave` property set to `true` (`true` by default for the built-in relational databases).
 * The autosave delay (set with `oxf.fr.detail.autosave-delay`) must be greater than `0` (which is the case by default).
 
-_NOTE: Form Builder doesn't yet support autosave as of Orbeon Forms 2019.1._
+_NOTE: [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md) Form Builder also supports autosave—see [Form Builder autosave](#form-builder-autosave) below._
 
 ## Disabling autosave
 
@@ -74,6 +74,29 @@ If users started filling out a new form, but didn't save the data, if starting t
 When multiple drafts are available, choosing the "View autosaved drafts" button takes you to the form's Summary page in a special mode where only the relevant drafts are visible:
 
 ![Summary page with drafts only](../images/autosave-summary-drafts-only.png)
+
+## Form Builder autosave
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+Form Builder supports autosaving in-progress form definitions using the same mechanism as Form Runner:
+
+- **Enabled by default when authenticated**: Form Builder inherits `oxf.fr.detail.autosave-delay.*.*` (`5000` ms by default) whenever the author is authenticated and Form Builder's persistence provider has `oxf.fr.persistence.<provider>.autosave` set to `true`.
+- **Tuning or disabling for Form Builder**: To set a different delay or disable autosave specifically in Form Builder, override the `orbeon.builder` property:
+
+```xml
+<property
+    as="xs:integer"
+    name="oxf.fr.detail.autosave-delay.orbeon.builder"
+    value="0"/>
+```
+
+- **Modal draft recovery dialog**: Unlike Form Runner (which shows an inline top banner), Form Builder presents a modal dialog whenever autosaved drafts are found on open so you make an explicit choice before editing:
+  - **Reopening a saved form with a newer autosaved draft**: choose between **Open explicitly saved document** and **Open autosaved document**.
+  - **Opening a new form when one never-saved draft exists**: choose between **Start from scratch** and **Open autosaved document**.
+  - **Opening a new form when multiple never-saved drafts exist**: choose between **Start from scratch** and **View autosaved documents** (which opens the Form Builder Summary page filtered to those drafts).
+
+See also [Document status icons, autosave, and oversave protection](../../form-builder/buttons-bar.md#document-status-icons-and-autosave).
 
 ## Configuration
 

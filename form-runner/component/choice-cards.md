@@ -15,7 +15,7 @@ The **Choice Cards** components (`fr:cards-select1` for single selection and `fr
 Single selection:
 
 ```xml
-<fr:cards-select1 ref="plan" appearance="cards horizontal">
+<xf:select1 ref="plan" appearance="cards xxf:horizontal">
     <xf:label>Subscription Plan</xf:label>
     <xf:item>
         <xf:label>Standard</xf:label>
@@ -27,10 +27,10 @@ Single selection:
         <xf:hint>SSO, audit logs, and priority support</xf:hint>
         <xf:value>enterprise</xf:value>
     </xf:item>
-</fr:cards-select1>
+</xf:select1>
 ```
 
-Multiple selection uses `fr:cards-select` (or `xf:select` with `appearance="cards"`).
+Multiple selection uses `<xf:select appearance="cards">` (or `appearance="cards xxf:horizontal"` for a horizontal grid layout). In Form Builder, switch between vertical and horizontal Choice Cards via **Control Appearance** (see [Horizontal layout for selection controls](../../form-builder/control-settings.md#horizontal-layout-for-selection-controls)).
 
 ## See also
 

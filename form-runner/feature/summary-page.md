@@ -19,7 +19,7 @@ The Form Runner Summary page shows, for a given published form, the list of acce
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 * **Dynamic Summary rendering & image thumbnails**: Powered by dynamic rendering (`xxf:dynamic`), richer controls—including attached image thumbnails (with uniform row heights) and dataset-, repeat-, XPath-, and open-selection controls—display and filter cleanly in Summary columns.
-* **Configurable column order & locked widths**: Specify the exact display order of Summary page columns, with locked column widths that stay steady across pagination.
+* **Configurable column order & locked widths**: Specify the exact display order of Summary page columns in [Form Settings → Summary Page](../../form-builder/form-settings/summary-page.md#form-field-column-order), with locked column widths that stay steady across pagination.
 * **Role-based metadata columns**: Show or hide Summary metadata columns based on user roles.
 * **Quick search shortcut**: Press `/` on the Summary page to focus the free-text search field immediately (see [Form Runner keyboard shortcuts](keyboard-shortcuts.md)).
 * **Cleaner URLs**: Redundant `?form-version=` parameters are omitted from Summary/Detail URLs when unnecessary.

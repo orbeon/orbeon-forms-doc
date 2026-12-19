@@ -336,8 +336,15 @@ export const shots = [
     group: 'refresh-form-builder-core',
     sessionKey: 'fb-refresh-form-settings',
     output: 'form-builder/images/fb-form-settings-summary-page.webp',
-    async run({ page, baseUrl, output, scale, keepPng }) {
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
       const dlg = await ensureFormSettingsTab(page, baseUrl, /^Summary Page$/i);
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
       return captureDialog(page, dlg, output, { scale, keepPng });
     },
   },

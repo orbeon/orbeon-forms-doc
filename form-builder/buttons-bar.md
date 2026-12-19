@@ -65,7 +65,22 @@ The buttons bar also includes transient messages, which appear in the messages a
 
 [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
-The Form Builder toolbar displays clear document status icons (showing whether changes are saved, unsaved, or autosaved) and supports Form Builder autosave along with canonical-hash oversave protection so saving an unchanged form does not create unnecessary database revisions.
+The Form Builder top navigation bar displays an interactive document status icon indicating the current save state of the form definition. Clicking or activating the icon via keyboard opens a popover describing the state:
+
+- **New document**: No changes have been made yet.
+- **Saved**: All changes have been saved.
+- **Autosaved**: Changes have been automatically saved as a draft (see [Form Builder autosave](../form-runner/persistence/autosave.md#form-builder-autosave)).
+- **Unsaved changes**: There are unsaved changes.
+
+### Oversave protection
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+When you click **Save** on an already-saved form definition, Form Builder checks whether any effective changes exist before writing a new revision to the database:
+
+- If no edits were made—or if edits were made and later undone/reverted—Form Builder compares a canonical SHA-256 hash of the form definition (invariant to attribute order, namespace declaration placement, and `<metadata>` update timestamps/hashes) against the last saved version and skips creating a redundant persistence revision.
+- If an autosaved draft exists for the current editing session, clicking **Save** always performs a full save so the draft is properly promoted and cleaned up.
+- Form definitions are also saved with normalized inter-element whitespace (eliminating noisy formatting diffs between saves), while **Edit Source** and **XHTML Export** automatically pretty-print the XML on demand for readability.
 
 ## See also
 

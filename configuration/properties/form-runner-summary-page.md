@@ -112,6 +112,25 @@ Even when set to `false`, if the `form-version` request parameter is passed to t
 
 [\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md) When the property is set to `false`, links to the Summary page from the Published Forms and Landing pages will not include the `form-version` request parameter.
 
+## Form thumbnail
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+When a form defines a thumbnail image (configured in Form Builder under **Form Settings → About → Form Thumbnail**), you can optionally display it in the Summary page header with the following property:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.fr.summary.show-thumbnail.*.*"
+    value="false"/>
+```
+
+When set to `true` and the form has a thumbnail, Form Runner renders a compact split header card showing the 16:9 thumbnail alongside the form title and description above the search and results table.
+
+The default is `false` for all forms (`*.*`), and `true` for the built-in `orbeon-demos.*` and `orbeon-features.*` demo forms.
+
+See also [Form thumbnail on the Detail page](form-runner-detail-page.md#form-thumbnail).
+
 ## See also
 
 * [Detail page configuration properties](form-runner-detail-page.md)
