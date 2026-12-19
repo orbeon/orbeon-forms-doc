@@ -674,4 +674,85 @@ export const shots = [
       return capturePage(page, output, { width: 1440, height: 900, scale, keepPng });
     },
   },
+  {
+    id: 'fb-separate-label-controls',
+    group: 'form-builder',
+    output: 'form-builder/images/fb-separate-label-cell.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      const xml = fs.readFileSync(CELL_ALIGNMENT_FIXTURE, 'utf8');
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, {
+        scheme: 'light',
+        viewport: { width: 1440, height: 900 },
+        extraWaitMs: 1200,
+      });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      // Load our Billing & Invoice Details fixture (which has separate horizontal labels)
+      await openAdvancedButton(page, /Edit Source/i);
+      const srcDlg = page.locator('dialog[open]').last();
+      await page.waitForTimeout(400);
+      await srcDlg.evaluate((el, content) => {
+        const cmEl = el.querySelector('.CodeMirror');
+        if (cmEl && cmEl.CodeMirror) {
+          const cm = cmEl.CodeMirror;
+          const lastLine = cm.lastLine();
+          const lastCh = cm.getLine(lastLine).length;
+          cm.replaceRange(content, { line: 0, ch: 0 }, { line: lastLine, ch: lastCh }, '+input');
+          cm.getInputField().blur();
+        }
+      }, xml);
+      await waitForAjax(page, 500);
+      await srcDlg.locator('button:visible').filter({ hasText: /^Apply$/i }).last().click();
+      await waitForAjax(page, 1200);
+
+      // Select and hover the separate "Company Name" label cell (away from label text so inline editor doesn't open)
+      const labelCell = page.locator('.fb-main-inner .fr-grid-td:has(label:has-text("Company Name"))').first();
+      await labelCell.waitFor({ state: 'visible', timeout: 15000 });
+      await labelCell.click({ position: { x: 14, y: 12 } });
+      await waitForAjax(page, 400);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(200);
+      await labelCell.hover({ position: { x: 14, y: 12 }, force: true });
+      await page.waitForTimeout(350);
+
+      await page.addStyleTag({
+        content: '.fb-section-editor-left, .fb-section-editor { display: none !important; }',
+      });
+      await page.waitForTimeout(150);
+
+      const sectionEl = page.locator('.fb-main-inner .xbl-fr-section').first();
+      const rCell = await captureElement(page, sectionEl, output, {
+        paddingTop: 14,
+        paddingBottom: 14,
+        paddingLeft: 66,
+        paddingRight: 24,
+        scale,
+        keepPng,
+      });
+
+      // Now open Grid Settings to capture the "Control labels" segmented control
+      const gridSettingsBtn = page.locator('.fb-section-grid-editor .fb-container-edit-details').first();
+      // Hover the grid first so the grid overlay toolbar is positioned on the grid
+      const firstRowCell = page.locator('.fb-main-inner .fr-grid-td').first();
+      await firstRowCell.hover();
+      await page.waitForTimeout(250);
+      await gridSettingsBtn.click({ force: true });
+      await waitForAjax(page, 700);
+
+      const gridDlg = page.locator('dialog[open]').last();
+      await gridDlg.waitFor({ state: 'visible', timeout: 10000 });
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(250);
+      await captureDialog(page, gridDlg, 'form-builder/images/fb-grid-settings-control-labels.webp', { scale, keepPng });
+
+      return rCell;
+    },
+  },
 ];

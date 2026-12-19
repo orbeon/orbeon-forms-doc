@@ -287,7 +287,7 @@ The "Clear Value When Hidden" setting controls whether this control's value is i
 * **Yes:** immediately clear this control's value when hidden.
 * **No:** keep this control's value when hidden, even if an enclosing section, grid, form setting, or property enables clearing.
 
-![Clear Value When Hidden](images/control-settings-clear-hidden-value.webp)
+<figure><img src="images/control-settings-clear-hidden-value.webp" alt="Clear Value When Hidden" width="579"></figure>
 
 ### Explanatory Text
 
@@ -301,9 +301,34 @@ For the Explanatory Text control only, you can modify the text in this location,
 
 \[SINCE Orbeon Forms 2017.2]
 
-In addition to setting a control's label and hint in place in the form area, you can also set and update them in this tab. You can switch between plain text and HTML text as well. The "Previous" and "Next" buttons allow quick navigation between controls.
+In addition to setting a control's label and hint in place in the form area, you can also set and update them in the **Label / Hint / Help** tab. You can switch between plain text and HTML text as well. The "Previous" and "Next" buttons allow quick navigation between controls.
 
-![Label tab](images/fb-control-settings-label-hint.webp)
+![Label / Hint / Help tab](images/fb-control-settings-label-hint.webp)
+
+#### Label position
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+By default, a control's label is displayed directly **above** its input field inside the same grid cell. You can detach a control's label into a **separate grid cell**—typically to place labels horizontally beside their fields in a compact tabular layout, or to position and align a label independently from its control.
+
+You can switch label positioning in three ways:
+
+* **Per control in Control Settings**: Open **Control Settings → Label / Hint / Help** and choose **Above control** or **Separate cell** under **Label position** (shown in the screenshot above).
+* **Per control directly on the canvas**: Hover or select a control (or its detached label cell) and click the quick-action icon in its right overlay toolbar (**Move label to left cell** or **Move label above control**).
+* **For an entire grid at once**: Open **Grid Settings** and choose **Move all to left** or **Move all above controls** under **Control labels**, or click the corresponding icons in the grid's left overlay toolbar.
+
+![Selected separate label cell showing its label badge, alignment buttons, and move-label-above action](images/fb-separate-label-cell.webp)
+
+![Grid Settings dialog showing the Control labels setting](images/fb-grid-settings-control-labels.webp)
+
+How separate cell labels behave:
+
+* **Automatic cell placement and merging**: Moving a label to a separate cell reuses an existing empty matching cell immediately to the left if one is available; otherwise, Form Builder automatically splits the control's cell proportionally to carve out a left-hand label cell. Moving the label back **Above control** merges an adjacent left label cell back into the control's cell. All operations support Undo/Redo.
+* **Independent layout and alignment**: A separate label cell is marked with a `<control-name> (label)` badge in Form Builder. You can resize, merge, split, or drag it to another cell in the grid, edit its text in place, and configure its horizontal and vertical [cell alignment](container-settings.md#cell-alignment-and-horizontal-control-labels) independently (for example, right-aligned and vertically centered beside single-line inputs, or top-aligned beside a multi-line text area).
+* **Full link preservation**: Renaming a control, changing its localization resources, using dynamic template labels, or validating/rendering the form keeps the label semantically linked to its control (including proper `<label for="...">` HTML accessibility at runtime).
+* **Availability**: Separate cell labels are available for standard labeled controls inside non-repeated grids and multi-row repeated grids. They are not available for controls without movable labels (such as Buttons or Explanatory Text) or inside single-row repeated grids, where labels are rendered as column headers.
+
+See also [Cell alignment and horizontal control labels](container-settings.md#cell-alignment-and-horizontal-control-labels) for a side-by-side Form Builder and Form Runner example.
 
 #### Automatic hints
 
@@ -326,7 +351,7 @@ Automatic hints are disabled by default, and you can enable them for a specific 
 
 This allows specifying some help text, which can be plain text or rich text when the "Use HTML" checkbox is selected.
 
-The help message is available at runtime through a help icon positioned next to the control. By default, the icon opens a pop-up containing the help text. In _noscript_ mode (removed since Orbeon Forms 2018.1), the icon links to a help section at the bottom of the form.
+The help message is available at runtime through a help icon positioned next to the control, which opens a pop-up containing the help text.
 
 The help text is localizable.
 
