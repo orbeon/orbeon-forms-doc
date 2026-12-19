@@ -80,6 +80,22 @@ Allowed values:
     value="keep-field-colors"/>
 ```
 
+## Styling with CSS variables
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+Automatic PDF generation resolves CSS custom properties (`--*` and `var()`), `color-mix()`, and `:is()` **natively** inside the PDF rendering engine across the full CSS cascade and arbitrary selectors—replacing the static CSS preprocessing pass used in earlier versions:
+
+- Custom CSS stylesheets can define and override `--orbeon-*` variables inside `@media print` rules using any selector, with standard CSS specificity and inheritance.
+- Named [themes](../styling/themes.md#pdf-files) can define dedicated `print` values for variables when you want PDF output to differ from the web view (while keeping black text and white backgrounds by default in the `2026` theme).
+- Print styling works together with [`oxf.fr.detail.pdf.color-mode.*.*`](#pdf-color-mode): under `black-and-white` (the default), alerts and invalid borders render in neutral gray and links remain black and underlined; under `color`, theme accent and field colors are preserved.
+
+### Performance
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+Removing the legacy CSS preprocessing pass, upgrading the PDF rendering engine (OpenHTMLtoPDF 1.2.1 with indexed CSS selector matching and Apache PDFBox 3.0.8), and trimming non-printable UI chrome from the print DOM significantly speed up automatic PDF generation, especially on large forms.
+
 ## Zero width no-break space characters
 
 [\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)

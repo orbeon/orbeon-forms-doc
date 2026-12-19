@@ -2,6 +2,8 @@
 
 **Voluntary Product Accessibility Template**
 
+*See also [Accessibility](accessibility.md) for an overview of Form Runner and Form Builder accessibility features, including [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md) enhancements.*
+
 ---
 
 ## Product Information
