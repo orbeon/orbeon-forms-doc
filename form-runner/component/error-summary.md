@@ -11,7 +11,7 @@ Main features:
 * Configurable title at the top
 * Can handle your entire form or a sub-form
 * Lists invalid fields, with associated alert messages
-* Click on an entry focuses input on the invalid field (or links near it in noscript mode)
+* Click on an entry focuses input on the invalid field
 * Keeps track of visited controls, and shows error only for those visited while keeping track of all errors
 * Handles repeats: if an iteration is moved, the error summary updates
 * More than one error summary can be placed in the page

@@ -550,19 +550,6 @@ The following property allows you to set whether a section content can be collap
 
 By default, sections are allowed to collapse.
 
-The following property controls the same behavior in noscript mode:
-
-[UNTIL Orbeon Forms 2018.1]
-
-```xml
-<property
-    as="xs:boolean"
-    name="oxf.xforms.xbl.fr.section.noscript.collapsible.*.*"
-    value="false"/>
-```
-
-A value of `false` may make sections more accessible and less confusing to screen reader users.
-
 The following property controls whether collapsing/opening of sections uses an animation. The default is `true`:
 
 ```xml
@@ -606,18 +593,6 @@ Before Orbeon Forms 2016.1, you could use the following properties, deprecated s
 <property
     as="xs:boolean"
     name="oxf.fr.detail.ajax.section.collapse.*.*"
-    value="false"/>
-```
-
-Section collapsing in noscript mode:
-
-[UNTIL Orbeon Forms 2018.1]
-
-
-```xml
-<property
-    as="xs:boolean"
-    name="oxf.fr.detail.noscript.section.collapse.*.*"
     value="false"/>
 ```
 
