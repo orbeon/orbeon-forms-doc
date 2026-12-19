@@ -2,27 +2,17 @@
 
 ## Introduction
 
-The Form Builder toolbox provides the following:
+The Form Builder toolbox sits on the left side of the form editor and is organized into three parts:
 
-* **Global icons:**
-  * Form Settings
-  * Controls Overview
-  * Cut/copy/paste
-  * Undo/redo
-* **Form structure:**
-  * New Section
-  * New Grid
-  * New Repeated Grid
-* **Form controls:**
-  * Form controls (also known as form fields) you can add to your form.
-* **Metadata:**
-  * Allows you to modify the application name and form name.
-* **Advanced:**
-  * Includes advanced features like XML Schema, PDF and source code view.
-* **Services and Actions:**
-  * Editors for simple services and actions.
+* **Top icon bar:** quick access to [Form Settings](form-settings.md), [Controls Overview](controls-overview.md), [cut/copy/paste](cut-copy-paste.md), and [undo/redo](undo-redo.md).
+* **Controls tab:**
+  * **Form structure:** New Section, New Grid, and New Repeated Grid, plus a search button (`⌘K`/`⌃K`) to open the [Quick-Insert Command Palette](quick-control-search.md).
+  * **Form controls:** built-in form fields grouped into categories (Text, Number, Date and Time, Selection, International, US, Attachments, Signatures & Consent, Buttons, and Utility), followed by any published [section templates](section-templates.md).
+* **Advanced tab:** form-level tools organized into **Form** (Form Settings, Controls Overview, Check Form, Pull Published Version…), **Access & Workflow** (Permissions, Workflow and Permissions, Buttons, Processes), **Output & Messages** (Email Templates, Confirmation Page, PDF Templates, Messages), **Actions & Services** (Actions, HTTP Services, Database Services), and **Developer & Tools** (XML Schema, Edit Source, Reload Toolbox, Keyboard Shortcuts).
 
-Depending on your monitor or browser size, you can use the scrollbar to the right of the toolbox to see more toolbox content.
+<figure><img src="images/fb-toolbox-2026.webp" alt="Form Builder toolbox showing the top icon bar and the Controls tab" width="240"></figure>
+
+Depending on your browser window height, scroll inside the toolbox to view additional control groups and tools.
 
 ## Configuration of the toolbox
 
@@ -79,8 +69,6 @@ See also [Repeated grids](repeated-grids.md). You can also switch a regular grid
 [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
 The Controls Toolbox has been reorganized into **10 logical categories** to accommodate the expanded library of form controls, while Actions and Services have moved into dedicated dialogs under the **Advanced** tab. You can also search and insert any control type from anywhere on the canvas via the [Quick-Insert Command Palette](quick-control-search.md) (`⌘K`/`⌃K`) or the empty-cell `+` picker.
-
-<figure><img src="images/fb-toolbox-2026.webp" alt="Reorganized Form Builder 2026.1 Controls Toolbox" width="240"></figure>
 
 | Category | Built-in Controls |
 | --- | --- |

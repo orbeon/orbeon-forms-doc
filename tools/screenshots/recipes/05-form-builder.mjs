@@ -73,9 +73,29 @@ export const shots = [
     id: 'fb-toolbox-2026',
     group: 'form-builder',
     output: 'form-builder/images/fb-toolbox-2026.webp',
-    async run({ page, baseUrl, output, scale, keepPng }) {
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
       await gotoOrbeon(page, baseUrl, EXPENSE_FB, { scheme: 'light', extraWaitMs: 1000 });
-      return captureElement(page, '.fb-toolbox', output, { padding: 8, maxHeight: 780, scale, keepPng });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      // Truncate cleanly right after the Text Controls group so no control row is sliced in half
+      const toolboxBox = await page.locator('.fb-toolbox').first().boundingBox();
+      const textGroup = page
+        .locator('.fb-toolbox .fb-tools')
+        .filter({ hasText: /TEXT CONTROLS/i })
+        .first();
+      const textBox = await textGroup.boundingBox();
+      const maxHeight =
+        toolboxBox && textBox
+          ? Math.round(textBox.y + textBox.height - toolboxBox.y + 12)
+          : 500;
+
+      return captureElement(page, '.fb-toolbox', output, { padding: 8, maxHeight, scale, keepPng });
     },
   },
   {
