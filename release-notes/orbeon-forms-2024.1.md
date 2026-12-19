@@ -52,7 +52,7 @@ See also [this video](https://www.youtube.com/watch?v=udsIa9raVfg) which covers 
 
 ### Improved date format configuration
 
-The Orbeon Forms Date control got improved in a couple of ways. Like for the [Time form control](https://www.orbeon.com/2023/01/time-form-control-improvements.html), we have made the format a configuration of the Date control. This means that you can specify the date format for each Date control individually, at the form level, or in configuration properties, as is the case for all other form control configurations in Orbeon Forms.
+The Orbeon Forms [Date control](../form-runner/component/date.md#form-builder-support) got improved in a couple of ways. Like for the [Time form control](https://www.orbeon.com/2023/01/time-form-control-improvements.html), we have made the format a configuration of the Date control. This means that you can specify the date format for each Date control individually, at the form level, or in configuration properties, as is the case for all other form control configurations in Orbeon Forms.
 
 The format allows you to control the following:
 

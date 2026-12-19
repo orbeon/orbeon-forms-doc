@@ -219,7 +219,7 @@ Orbeon Forms 2026.1 adds over twenty-five new and significantly upgraded form co
 - **[Partial / Approximate Date (`fr:partial-date`)](../form-runner/component/partial-date.md)**: Capture incomplete or approximate dates (year only, year and month, or full date) with optional qualifiers and intervals.
 - **[Year and Month/Year](../form-runner/component/year-and-month-year.md)**: Purpose-built controls for capturing partial dates such as graduation year or card expiration.
 - **[Duration (`fr:duration`)](../form-runner/component/duration.md)**: Structured input for ISO 8601 time durations.
-- **Configurable date format per field/form & consistent Date and Time readonly formatting**: Customize date ordering, separators, and padding directly per field or form ([Date doc](../form-runner/component/date.md)), format `fr:datetime` consistently in readonly modes ([Date and Time doc](../form-runner/component/date-and-time.md)), and display browser-timezone instants with [Timestamp](../form-runner/component/timestamp.md).
+- **Consistent Date and Time readonly formatting & Timestamp**: Format `fr:datetime` consistently in readonly modes using the configured date and time formats ([Date and Time doc](../form-runner/component/date-and-time.md)), and display browser-timezone instants with [Timestamp](../form-runner/component/timestamp.md).
 
 ![Date formats, Month/Year, Year, Date Range, and Duration controls](images/2026.1/controls-date-time.webp)
 

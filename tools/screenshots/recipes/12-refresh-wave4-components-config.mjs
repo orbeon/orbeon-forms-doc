@@ -260,6 +260,52 @@ export const shots = [
     },
   },
   {
+    id: 'w4-date-settings',
+    group: 'refresh-wave4',
+    output: 'form-runner/component/images/xbl-date-settings.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, EXPENSE_FB, {
+        scheme: 'light',
+        viewport: { width: 1440, height: 1100 },
+        extraWaitMs: 900,
+      });
+      await closeAllDialogs(page);
+      const cell = page.locator('.fb-main-inner .fr-grid-td:has(.xbl-fr-date):not(:has(.xbl-fr-date-range))').first();
+      const dlg = await openFbControlSettingsOnCell(page, cell);
+      const customFmt = dlg.locator('[id*="custom-properties"] label:visible').filter({ hasText: /^Custom format$/i }).first();
+      if (await customFmt.count()) {
+        await customFmt.click();
+        await waitForAjax(page, 400);
+      }
+      const firstComp = dlg.locator('[id*="first-component-control"] select:visible').first();
+      if (await firstComp.count()) {
+        await firstComp.selectOption('Day');
+        await waitForAjax(page, 300);
+      }
+      const sep = dlg.locator('[id*="separator-control"] select:visible').first();
+      if (await sep.count()) {
+        await sep.selectOption('.');
+        await waitForAjax(page, 300);
+      }
+      const pad = dlg.locator('[id*="is-pad-day-month-digits-control"] label:visible').filter({ hasText: /^Leading zero \(01\)$/i }).first();
+      if (await pad.count()) {
+        await pad.click();
+        await waitForAjax(page, 400);
+      }
+      await blurAndClearHover(page);
+      const customProps = dlg.locator('[id*="custom-properties"]').first();
+      const res = await captureElement(page, customProps, output, { paddingTop: 4, paddingRight: 8, paddingBottom: 10, paddingLeft: 10, scale, keepPng });
+      await closeAllDialogs(page);
+      return res;
+    },
+  },
+  {
     id: 'w4-time-settings',
     group: 'refresh-wave4',
     output: 'form-runner/component/images/xbl-time-settings.webp',
