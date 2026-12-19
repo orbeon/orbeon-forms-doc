@@ -20,7 +20,7 @@ In the Form Builder Toolbox you'll find two dropdown components, as shown in the
 
 Typically, you'll want to use the Static Dropdown for cases where the number of choices is limited, and doesn't change much over time, and the Dynamic Dropdown for cases where you have a long list of choices and/or those choices can change over time.
 
-If users need to select more than one choice from a list loaded from a service, use the [Dynamic Multiselect](#dynamic-multiselect), which you'll find in the Toolbox just below the Dynamic Dropdown.
+If users need to select more than one choice, enable **Multiple** selection on a **Dropdown** or **Dynamic Dropdown** in **Control Settings** (see [Dynamic Multiselect](#dynamic-multiselect) for service-backed multi-selection).
 
 <figure><img src="../../form-builder/images/fb-toolbox-selection-controls.webp" alt="Static Dropdown and Dynamic Dropdown in the Toolbox" width="215"><figcaption><p>Static Dropdown and Dynamic Dropdown in the Toolbox</p></figcaption></figure>
 
@@ -35,11 +35,11 @@ The dropdown "with search" doesn't use the native browser dropdown, but instead 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 * **Unified native searchable popovers**: Single- and multi-selection searchable dropdowns now use Orbeon Forms' built-in accessible popover UI (removing the legacy Select2 dependency).
-* **Searchable Combobox**: Supports free-text entry alongside existing-value suggestions, with Summary page search integration.
-* **Compact Multiselect**: Closed dropdown-style multi-selection control that saves vertical space.
+* **Open selection & existing-value suggestions**: Enable **Open Selection** on a searchable dropdown to allow free-text entry alongside predefined choices, and optionally check [**Suggest values from existing records**](#suggest-values-from-existing-records) in **Edit Choices** to automatically surface values entered in previous submissions (with Summary page search integration).
+* **Compact Multiselect**: Enable **Multiple** selection on a searchable dropdown for a compact, closed dropdown-style multi-selection control that saves vertical space.
 * **Grouped choices and dynamic choice sources**: Organize choices into one-level collapsible groups and bind selection controls directly to a dataset, repeated grid/section, or XPath expression—including on the Summary page.
 
-<figure><img src="../images/control-searchable-combobox.webp" alt="Searchable Combobox control" width="285"></figure>
+<figure><img src="../images/control-searchable-combobox.webp" alt="Dropdown with Search and Open Selection" width="285"></figure>
 
 <figure><img src="../images/control-compact-multiselect.webp" alt="Compact Multiselect control" width="285"></figure>
 
@@ -173,17 +173,36 @@ You can specify a minimum input length, in characters, before a dropdown with se
     value="2"/>
 ```
 
+## Suggest values from existing records
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+On a **Searchable Dropdown** (single or multiple selection) backed by a **Static List**, you can enable **Suggest values from existing records** so users see distinct values previously entered in saved records for that form and version alongside any predefined static choices.
+
+When combined with **Open Selection** (*Control Settings → Allow entering a custom value*), users can pick a predefined choice, reuse a value submitted earlier, or type a brand-new value that immediately becomes available as a suggestion on future submissions—ideal for evolving lists such as vendor names, tags, project codes, or equipment models without maintaining a separate HTTP service.
+
+### Configuring in Form Builder
+
+1. In **Control Settings**, choose **Dropdown** with the **Searchable** style (Single or Multiple selection), and optionally set **Open Selection** to **Yes** (or a **Formula**).
+2. Open **Edit Choices** (with **Static List** selected as the **Choices Source**) and check **Suggest values from existing records**:
+
+![Suggest values from existing records option in Edit Choices](images/xbl-dropdown-suggest-existing.webp)
+
+### Runtime behavior and indexing
+
+* **Automatic merging and deduplication**: When the form loads, Form Runner queries the persistence layer for distinct values stored in existing records for the same application, form, and form version, merges them with the control's predefined static choices (deduplicating case-insensitively), and sorts suggestions alphabetically.
+* **Automatic indexing**: Enabling **Suggest values from existing records** automatically indexes the control in the persistence layer so existing values can be retrieved efficiently—without requiring you to enable **Show on Summary page** or manually check **Index control**—and integrates cleanly with Summary page search.
+* **Persistence requirement**: Requires a persistence provider that supports indexing and distinct-value queries (such as relational persistence).
+
 ## Dynamic Multiselect
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 ### Overview
 
-The Dynamic Multiselect is similar to the Dynamic Dropdown with search, but allows users to select more than one choice. As with the Dynamic Dropdown, the list of choices is loaded at runtime from a service you provide. Users search for a choice by typing part of its label, select it, and can then search for and select additional choices. Each selected choice shows in the field, and users can remove choices they selected previously.
+The Dynamic Multiselect is a **Dynamic Dropdown** configured for **Multiple** selection in **Control Settings**. As with a single-selection Dynamic Dropdown with search, the list of choices is loaded at runtime from an HTTP service you provide. Users search for a choice by typing part of its label, select it, and can then search for and select additional choices. Each selected choice shows in the field, and users can remove choices they selected previously.
 
-You'll find the Dynamic Multiselect in the Form Builder Toolbox, just below the Dynamic Dropdown.
-
-### Format of the data and 
+### Format of the data
 
 The values of the selected choices are stored in the data as a space-separated list, in the same way as with [Checkboxes](../../form-builder/toolbox.md#selection-controls). For instance, if users select the countries whose values are `ch`, `fr`, and `it`, the data will contain:
 

@@ -755,4 +755,40 @@ export const shots = [
       return rCell;
     },
   },
+  {
+    id: 'fb-dropdown-suggest-existing',
+    group: 'form-builder',
+    output: 'form-runner/component/images/xbl-dropdown-suggest-existing.webp',
+    async run({ page, context, baseUrl, output, scale, keepPng }) {
+      if (context) {
+        await context.setExtraHTTPHeaders({
+          'Orbeon-Username': 'alice',
+          'Orbeon-Roles': 'orbeon-admin,orbeon-user',
+        });
+      }
+      await gotoOrbeon(page, baseUrl, SELECTION_FB, {
+        scheme: 'light',
+        viewport: { width: 1440, height: 960 },
+        extraWaitMs: 1300,
+      });
+      await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      const seriesCell = page.locator('.fb-main-inner .fr-grid-td:has([id$="series-tag-control"])').first();
+      await seriesCell.waitFor({ state: 'visible', timeout: 15000 });
+      await seriesCell.scrollIntoViewIfNeeded();
+      await seriesCell.hover();
+      await waitForAjax(page, 350);
+
+      const editItemsBtn = page.locator('.fb-control-edit-items:visible').first();
+      await editItemsBtn.click();
+      await waitForAjax(page, 700);
+
+      const dlg = page.locator('dialog[open]').last();
+      await dlg.waitFor({ state: 'visible', timeout: 10000 });
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(250);
+      return captureDialog(page, dlg, output, { scale, keepPng });
+    },
+  },
 ];
