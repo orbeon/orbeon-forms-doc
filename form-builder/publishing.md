@@ -83,11 +83,9 @@ You can start a pull from four places depending on where you are working:
 
    <figure><img src="../form-runner/images/fr-admin-operation-menu.webp" alt="Operation menu on the Forms Admin page showing Pull into Form Builder" width="288"></figure>
 
-2. **Form Builder Summary page (`/fr/orbeon/builder/summary`)** — Click **Pull Published…** in the toolbar:
-   * With **no rows selected**, the dialog lets you search and pick any published form and version you have permission to edit.
-   * With **one row selected**, the dialog pre-selects that form's application and form name and lets you choose which published version to pull.
+2. **Form Builder Summary page (`/fr/orbeon/builder/summary`)** — Select a single published form in the list and click **Pull Published…** in the bottom toolbar. The button is enabled only when one published form is selected, and opens the dialog pre-selected to that form so you can pick a published version to overwrite the selected working copy or create a new copy.
 
-   <figure><img src="images/fb-pull-summary-picker.webp" alt="Pull Published Form dialog in picker mode" width="591"></figure>
+   <figure><img src="images/fb-pull-summary-dialog.webp" alt="Pull Published Form dialog opened from Form Builder Summary" width="591"></figure>
 
 3. **Form Builder New Form dialog (`/fr/orbeon/builder/new`)** — Switch from **Templates** to **Published Forms** to filter published forms, choose a version, and click **Pull & Edit**. When no conflicting working copy exists and no section library warnings apply, Form Builder pulls and opens the form directly; otherwise, the Pull Published Form dialog opens so you can review the warnings or choose whether to create a copy or overwrite.
 
@@ -104,7 +102,7 @@ You can start a pull from four places depending on where you are working:
 Before pulling, Form Builder checks whether one or more working copies of the same application and form already exist in Form Builder:
 
 * **Identical copy notice**: If an existing Form Builder copy already matches the selected published version, an informational banner lets you jump straight to it via **Open existing form**.
-* **Create a new copy vs. Overwrite**: You can either **Create a new copy in Form Builder** (default from Forms Admin and when browsing all published forms) or **Overwrite** an existing working copy (default when pulling from the Form Builder editor or with a row selected on Form Builder Summary).
+* **Create a new copy vs. Overwrite**: You can either **Create a new copy in Form Builder** (default from Forms Admin and the New Form dialog) or **Overwrite** an existing working copy (default when pulling from the Form Builder editor or from Form Builder Summary).
 * **Unsaved changes**: When overwriting the form currently open in Form Builder, the dialog warns that unsaved and unpublished changes will be discarded, replaces the saved working copy (cleaning up any stale autosave draft), and reloads the form cleanly in Form Builder.
 
 ### Section templates and libraries

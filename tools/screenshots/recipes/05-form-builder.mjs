@@ -917,9 +917,9 @@ export const shots = [
     },
   },
   {
-    id: 'fb-pull-summary-picker',
+    id: 'fb-pull-summary-dialog',
     group: 'form-builder',
-    output: 'form-builder/images/fb-pull-summary-picker.webp',
+    output: 'form-builder/images/fb-pull-summary-dialog.webp',
     async run({ page, context, baseUrl, output, scale, keepPng }) {
       if (context) {
         await context.setExtraHTTPHeaders({
@@ -933,6 +933,12 @@ export const shots = [
         extraWaitMs: 1000,
       });
       await page.addStyleTag({ content: '.fr-xforms-inspector, .xbl-fr-xforms-inspector { display: none !important; }' });
+
+      // Select the first published row in the Summary list so Pull Published… is enabled
+      const firstRowCb = page.locator('tbody tr input[type="checkbox"]:visible').first();
+      await firstRowCb.waitFor({ state: 'visible', timeout: 15000 });
+      await firstRowCb.click();
+      await waitForAjax(page, 600);
 
       const pullBtn = page.locator('.fr-buttons .fr-pull-published-button button:visible').first();
       await pullBtn.waitFor({ state: 'visible', timeout: 15000 });

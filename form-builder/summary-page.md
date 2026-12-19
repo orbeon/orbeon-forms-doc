@@ -70,10 +70,9 @@ To create a new form definition, press the "New" button at the bottom of the pag
 
 [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
-Click the **Pull Published…** button in the bottom toolbar to pull a locally published form version back into Form Builder:
+Select a single published form in the list and click the **Pull Published…** button in the bottom toolbar to pull one of its locally published versions back into Form Builder (either overwriting the selected working copy or creating a new copy). The button is enabled only when a single published form is selected.
 
-* With **no rows selected**, browse and search all locally published forms you have permission to edit.
-* With **one row selected**, pick among the published versions of that form to overwrite the selected working copy or create a new copy.
+To pull a published form that does not yet have a working copy in Form Builder, click **New** and switch to **Published Forms**, or use the [Forms Admin page](../form-runner/feature/forms-admin-page.md#pulling-a-published-form-into-form-builder).
 
 See [Pulling published forms back into Form Builder](publishing.md#pulling-published-forms-back-into-form-builder) for details.
 
