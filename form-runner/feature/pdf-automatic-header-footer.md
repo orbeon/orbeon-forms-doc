@@ -36,8 +36,10 @@ Custom content is based on the Form Runner system of _templates_ with parameters
 
 Instead of writing JSON properties or CSS `@page` rules by hand, you can configure automatic PDF headers and footers visually:
 
-* **Per form in Form Builder**: Open [Form Settings](../../form-builder/form-settings.md) to configure headers and footers for a specific form.
+* **Per form in Form Builder**: Open [Form Settings → PDF](../../form-builder/form-settings.md#pdf) to configure headers and footers for a specific form.
 * **Globally or by scope in the Configuration page**: Open `/fr/orbeon/configuration/new` under **PDF Generation** to configure headers and footers for Global Settings, an application, a form, or a property profile.
+
+![PDF Header and Footer Editor in Form Builder Form Settings](../../form-builder/images/fb-form-settings-pdf.webp)
 
 ![PDF Generation and Visual Header/Footer Editor in Configuration page](../images/pdf-header-footer-editor.webp)
 

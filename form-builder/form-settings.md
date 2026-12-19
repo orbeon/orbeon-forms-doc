@@ -198,6 +198,10 @@ See also the [blog post](https://blog.orbeon.com/2019/11/new-layout-choices-for-
   * Letter: US letter size.
   * A4: standard A4 size.
   * Legal: US legal size.
+* PDF header and footer
+  * [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+  * Use property: inherit the effective header and footer configuration from properties.
+  * Custom: override headers and footers for this form using the [Visual PDF Header and Footer Editor](../form-runner/feature/pdf-automatic-header-footer.md#visual-pdf-header-and-footer-editor).
 
 See also the [blog post](https://blog.orbeon.com/2019/11/new-layout-choices-for-pdf-and-browser.html).
 
