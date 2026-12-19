@@ -1,4 +1,7 @@
-import { gotoOrbeon, captureElement, captureUnion, selectWizardSection } from '../lib/capture.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { gotoOrbeon, captureElement, captureUnion, selectWizardSection, waitForAjax, TMP_DIR, DOC_ROOT } from '../lib/capture.mjs';
 
 const CONTROLS_PATH = '/fr/orbeon-features/controls/new';
 const SPEC_DATA_PATH = '/fr/orbeon-features/specialized-inputs/edit/d46a01c5e1ec4b219f01e1a2b3c4d601';
@@ -175,4 +178,184 @@ export const shots = [
     path: SPEC_DATA_PATH,
     sessionKey: 'specialized-light',
   }),
+  {
+    id: 'ctrl-dropdown-search-country-anim',
+    group: 'controls-new',
+    output: 'form-runner/component/images/dynamic-data-dropdown-search-country.webp',
+    async run({ page, baseUrl, output, scale }) {
+      await gotoOrbeon(page, baseUrl, '/fr/orbeon-features/selection-controls/new', {
+        scheme: 'light',
+        viewport: { width: 1280, height: 900 },
+        extraWaitMs: 900,
+      });
+
+      const ctrl = page.locator('[id$="venue-country-control"]').first();
+      await ctrl.waitFor({ state: 'visible', timeout: 15000 });
+
+      // Isolate just the Host Country control on a clean background with generous width and space below for its popover
+      await page.evaluate(() => {
+        const target = document.querySelector('[id$="venue-country-control"]');
+        const td = target.closest('.fr-grid-td');
+        const grid = target.closest('.xbl-fr-grid');
+        const sec = target.closest('.xbl-fr-section');
+        const style = document.createElement('style');
+        style.textContent = `
+          .fr-xforms-inspector, .xbl-fr-xforms-inspector, .fr-buttons, .navbar, .fr-ai-chat-toggle { display: none !important; }
+          .orbeon .fr-view .xbl-fr-section { border: none !important; box-shadow: none !important; background: transparent !important; }
+          .orbeon .fr-view .fr-section-title, .orbeon .fr-view .fr-section-label { display: none !important; }
+        `;
+        document.head.appendChild(style);
+        // Hide other sections and sibling cells so the backdrop behind the popover is clean
+        document.querySelectorAll('.xbl-fr-section').forEach((s) => {
+          if (s !== sec) s.style.display = 'none';
+        });
+        if (grid) {
+          grid.querySelectorAll('.fr-grid-td').forEach((c) => {
+            if (c !== td) c.style.display = 'none';
+          });
+          grid.style.paddingBottom = '440px';
+        }
+        if (td) {
+          td.style.gridColumn = '1 / span 6';
+          td.style.width = '440px';
+          td.style.maxWidth = '440px';
+        }
+        // Clear any initial value/hint clutter and simplify label to "Country"
+        const lbl = target.querySelector('.xforms-label');
+        if (lbl) lbl.textContent = 'Country';
+        const hint = target.querySelector('.xforms-hint');
+        if (hint) hint.style.display = 'none';
+        document.activeElement?.blur?.();
+      });
+
+      // Clear pre-populated default value so the animation starts cleanly at "Please select:"
+      const clearValueBtn = ctrl.locator('.fr-select1-picker-clear, button[aria-label*="Clear" i], .xbl-fr-databound-select1-clear').first();
+      if (await clearValueBtn.count() && (await clearValueBtn.isVisible())) {
+        await clearValueBtn.click();
+        await waitForAjax(page, 400);
+      } else {
+        // Fallback: click the inline × button inside the trigger
+        const xSpan = ctrl.locator('[class*="clear"]').first();
+        if (await xSpan.count() && (await xSpan.isVisible())) {
+          await xSpan.click();
+          await waitForAjax(page, 400);
+        }
+      }
+      await page.evaluate(() => document.activeElement?.blur?.());
+
+      await ctrl.scrollIntoViewIfNeeded();
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(350);
+
+      // Compute fixed clip box covering the control + complete open popover including bottom shadow
+      const ctrlBox = await ctrl.boundingBox();
+      const clip = {
+        x: Math.max(0, Math.floor(ctrlBox.x - 16)),
+        y: Math.max(0, Math.floor(ctrlBox.y - 14)),
+        width: Math.ceil(ctrlBox.width + 32),
+        height: 416,
+      };
+
+      const frameDir = path.join(TMP_DIR, 'country-search-anim');
+      fs.rmSync(frameDir, { recursive: true, force: true });
+      fs.mkdirSync(frameDir, { recursive: true });
+      const frames = [];
+
+      const snap = async (durationMs) => {
+        const idx = String(frames.length).padStart(2, '0');
+        const p = path.join(frameDir, `frame-${idx}.png`);
+        await page.screenshot({ path: p, clip, animations: 'disabled' });
+        frames.push({ path: p, duration: durationMs });
+      };
+
+      // Frame 0: Closed state ("Please select:")
+      await snap(1100);
+
+      // Frame 1: Open searchable dropdown popover
+      const trigger = ctrl.locator('button[aria-haspopup="listbox"], .fr-select1-picker-trigger, button').first();
+      await trigger.click();
+      const searchInput = page.locator('.fr-select1-picker-popover input.fr-process-picker-search-input').first();
+      await searchInput.waitFor({ state: 'visible', timeout: 10000 });
+      await page.locator('.fr-select1-picker-popover [role="option"]').first().waitFor({ state: 'visible', timeout: 10000 });
+      await waitForAjax(page, 400);
+      await snap(950);
+
+      // Frame 2: Type "s"
+      await searchInput.press('s');
+      await waitForAjax(page, 600);
+      await snap(500);
+
+      // Frame 3: Type "w" -> filters to Botswana, Swaziland, Sweden, Switzerland
+      await searchInput.press('w');
+      await waitForAjax(page, 700);
+      await snap(750);
+
+      // Step down through options until Switzerland is active/highlighted
+      const options = page.locator('.fr-select1-picker-popover [role="option"]');
+      const optCount = await options.count();
+      let switzIdx = -1;
+      for (let i = 0; i < optCount; i++) {
+        const txt = (await options.nth(i).textContent())?.trim() || '';
+        if (/^Switzerland$/i.test(txt)) {
+          switzIdx = i;
+          break;
+        }
+      }
+      const steps = switzIdx > 0 ? switzIdx : 3;
+      for (let s = 0; s < steps; s++) {
+        await page.keyboard.press('ArrowDown');
+        await page.waitForTimeout(180);
+        await snap(s === steps - 1 ? 600 : 320);
+      }
+
+      // Select Switzerland with Enter -> closes popover cleanly
+      await page.keyboard.press('Enter');
+      await waitForAjax(page, 500);
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(200);
+      await snap(2000);
+
+      // Assemble frames into a crisp looping Animated WebP via Pillow
+      const absOut = path.resolve(DOC_ROOT, output);
+      fs.mkdirSync(path.dirname(absOut), { recursive: true });
+      const manifestPath = path.join(frameDir, 'manifest.json');
+      fs.writeFileSync(manifestPath, JSON.stringify({ frames, output: absOut }, null, 2));
+
+      const dims = execFileSync(
+        'python3',
+        [
+          '-c',
+          `
+import json
+from PIL import Image
+cfg = json.load(open(${JSON.stringify(manifestPath)}))
+imgs = [Image.open(f['path']).convert('RGBA') for f in cfg['frames']]
+durs = [f['duration'] for f in cfg['frames']]
+imgs[0].save(
+    cfg['output'],
+    format='WEBP',
+    save_all=True,
+    append_images=imgs[1:],
+    duration=durs,
+    loop=0,
+    quality=92,
+    method=4,
+)
+print(f"{imgs[0].width}x{imgs[0].height}")
+`,
+        ],
+        { encoding: 'utf8' }
+      ).trim();
+
+      const [width, height] = dims.split('x').map(Number);
+      return {
+        outRelPath: output,
+        absOut,
+        width,
+        height,
+        scale,
+        recommendedMarkdown: `<figure><img src="${output}" alt="" width="${Math.round(width / scale)}"></figure>`,
+      };
+    },
+  },
 ];

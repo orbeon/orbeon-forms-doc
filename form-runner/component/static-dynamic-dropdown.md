@@ -45,7 +45,7 @@ The dropdown "with search" doesn't use the native browser dropdown, but instead 
 
 ### Example with search
 
-<figure><img src="images/dynamic-data-dropdown-search-country.gif" alt="" width="478"><figcaption><p>Doing a search to select a country</p></figcaption></figure>
+<figure><img src="images/dynamic-data-dropdown-search-country.webp" alt="Doing a search to select a country" width="446"><figcaption><p>Doing a search to select a country</p></figcaption></figure>
 
 ## Dynamic dropdowns
 
