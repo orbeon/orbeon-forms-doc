@@ -123,7 +123,7 @@ Outside the `docker-compose.yml` file, you will also need at least five other fi
 
 ### PostgreSQL users
 
-\[SINCE Orbeon Forms 2025.1.3.2, 2024.1.6.2, 2023.1.9.2]
+\[SINCE [Orbeon Forms 2026.1](../release-notes/orbeon-forms-2026.1.md), 2025.1.3.2, 2024.1.6.2, 2023.1.9.2\]
 
 The example uses two PostgreSQL users:
 

@@ -110,7 +110,7 @@ You can configure the authorization service via a property:
   value="http://localhost:8080/orbeon-auth"/>
 ```
 
-The value of this property must be an absolute URL, which Orbeon Forms uses to reach the authorization service. If the value is not an absolute URL, for instance if it is an absolute path like `/orbeon-auth`, Orbeon Forms logs an error and denies access to all pages and services that require authorization.
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), [2025.1.1 CE](../../release-notes/orbeon-forms-2025.1.1-ce.md), [2024.1.6](../../release-notes/orbeon-forms-2024.1.6.md)\] The value of this property must be an absolute URL with a scheme (such as `http://` or `https://`), which Orbeon Forms uses to reach the authorization service. If the value is not an absolute URL—for instance if it is a relative or scheme-less path like `/orbeon-auth`—Orbeon Forms logs an error and denies access with HTTP `403 Forbidden` to all pages and services that require authorization.
 
 This means that the authorization service can reside within the same container as Orbeon Forms, or in a completely different location.
 

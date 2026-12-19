@@ -73,7 +73,7 @@ Forms created and edited with earlier versions of Orbeon Forms that have the _Re
 
 [\[SINCE Orbeon Forms 2022.1\]](../../release-notes/orbeon-forms-2022.1.md)
 
-You can configure permissions per app, as well as globally. This is particularly useful when you have a large number of forms, and want to configure permissions for all of them at once. Per-app and global permissions are currently set using configuration properties in `properties-local.xml`.
+You can configure permissions per app, as well as globally. This is particularly useful when you have a large number of forms, and want to configure permissions for all of them at once. Per-app and global permissions can be set either visually in the [Configuration page Permissions Editor](../../configuration/configuration-ui.md#permissions-editor) ([\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)) or using configuration properties in `properties-local.xml`.
 
 ### Properties
 

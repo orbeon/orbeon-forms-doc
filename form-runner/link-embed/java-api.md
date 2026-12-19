@@ -277,6 +277,16 @@ The embedding implementation:
 * keeps track of session and other cookies
 * proxies requests for resources, Ajax calls and file uploads to Form Runner
 
+### Session isolation and credential headers
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+To prevent untrusted browser requests from establishing sessions or spoofing authentication headers:
+
+* Only server-side calls initiated by the host application (`API.embedFormJava` / `API.embedPageJava`) can establish or update the remote Form Runner session cookie stored in the host HTTP session.
+* Browser-initiated proxied calls (Ajax `/xforms-server` requests, file uploads, assets, PDFs, and `/xforms-server-submit` submissions) use the existing remote session in read-only mode and cannot create or overwrite it.
+* Incoming `Orbeon-Username`, `Orbeon-Group`, `Orbeon-Roles`, and `Orbeon-Credentials` headers from browser-initiated proxied requests are automatically stripped before forwarding to Form Runner. Always pass user credentials from your host application via `API.embedFormJava` / `API.embedPageJava`.
+
 ## Caveats
 
 Make sure that you do _not_ disable [combined resources](../../configuration/advanced/javascript-css-assets.md#combined-asset-resources). Specifically, you _cannot_ have the following in your `properties-local.xml`:

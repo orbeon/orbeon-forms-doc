@@ -160,6 +160,7 @@ Form Authors are configured in `WEB-INF/resources/config/form-builder-permission
 **Paths**: `/fr/orbeon/configuration/*` and `/fr/orbeon/theme-preview/*`
 
 * **Page and data access**: Denied (`403 Forbidden`) by default. The Configuration UI (`/fr/orbeon/configuration/*`), its Theme Editor preview (`/fr/orbeon/theme-preview/*`), encrypted field verification (`/fr/service/persistence/verify-encryption`), and direct persistence access to `orbeon/configuration` data are restricted strictly to roles listed in `oxf.fr.configuration.roles`.
+* **Summary page disabled**: Because `orbeon/configuration` is a singleton configuration form, `/fr/orbeon/configuration/summary` unconditionally returns `404 Not Found` (use `/fr/orbeon/configuration/new` instead).
 * **No per-app/form scoping or `form-builder-permissions.xml` fallback**: Because configuration properties, encrypted operational passwords, integration secrets, and themes live in a single installation-wide configuration document—and app/form overrides can alter backend persistence providers, processes, and service URLs—`form-builder-permissions.xml` never grants access to `/fr/orbeon/configuration`.
 
 ### System Console page

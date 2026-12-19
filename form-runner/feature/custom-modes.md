@@ -148,6 +148,29 @@ You can change the token expiration time in minutes by setting the following pro
     value="15"/>
 ```
 
+### Preserving URL request parameters
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+Custom URL query parameters from the original form request (including multi-valued parameters) are automatically saved by `fr:save-state()` and propagated through `/fr/callback?token=...` to the continuation or custom mode—matching the behavior of direct `change-mode()` transitions and working for both standalone and embedded forms.
+
+In the target mode, read any propagated parameter with the standard XForms function:
+
+```xpath
+xxf:get-request-parameter('my-param')
+```
+
+The following internal Form Runner parameters are regenerated from the current or restored state rather than passed through raw:
+
+* `fr-language`
+* `orbeon-embeddable`
+* `form-version`
+* `data-migration-behavior`
+* `data-format-version`
+* `fr-internal-state`
+
+*(Note: only URL request parameters are saved and restored by `fr:save-state()`; custom HTTP headers from the original request are not persisted.)*
+
 ## Restoring state
 
 Orbeon Forms provides a new callback endpoint:

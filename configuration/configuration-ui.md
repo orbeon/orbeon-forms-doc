@@ -59,10 +59,25 @@ Standard Settings are grouped into logical categories, several of which launch r
 | **AI Assistant** | Server-side [AI Assistant](../form-builder/ai-assistant.md) proxy endpoints, models, rate/token limits, and encrypted API keys. |
 | **MCP** | [Form Builder MCP](../form-builder/mcp.md) and [Form Runner MCP](../form-runner/mcp.md) server enablement, shared token validity, and encrypted signing password. |
 | **Input & Output Formats** | Date, time, number, and currency formatting defaults. |
-| **Authentication & Security** | Permissions (visual Permissions editor), remote servers (Visual/JSON editor), and security settings. |
+| **Authentication & Security** | Permissions (visual [Permissions Editor](#permissions-editor)), remote servers (Visual/JSON editor), and security settings. |
 | **Encryption & Secrets** | Root key status and rotation, operational keys (`oxf.fr.field-encryption.password`, `oxf.fr.access-token.password`), and user-defined [`fr:secret()`](advanced/secrets.md) credentials. |
 | **Processes** | Global and scoped Form Runner processes using the visual [Process Editor](../form-builder/process-editor.md). |
 | **Resources** | Localized UI text resource overrides. |
+
+## Permissions Editor
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+Under **Authentication & Security → Form Runner Permissions**, the Configuration page embeds a visual **Permissions Editor** for managing property-level [deployed form permissions](../form-runner/access-control/deployed-forms.md#per-app-and-global-permissions) (`oxf.fr.permissions.*.*`) without hand-editing JSON in `properties-local.xml`:
+
+![Permissions Editor in the Configuration page](images/configuration-ui-permissions-editor.webp)
+
+* **Supported scopes**: Configure permissions at **Global Settings** (`oxf.fr.permissions.*.*`), **Application** (`oxf.fr.permissions.<app>.*`), or **Application & Form** (`oxf.fr.permissions.<app>.<form>`). The editor is not shown for property profile scopes, and `orbeon/builder` / `orbeon/configuration` cannot be overridden here (authoring permissions remain in `form-builder-permissions.xml`).
+* **Override and inheritance preview**: When **Override** is unchecked, the editor displays a read-only preview of the effective inherited permissions (from application/global overrides or `properties-local.xml`). Checking **Override** initializes the scope from the inherited permissions so you can customize them; unchecking reverts to inheritance.
+* **Synchronized Visual and JSON tabs**:
+  * **Visual**: Toggle **Enable permissions** and configure **Create**, **Read**, **Update**, **Delete**, and **List** permissions across **Anyone**, **Require token**, **Any authenticated user**, **Owner**, **Group members**, and custom role rows, with automatic implication rules (for example, checking **Update** automatically implies **Read**) and inline validation for missing or duplicate role names.
+  * **JSON**: Edit the underlying permissions JSON directly with syntax highlighting, **Format**, and **Copy** actions. JSON syntax, keys, operations, and role names are validated continuously before switching back to Visual mode.
+* **Precedence**: Saved Configuration page permissions override `properties-local.xml` dynamically at runtime. As with `properties-local.xml`, form-level permissions defined inside a form definition in Form Builder still take precedence over property-level permissions.
 
 ## Encrypted secrets
 

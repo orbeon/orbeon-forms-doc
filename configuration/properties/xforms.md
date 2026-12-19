@@ -808,9 +808,11 @@ You can set the following property to a regexp. When set to a non-empty value, i
 
 ### Maximum request size
 
-[\[SINCE Orbeon Forms 2025.1.3\]](../../release-notes/orbeon-forms-2025.1.3.md)
+\[SINCE [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), [2025.1.3](../../release-notes/orbeon-forms-2025.1.3.md)\]
 
-The following property sets the maximum size in bytes of the body of an Ajax request sent to `/xforms-server`. The default is `10000000` (10 MB). A value of `-1` disables the limit. Requests that exceed the limit are rejected with HTTP status code 413 (Payload Too Large).
+The following property sets the maximum size in bytes of the body of an Ajax request sent to `/xforms-server`. The default is `10000000` (10 MB). A value of `-1` disables the limit. Requests that exceed the limit are rejected with HTTP status code `413 Request Entity Too Large` (enforced on both `Content-Length` and streamed request bodies).
+
+This limit applies only to XForms Ajax requests (`/xforms-server`) and does **not** restrict file uploads (`/xforms-server/upload`), which remain governed by upload-specific size limits.
 
 ```xml
 <property 

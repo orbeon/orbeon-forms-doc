@@ -43,7 +43,20 @@ For more details, see:
 
 ### Authentication and cookie security
 
-Orbeon Forms doesn't handle aspects of the infrastructure that can be handled in a better, more versatile, and more secure way by your application server. For instance, Orbeon Forms doesn't do user authentication itself, but relies on your application server. In a similar manner, it doesn't keep track of users' sessions, but leaves that to the application server, which, say, you could set up to tie cookies to IP addresses to prevent cookie stealing.  
+Orbeon Forms doesn't handle aspects of the infrastructure that can be handled in a better, more versatile, and more secure way by your application server. For instance, Orbeon Forms doesn't do user authentication itself, but relies on your application server. In a similar manner, it doesn't keep track of users' sessions, but leaves that to the application server, which, say, you could set up to tie cookies to IP addresses to prevent cookie stealing.
+
+### Request and session hardening
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+Orbeon Forms enforces several additional request and session protections out of the box:
+
+* **Maximum Ajax request body size**: Ajax requests to `/xforms-server` are capped at 10 MB by default (`413 Request Entity Too Large` when exceeded), configurable via [`oxf.xforms.ajax.max-request-size`](../properties/xforms.md#maximum-request-size).
+* **Early rejection of unknown Detail modes**: Requests to unrecognized mode names under `/fr/<app>/<form>/<mode>` return `404 Not Found` immediately before reading the form or creating an XForms document (only built-in modes and modes declared in `oxf.fr.detail.custom-modes.*.*` are accepted).
+* **Stateless service calls**: Service endpoints under `/fr/service/...` remain stateless by default; preserving a form session with `fr-keep-form-session=true` requires a valid internal `Orbeon-Token` header (see [Run form in the background API](../../form-runner/api/other/run-form-background.md#session-handling)).
+* **Absolute authorizer URLs**: The `oxf:page-flow` `authorizer` property strictly requires an absolute URL with a scheme; relative or scheme-less paths are rejected with `403 Forbidden` (see [Authorization service](../../xml-platform/controller/authorization-of-pages-and-services.md#authorization-service)).
+* **Java embedding session isolation**: Proxied browser requests in the Java Embedding API cannot create or overwrite the remote Form Runner session and automatically strip spoofed `Orbeon-*` credential headers (see [Session isolation and credential headers](../../form-runner/link-embed/java-api.md#session-isolation-and-credential-headers)).
+* **Disabled Configuration Summary page**: `/fr/orbeon/configuration/summary` unconditionally returns `404 Not Found` (see [Access control for built-in and admin pages](../../form-runner/access-control/pages.md#configuration-page)).
 
 ### Modification of the internal state
 

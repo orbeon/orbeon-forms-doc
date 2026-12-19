@@ -143,6 +143,12 @@ The following URL parameters, passed to the service, allow disabling the evaluat
 - `disable-calculate=true`: disable the evaluation of calculated values
 - `disable-relevant=true`: disable the evaluation of visibility values
 
+### Session handling
+
+[\[SINCE Orbeon Forms 2026.1\]](../../../release-notes/orbeon-forms-2026.1.md)
+
+Background service endpoints under `/fr/service/...` are stateless by default (no HTTP session is created and `Set-Cookie` headers are suppressed). Passing `fr-keep-form-session=true` preserves the XForms session and includes `<form-session-id>` in the XML response **only** when the request carries a valid internal `Orbeon-Token` header; otherwise `fr-keep-form-session=true` is ignored and the request executes statelessly.
+
 ## Examples
 
 ### Create initial data
