@@ -11,6 +11,10 @@ It features the following elements:
 * The logo, which can be customized
 * The form title
   * This always shows
+* The "Skip to main content" link
+  * [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md), 2025.1.4
+  * visually hidden until focused via keyboard, allowing keyboard and screen reader users to bypass the navigation bar
+  * enabled by default
 * The language selector
 * The color scheme selector
   * [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
@@ -42,6 +46,23 @@ It features the following elements:
 ### Logo
 
 See [Default logo](../../configuration/properties/form-runner.md#default-logo) for details.
+
+### Skip to main content link
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md), 2025.1.4
+
+To help keyboard and screen reader users bypass the navigation bar (WCAG 2.4.1 Bypass Blocks), Form Runner renders a **Skip to main content** link as the first focusable element in the navigation bar. It remains visually hidden until it receives keyboard focus, and activating it moves focus directly to the start of the main page content (`#fr-main-content`).
+
+The link is enabled by default on standalone Form Runner pages, and is automatically omitted when Form Runner is [embedded](../link-embed/), when generating PDF output, or when the header is hidden via `oxf.fr.detail.hide-header.*.*`.
+
+You can disable it globally by setting the following property to `false`:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.fr.navbar.skip-to-main-content.enable"
+    value="false"/>
+```
 
 ### Language selector
 
