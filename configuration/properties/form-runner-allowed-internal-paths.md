@@ -52,7 +52,9 @@ By default, user forms can only call `http:` or `https:` URLs (non-HTTP schemes 
 
 ## Customizing allowed internal paths
 
-You can customize the allowed internal paths in `properties-local.xml` using the `oxf.fr.detail.service.allowed-internal-paths.*.*` property.
+In most deployments, customizing allowed internal paths is not expected to be commonly needed — the default configuration already permits external HTTP/HTTPS services, custom services under `/fr/service/custom/**`, and all built-in Form Runner functionality.
+
+When a specific form does need to call another internal Orbeon Forms service (or when you want to tighten the defaults further), you can customize the allowed internal paths in `properties-local.xml` using the `oxf.fr.detail.service.allowed-internal-paths.*.*` property.
 
 > [!IMPORTANT]
 > For security, `oxf.fr.detail.service.allowed-internal-paths.*.*` (as well as `.private` and `oxf.xforms.allowed-internal-paths`) is a **boot-only** property that must be configured in `properties-local.xml`. Overrides stored in the database (Configuration page) are ignored.
@@ -77,7 +79,7 @@ The value is a whitespace-separated list of path rules evaluated in order (**las
 
 ### Allowing the persistence Search API for a specific form
 
-A common use case is allowing a form to search records of another form via `/fr/service/persistence/search/<app>/<form>`:
+One example use case is allowing a form to search records of another form via `/fr/service/persistence/search/<app>/<form>`:
 
 ```xml
 <property
