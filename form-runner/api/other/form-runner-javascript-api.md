@@ -250,7 +250,7 @@ Example:
 ORBEON.fr.API.getForm().isFormDataSafe()
 ```
 
-See also [the `set-data-status` action](/form-runner/advanced/buttons-and-processes/actions-form-runner.md#set-data-status).
+See also [the `fr:data-status()` XPath function](/xforms/xpath/extension-form-runner.md#frdata-status) and [the `set-data-status` action](/form-runner/advanced/buttons-and-processes/actions-form-runner.md#set-data-status).
 
 ### Activating a process button
 

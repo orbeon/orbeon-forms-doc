@@ -155,6 +155,31 @@ If a workflow stage has been set for the current form data, then the function re
 
 The function name has a `value` suffix as we anticipate future versions of Orbeon Forms to associate to the workflow stage a *label*, and also possibly a *description*, for cases when the workflow stage needs to be made visible to users. Thus the *value* will be only used to keep track of the current workflow stage, while the *label* and *description* will be user facing, and if needed localized.
 
+### fr:data-status()
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+```xpath
+fr:data-status() as xs:string
+```
+
+Return the current status of the form data as one of the following strings:
+
+- `'new'`: the document has not been saved yet, and no changes have been made since the form was opened
+- `'safe'`: the document has been saved (or loaded from saved data), and there are no unsaved changes (including after [the `set-data-status` action](../../form-runner/advanced/buttons-and-processes/actions-form-runner.md#set-data-status) was called with `status = "safe"`)
+- `'autosaved'`: there are unsaved changes, and they have been automatically saved as a draft
+- `'unsafe'`: there are unsaved changes that have not been saved or autosaved
+
+This function is particularly useful in button visibility and read-only expressions (such as [`oxf.fr.detail.button.$name.visible` and `oxf.fr.detail.button.$name.enabled`](../../configuration/properties/form-runner-detail-page.md#hiding-and-disabling-buttons)). For example, to enable a button only once the document has been saved and has no pending modifications:
+
+```xpath
+fr:data-status() = 'safe'
+```
+
+_NOTE: Avoid using `fr:data-status()` or `fr:is-form-data-saved()` in a Calculated Value (`calculate`) formula stored in form data, as updating the calculated value mutates the form data and immediately marks it as having unsaved changes again. Use them instead in button or control Visibility/Read-Only formulas, process conditions, or calculated outputs not stored in the form instance._
+
+See also [`fr:is-form-data-saved()`](#fris-form-data-saved), [the `set-data-status` action](../../form-runner/advanced/buttons-and-processes/actions-form-runner.md#set-data-status), and [the `isFormDataSafe()` JavaScript API](../../form-runner/api/other/form-runner-javascript-api.md#telling-whether-the-form-data-is-safe).
+
 ### fr:dataset()
 
 [SINCE Orbeon Forms 2017.1]
@@ -315,7 +340,9 @@ fr:is-embedded('java-api')
 fr:is-form-data-saved() as xs:boolean
 ```
 
-Return whether the form data has been saved (including after [the `set-data-status` action](../../form-runner/advanced/buttons-and-processes/actions-form-runner.md#set-data-status) was called with a `status` parameter set to `safe`).
+Return whether the form data has no unsaved changes (including on a newly opened form before any modification, or after [the `set-data-status` action](../../form-runner/advanced/buttons-and-processes/actions-form-runner.md#set-data-status) was called with a `status` parameter set to `safe`).
+
+Since [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), this is equivalent to `fr:data-status() = ('new', 'safe')`. To distinguish a newly opened, never-saved document (`'new'`) from an explicitly saved document (`'safe'`), or to detect autosaved drafts (`'autosaved'`), use [`fr:data-status()`](#frdata-status) instead.
 
 ### fr:is-form-data-valid()
 
