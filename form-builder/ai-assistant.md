@@ -54,6 +54,16 @@ Optional Friendly Captcha protection is available for public or demo deployments
 * `oxf.fb.ai.proxy.friendly-captcha.private-key`
 * `oxf.fb.ai.proxy.friendly-captcha.max-requests-per-grant` (default: `30`)
 
+### Disabling end-user API key configuration
+
+By default, form authors can open **AI Settings** in the AI Assistant drawer to configure their own API key, model, and OpenAI-compatible endpoint in their browser (which overrides the server-side proxy while set). To prevent end users from supplying their own key—hiding **AI Settings** in the drawer and ensuring all requests go through the server-side proxy—set the following property to `false` (or configure **Allow End-User API Key** in the Configuration page under **AI Assistant**):
+
+```xml
+<property as="xs:boolean" name="oxf.fb.ai.allow-user-api-key" value="false"/>
+```
+
+The default is `true`.
+
 ## Security and safeguards
 
 * **Server-side credentials**: Provider API keys never reach the browser and can be stored encrypted at rest via the Configuration page.

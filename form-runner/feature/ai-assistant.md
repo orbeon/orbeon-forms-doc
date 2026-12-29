@@ -45,6 +45,16 @@ For example, to enable it only for a specific application:
 <property as="xs:boolean" name="oxf.fr.detail.ai.enable.acme.*"   value="true"/>
 ```
 
+### Disabling end-user API key configuration
+
+By default, end users can open **AI Settings** in the AI Assistant drawer to configure their own API key, model, and OpenAI-compatible endpoint in their browser (which overrides the server-side proxy while set). To prevent end users from supplying their own key—hiding **AI Settings** in the drawer and ensuring all requests go through the server-side proxy—set the following property to `false` (or configure **Allow End-User API Key** in the Configuration page under **AI Assistant**):
+
+```xml
+<property as="xs:boolean" name="oxf.fr.ai.allow-user-api-key" value="false"/>
+```
+
+The default is `true`.
+
 ### Rate limits and safeguards
 
 The proxy supports the same rate limits, token limits, payload bounds, tool-turn caps, and optional Friendly Captcha grants as the Form Builder proxy under `oxf.fr.ai.proxy.*`:
