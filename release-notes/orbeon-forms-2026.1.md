@@ -370,6 +370,7 @@ A dedicated web **[Configuration page](../configuration/configuration-ui.md)** l
 - **Encrypted configuration secrets and scoped `fr:secret()` access**: Store operational keys (`oxf.fr.field-encryption.password`, `oxf.fr.access-token.password`), built-in service credentials (S3, Captcha, Email, AI Assistant, MCP), and form integration secrets encrypted in the database (`PBKDF2WithHmacSHA256` and policy-bound `AES-256-GCM`), with boot secret import, container `*_FILE` secret-mount support, zero-downtime root key rotation, Secret pickers in Form Builder editors, and fine-grained `Disabled` / `HTTP Services only` (default, with allowed URL prefixes) / `Form XPath` access policies ([doc](../configuration/advanced/secrets.md)).
 - **FIPS 140-3 compliance and attachment re-encryption**: Standard JCA cryptography (`PBKDF2WithHmacSHA256` + `AES-256-GCM`), `BCFIPS` approved-only mode compatibility, `SHA256withRSA` PE license verification, in-place re-encryption of both XML fields and binary attachments, and omission of plaintext hashes for encrypted attachments ([doc](../configuration/advanced/fips.md)).
 - **Restricted XPath functions in user forms**: User-authored formulas now run with a restricted allow-list of XPath functions by default, blocking potentially dangerous or internal functions unless explicitly re-allowed ([doc](../configuration/properties/form-runner-allowed-functions.md)).
+- **Database services access control**: Database services are now disabled by default and require administrators to explicitly enable them and allowlist JNDI datasources per application/form (`oxf.fr.service.database.enable.*.*` and `oxf.fr.service.database.datasources.*.*`), enforced both at runtime and in Form Builder's adaptive Datasource selector and Check Form validator ([doc](../form-builder/database-services.md#configuration-and-security)).
 - **Safer uploads and emails**: File extension is the source of truth for attachment validation, HTML email templates escape non-HTML values, attachment URLs are strictly validated, and header line breaks are normalized.
 - **Request, session, and deployment hardening**: [Configurable Ajax request body size limit](../configuration/properties/xforms.md#maximum-request-size), early rejection of requests for unknown modes ([doc](../configuration/advanced/security.md#request-and-session-hardening)), Form Builder `/new` and Publish API permission checks, [`list` permission enforcement](../form-runner/access-control/deployed-forms.md) for Detail navigation and Landing data cards, disabling the [`orbeon/configuration` Summary page](../form-runner/access-control/pages.md#configuration-page), [`Orbeon-Token` enforcement for `fr-keep-form-session`](../form-runner/api/other/run-form-background.md#session-handling), [absolute authorizer URLs](../xml-platform/controller/authorization-of-pages-and-services.md#authorization-service) and [Java embedding session isolation](../form-runner/link-embed/java-api.md#session-isolation-and-credential-headers), improved internal token management and sensitive property filtering, and a [dedicated PostgreSQL user in Docker images](../installation/docker.md#postgresql-users).
 
@@ -441,6 +442,47 @@ For full details, see:
 
 * [Allowed XPath functions in Form Runner formulas](../configuration/properties/form-runner-allowed-functions.md)
 * [Low-level XForms allowed functions configuration](../configuration/properties/xforms.md#allowed-xpath-functions)
+
+### Database services disabled by default and datasource allowlist
+
+Orbeon Forms 2026.1 disables Form Runner database services by default and introduces a per-form datasource allowlist.
+
+**Backward incompatibility:** Previously, any form could call `/fr/service/custom/orbeon/database` against any JNDI datasource configured in the application server. Starting with 2026.1:
+
+* `oxf.fr.service.database.enable.*.*` defaults to `false`.
+* `oxf.fr.service.database.datasources.*.*` defaults to an empty string (no datasources allowed).
+* Direct external HTTP calls to `/fr/service/custom/orbeon/database` outside a Form Runner form are rejected (`403 Forbidden`).
+* Built-in administrative forms (`orbeon/builder` and `orbeon/configuration`) remain explicitly disabled even if `*.*` is enabled.
+
+If you have existing forms that use database services, they will fail at runtime until you explicitly enable database services and allowlist their datasources in `properties-local.xml` or in the Configuration page (**Security → Database Services**), either globally (`*.*`), per application (`<app>.*`), or per form (`<app>.<form>`):
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.fr.service.database.enable.acme.*"
+    value="true"/>
+<property
+    as="xs:string"
+    name="oxf.fr.service.database.datasources.acme.*"
+    value="hr crm"/>
+```
+
+To allow any valid JNDI datasource name for a given scope (restoring unrestricted datasource selection for that scope):
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.fr.service.database.enable.acme.legacy-form"
+    value="true"/>
+<property
+    as="xs:string"
+    name="oxf.fr.service.database.datasources.acme.legacy-form"
+    value="*"/>
+```
+
+In Form Builder, the Database Services tool and Datasource field now adapt automatically to the form's configured policy (hidden when disabled with no existing services, read-only when a single datasource is allowed, dropdown when multiple datasources are allowed, or text input when `*` is configured), and Check Form reports any database services or datasources not permitted for the form.
+
+For full details, see [Form Builder database services — Configuration and security](../form-builder/database-services.md#configuration-and-security).
 
 ### Environment variable XPath property deprecation
 

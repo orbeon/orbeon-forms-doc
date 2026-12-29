@@ -4,6 +4,46 @@
 
 By using _database services_, a [PE feature](https://www.orbeon.com/pricing), you can use data stored in any table of a relational database, for instance to dynamically populate a dropdown, or to pre-populate fields based on a value entered by users.
 
+## Configuration and security
+
+\[SINCE Orbeon Forms 2026.1]
+
+For security, database services are **disabled by default**. An administrator must explicitly enable them and specify which JNDI datasources a form is allowed to access, either in `properties-local.xml` or via the Configuration page under **Security → Database Services**.
+
+Both properties support standard Form Runner scoping (`*.*` globally, `<app>.*` for an application, or `<app>.<form>` for a specific form):
+
+* `oxf.fr.service.database.enable.<app>.<form>` (`xs:boolean`, default `false`): controls whether the form is allowed to call database services at all.
+* `oxf.fr.service.database.datasources.<app>.<form>` (`xs:string`, default empty): space- or comma-separated list of allowed JNDI datasource names (without the `jdbc/` prefix), or `*` to allow any valid datasource name. When left blank, no datasources are allowed even if `enable` is set to `true`.
+
+Example enabling database services for all forms in the `acme` application with access to the `hr` and `crm` datasources:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.fr.service.database.enable.acme.*"
+    value="true"/>
+<property
+    as="xs:string"
+    name="oxf.fr.service.database.datasources.acme.*"
+    value="hr crm"/>
+```
+
+### Form Builder behavior
+
+Form Builder adapts automatically to the policy configured for the form being edited:
+
+* **Disabled (or no datasources allowed)**: the _Database Services_ button is hidden in the Advanced toolbox. If the form already contains existing database services (for example, an older form opened after upgrading), the button remains visible so authors can open the dialog, see a notice explaining that database services are disabled, and remove those services.
+* **Single allowed datasource**: the _Datasource_ field is pre-filled and displayed as read-only.
+* **Multiple allowed datasources**: the _Datasource_ field is displayed as a dropdown listing only the permitted datasources.
+* **Wildcard (`*`)**: the _Datasource_ field is displayed as a free-text input.
+
+_Check Form_ also flags any database service that is disabled for the form or references a datasource outside the form's allowlist.
+
+### Runtime enforcement and best practices
+
+* At runtime, Form Runner verifies that each database service request originates from an authorized form and targets an allowed datasource for that form. Unauthorized form calls, disallowed datasources, and direct external HTTP calls to `/fr/service/custom/orbeon/database` are rejected with `403 Forbidden`.
+* Always prefer dedicated JNDI datasources backed by least-privilege database users (for example, `SELECT`-only access to the specific tables or views a form needs), and avoid exposing Orbeon Forms' own persistence datasource to user forms.
+
 ## Format of database query responses
 
 A SQL query, when successful, returns an XML document with the following format:
@@ -28,7 +68,7 @@ In what follows, we'll see how you can populate a _Department_ dropdown in your 
 
 You start, in Form Builder, by creating a new database service, clicking _Add_ in the left sidebar under _Database Services_. This opens the _Database Service Editor_.
 
-Under _Datasource_ you type the name of a datasource you set up in your application server. This is the JNDI name of the datasource, without the `jdbc/` part. If you type `employees`, Orbeon Forms will look for `java:comp/env/jdbc/employees`.
+Under _Datasource_, select or enter the name of a datasource configured in your application server (depending on your [datasource allowlist configuration](#configuration-and-security), this field appears as a read-only value, a dropdown, or a text field). This is the JNDI name of the datasource, without the `jdbc/` part. If you use `employees`, Orbeon Forms will look for `java:comp/env/jdbc/employees`.
 
 If you're using Tomcat, the simplest way of setting up a datasource is to edit Tomcat's `server.xml`, there add a `<Context>` for Orbeon Forms if you don't have one already, and inside it add a `<Resource>` pointing to your database. On Tomcat, you also need to put the database JDBC driver in Tomcat's `lib` directory.
 
