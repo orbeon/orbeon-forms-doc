@@ -41,6 +41,19 @@ For more details, see:
 * [Allowed XPath functions in Form Runner formulas](../properties/form-runner-allowed-functions.md)
 * [XForms allowed functions configuration](../properties/xforms.md#allowed-xpath-functions)
 
+### Allowed internal service paths in user forms
+
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
+
+User forms can invoke HTTP services, dynamic dropdown endpoints, external instances, and process `send()` actions. Because requests targeting the same Orbeon Forms server are executed internally with server-side trust, Form Runner restricts which internal paths user forms are permitted to call and blocks non-HTTP URI schemes (such as `oxf:` and `file:`).
+
+By default, only custom services under `/fr/service/custom/**` (excluding Form Builder and custom CRUD persistence endpoints) are allowed; internal persistence providers, persistence proxy endpoints, and administrative services are denied unless explicitly allowlisted per form in `properties-local.xml`. Custom `Orbeon-*` headers on internal calls from user forms are also stripped automatically.
+
+For more details, see:
+
+* [Allowed internal service paths](../properties/form-runner-allowed-internal-paths.md)
+* [XForms allowed internal service paths configuration](../properties/xforms.md#allowed-internal-service-paths)
+
 ### Authentication and cookie security
 
 Orbeon Forms doesn't handle aspects of the infrastructure that can be handled in a better, more versatile, and more secure way by your application server. For instance, Orbeon Forms doesn't do user authentication itself, but relies on your application server. In a similar manner, it doesn't keep track of users' sessions, but leaves that to the application server, which, say, you could set up to tie cookies to IP addresses to prevent cookie stealing.

@@ -370,6 +370,7 @@ A dedicated web **[Configuration page](../configuration/configuration-ui.md)** l
 - **Encrypted configuration secrets and scoped `fr:secret()` access**: Store operational keys (`oxf.fr.field-encryption.password`, `oxf.fr.access-token.password`), built-in service credentials (S3, Captcha, Email, AI Assistant, MCP), and form integration secrets encrypted in the database (`PBKDF2WithHmacSHA256` and policy-bound `AES-256-GCM`), with boot secret import, container `*_FILE` secret-mount support, zero-downtime root key rotation, Secret pickers in Form Builder editors, and fine-grained `Disabled` / `HTTP Services only` (default, with allowed URL prefixes) / `Form XPath` access policies ([doc](../configuration/advanced/secrets.md)).
 - **FIPS 140-3 compliance and attachment re-encryption**: Standard JCA cryptography (`PBKDF2WithHmacSHA256` + `AES-256-GCM`), `BCFIPS` approved-only mode compatibility, `SHA256withRSA` PE license verification, in-place re-encryption of both XML fields and binary attachments, and omission of plaintext hashes for encrypted attachments ([doc](../configuration/advanced/fips.md)).
 - **Restricted XPath functions in user forms**: User-authored formulas now run with a restricted allow-list of XPath functions by default, blocking potentially dangerous or internal functions unless explicitly re-allowed ([doc](../configuration/properties/form-runner-allowed-functions.md)).
+- **Restricted internal service calls in user forms**: User forms (HTTP services, dynamic dropdowns, external instances, restricted process `send()` actions, and the Form Builder HTTP Service Test button) are now restricted by a boot-only allowlist of internal service paths, blocking direct persistence providers, internal admin/management services, non-HTTP URI schemes (`oxf:`, `file:`), and spoofed `Orbeon-*` headers ([doc](../configuration/properties/form-runner-allowed-internal-paths.md)).
 - **Database services access control**: Database services are now disabled by default and require administrators to explicitly enable them and allowlist JNDI datasources per application/form (`oxf.fr.service.database.enable.*.*` and `oxf.fr.service.database.datasources.*.*`), enforced both at runtime and in Form Builder's adaptive Datasource selector and Check Form validator ([doc](../form-builder/database-services.md#configuration-and-security)).
 - **Safer uploads and emails**: File extension is the source of truth for attachment validation, HTML email templates escape non-HTML values, attachment URLs are strictly validated, and header line breaks are normalized.
 - **Request, session, and deployment hardening**: [Configurable Ajax request body size limit](../configuration/properties/xforms.md#maximum-request-size), early rejection of requests for unknown modes ([doc](../configuration/advanced/security.md#request-and-session-hardening)), Form Builder `/new` and Publish API permission checks, [`list` permission enforcement](../form-runner/access-control/deployed-forms.md) for Detail navigation and Landing data cards, disabling the [`orbeon/configuration` Summary page](../form-runner/access-control/pages.md#configuration-page), [`Orbeon-Token` enforcement for `fr-keep-form-session`](../form-runner/api/other/run-form-background.md#session-handling), [absolute authorizer URLs](../xml-platform/controller/authorization-of-pages-and-services.md#authorization-service) and [Java embedding session isolation](../form-runner/link-embed/java-api.md#session-isolation-and-credential-headers), improved internal token management and sensitive property filtering, and a [dedicated PostgreSQL user in Docker images](../installation/docker.md#postgresql-users).
@@ -483,6 +484,29 @@ To allow any valid JNDI datasource name for a given scope (restoring unrestricte
 In Form Builder, the Database Services tool and Datasource field now adapt automatically to the form's configured policy (hidden when disabled with no existing services, read-only when a single datasource is allowed, dropdown when multiple datasources are allowed, or text input when `*` is configured), and Check Form reports any database services or datasources not permitted for the form.
 
 For full details, see [Form Builder database services — Configuration and security](../form-builder/database-services.md#configuration-and-security).
+
+### Allowed internal service paths in user forms
+
+Orbeon Forms 2026.1 restricts which internal Orbeon Forms service paths and URI schemes user forms can call via HTTP services, dynamic dropdowns, external `<xf:instance>` elements, form-defined process `send()` actions, and the Form Builder HTTP Service Test button.
+
+**Backward incompatibility:**
+
+* Only `http:` and `https:` URLs are allowed on restricted submissions and external instances (`oxf:` and `file:` URIs are now blocked).
+* For internal URLs pointing back to Orbeon Forms, only `/fr/service/custom/**` (excluding `/fr/service/custom/orbeon/builder/**` and `/fr/service/custom/*/crud/**`) is allowed by default. Internal persistence providers (`/fr/service/s3/**`, `/fr/service/postgresql/**`, etc.), persistence proxy endpoints (`/fr/service/persistence/**`), and administrative services are denied by default.
+* Custom `Orbeon-*` headers on internal calls from user forms (except `Orbeon-Form-Definition-Version`) are automatically stripped.
+
+If an existing form legitimately calls an internal service such as the Search API (`/fr/service/persistence/search/<app>/<form>`), explicitly allow that path for that form in `properties-local.xml` (this property is boot-only):
+
+```xml
+<property
+    as="xs:string"
+    name="oxf.fr.detail.service.allowed-internal-paths.acme.order"
+    value="+/fr/service/persistence/search/acme/customers"/>
+```
+
+Built-in Form Runner features (including form persistence, *Suggest values from existing records*, and processes configured in `properties-local.xml`) are unaffected.
+
+For full details, see [Allowed internal service paths](../configuration/properties/form-runner-allowed-internal-paths.md).
 
 ### Environment variable XPath property deprecation
 

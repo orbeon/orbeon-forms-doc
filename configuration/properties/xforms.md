@@ -194,6 +194,31 @@ Key characteristics:
 * **Static analysis:** When expressions are compiled (e.g. during form initialization or Form Builder editing), calls to disallowed functions raise a static XPath error (`Function '...' is not allowed in user-defined form expressions`), preventing form loading.
 * **Runtime evaluation:** Expressions evaluated at runtime (such as AVTs evaluated via `xxf:evaluate-avt()`) enforce the same allowed functions restrictions.
 
+### Allowed internal service paths
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+To prevent untrusted XForms markup from calling arbitrary internal Orbeon Forms services (which receive an internal `Orbeon-Token`) or reading server resources via `oxf:`/`file:` URIs, Orbeon Forms supports restricting internal service targets on submissions and external instances:
+
+1. **Document-level path allowlist**: configured via the boot-only `oxf.xforms.allowed-internal-paths` property in `properties-local.xml` or the `xxf:allowed-internal-paths` attribute on the first `<xf:model>` (defaults to deny-all when omitted).
+2. **Element-level restriction**: applied to `<xf:submission>`, `<xf:instance>`, or ancestor elements via `xxf:internal-services="restricted"`.
+
+#### Path allowlist syntax
+
+The value is a whitespace-separated list of path rules evaluated in order (**last matching rule wins**, default deny):
+
+* `+` (optional, default) allows matching internal paths; `-` denies matching internal paths.
+* `*` as a path segment matches a single non-empty segment; `**` matches zero or more segments.
+* `-*` or `-/**` clears all prior rules; `*` or `/**` allows all valid normalized internal paths.
+
+On restricted elements:
+
+* Only `http:` and `https:` schemes are allowed (`oxf:`, `file:`, `input:`, etc. are rejected).
+* External `http:`/`https:` URLs are allowed; internal URLs matching the server's service prefix are checked against the allowlist (including before shared instance cache lookups), and traversal or encoded-slash paths (`..`, `%2f`, `\\`, `//`) are rejected.
+* Custom `Orbeon-*` headers (except `Orbeon-Form-Definition-Version`) are stripped on internal requests.
+
+For Form Runner user forms, see [Allowed internal service paths](form-runner-allowed-internal-paths.md).
+
 See also [Form Runner allowed functions configuration](form-runner-allowed-functions.md).
 
 ## File location information

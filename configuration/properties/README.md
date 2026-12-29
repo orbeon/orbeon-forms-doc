@@ -46,6 +46,7 @@ While most Orbeon Forms properties can be managed from the [Configuration page](
 | **Authentication bootstrap** | `oxf.fr.authentication.method`, `oxf.fr.authentication.container.*`, `oxf.fr.authentication.header.*` | Required so administrators can authenticate before accessing `/fr/orbeon/configuration/new`. |
 | **Database & persistence bootstrap** | `oxf.fr.persistence.provider.*.*.*`, `oxf.fr.persistence.<provider>.*` (datasource, active flags, URIs), `oxf.properties.persistence.reload-delay`, `oxf.properties.persistence.document-id` | Required before Orbeon Forms can connect to the database to load saved configuration properties. |
 | **XPath sandbox & function libraries** | `oxf.xforms.allowed-functions`, `oxf.xforms.function-library`, `oxf.xforms.xbl-support`, `oxf.fr.detail.formula.allowed-functions.private`, legacy `oxf.xpath.environment-variable.enabled` | Low-level formula sandbox and extension-function registries; explicitly rejected from database configuration. |
+| **Internal service path allowlist** | `oxf.xforms.allowed-internal-paths`, `oxf.fr.detail.service.allowed-internal-paths.private`, `oxf.fr.detail.service.allowed-internal-paths.*.*` (and any scoped variants) | Controls which internal Orbeon Forms services user forms may call; explicitly rejected from database configuration. |
 
 ## Properties you must configure
 
