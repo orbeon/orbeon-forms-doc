@@ -138,6 +138,25 @@ The value of `oxf.xforms.xbl.fr.attachment.upload-error-appearance` can be overr
 - for a specific form, from the Form Builder "Form Settings" dialog
 - for a specific control, from the Form Builder "Control Settings" dialog
 
+## Showing available attachment capacity
+
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
+
+Orbeon Forms provides three ways to show users available and remaining attachment capacity ahead of time:
+
+- **Automatic control hints**: Enable `oxf.fr.detail.hint.automatic.*.*` (or enable automatic hints per form in Form Settings or per control in Control Settings) so attachment controls display their configured size, file-count, and file-type limits along with live remaining bytes and remaining file counts as files are added or removed. See [Automatic hints](../../form-builder/control-settings.md#automatic-hints).
+- **Navigation bar attachment quota indicator**: Show a live progress bar and remaining/total form attachment size in the Form Runner navigation bar when a form-level maximum aggregate attachment size is configured:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.fr.navbar.attachment-quota.enable.*.*"
+    value="true"/>
+```
+
+  See [Attachment quota indicator](../../form-runner/feature/navbar.md#attachment-quota-indicator).
+- **Custom hints, labels, and formulas**: Use the [attachment quota XPath functions](../../xforms/xpath/extension-form-runner.md#attachment-quota-functions) together with [`xxf:format-bytes()`](../../xforms/xpath/extension-core.md#xxfformat-bytes) in dynamic labels, hints, or explanatory text.
+
 ## See also
 
 - Configuration properties

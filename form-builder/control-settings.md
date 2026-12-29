@@ -334,7 +334,18 @@ See also [Cell alignment and horizontal control labels](container-settings.md#ce
 
 [\[SINCE Orbeon Forms 2023.1\]](../release-notes/orbeon-forms-2023.1.md)
 
-For attachment controls, in addition to the hint you provide for the control, Orbeon Forms can add an automatic hint informing the user about the maximum allowed file size and the accepted file types, if you have specified such validations in the Validations and Alerts tab.
+For attachment controls, in addition to the hint you provide for the control, Orbeon Forms can add an automatic hint informing the user about attachment constraints.
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+Automatic hints take into account limits configured at any level—per-control validations in the Validations and Alerts tab, [Form Settings](form-settings.md#form-options), and [attachment configuration properties](../configuration/properties/form-runner-attachments.md)—including:
+
+* Maximum file size per file
+* Maximum aggregate attachment size per control and per form
+* Maximum and minimum number of files per control
+* Accepted file types
+
+Automatic hints update dynamically as files are attached or removed, showing the remaining allowed size and remaining file count directly in the hint text.
 
 Automatic hints are disabled by default, and you can enable them for a specific control in the Control Settings dialog, for all controls in a form in the Form Settings dialog, or globally using the property below. A setting other than "Default" in the Control Settings dialog box overrides a setting other than "Use property" in the Form Settings dialog box, which overrides the value of the property below.
 
@@ -344,6 +355,8 @@ Automatic hints are disabled by default, and you can enable them for a specific 
     name="oxf.fr.detail.hint.automatic.*.*"                           
     value="true"/>
 ```
+
+If you want custom wording or placement for remaining attachment capacity (for example in a custom hint, label, or explanatory text), you can use [template syntax](template-syntax.md) with the [attachment quota XPath functions](../xforms/xpath/extension-form-runner.md#attachment-quota-functions) and [`xxf:format-bytes()`](../xforms/xpath/extension-core.md#xxfformat-bytes). You can also display the form-wide remaining attachment size in the [Form Runner navigation bar](../form-runner/feature/navbar.md#attachment-quota-indicator).
 
 ### Help Message
 

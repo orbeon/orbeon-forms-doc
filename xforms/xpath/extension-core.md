@@ -28,6 +28,24 @@ This function is similar to `saxon:evaluate()` or `xxf:evaluate()`, but instead 
         )"/>
 ```
 
+## xxf:format-bytes()
+
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
+
+```xpath
+xxf:format-bytes(
+    $bytes as xs:integer?
+) as xs:string?
+```
+
+Formats a byte count into a compact, human-readable string (for example `1572864` returns `'1.5 MB'`, `512000` returns `'500 KB'`). If `$bytes` is the empty sequence, the function returns the empty sequence.
+
+This function is commonly paired with the [Form Runner attachment quota functions](extension-form-runner.md#attachment-quota-functions), for example:
+
+```xpath
+xxf:format-bytes(fr:attachment-form-remaining-size())
+```
+
 ## xxf:format-message()
 
 ```

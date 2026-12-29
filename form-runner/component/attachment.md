@@ -94,7 +94,7 @@ When the browser does not provide a mediatype, or provides a generic mediatype s
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
 * **Click anywhere on the drop area**: Clicking anywhere inside the upload drop zone opens the OS file picker.
-* **Available upload size display**: Shows available/remaining upload capacity when size limits are configured.
+* **Available upload size display**: Show available and remaining upload capacity dynamically via [automatic hints](../../form-builder/control-settings.md#automatic-hints), the optional [navigation bar attachment quota indicator](../feature/navbar.md#attachment-quota-indicator), or custom templates using the [attachment quota XPath functions](../../xforms/xpath/extension-form-runner.md#attachment-quota-functions) and [`xxf:format-bytes()`](../../xforms/xpath/extension-core.md#xxfformat-bytes).
 * **Upload progress & rejection feedback**: Clearer upload-in-progress feedback and optional inline messages when an uploaded file is rejected (for example due to size or disallowed type).
 * **Extension-first validation**: The file extension is now treated as the source of truth when validating uploaded file types.
 

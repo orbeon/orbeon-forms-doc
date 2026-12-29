@@ -40,6 +40,10 @@ It features the following elements:
   * [\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md)
   * this is disabled by default
   * available only on the Detail page in Edit/View modes
+* The attachment quota indicator
+  * [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+  * this is disabled by default
+  * available on the Detail page in New/Edit/Test modes when a form-level maximum aggregate attachment size is configured
 
 ## Configuration
 
@@ -166,6 +170,23 @@ Form Builder explicitly disables it by default, so if you'd like to enable the R
 [\[SINCE Orbeon Forms 2023.1\]](../../release-notes/orbeon-forms-2023.1.md)
 
 See [Token-based permissions](../access-control/tokens.md#using-the-share-dialog) for details.
+
+### Attachment quota indicator
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+When a form has a [maximum aggregate attachment size](../../configuration/properties/form-runner-attachments.md#maximum-aggregate-attachment-size-forms) configured (via Form Settings or `oxf.fr.detail.attachment.max-size-aggregate-per-form.*.*`), the navigation bar can display a live attachment quota indicator with a progress bar, the remaining and total allowed attachment size, and a tooltip showing used, total, and remaining capacity. The indicator updates automatically as files are uploaded or removed.
+
+The attachment quota indicator is disabled by default. You can enable it globally or by app/form using:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.fr.navbar.attachment-quota.enable.*.*"
+    value="true"/>
+```
+
+It is only shown on non-embedded Detail pages in `new`, `edit`, and `test` modes when a form-level maximum aggregate attachment size is set.
 
 ## See also
 

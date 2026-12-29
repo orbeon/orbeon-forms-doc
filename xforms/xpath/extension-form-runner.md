@@ -849,6 +849,144 @@ fr:attachment-control-name($el as node()) as xs:string
 
 Name of the attachment control.
 
+## Attachment quota functions
+
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
+
+These functions expose form-wide and per-control attachment limits, current usage, and remaining capacity. They update dynamically as files are attached or removed and can be used in formulas, dynamic labels, hints, and explanatory text—often paired with [`xxf:format-bytes()`](extension-core.md#xxfformat-bytes).
+
+### Form-level quota functions
+
+#### fr:attachment-form-max-size()
+
+```xpath
+fr:attachment-form-max-size() as xs:integer?
+```
+
+Returns the configured maximum aggregate attachment size for the form, in bytes, or the empty sequence if no form-level aggregate limit is set.
+
+#### fr:attachment-form-size()
+
+```xpath
+fr:attachment-form-size() as xs:integer?
+```
+
+Returns the current total size in bytes of all user-uploaded attachments in the form (excluding static form-definition attachments).
+
+#### fr:attachment-form-remaining-size()
+
+```xpath
+fr:attachment-form-remaining-size() as xs:integer?
+```
+
+Returns the remaining available attachment size for the form, in bytes (clamped to `0`), or the empty sequence if no form-level aggregate limit is set.
+
+### Control-level quota functions
+
+Each of the following functions accepts an optional `$target` argument identifying the attachment control:
+
+* Omitted: uses the current XPath context node.
+* A node (for example `$my-attachments`): uses the attachment control's bound node.
+* A string (for example `'my-attachments'`): resolves the attachment control by control name.
+
+#### fr:attachment-max-size-per-file()
+
+```xpath
+fr:attachment-max-size-per-file() as xs:integer?
+fr:attachment-max-size-per-file($target as item()?) as xs:integer?
+```
+
+Returns the maximum size per file in bytes for the attachment control, or the empty sequence if unlimited.
+
+#### fr:attachment-max-size-aggregate()
+
+```xpath
+fr:attachment-max-size-aggregate() as xs:integer?
+fr:attachment-max-size-aggregate($target as item()?) as xs:integer?
+```
+
+Returns the maximum aggregate attachment size in bytes configured for the control (for multiple attachment controls), or the empty sequence if unlimited.
+
+#### fr:attachment-control-size()
+
+```xpath
+fr:attachment-control-size() as xs:integer?
+fr:attachment-control-size($target as item()?) as xs:integer?
+```
+
+Returns the current total size in bytes of files attached to the control.
+
+#### fr:attachment-remaining-size()
+
+```xpath
+fr:attachment-remaining-size() as xs:integer?
+fr:attachment-remaining-size($target as item()?) as xs:integer?
+```
+
+Returns the effective remaining attachment size in bytes for the control (the smaller of the control's remaining aggregate size and the form's remaining aggregate size), or the empty sequence if neither is limited.
+
+#### fr:attachment-count()
+
+```xpath
+fr:attachment-count() as xs:integer?
+fr:attachment-count($target as item()?) as xs:integer?
+```
+
+Returns the current number of files attached to the control.
+
+#### fr:attachment-max-files()
+
+```xpath
+fr:attachment-max-files() as xs:integer?
+fr:attachment-max-files($target as item()?) as xs:integer?
+```
+
+Returns the maximum number of files allowed for the control (for multiple attachment controls), or the empty sequence if unlimited.
+
+#### fr:attachment-min-files()
+
+```xpath
+fr:attachment-min-files() as xs:integer?
+fr:attachment-min-files($target as item()?) as xs:integer?
+```
+
+Returns the minimum number of files required for the control (for multiple attachment controls), or the empty sequence if none is configured.
+
+#### fr:attachment-remaining-files()
+
+```xpath
+fr:attachment-remaining-files() as xs:integer?
+fr:attachment-remaining-files($target as item()?) as xs:integer?
+```
+
+Returns the remaining number of files that can be attached to the control (clamped to `0`), or the empty sequence if no maximum file count is set.
+
+#### fr:attachment-automatic-hint()
+
+```xpath
+fr:attachment-automatic-hint() as xs:string?
+fr:attachment-automatic-hint($target as item()?) as xs:string?
+fr:attachment-automatic-hint($target as item()?, $is-multiple as xs:boolean?) as xs:string?
+```
+
+Returns the localized automatic hint text for the attachment control based on its effective size, file-count, and mediatype limits and current usage, or the empty sequence if no limits apply.
+
+#### Example
+
+In a dynamic hint or explanatory text template, define template parameters such as:
+
+```xpath
+xxf:format-bytes(fr:attachment-remaining-size($documents))
+```
+
+and:
+
+```xpath
+fr:attachment-remaining-files('documents')
+```
+
+to display a live message such as `Remaining space: 1.61 MB (2 files left).`
+
 ## Rendered format functions
 
 [\[SINCE Orbeon Forms 2025.1\]](/release-notes/orbeon-forms-2025.1.md)
