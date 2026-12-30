@@ -734,6 +734,8 @@ This action clears the content of the dataset with the given name. Specifically,
 | `scope`   | Yes       | property scope |         |
 | `name`    | Yes       | process name   |         |
 
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Calling a property-defined process from `<fr:process-call>` is governed by the [allowed processes policy](../configuration/properties/form-runner-allowed-processes.md) (`oxf.fr.detail.process.allowed-processes.*.*`). Processes defined in the form itself are always allowed.
+
 ### Navigating to a page or URL
 
 [\[SINCE Orbeon Forms 2019.1\]](../release-notes/orbeon-forms-2019.1.md)

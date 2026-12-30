@@ -36,8 +36,13 @@ And the same `save-final` process in the synchronized **Code** tab:
 
 When configuring a [`send()`](../form-runner/advanced/buttons-and-processes/actions-form-runner-send.md) action inside the Process Editor, you can select an encrypted secret managed in the Configuration page directly from the header **Secret** picker instead of hardcoding API tokens in the form definition. See [Encrypted configuration secrets](../configuration/advanced/secrets.md).
 
+## Allowed sub-processes
+
+When editing processes in Form Builder, the **Call Process** sub-process dropdown and validation only allow processes defined in the form itself and property-defined processes permitted by [`oxf.fr.detail.process.allowed-processes.*.*`](../configuration/properties/form-runner-allowed-processes.md).
+
 ## See also
 
+* [Allowed processes callable from forms](../configuration/properties/form-runner-allowed-processes.md)
 * [Form Builder Buttons Editor](buttons-editor.md)
 * [Form Runner buttons and processes](../form-runner/advanced/buttons-and-processes/README.md)
 * [Form Runner simple process syntax](../form-runner/advanced/buttons-and-processes/syntax.md)

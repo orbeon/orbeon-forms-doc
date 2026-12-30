@@ -495,6 +495,10 @@ Example:
 
 The function returns an empty sequence if the process contains at least one asynchronous action, and therefore the process result is yet unknown.
 
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+When called from a restricted XPath context in a user form, calling a property-defined process is governed by the [allowed processes policy](../../configuration/properties/form-runner-allowed-processes.md) (`oxf.fr.detail.process.allowed-processes.*.*`). Processes defined in the form itself are always allowed.
+
 ### fr:process-dateTime()
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)

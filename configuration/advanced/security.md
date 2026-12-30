@@ -67,6 +67,16 @@ For more details, see:
 * [Allowed external HTTP service URLs](../properties/form-runner-allowed-external-urls.md)
 * [XForms allowed external HTTP service URLs configuration](../properties/xforms.md#allowed-external-http-service-urls)
 
+### Allowed processes in user forms
+
+[\[SINCE Orbeon Forms 2026.1\]](/release-notes/orbeon-forms-2026.1.md)
+
+To prevent form definitions from invoking arbitrary administrator-defined or internal processes, Orbeon Forms enforces an allow-list of property-defined processes callable from form actions (`<fr:process-call>`), restricted `fr:run-process-by-name()` calls, and sub-processes invoked by form-defined processes.
+
+Form Builder filters the process pickers in the Actions Editor and Process Editor and validates process calls against this policy, while Form Runner enforces it at runtime.
+
+For more details, see [Allowed processes callable from forms](../properties/form-runner-allowed-processes.md).
+
 ### Authentication and cookie security
 
 Orbeon Forms doesn't handle aspects of the infrastructure that can be handled in a better, more versatile, and more secure way by your application server. For instance, Orbeon Forms doesn't do user authentication itself, but relies on your application server. In a similar manner, it doesn't keep track of users' sessions, but leaves that to the application server, which, say, you could set up to tie cookies to IP addresses to prevent cookie stealing.

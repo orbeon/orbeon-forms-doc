@@ -48,6 +48,7 @@ While most Orbeon Forms properties can be managed from the [Configuration page](
 | **XPath sandbox & function libraries** | `oxf.xforms.allowed-functions`, `oxf.xforms.function-library`, `oxf.xforms.xbl-support`, `oxf.fr.detail.formula.allowed-functions.private`, legacy `oxf.xpath.environment-variable.enabled` | Low-level formula sandbox and extension-function registries; explicitly rejected from database configuration. |
 | **Internal service path allowlist** | `oxf.xforms.allowed-internal-paths`, `oxf.fr.detail.service.allowed-internal-paths.private`, `oxf.fr.detail.service.allowed-internal-paths.*.*` (and any scoped variants) | Controls which internal Orbeon Forms services user forms may call; explicitly rejected from database configuration. |
 | **External service IP guard & XForms URL allowlist** | `oxf.fr.service.http.allow-private-ips.*.*` (and any scoped variants), `oxf.xforms.allowed-external-urls`, `oxf.xforms.allow-private-ips` | Prevents user forms from connecting or resolving to loopback, link-local / cloud metadata, or private IP addresses; explicitly rejected from database configuration (note: `oxf.fr.service.http.allowed-urls.*.*` _can_ be configured in the Configuration page for public URLs). |
+| **Allowed processes baseline** | `oxf.fr.detail.process.allowed-processes.private` | Built-in baseline of processes callable from user forms; explicitly rejected from database configuration (note: `oxf.fr.detail.process.allowed-processes.*.*` _can_ be configured in the Configuration page). |
 
 ## Properties you must configure
 
