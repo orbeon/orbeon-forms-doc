@@ -15,7 +15,7 @@ Orbeon Forms 2026.1 is a landmark release spanning the entire lifecycle of a for
 - **[A richer Form Runner experience](#a-richer-form-runner-experience)**: Previous/next navigation through Summary search results from the Detail page, drag-and-drop row reordering in repeated grids, configurable Summary column order, immediate clearing of hidden control values, optional form thumbnails on Summary and Detail pages, dynamic Summary page rendering with image thumbnails, wizard enhancements, and refreshed multilingual demo forms.
 - **[Administration, analytics, and configuration](#administration-analytics-and-configuration)**: New Admin Console for JVM memory, caches, and live documents; Forms Analytics and per-form Form Data Analytics consoles; a web Configuration page with built-in Theme, Permissions, Buttons, Process, and PDF Header/Footer editors; and orthogonal per-page admin role access control.
 - **[Documents, exports, email, S3, and processes](#documents-exports-email-s3-and-processes)**: Native CSS variables and a visual header/footer editor for PDF generation, broad PDF/A conformance improvements, faster Excel exports with detailed import errors, `send-s3()` and DB-to-S3 migration, and stronger process diagnostics.
-- **[Security, APIs, offline, accessibility, and platform modernization](#security-apis-offline-accessibility-and-platform-modernization)**: Orthogonal per-page admin access control, encrypted configuration secrets and `fr:secret()`, FIPS 140-3 compliance with attachment re-encryption, restricted XPath functions by default in user forms, upload and email hardening, localized Search API and batched Form Metadata API, CSV XPath functions, new client-side DOM lifecycle events, Redisson 4 / Apache Fory replication, and major runtime and memory improvements.
+- **[Security, APIs, offline, accessibility, and platform modernization](#security-apis-offline-accessibility-and-platform-modernization)**: Orthogonal per-page admin access control, encrypted configuration secrets and `fr:secret()`, FIPS 140-3 compliance with attachment re-encryption, restricted XPath functions by default in user forms, upload and email hardening, localized Search API and batched Form Metadata API, CSV XPath functions, new client-side DOM lifecycle events, WCAG AA contrast, skip-to-main-content navigation, broad keyboard and screen reader improvements, Redisson 4 / Apache Fory replication, and major runtime and memory improvements.
 
 ---
 
@@ -27,6 +27,7 @@ Orbeon Forms 2026.1 is a landmark release spanning the entire lifecycle of a for
 
 Orbeon Forms 2026.1 introduces a new default `2026` theme with a cleaner, more contemporary visual design across Form Runner and Form Builder:
 
+- **WCAG AA contrast out of the box**: Designed for WCAG AA contrast in both light and dark modes, with ≥ 4.5:1 contrast for text, labels, hints, placeholders, links, and button labels, and ≥ 3:1 contrast for form control and button borders ([accessibility doc](../form-runner/feature/accessibility.md)).
 - **Soft-tinted inline control alerts and refreshed Error Summary**: Validation messages stand out clearly with subtle callout styling, icons, and improved accessibility ([Error Summary doc](../form-runner/component/error-summary.md)).
 - **Refined table of contents**: Both wizard and non-wizard [tables of contents](../configuration/properties/form-runner-toc.md) share a consistent visual hierarchy, including clearer subsection nesting and automatic hiding of blank-title sections.
 - **Crisper help popovers and responsive layouts**: Help popovers feature refined borders and elevation, button bars adapt more cleanly on narrow viewports ([responsive design doc](../form-runner/feature/responsive-design.md)), dialogs and selection trays share consistent styling (including an outline button appearance and a refreshed Not Found page), and the legacy output theme has been removed.
@@ -384,10 +385,17 @@ A dedicated web **[Configuration page](../configuration/configuration-ui.md)** l
 - **Embedding & media types**: [Propagate request parameters to custom modes](../form-runner/feature/custom-modes.md#preserving-url-request-parameters), isolated Bootstrap JavaScript for embedded forms, Jakarta package support in the Liferay proxy portlet ([doc](../form-runner/link-embed/liferay-proxy-portlet.md)), and built-in GeoJSON (`application/geo+json`) media type support.
 - **[XForms Inspector](../form-runner/component/xforms-inspector.md)**: Open and close with `Shift-F12` and remember the previously selected model and instance.
 
-#### Offline and accessibility
+#### Offline forms
 
 - **[Offline forms](../form-runner/link-embed/offline-embedding-api.md)**: 2026 theme and bundled form thumbnails in offline mode, client-side image transformations on upload, attachment downloads in new offline sessions, and `xxf:excluded-dates` support.
-- **[Accessibility](../form-runner/feature/accessibility.md)**: `oxf.xforms.a11y.focus-on-groups` defaults to `false` so tabbing lands directly on interactive controls inside groups ([doc](../configuration/properties/xforms.md#focus-on-control-groups)); accessible names for `xxf:dialog`, arrow-key navigation in dropdown menus, accessible labels/popovers on validation badges, WCAG AA link contrast in the 2025 theme, screen reader announcements for inline and modal loading indicators, incomplete wizard sections, and section names alongside field labels; semantic `h2`/`h3` section headings in Form Builder; and a proper `main` landmark.
+
+#### Accessibility
+
+Orbeon Forms 2026.1 brings broad [accessibility improvements](../form-runner/feature/accessibility.md) across contrast, keyboard navigation, and assistive technology support:
+
+- **WCAG AA color contrast**: The new `2026` theme meets WCAG AA contrast ratios in both light and dark modes, including ≥ 4.5:1 for text, labels, hints, placeholders, links, and button labels, and ≥ 3:1 for form control and button borders. The `2025` theme has also been updated for WCAG AA link and placeholder contrast.
+- **Keyboard navigation and focus**: Added a **Skip to main content** link in the navigation bar ([doc](../form-runner/feature/navbar.md#skip-to-main-content-link)), unified and clearer focus rings across form controls and split buttons, arrow-key navigation in dropdown menus, and `oxf.xforms.a11y.focus-on-groups` defaulting to `false` so tabbing lands directly on interactive controls inside groups ([doc](../configuration/properties/xforms.md#focus-on-control-groups)).
+- **Screen readers, landmarks, and ARIA**: Added a proper `<main>` landmark and semantic `<h2>`/`<h3>` section headings in Form Builder; screen reader announcements for inline and modal loading indicators, incomplete wizard sections, and section names alongside field labels; accessible names and labels for `xxf:dialog`, the navbar user menu, split-button carets, Formatted Text Area, form header thumbnails, and validation count badges/popovers; and cleaner ARIA attributes on checkbox groups, calculated values, and searchable dropdowns.
 
 #### Platform modernization and performance
 
