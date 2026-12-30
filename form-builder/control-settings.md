@@ -338,14 +338,14 @@ For attachment controls, in addition to the hint you provide for the control, Or
 
 [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
 
-Automatic hints take into account limits configured at any level—per-control validations in the Validations and Alerts tab, [Form Settings](form-settings.md#form-options), and [attachment configuration properties](../configuration/properties/form-runner-attachments.md)—including:
+Automatic hints take into account limits configured at any level—per-control validations in the Validations and Alerts tab, [Form Settings](form-settings.md#form-options), and [attachment configuration properties](../configuration/properties/form-runner-attachments.md)—and combine the applicable messages:
 
-* Maximum file size per file
-* Maximum aggregate attachment size per control and per form
-* Maximum and minimum number of files per control
-* Accepted file types
-
-Automatic hints update dynamically as files are attached or removed, showing the remaining allowed size and remaining file count directly in the hint text.
+* **Maximum file size per file**: for example, *"Files must be under 5 MB."* (omitted when a smaller or equal aggregate size limit already applies).
+* **Maximum aggregate attachment size per control**: for example, *"Total file size in control must be under 20 MB."*, updating dynamically as files are attached or removed to show the remaining capacity (for example, *"Total file size in control must be under 20 MB (12.5 MB remaining)."*).
+* **Maximum aggregate attachment size per form**: for example, *"Total file size in form must be under 50 MB."*, updating dynamically as files are attached or removed anywhere in the form to show the remaining capacity (for example, *"Total file size in form must be under 50 MB (37.5 MB remaining)."*).
+* **Maximum number of files per control**: for example, *"You can attach up to 5 files."*, updating dynamically once files are attached to show how many more files can still be added (for example, *"You can attach up to 5 files (3 remaining)."*).
+* **Minimum number of files per control**: for example, *"You must attach at least 2 files."* (static; does not show how many files are still missing).
+* **Accepted file types**: for example, *"Only PDF, image files are accepted."*
 
 Automatic hints are disabled by default, and you can enable them for a specific control in the Control Settings dialog, for all controls in a form in the Form Settings dialog, or globally using the property below. A setting other than "Default" in the Control Settings dialog box overrides a setting other than "Use property" in the Form Settings dialog box, which overrides the value of the property below.
 
