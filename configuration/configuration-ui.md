@@ -56,11 +56,11 @@ Standard Settings are grouped into logical categories, several of which launch r
 | **Email** | SMTP host, ports, TLS/SSL, timeouts, and encrypted SMTP credentials. |
 | **S3 Storage** | Named [S3 storage](../form-runner/feature/s3.md) configurations and encrypted access credentials. |
 | **Form Builder** | Form Builder defaults, toolbox, New Form wizard steps, and Advanced tab items. |
-| **AI Assistant** | Server-side [AI Assistant](../form-builder/ai-assistant.md) proxy endpoints, models, rate/token limits, and encrypted API keys. |
-| **MCP** | [Form Builder MCP](../form-builder/mcp.md) and [Form Runner MCP](../form-runner/mcp.md) server enablement, shared token validity, and encrypted signing password. |
+| **AI Assistant** (PE) | Server-side [AI Assistant](../form-builder/ai-assistant.md) proxy endpoints, models, rate/token limits, and encrypted API keys. |
+| **MCP** (PE) | [Form Builder MCP](../form-builder/mcp.md) and [Form Runner MCP](../form-runner/mcp.md) server enablement, shared token validity, and encrypted signing password. |
 | **Input & Output Formats** | Date, time, number, and currency formatting defaults. |
 | **Authentication & Security** | Permissions (visual [Permissions Editor](#permissions-editor)), remote servers (Visual/JSON editor), and security settings. |
-| **Encryption & Secrets** | Root key status and rotation, operational keys (`oxf.fr.field-encryption.password`, `oxf.fr.access-token.password`), and user-defined [`fr:secret()`](advanced/secrets.md) credentials. |
+| **Encryption & Secrets** | Root key status and rotation, operational keys (`oxf.fr.field-encryption.password` (PE), `oxf.fr.access-token.password`), and user-defined [`fr:secret()`](advanced/secrets.md) credentials. |
 | **Processes** | Global and scoped Form Runner processes using the visual [Process Editor](../form-builder/process-editor.md). |
 | **Resources** | Localized UI text resource overrides. |
 

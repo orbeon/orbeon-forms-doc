@@ -99,7 +99,7 @@ Use this checklist when deploying an Orbeon Forms instance dedicated to running 
 ### Protect sensitive data at rest
 
 - [ ] **Encrypt sensitive fields at rest:** Mark fields capturing PII/SPI for [Field-level encryption](../../form-builder/field-level-encryption.md) and configure `oxf.fr.field-encryption.password`.
-- [ ] **Review revision history and data retention:** If regulations or privacy policies prohibit retaining edit history or require periodic deletion of old records, configure [`oxf.fr.persistence.proxy.disable-version-history.*.*`](../properties/persistence.md#disabling-version-history) and/or schedule [Purging historical data](../../form-runner/feature/purging-historical-data.md).
+- [ ] **Review revision history and data retention:** If regulations or privacy policies prohibit retaining edit history or require periodic deletion of old records, configure [`oxf.fr.persistence.proxy.disable-version-history.*.*`](../properties/persistence.md#disabling-version-history) (PE) and/or schedule [Purging historical data](../../form-runner/feature/purging-historical-data.md).
 
 ### Secure embedding and remote publishing (if applicable)
 

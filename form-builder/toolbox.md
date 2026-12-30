@@ -57,7 +57,7 @@ The Controls Toolbox is organized into **10 logical categories**, while Actions 
 | **International Controls** | Email Address, [Phone Number](../form-runner/component/phone.md), [Country](../form-runner/component/country.md), [IBAN](../form-runner/component/iban.md), [LEI](../form-runner/component/lei.md), [ISIN](../form-runner/component/isin.md) |
 | **US Controls** | [US State](../form-runner/component/us-state.md), [US SSN](../form-runner/component/us-ssn.md), [US EIN](../form-runner/component/us-ein.md) |
 | **Attachments** | [Single File Attachment](../form-runner/component/attachment.md), [Multiple File Attachments](../form-runner/component/attachment.md), [Single Image Attachment](../form-runner/component/image-attachment.md), [Multiple Image Attachments](../form-runner/component/image-attachment.md), [Video Attachment](../form-runner/component/video-attachment.md), [Audio Attachment](../form-runner/component/audio-attachment.md), [Static Image](../form-runner/component/image.md), [Static Video](../form-runner/component/video.md), [Static Audio](../form-runner/component/audio.md), [Image Annotation](../form-runner/component/image-annotation.md) |
-| **Signatures & Consent** | [Handwritten Signature](../form-runner/component/handwritten-signature.md), [Typed Signature](../form-runner/component/typed-signature.md), [Agreement Checkbox](../form-runner/component/agreement-checkbox.md) |
+| **Signatures & Consent** | [Handwritten Signature](../form-runner/component/handwritten-signature.md) (PE), [Typed Signature](../form-runner/component/typed-signature.md) (PE), [Agreement Checkbox](../form-runner/component/agreement-checkbox.md) |
 | **Buttons** | Button (standard styles and Link Button) |
 | **Utility Controls** | [Explanatory Text](../form-runner/component/explanation.md), Calculated Value, [Hyperlink](../form-runner/component/hyperlink.md), [QR Code](../form-runner/component/qr-code.md), [Barcode](../form-runner/component/barcode.md), [Hidden Field](../form-runner/component/hidden.md) |
 
@@ -222,8 +222,8 @@ The controls appear like this at design time:
 
 | Name | Description |
 | --- | --- |
-| **Handwritten Signature** | Signature drawn with a mouse, stylus, or touch screen; see [Handwritten Signature](../form-runner/component/handwritten-signature.md). |
-| **Typed Signature** | Signature typed by the user and rendered in a script font; see [Typed Signature](../form-runner/component/typed-signature.md). |
+| **Handwritten Signature** (PE) | Signature drawn with a mouse, stylus, or touch screen; see [Handwritten Signature](../form-runner/component/handwritten-signature.md). |
+| **Typed Signature** (PE) | Signature typed by the user and rendered in a script font; see [Typed Signature](../form-runner/component/typed-signature.md). |
 | **Agreement Checkbox** | Consent checkbox that must be checked when required; see [Agreement Checkbox](../form-runner/component/agreement-checkbox.md). |
 
 The controls appear like this at design time:

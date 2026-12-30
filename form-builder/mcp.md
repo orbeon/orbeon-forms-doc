@@ -4,6 +4,8 @@
 
 [\[SINCE Orbeon Forms 2025.1.2\]](/release-notes/orbeon-forms-2025.1.2.md)
 
+This is an Orbeon Forms PE feature.
+
 This is an early access feature. We're actively working to improve it by creating more tools that expose additional Form Builder functionality to AI agents and by improving the documentation and ergonomics. We believe it is already very useful, which is why we want to make it available to you early. Please let us know if you have any feedback.
 
 Watch the video which shows Form Builder MCP support in the browser:

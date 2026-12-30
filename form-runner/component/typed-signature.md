@@ -4,6 +4,8 @@
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
+This is an Orbeon Forms PE feature.
+
 ## Overview
 
 The `fr:typed-signature` component offers a lightweight, accessible signature control where users type their full name to sign, with an optional live cursive signature preview and optional validation against an expected signer name (for example, matching the applicant name entered earlier in the form).

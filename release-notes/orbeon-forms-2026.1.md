@@ -10,8 +10,8 @@ Orbeon Forms 2026.1 is a landmark release spanning the entire lifecycle of a for
 
 - **[A fresh, modern look and theme system](#a-fresh-modern-look-and-theme-system)**: A new default 2026 theme, named themes and CSS variable-driven theming, a visual Theme Editor with live preview, a navbar light/dark mode selector, Form Builder dark mode, and a redesigned Landing page with unified published and in-progress forms.
 - **[A supercharged Form Builder](#a-supercharged-form-builder)**: Quick-insert command palette, responsive device preview, top mini-toolbar, drag-and-drop for grids, sections, and rows, cell alignment and horizontal labels, in-place form title editing, formula syntax highlighting and clickable badges, Controls Overview report, Check Form validation, oversave protection, publish status tracking, autosave, outline view, single-section focus, and visual editors for actions, processes, buttons, and PDF headers/footers.
-- **[AI-ready authoring and form filling: MCP and AI Assistants](#ai-ready-authoring-and-form-filling-mcp-and-ai-assistants)**: Built-in Form Builder and Form Runner MCP servers and WebMCP support, plus in-page AI Assistant chat drawers for authoring and filling forms.
-- **[A major expansion of form controls](#a-major-expansion-of-form-controls)**: Over twenty-five new and upgraded controls — including Markdown, Masked Input, Quantity, Dropdown with Search & Open Selection (with suggestions from existing records), Dropdown with "Other", Partial / Approximate Date, Choice Cards, Segmented Buttons, Toggle Switch, Star Rating, Scale, Date Range, Tags, Numeric Stepper, QR/Barcode outputs, Typed Signature, Agreement Checkbox, Audio Attachment, a rebuilt Image Annotation control, and unified selection controls with grouped and dynamic choice sources.
+- **[AI-ready authoring and form filling: MCP and AI Assistants](#ai-ready-authoring-and-form-filling-mcp-and-ai-assistants)**: Built-in Form Builder and Form Runner MCP servers and WebMCP support, plus in-page AI Assistant chat drawers for authoring and filling forms (PE).
+- **[A major expansion of form controls](#a-major-expansion-of-form-controls)**: Over twenty-five new and upgraded controls — including Markdown, Masked Input, Quantity, Dropdown with Search & Open Selection (with suggestions from existing records), Dropdown with "Other", Partial / Approximate Date, Choice Cards, Segmented Buttons, Toggle Switch, Star Rating, Scale, Date Range, Tags, Numeric Stepper, QR/Barcode outputs, Typed Signature (PE), Agreement Checkbox, Audio Attachment, a rebuilt Image Annotation control, and unified selection controls with grouped and dynamic choice sources.
 - **[A richer Form Runner experience](#a-richer-form-runner-experience)**: Previous/next navigation through Summary search results from the Detail page, drag-and-drop row reordering in repeated grids, configurable Summary column order, immediate clearing of hidden control values, optional form thumbnails on Summary and Detail pages, dynamic Summary page rendering with image thumbnails, wizard enhancements, and refreshed multilingual demo forms.
 - **[Administration, analytics, and configuration](#administration-analytics-and-configuration)**: New Admin Console for JVM memory, caches, and live documents; Forms Analytics and per-form Form Data Analytics consoles; a web Configuration page with built-in Theme, Permissions, Buttons, Process, and PDF Header/Footer editors; and orthogonal per-page admin role access control.
 - **[Documents, exports, email, S3, and processes](#documents-exports-email-s3-and-processes)**: Native CSS variables and a visual header/footer editor for PDF generation, broad PDF/A conformance improvements, faster Excel exports with detailed import errors, `send-s3()` and DB-to-S3 migration, and stronger process diagnostics.
@@ -130,7 +130,7 @@ Orbeon Forms 2026.1 brings one of the largest usability upgrades to Form Builder
 
 ### AI-ready authoring and form filling: MCP and AI Assistants
 
-Orbeon Forms 2026.1 brings first-class AI integration across both form authoring and form filling, through **Model Context Protocol (MCP)** servers, browser **WebMCP**, and built-in in-page **AI Assistant** chat drawers.
+Orbeon Forms 2026.1 PE brings first-class AI integration across both form authoring and form filling, through **Model Context Protocol (MCP)** servers, browser **WebMCP**, and built-in in-page **AI Assistant** chat drawers.
 
 #### Form Builder MCP Server and WebMCP
 
@@ -226,7 +226,7 @@ Orbeon Forms 2026.1 adds over twenty-five new and significantly upgraded form co
 
 #### Signatures and agreements
 
-- **[Typed Signature (`fr:typed-signature`)](../form-runner/component/typed-signature.md) & [Agreement Checkbox (`fr:agreement-checkbox`)](../form-runner/component/agreement-checkbox.md)**: Lightweight signature and consent controls complementing the existing [Handwritten Signature](../form-runner/component/handwritten-signature.md) component.
+- **[Typed Signature (`fr:typed-signature`)](../form-runner/component/typed-signature.md) (PE) & [Agreement Checkbox (`fr:agreement-checkbox`)](../form-runner/component/agreement-checkbox.md)**: Lightweight signature and consent controls complementing the existing [Handwritten Signature](../form-runner/component/handwritten-signature.md) (PE) component.
 
 ![Typed Signature, Agreement Checkbox, and Handwritten Signature controls](images/2026.1/controls-signatures.webp)
 
@@ -292,7 +292,7 @@ Orbeon Forms 2026.1 adds over twenty-five new and significantly upgraded form co
 
 - **[Wizard](../form-runner/feature/wizard-view.md)**: Option to hide the table of contents completely, automatically mark visited sections with no required fields as completed, and control whether `fr-wizard-page` updates in the URL.
 - **[Confirmation page](../form-runner/feature/confirmation-page.md) & [singleton forms](../form-runner/advanced/singleton-form.md)**: Choose which PDF template to download on the Confirmation page, and optionally display a message when data already exists for a singleton form.
-- **[Revision History](../form-runner/feature/revision-history.md)**: Track workflow stage changes, support section templates in Revision History ([API doc](../form-runner/api/persistence/revision-history.md)), and disable version history on a per-app or per-form basis.
+- **[Revision History](../form-runner/feature/revision-history.md)**: Track workflow stage changes, support section templates in Revision History ([API doc](../form-runner/api/persistence/revision-history.md)), and disable version history on a per-app or per-form basis (PE).
 - **[Refreshed multilingual demo forms](../form-runner/feature/demo-forms.md)**: Demo forms are organized in dedicated `orbeon-demos` and `orbeon-features` apps with cohesive vector thumbnails, expanded sample datasets, full French localization across all demo forms and the global library, six new real-life vertical demo forms, and six new interactive feature-showcase forms.
 
 ---
@@ -327,8 +327,8 @@ Orbeon Forms 2026.1 introduces two built-in analytics consoles (PE):
 
 A dedicated web **[Configuration page](../configuration/configuration-ui.md)** lets administrators view and manage Orbeon Forms configuration properties directly in the browser instead of manually editing `properties-local.xml`:
 
-- **Organized categories and visual editors**: 3-pane Standard Settings with override scopes (Global, App, Form, and Profile-only overrides), including **Appearance & Theme** with the built-in **[Theme Editor](../form-runner/styling/theme-editor.md)**, a promoted **[Permissions Editor](../configuration/configuration-ui.md#permissions-editor)**, a visual **[PDF Header/Footer Editor](../form-runner/feature/pdf-automatic-header-footer.md#visual-pdf-header-and-footer-editor)**, **[Buttons Editor](../form-builder/buttons-editor.md)**, **[Process Editor](../form-builder/process-editor.md)**, **Caches**, **S3 Storage**, **Captcha**, **Email**, **AI Assistant**, and **MCP**.
-- **Encrypted secrets and root key rotation**: Dedicated **Encryption & Secrets** management and write-only secret dialogs to manage field-level encryption and access token passwords, S3, Captcha, Email, AI Assistant, and MCP credentials, and user-defined integration secrets (`fr:secret()`), encrypted at rest with a root key (`oxf.crypto.root.key`) and zero-downtime root key rotation ([doc](../configuration/advanced/secrets.md)).
+- **Organized categories and visual editors**: 3-pane Standard Settings with override scopes (Global, App, Form, and Profile-only overrides), including **Appearance & Theme** with the built-in **[Theme Editor](../form-runner/styling/theme-editor.md)**, a promoted **[Permissions Editor](../configuration/configuration-ui.md#permissions-editor)**, a visual **[PDF Header/Footer Editor](../form-runner/feature/pdf-automatic-header-footer.md#visual-pdf-header-and-footer-editor)**, **[Buttons Editor](../form-builder/buttons-editor.md)**, **[Process Editor](../form-builder/process-editor.md)**, **Caches**, **S3 Storage**, **Captcha**, **Email**, **AI Assistant** (PE), and **MCP** (PE).
+- **Encrypted secrets and root key rotation**: Dedicated **Encryption & Secrets** management and write-only secret dialogs to manage field-level encryption (PE) and access token passwords, S3, Captcha, Email, AI Assistant (PE), and MCP (PE) credentials, and user-defined integration secrets (`fr:secret()`), encrypted at rest with a root key (`oxf.crypto.root.key`) and zero-downtime root key rotation ([doc](../configuration/advanced/secrets.md)).
 
 ![Configuration page](images/2026.1/configuration-ui.webp)
 

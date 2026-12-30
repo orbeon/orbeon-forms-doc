@@ -282,6 +282,8 @@ Some properties apply to the persistence proxy itself, rather than to a specific
 
 [\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
 
+This is an Orbeon Forms PE feature.
+
 The following property allows you to disable [revision history](/form-runner/feature/revision-history.md) for a specific application and form:
 
 ```xml
