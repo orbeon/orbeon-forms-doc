@@ -4,6 +4,7 @@
 
 * [Allowed XPath functions](form-runner-allowed-functions.md)
 * [Allowed internal service paths](form-runner-allowed-internal-paths.md)
+* [Allowed external HTTP service URLs](form-runner-allowed-external-urls.md)
 * [Attachments](form-runner-attachments.md)
 * [Email](form-runner-email.md)
 * [Initial data](form-runner-initial-data.md)

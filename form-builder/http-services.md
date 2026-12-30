@@ -27,7 +27,7 @@ The "Definition" tab allows you to set the basic service parameters:
   * [\[SINCE Orbeon Forms 2020.1\]](../release-notes/orbeon-forms-2020.1.md) The service can be renamed, and actions that use the service are automatically updated.
 * **Resource URL**
   * `HTTP` or `HTTPS` URL to which the service must be called.
-  * [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) Calling internal Orbeon Forms service paths (such as `/fr/service/persistence/search/...`) is governed by the [Allowed internal service paths](../configuration/properties/form-runner-allowed-internal-paths.md) allowlist both at runtime and when using the **Test** button; non-HTTP URI schemes such as `oxf:` and `file:` are not allowed.
+  * [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) External `http://` and `https://` URLs are governed by the [Allowed external HTTP service URLs](../configuration/properties/form-runner-allowed-external-urls.md) allowlist (denied by default unless allowlisted for the form, with non-public IP addresses blocked by default), and internal Orbeon Forms service paths (such as `/fr/service/persistence/search/...`) are governed by the [Allowed internal service paths](../configuration/properties/form-runner-allowed-internal-paths.md) allowlist. Both policies are validated live in the editor and by [Check Form](check-form.md), and enforced when using the **Test** button and at runtime (`echo:` URLs remain available for local testing; other non-HTTP URI schemes such as `oxf:` and `file:` are not allowed).
   *   The value is an XPath Value Template, which means that the URL can be dynamic. For example, with Orbeon Forms 2018.1's `fr:control-string-value()` function:
 
       ```xpath
@@ -180,6 +180,7 @@ Orbeon Forms warns you if there are existing actions that refer to the service.
 * Blog post: [Making sense of Form Runner Actions](https://www.orbeon.com/2024/09/making-sense-form-runner-actions)
 * [Simple Actions](actions.md)
 * [Database services](database-services.md)
+* [Allowed external HTTP service URLs](../configuration/properties/form-runner-allowed-external-urls.md)
 * [Allowed internal service paths](../configuration/properties/form-runner-allowed-internal-paths.md)
 * [Synchronizing repeated content](synchronize-repeated-content.md)
 * [Datasets](../form-runner/feature/datasets.md)

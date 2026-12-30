@@ -59,7 +59,7 @@ Standard Settings are grouped into logical categories, several of which launch r
 | **AI Assistant** (PE) | Server-side [AI Assistant](../form-builder/ai-assistant.md) proxy endpoints, models, rate/token limits, and encrypted API keys. |
 | **MCP** (PE) | [Form Builder MCP](../form-builder/mcp.md) and [Form Runner MCP](../form-runner/mcp.md) server enablement, shared token validity, and encrypted signing password. |
 | **Input & Output Formats** | Date, time, number, and currency formatting defaults. |
-| **Authentication & Security** | Permissions (visual [Permissions Editor](#permissions-editor)), remote servers (Visual/JSON editor), and security settings. |
+| **Authentication & Security** | Permissions (visual [Permissions Editor](#permissions-editor)), remote servers (Visual/JSON editor), [database service](../form-builder/database-services.md#configuration-and-security) and [external HTTP service URL](properties/form-runner-allowed-external-urls.md) allowlists, and security settings. |
 | **Encryption & Secrets** | Root key status and rotation, operational keys (`oxf.fr.field-encryption.password` (PE), `oxf.fr.access-token.password`), and user-defined [`fr:secret()`](advanced/secrets.md) credentials. |
 | **Processes** | Global and scoped Form Runner processes using the visual [Process Editor](../form-builder/process-editor.md). |
 | **Resources** | Localized UI text resource overrides. |

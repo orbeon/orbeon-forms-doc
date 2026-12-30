@@ -54,6 +54,19 @@ For more details, see:
 * [Allowed internal service paths](../properties/form-runner-allowed-internal-paths.md)
 * [XForms allowed internal service paths configuration](../properties/xforms.md#allowed-internal-service-paths)
 
+### Allowed external HTTP service URLs in user forms
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+Because server-side HTTP calls from user forms originate from the Orbeon Forms server, unrestricted external URLs could otherwise be abused for Server-Side Request Forgery (SSRF) or unauthorized data exfiltration. By default, Form Runner denies external `http://` and `https://` service calls from user forms unless the target URL matches an administrator-configured allowlist (`oxf.fr.service.http.allowed-urls.*.*`, configurable in the Configuration page or `properties-local.xml`).
+
+In addition, outbound connections, DNS resolutions, and HTTP `30x` redirects from user forms are blocked from reaching non-public IP addresses (loopback, link-local and cloud metadata services such as `169.254.169.254`, private RFC 1918 / IPv6 ULA networks, and Carrier-Grade NAT) unless explicitly permitted for a scope via the boot-only `oxf.fr.service.http.allow-private-ips.*.*` property in `properties-local.xml`.
+
+For more details, see:
+
+* [Allowed external HTTP service URLs](../properties/form-runner-allowed-external-urls.md)
+* [XForms allowed external HTTP service URLs configuration](../properties/xforms.md#allowed-external-http-service-urls)
+
 ### Authentication and cookie security
 
 Orbeon Forms doesn't handle aspects of the infrastructure that can be handled in a better, more versatile, and more secure way by your application server. For instance, Orbeon Forms doesn't do user authentication itself, but relies on your application server. In a similar manner, it doesn't keep track of users' sessions, but leaves that to the application server, which, say, you could set up to tie cookies to IP addresses to prevent cookie stealing.
@@ -106,7 +119,7 @@ Cross-site request forgery is often abbreviated CSRF or XSRF. We'll use CSRF her
 
 XForms pages communicate with the "outside world", say to load data initially shown in your page or to save data entered by users, by calling _services_. Services are usually HTTP services, such as REST or web services. These services typically implement your application backend logic: they provide data to your form and receive data from your form. With some XForms implementations, the calls to those services are made from the browser. This can potentially pose a significant security risk: it means you can't keep those services behind your firewall, and that the user can doctor the data sent to the services.
 
-With Orbeon Forms, calls to services are made from the Orbeon Forms server. You can keep the services running behind your firewall, and users won't be able to doctor the data sent to the services, or even see what that data is.  
+With Orbeon Forms, calls to services are made from the Orbeon Forms server. You can keep the services running behind your firewall, and users won't be able to doctor the data sent to the services, or even see what that data is. Starting with [Orbeon Forms 2026.1](../../release-notes/orbeon-forms-2026.1.md), external service URLs in user forms must also be explicitly allowlisted (see [Allowed external HTTP service URLs](../properties/form-runner-allowed-external-urls.md)).
 
 ### Constraints on selection controls
 

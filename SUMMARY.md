@@ -25,6 +25,7 @@
       * [Detail page configuration properties](configuration/properties/form-runner-detail-page.md "Detail page")
         * [Allowed XPath functions in formulas and expressions](configuration/properties/form-runner-allowed-functions.md "Allowed XPath functions")
         * [Allowed internal service paths](configuration/properties/form-runner-allowed-internal-paths.md "Allowed internal service paths")
+        * [Allowed external HTTP service URLs](configuration/properties/form-runner-allowed-external-urls.md "Allowed external HTTP service URLs")
         * [Attachments configuration properties](configuration/properties/form-runner-attachments.md "Attachments")
         * [Email configuration properties](configuration/properties/form-runner-email.md "Email properties")
         * [Initial data configuration properties](configuration/properties/form-runner-initial-data.md "Initial data")

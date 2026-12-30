@@ -19,6 +19,7 @@ Form definition validation inspects:
 * Missing or invalid LHHA (label, hint, help, alert) resource references
 * Invalid alert bounds or missing static itemset resources
 * Dangling or orphaned [XML Schema](xml-schema-support.md) types when a schema has been replaced or removed
+* Disallowed [external HTTP service URLs](../configuration/properties/form-runner-allowed-external-urls.md) or [internal service paths](../configuration/properties/form-runner-allowed-internal-paths.md) in HTTP services and dynamic dropdowns, and disallowed [database services or datasources](database-services.md#configuration-and-security)
 
 ## When validation runs
 

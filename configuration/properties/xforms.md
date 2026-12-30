@@ -214,12 +214,23 @@ The value is a whitespace-separated list of path rules evaluated in order (**las
 On restricted elements:
 
 * Only `http:` and `https:` schemes are allowed (`oxf:`, `file:`, `input:`, etc. are rejected).
-* External `http:`/`https:` URLs are allowed; internal URLs matching the server's service prefix are checked against the allowlist (including before shared instance cache lookups), and traversal or encoded-slash paths (`..`, `%2f`, `\\`, `//`) are rejected.
+* Internal URLs matching the server's service prefix are checked against the internal path allowlist (including before shared instance cache lookups), external `http:`/`https:` URLs are checked against the external URL allowlist below, and traversal or encoded-slash paths (`..`, `%2f`, `\\`, `//`) are rejected.
 * Custom `Orbeon-*` headers (except `Orbeon-Form-Definition-Version`) are stripped on internal requests.
 
 For Form Runner user forms, see [Allowed internal service paths](form-runner-allowed-internal-paths.md).
 
 See also [Form Runner allowed functions configuration](form-runner-allowed-functions.md).
+
+### Allowed external HTTP service URLs
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+When `xxf:internal-services="restricted"` is active on `<xf:submission>`, `<xf:instance>`, or an ancestor element, outbound external `http:` and `https:` requests (as well as HTTP `30x` redirect targets) are also restricted by a document-level external URL allowlist and non-public IP guard:
+
+1. **Document-level external URL allowlist**: configured via the boot-only `oxf.xforms.allowed-external-urls` property in `properties-local.xml` or the `xxf:allowed-external-urls` attribute on the first `<xf:model>` (defaults to deny-all when omitted). Supports whitespace- or comma-separated `+`/`-` rules (`*`, `-*`, `https://*`, `http://*`, `https://*.example.com[/path]`, and `https://api.example.com[:port|:*][/path][?queryPrefix]`; last matching rule wins).
+2. **Non-public IP guard**: configured via the boot-only `oxf.xforms.allow-private-ips` property (`xs:boolean`, default `false`) in `properties-local.xml` or the `xxf:allow-private-ips` attribute on the first `<xf:model>`. When `false`, external requests and redirects cannot target or resolve via DNS to loopback (`localhost`, `127.0.0.0/8`, `::1`), link-local / cloud metadata (`169.254.0.0/16`, `fe80::/10`), private networks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7`), Carrier-Grade NAT (`100.64.0.0/10`), or other non-public IP ranges.
+
+For Form Runner user forms (where `oxf.fr.service.http.allowed-urls.*.*` can be configured dynamically per application and form), see [Allowed external HTTP service URLs](form-runner-allowed-external-urls.md).
 
 ## File location information
 

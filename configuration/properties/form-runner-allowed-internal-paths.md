@@ -24,7 +24,7 @@ In addition, when a restricted user form calls an allowed internal service, cust
 
 ### What is not affected
 
-* **External `http://` and `https://` services** hosted outside Orbeon Forms continue to work as before.
+* **External `http://` and `https://` services** hosted outside Orbeon Forms are governed separately by [Allowed external HTTP service URLs](form-runner-allowed-external-urls.md).
 * **Built-in Form Runner features** — such as form loading and saving, *Suggest values from existing records*, PDF/email generation, and processes defined in `properties-local.xml` — are unaffected.
 * **Internal Form Runner pages** (such as Form Builder itself, the Summary page, the Landing page, the Forms Admin page, and the Configuration page) are not restricted.
 * **Database services** (`/fr/service/custom/orbeon/database`) are governed separately by their own per-form enablement and datasource allowlist (see [Form Builder database services — Configuration and security](../../form-builder/database-services.md#configuration-and-security)).
@@ -52,7 +52,7 @@ By default, user forms can only call `http:` or `https:` URLs (non-HTTP schemes 
 
 ## Customizing allowed internal paths
 
-In most deployments, customizing allowed internal paths is not expected to be commonly needed — the default configuration already permits external HTTP/HTTPS services, custom services under `/fr/service/custom/**`, and all built-in Form Runner functionality.
+In most deployments, customizing allowed internal paths is not expected to be commonly needed — the default configuration already permits custom services under `/fr/service/custom/**` and all built-in Form Runner functionality (external HTTP/HTTPS services are configured separately via [Allowed external HTTP service URLs](form-runner-allowed-external-urls.md)).
 
 When a specific form does need to call another internal Orbeon Forms service (or when you want to tighten the defaults further), you can customize the allowed internal paths in `properties-local.xml` using the `oxf.fr.detail.service.allowed-internal-paths.*.*` property.
 
@@ -121,6 +121,7 @@ To deny all internal services completely for a form:
 
 ## See also
 
+* [Allowed external HTTP service URLs](form-runner-allowed-external-urls.md)
 * [Low-level XForms allowed internal service paths configuration](xforms.md#allowed-internal-service-paths)
 * [Allowed XPath functions in formulas and expressions](form-runner-allowed-functions.md)
 * [Form Builder HTTP services](../../form-builder/http-services.md)

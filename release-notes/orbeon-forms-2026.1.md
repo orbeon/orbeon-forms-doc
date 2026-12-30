@@ -371,6 +371,7 @@ A dedicated web **[Configuration page](../configuration/configuration-ui.md)** l
 - **FIPS 140-3 compliance and attachment re-encryption**: Standard JCA cryptography (`PBKDF2WithHmacSHA256` + `AES-256-GCM`), `BCFIPS` approved-only mode compatibility, `SHA256withRSA` PE license verification, in-place re-encryption of both XML fields and binary attachments, and omission of plaintext hashes for encrypted attachments ([doc](../configuration/advanced/fips.md)).
 - **Restricted XPath functions in user forms**: User-authored formulas now run with a restricted allow-list of XPath functions by default, blocking potentially dangerous or internal functions unless explicitly re-allowed ([doc](../configuration/properties/form-runner-allowed-functions.md)).
 - **Restricted internal service calls in user forms**: User forms (HTTP services, dynamic dropdowns, external instances, restricted process `send()` actions, and the Form Builder HTTP Service Test button) are now restricted by a boot-only allowlist of internal service paths, blocking direct persistence providers, internal admin/management services, non-HTTP URI schemes (`oxf:`, `file:`), and spoofed `Orbeon-*` headers ([doc](../configuration/properties/form-runner-allowed-internal-paths.md)).
+- **External HTTP service URL allowlist and SSRF protection**: External `http://` and `https://` calls from user forms (HTTP services, dynamic dropdowns, external instances, restricted process `send()` actions, HTTP redirects, and the Form Builder HTTP Service Test button) are now denied by default and governed by a per-application/form URL allowlist (`oxf.fr.service.http.allowed-urls.*.*`, configurable in the Configuration page or `properties-local.xml`), with design-time validation in Form Builder and Check Form, plus boot-only SSRF protection blocking loopback, link-local / cloud metadata, and private IP addresses and DNS resolutions by default (`oxf.fr.service.http.allow-private-ips.*.*`) ([doc](../configuration/properties/form-runner-allowed-external-urls.md)).
 - **Database services access control**: Database services are now disabled by default and require administrators to explicitly enable them and allowlist JNDI datasources per application/form (`oxf.fr.service.database.enable.*.*` and `oxf.fr.service.database.datasources.*.*`), enforced both at runtime and in Form Builder's adaptive Datasource selector and Check Form validator ([doc](../form-builder/database-services.md#configuration-and-security)).
 - **Safer uploads and emails**: File extension is the source of truth for attachment validation, HTML email templates escape non-HTML values, attachment URLs are strictly validated, and header line breaks are normalized.
 - **Request, session, and deployment hardening**: [Configurable Ajax request body size limit](../configuration/properties/xforms.md#maximum-request-size), early rejection of requests for unknown modes ([doc](../configuration/advanced/security.md#request-and-session-hardening)), Form Builder `/new` and Publish API permission checks, [`list` permission enforcement](../form-runner/access-control/deployed-forms.md) for Detail navigation and Landing data cards, disabling the [`orbeon/configuration` Summary page](../form-runner/access-control/pages.md#configuration-page), [`Orbeon-Token` enforcement for `fr-keep-form-session`](../form-runner/api/other/run-form-background.md#session-handling), [absolute authorizer URLs](../xml-platform/controller/authorization-of-pages-and-services.md#authorization-service) and [Java embedding session isolation](../form-runner/link-embed/java-api.md#session-isolation-and-credential-headers), improved internal token management and sensitive property filtering, and a [dedicated PostgreSQL user in Docker images](../installation/docker.md#postgresql-users).
@@ -507,6 +508,50 @@ If an existing form legitimately calls an internal service such as the Search AP
 Built-in Form Runner features (including form persistence, *Suggest values from existing records*, and processes configured in `properties-local.xml`) are unaffected.
 
 For full details, see [Allowed internal service paths](../configuration/properties/form-runner-allowed-internal-paths.md).
+
+### Allowed external HTTP service URLs in user forms
+
+Orbeon Forms 2026.1 denies external `http://` and `https://` service calls from user forms by default and introduces a per-application/form URL allowlist along with built-in Server-Side Request Forgery (SSRF) protection against non-public IP addresses.
+
+**Backward incompatibility:** Previously, user forms could call arbitrary external `http://` and `https://` URLs via HTTP services, dynamic dropdowns, external `<xf:instance>` elements, or form-defined process `send()` actions. Starting with 2026.1:
+
+* `oxf.fr.service.http.allowed-urls.*.*` defaults to an empty string (external URLs are denied by default, except for built-in rules for the `orbeon-features` sample forms).
+* `oxf.fr.service.http.allow-private-ips.*.*` (boot-only) defaults to `false`, blocking outbound connections, DNS resolutions, and HTTP `30x` redirects from user forms to loopback (`localhost`, `127.0.0.0/8`, `::1`), link-local / cloud metadata (`169.254.0.0/16`, `fe80::/10`), private networks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7`), Carrier-Grade NAT (`100.64.0.0/10`), and other non-public IP ranges.
+
+If you have existing forms that call external HTTP or HTTPS endpoints, allowlist those URL prefixes or patterns in the Configuration page (**Authentication & Security → HTTP Services → Allowed External HTTP Service URLs**) or in `properties-local.xml`, globally (`*.*`), per application (`<app>.*`), or per form (`<app>.<form>`):
+
+```xml
+<property
+    as="xs:string"
+    name="oxf.fr.service.http.allowed-urls.acme.*"
+    value="https://api.crm.acme.example/v2 https://*.partner.example"/>
+```
+
+To restore unrestricted access to public external `http://` and `https://` URLs for a legacy scope (while still keeping non-public IP addresses blocked):
+
+```xml
+<property
+    as="xs:string"
+    name="oxf.fr.service.http.allowed-urls.acme.legacy-form"
+    value="*"/>
+```
+
+If an existing form calls an internal microservice hosted on a private network or `localhost`, also set the boot-only `oxf.fr.service.http.allow-private-ips.<app>.<form>` property to `true` in `properties-local.xml` alongside explicit URL prefixes:
+
+```xml
+<property
+    as="xs:string"
+    name="oxf.fr.service.http.allowed-urls.acme.order"
+    value="https://erp.internal.acme.local:8443/api"/>
+<property
+    as="xs:boolean"
+    name="oxf.fr.service.http.allow-private-ips.acme.order"
+    value="true"/>
+```
+
+Internal Orbeon Forms service paths (such as `/fr/service/custom/**`), browser-side navigations (`navigate()`), and `send()` actions in processes defined in `properties-local.xml` are unaffected.
+
+For full details, see [Allowed external HTTP service URLs](../configuration/properties/form-runner-allowed-external-urls.md).
 
 ### Environment variable XPath property deprecation
 
