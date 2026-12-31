@@ -1,6 +1,6 @@
 # Orbeon Forms 2026.1
 
-__WORK IN PROGRESS! Orbeon Forms 2026.1 will be released later in December 2026.__
+__Thursday, December 31, 2026__
 
 Orbeon Forms 2026.1 is a landmark release spanning the entire lifecycle of a form: a modernized look and theme system, a faster and more visual Form Builder, first-class AI integration through MCP and built-in AI Assistants, the largest expansion of built-in form controls in years, built-in administration, analytics, and configuration consoles, and stronger security on a modernized platform.
 
