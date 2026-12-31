@@ -206,8 +206,8 @@ The following elements and attributes are returned:
             - `count` (attribute): the number of iterations added or removed (for `iteration-added` and `iteration-removed` types)
             - `label` (sub-element): the label for the control, grid, or section in the specified language (if available)
                 - `mediatype`: attribute indicating if the label contains HTML (`text/html`)
-            - `from` (sub-element): the old value (for `value-changed` type)
-            - `to` (sub-element): the new value (for `value-changed` type)
+            - `from` (sub-element): the old value (for `value-changed` type); \[SINCE Orbeon Forms 2026.1, 2025.1.4\] omitted for confidential, graphical, hidden, binary, attachment, and (by default) encrypted controls — see [Values hidden in revision history](/form-runner/feature/revision-history.md#values-hidden-in-revision-history) and `oxf.fr.revision-history.show-encrypted-values.*.*`
+            - `to` (sub-element): the new value (for `value-changed` type); \[SINCE Orbeon Forms 2026.1, 2025.1.4\] omitted in the same cases as `from`
 
 ## Revision Diff API
 

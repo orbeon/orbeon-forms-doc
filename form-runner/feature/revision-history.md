@@ -52,6 +52,39 @@ For a given revision, you can click on the "View this revision" link to view the
 
 ![Viewing a specific revision](../images/fr-revision-history-view-revision.webp)
 
+## Values hidden in revision history
+
+\[SINCE Orbeon Forms 2026.1, 2025.1.4\]
+
+For confidential, graphical, hidden, and attachment controls, the Revision History pane and [Revision History API](../api/persistence/revision-history.md) indicate that the value changed without showing the actual old and new values. This applies to:
+
+* confidential fields: Secret Field and US Social Security Number (SSN)
+* hidden fields
+* graphical controls: Handwritten Signature and Image Annotation
+* all file, image, audio, and video attachments (single and multiple)
+* binary fields
+* fields encrypted at rest with [field-level encryption](../../form-builder/field-level-encryption.md) (by default)
+
+### Showing values for encrypted fields
+
+By default, fields encrypted at rest with [field-level encryption](../../form-builder/field-level-encryption.md) only indicate that their value changed, without showing the decrypted values in revision history.
+
+You can configure Form Runner to show the values of encrypted fields in revision history (both in the UI and in the Revision History / Diff APIs) by setting the following property to `true` globally or for a specific application and form:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.fr.revision-history.show-encrypted-values.*.*"
+    value="true"/>
+```
+
+Note that controls whose values are always hidden by nature (such as Secret Field, US SSN, Handwritten Signature, and attachments) continue to hide their values even when `oxf.fr.revision-history.show-encrypted-values.*.*` is set to `true`.
+
+### Customizing per control or custom XBL component
+
+* To hide values in revision history for a specific control in a form definition, add `fr:revision-history-values="false"` to the control element (or `fr:revision-history-values="true"` to explicitly show them).
+* Authors of custom XBL components can add `fr:revision-history-values="false"` to the `<xbl:binding>` element so that all instances of that component hide their values in revision history by default.
+
 ## See also
 
 * Blog post: [Data Revision History](https://www.orbeon.com/2024/08/revision-history)

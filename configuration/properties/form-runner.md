@@ -71,6 +71,9 @@ For the latest default values of Form Runner properties, see [properties-form-ru
     * `oxf.fr.style.themes.<theme>.dark.<name>`
     * `oxf.fr.style.themes.<theme>.print.<name>`
     * `oxf.fr.style.themes.<theme>.css-uri`
+* [Revision History](/form-runner/feature/revision-history.md)
+    * `oxf.fr.navbar.revision-history.enable`
+    * `oxf.fr.revision-history.show-encrypted-values`
 
 ## Language
 

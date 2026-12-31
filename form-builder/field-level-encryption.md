@@ -82,6 +82,21 @@ See also [Encrypted configuration secrets and root key rotation](../configuratio
 
 For the complete configuration and step-by-step migration guide, see [FIPS 140-3 compliance](../configuration/advanced/fips.md#migrating-encrypted-data-from-a-non-fips-installation).
 
+### Showing encrypted values in revision history
+
+\[SINCE Orbeon Forms 2026.1, 2025.1.4\]
+
+By default, [revision history](../form-runner/feature/revision-history.md) only indicates that the value of an encrypted field changed, without showing the decrypted old and new values. To include the values of encrypted fields in revision history (both in the Revision History pane and in the Revision History API), set the `oxf.fr.revision-history.show-encrypted-values.*.*` property to `true`:
+
+```xml
+<property
+	as="xs:boolean"
+	name="oxf.fr.revision-history.show-encrypted-values.*.*"
+	value="true"/>
+```
+
+See [Values hidden in revision history](../form-runner/feature/revision-history.md#values-hidden-in-revision-history) for details.
+
 ### Upgrading from Orbeon Forms 2022.1 or older
 
 Before [Orbeon Forms 2023.1](../release-notes/orbeon-forms-2023.1.md), the general `oxf.crypto.password` property was used instead of `oxf.fr.field-encryption.password`. If you are upgrading from an earlier version of Orbeon Forms to version 2023.1 or newer, make sure to set `oxf.fr.field-encryption.password` to the same value previously used for `oxf.crypto.password`. If you fail to do this, Orbeon Forms will report an error when you try to read or write encrypted data.
