@@ -184,20 +184,83 @@ Log4j 1.x (`WEB-INF/resources/config/log4j.xml`):
 </appender>
 ```
 
+## Logging request and Form Runner context
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+When troubleshooting warnings or errors in production (where `debug` logging is typically turned off), it is often useful to know which request, form session, application, or form triggered a log entry — including during `/xforms-server` Ajax updates and asynchronous HTTP service submissions.
+
+By default, Orbeon Forms populates the [SLF4J Mapped Diagnostic Context (MDC)](https://www.slf4j.org/manual.html#mdc) — exposed in Log4j 2 as the [Thread Context](https://logging.apache.org/log4j/2.x/manual/thread-context.html) — with the following `orbeon.*` keys whenever available, and cleans them up automatically when the request or asynchronous connection completes:
+
+| Key               | Description                                                                                     | Enabled by default |
+|-------------------|-------------------------------------------------------------------------------------------------|--------------------|
+| `orbeon.request`  | Monotonically increasing request number (matching `request` in `org.orbeon.lifecycle` logs)     | Yes                |
+| `orbeon.method`   | HTTP method (`GET`, `POST`, `PUT`, etc.)                                                        | Yes                |
+| `orbeon.path`     | Incoming (or internal service) request path (for example `/fr/acme/order/new` or `/xforms-server`) | Yes             |
+| `orbeon.uuid`     | XForms form session UUID, when associated with a form session                                   | Yes                |
+| `orbeon.app`      | Form Runner application name (omitted on global pages where the application is `*`)             | Yes                |
+| `orbeon.form`     | Form Runner form name (omitted on global pages where the form is `*`)                           | Yes                |
+| `orbeon.version`  | Form definition version number, when known                                                      | Yes                |
+| `orbeon.mode`     | Form Runner mode (for example `new`, `edit`, `view`, `summary`, `landing`, `home`)              | Yes                |
+| `orbeon.document` | Form Runner document ID, when present                                                           | Yes                |
+| `orbeon.draft`    | Whether the document is a draft (`true` or `false`), when known                                 | Yes                |
+| `orbeon.session`  | HTTP session ID, when an HTTP session already exists                                            | No (sensitive)     |
+| `orbeon.username` | Authenticated username, when present                                                            | No (sensitive)     |
+
+### Including context in `log4j2.xml`
+
+Out of the box, the default `<PatternLayout>` in `WEB-INF/resources/config/log4j2.xml` is unchanged, so log output only includes these fields once you reference them in your layout (or use a structured layout such as Log4j 2's [JSON Template Layout](https://logging.apache.org/log4j/2.x/manual/json-template-layout.html), which includes Thread Context attributes automatically).
+
+In `log4j2.xml`, you can use `%X{<key>}` together with Log4j 2's `%notEmpty{...}` converter so sections are omitted cleanly when a key is not present (for example during startup or on non-Form Runner requests):
+
+```xml
+<PatternLayout pattern="%date{ISO8601} - %tid - %-5level %logger{1}%notEmpty{ - [req=%X{orbeon.request}]}%notEmpty{ [%X{orbeon.method} %X{orbeon.path}]}%notEmpty{ [%X{orbeon.app}%notEmpty{/%X{orbeon.form}}%notEmpty{ v%X{orbeon.version}}]}%notEmpty{ [mode=%X{orbeon.mode}]}%notEmpty{ [doc=%X{orbeon.document}]}%notEmpty{ [uuid=%X{orbeon.uuid}]} - %message%n"/>
+```
+
+With this pattern, an error during an Ajax submission on a Form Runner page produces a log line such as:
+
+```
+2026-08-04T08:15:00,135 - 79 - ERROR XFormsServer - [req=36] [POST /xforms-server] [acme/order v2] [mode=edit] [doc=aed126ad8341b629f3b19ee7f3e9d4f7c83ebfe5] [uuid=8f3c1a9b72e04d1f9b2c4e6a8d0f1a2b] - xforms-submit-error - submission - xf:submission for submission id: `fr-send-submission`, error code received when submitting instance: 404
+```
+
+### Including sensitive fields or disabling context population
+
+By default, potentially sensitive user/session identifiers (`orbeon.session` and `orbeon.username`) are not added to the logging context. To include them when available, set:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.logging.context.sensitive"
+    value="true"/>
+```
+
+_NOTE: Enabling `oxf.logging.context.sensitive` never creates an HTTP session if one does not already exist._
+
+To disable `orbeon.*` logging context population altogether, set:
+
+```xml
+<property
+    as="xs:boolean"
+    name="oxf.logging.context.enable"
+    value="false"/>
+```
+
 ## Logging HTTP headers
 
 [\[SINCE Orbeon Forms 2022.1\]](../release-notes/orbeon-forms-2022.1.md)
 
-You can set the following property to ask Orbeon Forms to add all HTTP headers to the [Log4j Thread Context](https://logging.apache.org/log4j/2.x/manual/thread-context.html).
+You can set the following property to ask Orbeon Forms to add incoming HTTP headers to the SLF4J MDC / [Log4j Thread Context](https://logging.apache.org/log4j/2.x/manual/thread-context.html) for the duration of each request:
 
 ```xml
-<property 
+<property
     as="xs:boolean"
-    name="oxf.log4j.thread-context.http-headers"                
+    name="oxf.logging.context.http-headers"
     value="true"/>
 ```
 
-When this property is set, you can then log specific headers using the `%X{}` syntax in Log4j pattern, prefixing the header name in lower case by `orbeon-incoming-http-header-`. For instance, adding the following to your pattern will log the value of the `Host` header. 
+_NOTE: [\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md) The `oxf.logging.context.http-headers` property replaces `oxf.log4j.thread-context.http-headers` (introduced in Orbeon Forms 2022.1), which remains supported as a deprecated alias._
+
+When this property is set, you can log specific headers using the `%X{}` syntax in your Log4j pattern, prefixing the header name in lower case with `orbeon-incoming-http-header-`. For instance, adding the following to your pattern logs the value of the `Host` header:
 
 ```
 %X{orbeon-incoming-http-header-host}

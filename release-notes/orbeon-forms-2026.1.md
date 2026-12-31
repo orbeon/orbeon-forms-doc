@@ -334,9 +334,10 @@ A dedicated web **[Configuration page](../configuration/configuration-ui.md)** l
 
 ![Configuration page](images/2026.1/configuration-ui.webp)
 
-#### Access control and configuration reuse
+#### Access control, logging, and configuration reuse
 
 - **Orthogonal per-page admin access control**: Built-in administrative pages (`/fr/admin`, `/fr/orbeon/configuration`, `/fr/console`, `/fr/analytics`, and `/fr/<app>/<form>/analytics`) are denied by default and governed by independent per-page role properties (`oxf.fr.configuration.roles` *(boot-only)*, `oxf.fr.console.roles`, `oxf.fr.forms-admin.roles`, and `oxf.fr.analytics.roles.*.*`) ([doc](../form-runner/access-control/pages.md)).
+- **Contextual logging (SLF4J MDC)**: Orbeon Forms automatically populates SLF4J MDC / Log4j 2 Thread Context (`orbeon.*` keys) with request, XForms session, and Form Runner application/form/version/mode/document metadata — including across `/xforms-server` Ajax updates and asynchronous service submissions — with opt-in `oxf.logging.context.sensitive` for session ID and username ([doc](../installation/logging.md#logging-request-and-form-runner-context)).
 - **Property profiles**: Define reusable named property profiles and apply them across forms and environments to eliminate repetitive XML configuration ([doc](../configuration/properties/property-profiles.md)).
 - **XBL resource overrides & favicon**: [Override resources defined inside XBL components](../configuration/properties/form-runner.md#resources-for-xbl-components) and customize the application [favicon](../configuration/properties/form-runner.md#favicon) with `oxf.fr.favicon.uri.*.*`.
 
@@ -573,6 +574,10 @@ The [`oxf.xpath.environment-variable.enabled`](../configuration/properties/gener
 ### Wizard separate table of contents property deprecation
 
 The `oxf.xforms.xbl.fr.wizard.separate-toc` property and `<wizard-separate-toc>` form metadata element are deprecated in favor of `oxf.xforms.xbl.fr.wizard.toc.position` and `<wizard-toc-position>`. Existing configurations using `separate-toc` continue to be supported.
+
+### Logging HTTP headers property deprecation
+
+The `oxf.log4j.thread-context.http-headers` property is deprecated in favor of [`oxf.logging.context.http-headers`](../installation/logging.md#logging-http-headers) alongside the new `oxf.logging.context.enable` and `oxf.logging.context.sensitive` properties. Existing configurations using `oxf.log4j.thread-context.http-headers` continue to be supported.
 
 ### Form Builder MCP properties deprecation and default token validity
 

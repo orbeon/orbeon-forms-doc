@@ -562,6 +562,47 @@ Configure a test recipient email address for all email processors. This global p
     value="joe@example.org"/>
 ```
 
+## Logging context properties
+
+### oxf.logging.context.enable
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+|               |                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| Name          | `oxf.logging.context.enable`                                                                 |
+| Purpose       | populate SLF4J MDC (`orbeon.*` keys) with request, XForms, and Form Runner context           |
+| Type          | `xs:boolean`                                                                                 |
+| Default Value | `true`                                                                                       |
+
+For details and available `orbeon.*` keys, see [Logging request and Form Runner context](../../installation/logging.md#logging-request-and-form-runner-context).
+
+### oxf.logging.context.sensitive
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+|               |                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| Name          | `oxf.logging.context.sensitive`                                                              |
+| Purpose       | include `orbeon.session` and `orbeon.username` in the SLF4J MDC logging context              |
+| Type          | `xs:boolean`                                                                                 |
+| Default Value | `false`                                                                                      |
+
+For details, see [Including sensitive fields or disabling context population](../../installation/logging.md#including-sensitive-fields-or-disabling-context-population).
+
+### oxf.logging.context.http-headers
+
+[\[SINCE Orbeon Forms 2026.1\]](../../release-notes/orbeon-forms-2026.1.md)
+
+|               |                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| Name          | `oxf.logging.context.http-headers`                                                           |
+| Purpose       | add incoming HTTP headers (`orbeon-incoming-http-header-*`) to the SLF4J MDC logging context |
+| Type          | `xs:boolean`                                                                                 |
+| Default Value | `false`                                                                                      |
+
+Replaces `oxf.log4j.thread-context.http-headers`, which remains supported as a deprecated alias. For details, see [Logging HTTP headers](../../installation/logging.md#logging-http-headers).
+
 ## Rarely used properties
 
 ### oxf.log4j-config
