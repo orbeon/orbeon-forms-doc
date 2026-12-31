@@ -30,6 +30,7 @@ You can decide whether the published form is _available_ to end users with the "
 
 * **Canonical content hash & publish status**: Form Builder compares canonical content hashes and section library provenance between your working definition and published versions to distinguish **Identical**, **Modified**, **Diverged**, and **Updated section library** states—both in the Publish dialog and as clickable published version pills on the [Form Builder Summary page](summary-page.md).
 * **Pre-publish validation**: Built-in structural and semantic validation ([Check Form](check-form.md)) runs before publishing so invalid IDs, binds, LHHA references, or static itemset errors are caught early.
+* **Data compatibility checks when overwriting a version**: When you select an existing published version to overwrite (or republish when versioning is disabled), Form Builder compares the data structure and data types of your form—including any used [section templates](section-templates.md)—against that published version and takes into account your form's [Simple data migration](../form-runner/feature/simple-data-migration.md) setting.
 
 ### New version or overwrite
 
@@ -48,6 +49,20 @@ See also [versioning](../form-runner/feature/versioning.md) for details about th
 \[SINCE Orbeon Forms 2016.1]
 
 You can overwrite not only the latest published version, but any previous version.
+
+### Data compatibility when overwriting an existing version
+
+[\[SINCE Orbeon Forms 2026.1\]](../release-notes/orbeon-forms-2026.1.md)
+
+When you choose to overwrite an existing published version, the Publish dialog automatically analyzes how your changes affect existing data stored under that version (including changes inside used [section templates](section-templates.md)) and displays one of the following non-blocking notices:
+
+* **Directly compatible** (green): Only non-structural changes were made (such as updating labels, hints, formulas, permissions, layout, or [non-persisted controls](control-settings.md)), or control data types were safely widened (for example, from integer to decimal or to plain text). Existing data can be opened and saved without migration.
+* **Compatible via Simple Data Migration** (green, with an informational summary of added or moved fields): Controls or containers were added, or moved across grids or sections at the same repetition level, and [Simple data migration](../form-runner/feature/simple-data-migration.md) is enabled for the form. Existing records are migrated automatically on load without data loss.
+* **Removed or renamed controls** (warning): One or more controls or sections were removed or renamed. When Simple Data Migration is enabled, existing records still load, **but stored values for removed or renamed controls are dropped when those records are saved** (Simple Data Migration does not track control renames). Publish a new version instead if you need to preserve those values on existing records.
+* **Simple Data Migration disabled or unavailable** (warning / error): Controls were added, moved, or removed, and Simple Data Migration is either disabled for this form (for example, in Form Settings or via `oxf.fr.detail.data-migration`) or unavailable in Orbeon Forms CE. Enable Simple Data Migration in Form Settings (in Orbeon Forms PE) or publish a new version if existing data is present in the database.
+* **Incompatible structural or data type changes** (error notice): Changes were detected that cannot be migrated automatically even with Simple Data Migration enabled—such as toggling repetition on a section or grid, moving a control or container into or out of a repeated grid or section, changing between a single file attachment and multiple file attachments (or between an attachment, a text control, and a container under the same name), or changing a control to an incompatible data type.
+
+These notices do not block publishing, so you can still overwrite a version during initial development or staging when no production data needs to be preserved.
 
 ### Versioning comments
 

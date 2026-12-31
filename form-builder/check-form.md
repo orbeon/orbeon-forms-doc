@@ -27,7 +27,7 @@ Validation runs automatically in three places:
 
 1. **On demand via Check Form**: Open the **Advanced** tab and click **Check Form** to inspect all findings in a dedicated dialog.
 2. **In Edit Source**: When applying edits in the [Edit Source](edit-source.md) XML dialog, preventing malformed structural changes from being applied silently.
-3. **At publish time**: Before publishing a form definition in the [Publish dialog](publishing.md).
+3. **At publish time**: Before publishing a form definition in the [Publish dialog](publishing.md). When overwriting an existing published version, Form Builder also compares the form and any used section templates against that version to report [data compatibility and Simple Data Migration impact](publishing.md#data-compatibility-when-overwriting-an-existing-version).
 
 ## See also
 
